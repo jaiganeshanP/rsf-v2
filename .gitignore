@@ -1,0 +1,47 @@
+# Environments and secrets
+.env
+.env*.local
+.env.development
+.env.production
+*.env
+
+# Dependencies
+node_modules/
+**/node_modules/
+.venv/
+**/.venv/
+venv/
+env/
+
+# Builds and caches
+.next/
+**/.next/
+**/.next*/
+dist/
+build/
+*.zip
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+**/.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs and databases
+*.log
+uvicorn.log
+*.db
+*.sqlite3
+**/storage/import_staging/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test outputs
+frontend/test-results/
+test-results/
+*.tsbuildinfo

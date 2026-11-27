@@ -1,0 +1,75 @@
+Isolated regression database: roleskillmap_audit_faf92ab3_test
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial_schema, Initial RoleSkillMap schema.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial_schema, Initial RoleSkillMap schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial_schema -> 0002_framework_generator_v1, Add market postings and generated frameworks tables for v1.0 generator.
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial_schema -> 0002_framework_generator_v1, Add market postings and generated frameworks tables for v1.0 generator.
+INFO  [alembic.runtime.migration] Running upgrade 0002_framework_generator_v1 -> 0003_org_and_admin_workflows, Add framework_approvals table for Admin Portal approval workflow.
+INFO  [alembic.runtime.migration] Running upgrade 0002_framework_generator_v1 -> 0003_org_and_admin_workflows, Add framework_approvals table for Admin Portal approval workflow.
+INFO  [alembic.runtime.migration] Running upgrade 0003_org_and_admin_workflows -> 0004_validated_role_skills, Add validated_role_skills table and job-description fields on market_job_postings.
+INFO  [alembic.runtime.migration] Running upgrade 0003_org_and_admin_workflows -> 0004_validated_role_skills, Add validated_role_skills table and job-description fields on market_job_postings.
+INFO  [alembic.runtime.migration] Running upgrade 0004_validated_role_skills -> 0005_global_collection_engine, Add Global Intelligence & Automated Web Data Collection Engine tables (17 models).
+INFO  [alembic.runtime.migration] Running upgrade 0004_validated_role_skills -> 0005_global_collection_engine, Add Global Intelligence & Automated Web Data Collection Engine tables (17 models).
+INFO  [alembic.runtime.migration] Running upgrade 0005_global_collection_engine -> 0006_universal_taxonomy, universal_career_and_taxonomy
+INFO  [alembic.runtime.migration] Running upgrade 0005_global_collection_engine -> 0006_universal_taxonomy, universal_career_and_taxonomy
+INFO  [alembic.runtime.migration] Running upgrade 0006_universal_taxonomy -> 0007_learning_module, learning_module_and_streaks
+INFO  [alembic.runtime.migration] Running upgrade 0006_universal_taxonomy -> 0007_learning_module, learning_module_and_streaks
+INFO  [alembic.runtime.migration] Running upgrade 0007_learning_module -> 0008_database_hardening, database_hardening_foreign_keys_and_responsibilities
+INFO  [alembic.runtime.migration] Running upgrade 0007_learning_module -> 0008_database_hardening, database_hardening_foreign_keys_and_responsibilities
+INFO  [alembic.runtime.migration] Running upgrade 0008_database_hardening -> 0009_assessment_management, assessment_management_models_and_tables
+INFO  [alembic.runtime.migration] Running upgrade 0008_database_hardening -> 0009_assessment_management, assessment_management_models_and_tables
+INFO  [alembic.runtime.migration] Running upgrade 0009_assessment_management -> 0010_adaptive_skill_mapping, adaptive_skill_mapping_and_competencies
+INFO  [alembic.runtime.migration] Running upgrade 0009_assessment_management -> 0010_adaptive_skill_mapping, adaptive_skill_mapping_and_competencies
+INFO  [alembic.runtime.migration] Running upgrade 0010_adaptive_skill_mapping -> 0011_prior_skill_recognition, prior_skill_recognition_and_competency_validation_engine
+INFO  [alembic.runtime.migration] Running upgrade 0010_adaptive_skill_mapping -> 0011_prior_skill_recognition, prior_skill_recognition_and_competency_validation_engine
+INFO  [alembic.runtime.migration] Running upgrade 0011_prior_skill_recognition -> 0012_role_abbreviations, smart_role_abbreviation_and_canonical_title_resolution
+INFO  [alembic.runtime.migration] Running upgrade 0011_prior_skill_recognition -> 0012_role_abbreviations, smart_role_abbreviation_and_canonical_title_resolution
+INFO  [alembic.runtime.migration] Running upgrade 0012_role_abbreviations -> 0013_career_mobility_hub, career_mobility_hub_cm01_to_cm16
+INFO  [alembic.runtime.migration] Running upgrade 0012_role_abbreviations -> 0013_career_mobility_hub, career_mobility_hub_cm01_to_cm16
+INFO  [alembic.runtime.migration] Running upgrade 0013_career_mobility_hub -> 0014_workforce_planning, workforce_planning_module_17
+INFO  [alembic.runtime.migration] Running upgrade 0013_career_mobility_hub -> 0014_workforce_planning, workforce_planning_module_17
+INFO  [alembic.runtime.migration] Running upgrade 0014_workforce_planning -> 0015_skill_library, Skill library ownership and versioned metadata.
+INFO  [alembic.runtime.migration] Running upgrade 0014_workforce_planning -> 0015_skill_library, Skill library ownership and versioned metadata.
+INFO  [alembic.runtime.migration] Running upgrade 0015_skill_library -> 0016_organisation_governance, Add department hierarchy and reviewed mapping change proposals.
+INFO  [alembic.runtime.migration] Running upgrade 0015_skill_library -> 0016_organisation_governance, Add department hierarchy and reviewed mapping change proposals.
+INFO  [alembic.runtime.migration] Running upgrade 0016_organisation_governance -> 0017_skill_identity_uniqueness, Backfill immutable skill identities and prevent concurrent name duplicates.
+INFO  [alembic.runtime.migration] Running upgrade 0016_organisation_governance -> 0017_skill_identity_uniqueness, Backfill immutable skill identities and prevent concurrent name duplicates.
+INFO  [alembic.runtime.migration] Running upgrade 0017_skill_identity_uniqueness -> 0018_role_identity_taxonomy, Persist configured role identities, approved aliases and separate seniority.
+INFO  [alembic.runtime.migration] Running upgrade 0017_skill_identity_uniqueness -> 0018_role_identity_taxonomy, Persist configured role identities, approved aliases and separate seniority.
+INFO  [alembic.runtime.migration] Running upgrade 0018_role_identity_taxonomy -> 0019_update_ck_users_role, Update ck_users_role to include org_admin and super_admin.
+INFO  [alembic.runtime.migration] Running upgrade 0018_role_identity_taxonomy -> 0019_update_ck_users_role, Update ck_users_role to include org_admin and super_admin.
+INFO  [alembic.runtime.migration] Running upgrade 0019_update_ck_users_role -> 0020_auth_email_tokens, Auth email delivery, security tokens, and rate limits.
+INFO  [alembic.runtime.migration] Running upgrade 0019_update_ck_users_role -> 0020_auth_email_tokens, Auth email delivery, security tokens, and rate limits.
+INFO  [alembic.runtime.migration] Running upgrade 0020_auth_email_tokens -> 0021_canonical_role_references, Persist source-backed canonical IDs without changing existing exports.
+INFO  [alembic.runtime.migration] Running upgrade 0020_auth_email_tokens -> 0021_canonical_role_references, Persist source-backed canonical IDs without changing existing exports.
+INFO  [alembic.runtime.migration] Running upgrade 0021_canonical_role_references -> 0022_industry_taxonomy, Add industry competency variations and taxonomy role requests tables.
+INFO  [alembic.runtime.migration] Running upgrade 0021_canonical_role_references -> 0022_industry_taxonomy, Add industry competency variations and taxonomy role requests tables.
+INFO  [alembic.runtime.migration] Running upgrade 0022_industry_taxonomy -> 0023_skill_identity_terms, Reserve normalized names and approved aliases without changing skill identifiers.
+INFO  [alembic.runtime.migration] Running upgrade 0022_industry_taxonomy -> 0023_skill_identity_terms, Reserve normalized names and approved aliases without changing skill identifiers.
+INFO  [alembic.runtime.migration] Running upgrade 0023_skill_identity_terms -> 0024_reconcile_schema_drift, Reconcile redundant non-unique indexes with unique constraints and add missing relational indexes.
+INFO  [alembic.runtime.migration] Running upgrade 0023_skill_identity_terms -> 0024_reconcile_schema_drift, Reconcile redundant non-unique indexes with unique constraints and add missing relational indexes.
+INFO  [alembic.runtime.migration] Running upgrade 0024_reconcile_schema_drift -> d57be6e10fc3, 0025_enterprise_database_reliability
+INFO  [alembic.runtime.migration] Running upgrade 0024_reconcile_schema_drift -> d57be6e10fc3, 0025_enterprise_database_reliability
+INFO  [alembic.runtime.migration] Running upgrade d57be6e10fc3 -> 724201152fe9, 0026_framework_lifecycle_and_intelligent_workflows
+INFO  [alembic.runtime.migration] Running upgrade d57be6e10fc3 -> 724201152fe9, 0026_framework_lifecycle_and_intelligent_workflows
+INFO  [alembic.runtime.migration] Running upgrade 724201152fe9 -> 0027_mapping_drafts, Add unpublished role-skill mapping drafts.
+INFO  [alembic.runtime.migration] Running upgrade 724201152fe9 -> 0027_mapping_drafts, Add unpublished role-skill mapping drafts.
+INFO  [alembic.runtime.migration] Running upgrade 0027_mapping_drafts -> 0028_universal_occ_intel, Add Universal Occupation and Designation Intelligence architecture.
+INFO  [alembic.runtime.migration] Running upgrade 0027_mapping_drafts -> 0028_universal_occ_intel, Add Universal Occupation and Designation Intelligence architecture.
+...............s........................................................ [ 19%]
+........................................................................ [ 39%]
+.....................................s.................................. [ 58%]
+........................................................................ [ 78%]
+........................................................................ [ 97%]
+........                                                                 [100%]
+=============================== warnings summary ===============================
+../.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1277
+  /Users/JAI/rsf/.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1277: PytestAssertRewriteWarning: Module already imported so cannot be rewritten: anyio
+    self._mark_plugins_for_rewrite(hook)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/JAI/rsf/docs/reports/provider-fix-20261119/backend-regression.xml -
+366 passed, 2 skipped, 1 warning in 225.25s (0:03:45)

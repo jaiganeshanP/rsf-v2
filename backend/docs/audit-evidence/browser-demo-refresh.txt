@@ -1,0 +1,1 @@
+Synthetic demo seed complete: {'employees': 4, 'users': 6, 'new_assessments': 0, 'competencies_seeded': 0, 'market_jds_inserted': 0, 'global_sources_total': 520}

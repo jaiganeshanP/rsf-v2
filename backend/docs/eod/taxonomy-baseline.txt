@@ -1,0 +1,16 @@
+Workbook Python/Java titles []
+SR Python Dev unambiguous CAT-SENIOR-PYTHON-DEVELOPER Senior Python Developer Senior
+Sr. Python Developer unambiguous CAT-SENIOR-PYTHON-DEVELOPER Senior Python Developer Senior
+JR Java Dev unambiguous CAT-JUNIOR-JAVA-DEVELOPER Junior Java Developer Junior
+SDE I unambiguous CAN-ENG-SDE Software Development Engineer Mid-level
+SDE II unambiguous CAN-ENG-SDE Software Development Engineer Mid-level
+SWE unknown None None None
+Fullstack Dev unambiguous CAT-FULL-STACK-DEVELOPER Full Stack Developer Mid-level
+AI/ML Engineer unknown None None None
+CFO unambiguous CAN-FIN-CFO Chief Financial Officer Executive
+CTO unambiguous CAN-ENG-CTO Chief Technology Officer Executive
+CEO unambiguous CAN-EXEC-CEO Chief Executive Officer Executive
+HRBP unambiguous CAN-HR-HRBP Human Resources Business Partner Senior
+PM ambiguous None None None
+Auditor ambiguous None None None
+zzq_unknown unknown None None None

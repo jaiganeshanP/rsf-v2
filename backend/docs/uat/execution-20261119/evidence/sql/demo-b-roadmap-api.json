@@ -1,0 +1,142 @@
+{
+  "input": {
+    "target_role_id": "DEMO-SPY"
+  },
+  "output": {
+    "id": 1,
+    "plan_uid": "plan_ee3e33a825df",
+    "employee_id": "SQLDEMO-E001",
+    "company_id": "C001",
+    "title": "Path to Senior Python Developer (DEMO-SPY)",
+    "plan_type": "role_elevation",
+    "target_role_id": "DEMO-SPY",
+    "target_role_title": "Senior Python Developer",
+    "is_active_primary": true,
+    "status": "in_progress",
+    "total_estimated_hours": 69.3,
+    "daily_commitment_minutes": 30,
+    "progress_percent": 0,
+    "generation_source": "rules_based",
+    "ai_model_used": null,
+    "prompt_version": null,
+    "target_completion_date": "2027-04-07",
+    "activated_at": "2026-11-19T11:05:15.752634+05:30",
+    "completed_at": null,
+    "created_at": "2026-11-19T11:05:15.699598+05:30",
+    "stages": {
+      "Immediate / Prerequisites": [],
+      "Core Role Skills": [],
+      "Advanced / Specialised Skills": [
+        {
+          "progression": {
+            "status": "not_assessed",
+            "verified_level": null,
+            "placement_required": true,
+            "milestones": []
+          },
+          "assessment_status": "NOT ASSESSED",
+          "id": 1,
+          "skill_id": "S001",
+          "skill_name": "SQL",
+          "stage": "Advanced / Specialised Skills",
+          "priority_order": 1,
+          "current_level": null,
+          "target_level": 3,
+          "gap": null,
+          "estimated_hours": 39.1,
+          "completed_hours": 0,
+          "status": "not_started",
+          "is_hidden": false,
+          "skip_justification": null,
+          "resource": null,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "progression": {
+            "status": "below_requirement",
+            "verified_level": 2,
+            "placement_required": false,
+            "milestones": [
+              {
+                "level": 3,
+                "prerequisite_level": 2,
+                "learning_outcomes": [
+                  "Build asynchronous I/O workflows using asyncio and coroutines.",
+                  "Create advanced function decorators and context managers.",
+                  "Write comprehensive automated test suites using pytest and mocking fixtures.",
+                  "Implement robust type annotations with typing and pydantic."
+                ],
+                "projects": [
+                  {
+                    "title": "Asynchronous Batch Ingestion Service",
+                    "task_type": "async_service",
+                    "description": "Construct an asynchronous pipeline that queries REST APIs concurrently and writes records to database."
+                  }
+                ],
+                "assessment_criteria": [
+                  "Non-blocking async concurrency",
+                  "Clean test coverage with mocked external dependencies",
+                  "Strict type hinting without runtime type errors"
+                ],
+                "expected_performance": "Develops production-grade asynchronous services, robust pytest test suites, and typed domain models.",
+                "evidence_required": "Production service package with >=85% test coverage and static type compliance.",
+                "review_required": false,
+                "completion_policy": "Authorised assessment required to verify proficiency"
+              },
+              {
+                "level": 4,
+                "prerequisite_level": 3,
+                "learning_outcomes": [
+                  "Profile and optimize memory consumption and CPU execution using cProfile and memory_profiler.",
+                  "Implement multi-process parallelism bypassing Python GIL using multiprocessing and concurrent.futures.",
+                  "Design enterprise application architectures using Dependency Injection, Repository patterns, and FastAPI."
+                ],
+                "projects": [
+                  {
+                    "title": "High-Throughput Data Streaming Engine",
+                    "task_type": "performance_refactor",
+                    "description": "Profile a CPU-bound ETL script, refactor to multi-process streaming with zero-copy memory mapping, achieving 5x throughput."
+                  }
+                ],
+                "assessment_criteria": [
+                  "Measurable performance improvement (>3x throughput)",
+                  "Zero memory leaks or uncontrolled zombie processes",
+                  "Clean domain architecture"
+                ],
+                "expected_performance": "Engineers high-throughput, low-latency Python backends, profiles memory/CPU bottlenecks, and architects maintainable codebases.",
+                "evidence_required": "Benchmarked performance optimization report with flamegraphs and profiling telemetry.",
+                "review_required": false,
+                "completion_policy": "Authorised assessment required to verify proficiency"
+              }
+            ]
+          },
+          "assessment_status": "VERIFIED",
+          "id": 2,
+          "skill_id": "S002",
+          "skill_name": "Python",
+          "stage": "Advanced / Specialised Skills",
+          "priority_order": 2,
+          "current_level": 2,
+          "target_level": 4,
+          "gap": 2,
+          "estimated_hours": 30.2,
+          "completed_hours": 0,
+          "status": "not_started",
+          "is_hidden": false,
+          "skip_justification": "Levels 1 & 2 already demonstrated and skipped.",
+          "resource": null,
+          "started_at": null,
+          "completed_at": null
+        }
+      ]
+    },
+    "items_count": 2,
+    "tasks_summary": {
+      "total": 7,
+      "pending": 7,
+      "completed": 0,
+      "skipped": 0
+    }
+  }
+}

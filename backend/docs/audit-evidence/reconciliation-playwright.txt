@@ -1,0 +1,189 @@
+
+> roleskillmap-web@0.1.0 test:e2e
+> playwright test --reporter=line --output=/private/tmp/rsf-reconciliation-playwright
+
+
+Running 33 tests using 1 worker
+
+(node:8045) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/33] e2e/assessment-workflow.spec.ts:4:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › Employee signs in, views assessments portal, tasks queue, and streaks heatmap
+  1) e2e/assessment-workflow.spec.ts:4:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › Employee signs in, views assessments portal, tasks queue, and streaks heatmap 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: /Formal Skill Assessments/i })
+    Expected: visible
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: /Formal Skill Assessments/i }) with timeout 15000ms
+      - waiting for getByRole('heading', { name: /Formal Skill Assessments/i })
+      - Test timeout of 60000ms exceeded.
+
+
+      14 |     // 2. Navigate to Assessment Portal
+      15 |     await page.goto("/assessments");
+    > 16 |     await expect(page.getByRole("heading", { name: /Formal Skill Assessments/i })).toBeVisible();
+         |                                                                                    ^
+      17 |     await expect(page.getByRole("button", { name: /^Assigned to Me/i })).toBeVisible();
+      18 |     await expect(page.getByRole("button", { name: /^Assessment Catalog/i })).toBeVisible();
+      19 |     await expect(page.getByRole("button", { name: /^Scheduled Windows/i })).toBeVisible();
+        at /Users/JAI/rsf/frontend/e2e/assessment-workflow.spec.ts:16:84
+
+    Error Context: ../../../../private/tmp/rsf-reconciliation-playwright/assessment-workflow-RoleSk-d9b99-s-queue-and-streaks-heatmap/error-context.md
+
+
+(node:8247) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[2/33] e2e/assessment-workflow.spec.ts:44:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › Manager signs in, views direct reports, career readiness and pending evaluations
+[3/33] e2e/assessment-workflow.spec.ts:65:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › End-to-end Assessment Attempt, auto-grading and results verification
+  2) e2e/assessment-workflow.spec.ts:65:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › End-to-end Assessment Attempt, auto-grading and results verification 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/assessments\/[A-Z0-9_-]+/i
+    Received string:  "http://127.0.0.1:18383/assessments"
+    Timeout: 15000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 15000ms
+        33 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:18383/assessments"
+
+
+      84 |
+      85 |     // Verify navigating to exam session
+    > 86 |     await expect(page).toHaveURL(/\/assessments\/[A-Z0-9_-]+/i);
+         |                        ^
+      87 |     await expect(page.getByText(/Question \d+ of \d+/i)).toBeVisible();
+      88 |     await expect(page.getByText(/Worth:/i)).toBeVisible();
+      89 |
+        at /Users/JAI/rsf/frontend/e2e/assessment-workflow.spec.ts:86:24
+
+    Error Context: ../../../../private/tmp/rsf-reconciliation-playwright/assessment-workflow-RoleSk-de403-ng-and-results-verification/error-context.md
+
+
+(node:8440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[4/33] e2e/career-mobility.spec.ts:4:3 › Career Mobility Hub (CM-01 through CM-16) Verification › User visits /mobility and verifies navigation, tabs, comparator, and governance queue
+[5/33] e2e/competency-validation.spec.ts:4:3 › RoleSkillMap v0.6.0 Prior Skill Recognition & Competency Validation › Employee submits evidence, views normalized claims, launches diagnostic, and inspects experience gaps
+[6/33] e2e/employee-development-workflow.spec.ts:4:3 › Role Skill Framework End-to-End Employee Development Workflow › Platform Admin logs in, redirects to /admin, accesses org portal, and previews employee view
+[7/33] e2e/employee-development-workflow.spec.ts:45:3 › Role Skill Framework End-to-End Employee Development Workflow › Employee signs in, views assessments, and verifies single-choice and multiple-choice question UI
+[8/33] e2e/framework-generator.spec.ts:3:1 › signup, supported template, approved role framework and authenticated export
+[9/33] e2e/framework-generator.spec.ts:112:1 › organization portal: skill trend filter, archived-on-request, and gap analysis
+[10/33] e2e/framework-generator.spec.ts:145:1 › forgot password flow updates user password and signs in cleanly
+[11/33] e2e/framework-generator.spec.ts:178:1 › interactive tutorial tour guides user through key functionalities with skip option
+[12/33] e2e/header-streak.spec.ts:16:3 › Header Learning Streak Widget Verification Across Routes › Streak pill renders consistently across employee core routes
+[13/33] e2e/header-streak.spec.ts:42:3 › Header Learning Streak Widget Verification Across Routes › Hovering reveals popover card with streak stats and deep link
+[14/33] e2e/header-streak.spec.ts:69:3 › Header Learning Streak Widget Verification Across Routes › Mobile viewport responsive streak icon
+[15/33] e2e/management-uat.spec.ts:12:1 › TC01/TC16: official seed reconciliation and actual active-only counts
+[16/33] e2e/management-uat.spec.ts:14:1 › TC02/TC03/TC04: FinEdge roles, departments, canonical search and cross-tenant denial
+[17/33] e2e/management-uat.spec.ts:16:1 › TC06: manual skill duplicate review and preview-confirm-rollback upload
+[18/33] e2e/management-uat.spec.ts:18:1 › TC07/TC12/TC17: R001 active framework, approved L1-L5 definitions and crosswalk
+[19/33] e2e/management-uat.spec.ts:20:1 › TC08: authorised CloudNova R031 archived panel and stable original records
+[20/33] e2e/management-uat.spec.ts:22:1 › TC09/TC10: archive with reason, restore, review flag and immutable Pixel ID after rename
+[21/33] e2e/management-uat.spec.ts:24:1 › TC13: manager proposal leaves Python L4 published until HR approves
+[22/33] e2e/management-uat.spec.ts:26:1 › Management regression: canonical CHRO, CA and unknown role browser search
+[23/33] e2e/management-uat.spec.ts:28:1 › Management regression: independent company signup and department hierarchy
+[24/33] e2e/management-uat.spec.ts:30:1 › TC11 partial: last active mapping requires explicit confirmation
+[25/33] e2e/management-uat.spec.ts:32:1 › TC14 partial / TC15: separate declarations and validated levels, SQL gap and archive exclusion
+[26/33] e2e/management-uat.spec.ts:34:1 › TC18: role comparator and honest unavailable planning/evolution modules
+[27/33] e2e/market-demand-map.spec.ts:4:3 › Market Demand & Role Intelligence Map Verification › User visits /market-data and interacts with simplified, intuitive market map
+  3) e2e/market-demand-map.spec.ts:4:3 › Market Demand & Role Intelligence Map Verification › User visits /market-data and interacts with simplified, intuitive market map 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Market Demand & Role Intelligence Map' })
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Market Demand & Role Intelligence Map' }) with timeout 15000ms
+      - waiting for getByRole('heading', { name: 'Market Demand & Role Intelligence Map' })
+
+
+      18 |     // 3. Verify Market Demand & Role Intelligence Map is visible
+      19 |     const mapHeading = page.getByRole("heading", { name: "Market Demand & Role Intelligence Map" });
+    > 20 |     await expect(mapHeading).toBeVisible();
+         |                              ^
+      21 |
+      22 |     // Verify Live Market Map badge and KPI summary chips
+      23 |     await expect(page.getByText(/Live Market Map/i)).toBeVisible();
+        at /Users/JAI/rsf/frontend/e2e/market-demand-map.spec.ts:20:30
+
+    Error Context: ../../../../private/tmp/rsf-reconciliation-playwright/market-demand-map-Market-D-7652c-lified-intuitive-market-map/error-context.md
+
+
+(node:9259) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[28/33] e2e/role-abbreviation-canonical.spec.ts:4:3 › RoleSkillMap Smart Role Abbreviation & Canonical Title Resolution › CFO expansion, PM ambiguity clarification, and Auditor specialization workflows
+e2e/role-abbreviation-canonical.spec.ts:4:3 › RoleSkillMap Smart Role Abbreviation & Canonical Title Resolution › CFO expansion, PM ambiguity clarification, and Auditor specialization workflows
+BROWSER CONSOLE ERROR: Failed to load resource: the server responded with a status of 404 (Not Found)
+
+[29/33] e2e/skill-intelligence.spec.ts:12:1 › CV upload requires consent and exposes claims for review
+[30/33] e2e/skill-intelligence.spec.ts:32:1 › mobile sidebar and current streak remain accessible
+  4) e2e/skill-intelligence.spec.ts:32:1 › mobile sidebar and current streak remain accessible ─────
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Open sidebar', exact: true })
+        - locator resolved to <button type="button" aria-expanded="false" aria-label="Open sidebar" aria-controls="application-sidebar" class="fixed bottom-4 left-4 z-40 rounded-lg bg-slate-900 p-3 text-white md:hidden">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <nextjs-portal></nextjs-portal> from <script data-nextjs-dev-overlay="true">…</script> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <nextjs-portal></nextjs-portal> from <script data-nextjs-dev-overlay="true">…</script> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        101 × waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <nextjs-portal></nextjs-portal> from <script data-nextjs-dev-overlay="true">…</script> subtree intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      34 |   await login(page);
+      35 |   await expect(page.locator("#tour-header-streak")).toBeVisible();
+    > 36 |   await page.getByRole("button", {name: "Open sidebar", exact: true}).click();
+         |                                                                       ^
+      37 |   await expect(page.getByRole("navigation", {name: "Role navigation"})).toBeVisible();
+      38 |   await page.getByRole("button", {name: "Close sidebar", exact: true}).click();
+      39 |   await expect(page.getByRole("navigation", {name: "Role navigation"})).toBeHidden();
+        at /Users/JAI/rsf/frontend/e2e/skill-intelligence.spec.ts:36:71
+
+    Error Context: ../../../../private/tmp/rsf-reconciliation-playwright/skill-intelligence-mobile--7109d-nt-streak-remain-accessible/error-context.md
+
+
+(node:9404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[31/33] e2e/skill-library.spec.ts:3:1 › TC05: FinEdge HR opens M03 via navigation and verifies active/archive definition and history
+[32/33] e2e/tooltip-verification.spec.ts:3:1 › verify proficiency hover tooltip has dev card and no black native tooltip
+[33/33] e2e/workforce-intelligence.spec.ts:4:3 › Workforce Intelligence Dashboard (Module 13) Verification › User visits /intelligence and verifies KPI cards, privacy suppression, heatmap, and pipeline
+  4 failed
+    e2e/assessment-workflow.spec.ts:4:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › Employee signs in, views assessments portal, tasks queue, and streaks heatmap 
+    e2e/assessment-workflow.spec.ts:65:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › End-to-end Assessment Attempt, auto-grading and results verification 
+    e2e/market-demand-map.spec.ts:4:3 › Market Demand & Role Intelligence Map Verification › User visits /market-data and interacts with simplified, intuitive market map 
+    e2e/skill-intelligence.spec.ts:32:1 › mobile sidebar and current streak remain accessible ──────
+  29 passed (11.4m)

@@ -1,0 +1,168 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial_schema, Initial RoleSkillMap schema.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial_schema, Initial RoleSkillMap schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial_schema -> 0002_framework_generator_v1, Add market postings and generated frameworks tables for v1.0 generator.
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial_schema -> 0002_framework_generator_v1, Add market postings and generated frameworks tables for v1.0 generator.
+INFO  [alembic.runtime.migration] Running upgrade 0002_framework_generator_v1 -> 0003_org_and_admin_workflows, Add framework_approvals table for Admin Portal approval workflow.
+INFO  [alembic.runtime.migration] Running upgrade 0002_framework_generator_v1 -> 0003_org_and_admin_workflows, Add framework_approvals table for Admin Portal approval workflow.
+INFO  [alembic.runtime.migration] Running upgrade 0003_org_and_admin_workflows -> 0004_validated_role_skills, Add validated_role_skills table and job-description fields on market_job_postings.
+INFO  [alembic.runtime.migration] Running upgrade 0003_org_and_admin_workflows -> 0004_validated_role_skills, Add validated_role_skills table and job-description fields on market_job_postings.
+INFO  [alembic.runtime.migration] Running upgrade 0004_validated_role_skills -> 0005_global_collection_engine, Add Global Intelligence & Automated Web Data Collection Engine tables (17 models).
+INFO  [alembic.runtime.migration] Running upgrade 0004_validated_role_skills -> 0005_global_collection_engine, Add Global Intelligence & Automated Web Data Collection Engine tables (17 models).
+INFO  [alembic.runtime.migration] Running upgrade 0005_global_collection_engine -> 0006_universal_taxonomy, universal_career_and_taxonomy
+INFO  [alembic.runtime.migration] Running upgrade 0005_global_collection_engine -> 0006_universal_taxonomy, universal_career_and_taxonomy
+INFO  [alembic.runtime.migration] Running upgrade 0006_universal_taxonomy -> 0007_learning_module, learning_module_and_streaks
+INFO  [alembic.runtime.migration] Running upgrade 0006_universal_taxonomy -> 0007_learning_module, learning_module_and_streaks
+INFO  [alembic.runtime.migration] Running upgrade 0007_learning_module -> 0008_database_hardening, database_hardening_foreign_keys_and_responsibilities
+INFO  [alembic.runtime.migration] Running upgrade 0007_learning_module -> 0008_database_hardening, database_hardening_foreign_keys_and_responsibilities
+INFO  [alembic.runtime.migration] Running upgrade 0008_database_hardening -> 0009_assessment_management, assessment_management_models_and_tables
+INFO  [alembic.runtime.migration] Running upgrade 0008_database_hardening -> 0009_assessment_management, assessment_management_models_and_tables
+INFO  [alembic.runtime.migration] Running upgrade 0009_assessment_management -> 0010_adaptive_skill_mapping, adaptive_skill_mapping_and_competencies
+INFO  [alembic.runtime.migration] Running upgrade 0009_assessment_management -> 0010_adaptive_skill_mapping, adaptive_skill_mapping_and_competencies
+INFO  [alembic.runtime.migration] Running upgrade 0010_adaptive_skill_mapping -> 0011_prior_skill_recognition, prior_skill_recognition_and_competency_validation_engine
+INFO  [alembic.runtime.migration] Running upgrade 0010_adaptive_skill_mapping -> 0011_prior_skill_recognition, prior_skill_recognition_and_competency_validation_engine
+INFO  [alembic.runtime.migration] Running upgrade 0011_prior_skill_recognition -> 0012_role_abbreviations, smart_role_abbreviation_and_canonical_title_resolution
+INFO  [alembic.runtime.migration] Running upgrade 0011_prior_skill_recognition -> 0012_role_abbreviations, smart_role_abbreviation_and_canonical_title_resolution
+INFO  [alembic.runtime.migration] Running upgrade 0012_role_abbreviations -> 0013_career_mobility_hub, career_mobility_hub_cm01_to_cm16
+INFO  [alembic.runtime.migration] Running upgrade 0012_role_abbreviations -> 0013_career_mobility_hub, career_mobility_hub_cm01_to_cm16
+INFO  [alembic.runtime.migration] Running upgrade 0013_career_mobility_hub -> 0014_workforce_planning, workforce_planning_module_17
+INFO  [alembic.runtime.migration] Running upgrade 0013_career_mobility_hub -> 0014_workforce_planning, workforce_planning_module_17
+INFO  [alembic.runtime.migration] Running upgrade 0014_workforce_planning -> 0015_skill_library, Skill library ownership and versioned metadata.
+INFO  [alembic.runtime.migration] Running upgrade 0014_workforce_planning -> 0015_skill_library, Skill library ownership and versioned metadata.
+INFO  [alembic.runtime.migration] Running upgrade 0015_skill_library -> 0016_organisation_governance, Add department hierarchy and reviewed mapping change proposals.
+INFO  [alembic.runtime.migration] Running upgrade 0015_skill_library -> 0016_organisation_governance, Add department hierarchy and reviewed mapping change proposals.
+............FF.....F.F.............FFF.F.F...FFF........................ [ 45%]
+......................F....F.......F....F............................... [ 90%]
+...............F                                                         [100%]
+=================================== FAILURES ===================================
+______________ test_ai_provider_abstraction_and_graceful_fallback ______________
+tests/test_assessments_and_ai.py:179: in test_ai_provider_abstraction_and_graceful_fallback
+    framework_out = stub.generate_role_framework(
+app/ai/provider.py:923: in generate_role_framework
+    raise HTTPException(503, "No approved role template is available and the configured offline provider cannot generate evidence-supported competencies. Add an approved role framework or configure an authorised AI provider.")
+E   fastapi.exceptions.HTTPException: 503: No approved role template is available and the configured offline provider cannot generate evidence-supported competencies. Add an approved role framework or configure an authorised AI provider.
+______________________ test_career_readiness_api_endpoint ______________________
+tests/test_assessments_and_ai.py:220: in test_career_readiness_api_endpoint
+    token = create_access_token(user_e001)
+app/auth.py:122: in create_access_token
+    "sub": str(user.id),
+E   AttributeError: 'NoneType' object has no attribute 'id'
+_________ test_cm08_to_cm11_employee_aspirations_and_privacy_isolation _________
+tests/test_career_mobility_hub.py:449: in test_cm08_to_cm11_employee_aspirations_and_privacy_isolation
+    assert not any(a["target_role_id"] == f["r_sbe"].id and not a["shared_with_manager"] for a in mgr_view)
+tests/test_career_mobility_hub.py:449: in <genexpr>
+    assert not any(a["target_role_id"] == f["r_sbe"].id and not a["shared_with_manager"] for a in mgr_view)
+E   TypeError: string indices must be integers, not 'str'
+________ test_cm16_career_move_decisions_and_human_approval_governance _________
+tests/test_career_mobility_hub.py:521: in test_cm16_career_move_decisions_and_human_approval_governance
+    assert rec_res.status_code == 200
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+_ test_kb_retrieval_no_company_required_and_insufficient_data_without_market_dataset _
+tests/test_framework_generator.py:141: in test_kb_retrieval_no_company_required_and_insufficient_data_without_market_dataset
+    assert len(common_rows) == 10  # Experienced includes relevant Common Foundational skills
+E   assert 0 == 10
+E    +  where 0 = len([])
+______________________ test_ambiguity_clarification_flow _______________________
+tests/test_framework_generator.py:174: in test_ambiguity_clarification_flow
+    assert resolved.json()["status"] == "ok"
+E   AssertionError: assert 'clarification_needed' == 'ok'
+E     
+E     - ok
+E     + clarification_needed
+__________ test_llm_fallback_for_non_spreadsheet_roles_and_csv_export __________
+tests/test_framework_generator.py:194: in test_llm_fallback_for_non_spreadsheet_roles_and_csv_export
+    assert len(common_rows) == 10
+E   assert 0 == 10
+E    +  where 0 = len([])
+__________ test_fresher_two_layer_framework_and_experienced_seniority __________
+tests/test_framework_generator.py:384: in test_fresher_two_layer_framework_and_experienced_seniority
+    assert len(common_rows) == 16
+E   assert 0 == 16
+E    +  where 0 = len([])
+____ test_five_priority_roles_market_jd_research_validation_and_persistence ____
+tests/test_framework_generator.py:520: in test_five_priority_roles_market_jd_research_validation_and_persistence
+    assert len(common) == 16
+E   assert 0 == 16
+E    +  where 0 = len([])
+___ test_fresher_excludes_mandatory_work_experience_and_keeps_lsrw_aptitude ____
+tests/test_framework_generator.py:812: in test_fresher_excludes_mandatory_work_experience_and_keeps_lsrw_aptitude
+    assert {
+E   AssertionError: assert False
+E    +  where False = <built-in method issubset of set object at 0x10ea93060>(set())
+E    +    where <built-in method issubset of set object at 0x10ea93060> = {'Analytical Reasoning', 'Computer Fundamentals', 'Listening', 'Logical Reasoning', 'Quantitative Aptitude', 'Reading', ...}.issubset
+______ test_taxonomy_18_domains_multi_stack_and_super_admin_extensibility ______
+tests/test_framework_generator.py:917: in test_taxonomy_18_domains_multi_stack_and_super_admin_extensibility
+    assert any(r["skill_name"] == "Qiskit" for r in custom_gen.json()["framework"])
+E   assert False
+E    +  where False = any(<generator object test_taxonomy_18_domains_multi_stack_and_super_admin_extensibility.<locals>.<genexpr> at 0x10df3fd30>)
+_ test_data_management_permissions_templates_excel_preview_confirm_and_rollback _
+tests/test_framework_generator.py:945: in test_data_management_permissions_templates_excel_preview_confirm_and_rollback
+    assert exp.status_code == 200
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+__________ test_postgres_end_to_end_signup_generate_and_market_trends __________
+tests/test_postgres_integration.py:160: in test_postgres_end_to_end_signup_generate_and_market_trends
+    assert llm_body["source_mode"] == "llm_fallback"
+E   AssertionError: assert 'hybrid' == 'llm_fallback'
+E     
+E     - llm_fallback
+E     + hybrid
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+________________________ test_typographical_variations _________________________
+tests/test_role_abbreviation_canonical.py:132: in test_typographical_variations
+    assert res_pm["canonical_role_id"] == "CAN-PM-PROJ"
+E   AssertionError: assert 'OFFICIAL-R035' == 'CAN-PM-PROJ'
+E     
+E     - CAN-PM-PROJ
+E     + OFFICIAL-R035
+_______ test_dynamic_unlisted_domain_fallback_never_returns_generic_sql ________
+tests/test_role_intelligence.py:75: in test_dynamic_unlisted_domain_fallback_never_returns_generic_sql
+    art_out = provider.generate_role_framework(RoleGenerationInput(job_role="Traditional Landscape Painter"))
+app/ai/provider.py:923: in generate_role_framework
+    raise HTTPException(503, "No approved role template is available and the configured offline provider cannot generate evidence-supported competencies. Add an approved role framework or configure an authorised AI provider.")
+E   fastapi.exceptions.HTTPException: 503: No approved role template is available and the configured offline provider cannot generate evidence-supported competencies. Add an approved role framework or configure an authorised AI provider.
+____________ test_clean_and_correct_role_title_and_typo_resolution _____________
+tests/test_search_synonyms.py:191: in test_clean_and_correct_role_title_and_typo_resolution
+    assert body["status"] == "ok"
+E   AssertionError: assert 'clarification_needed' == 'ok'
+E     
+E     - ok
+E     + clarification_needed
+________ test_workforce_intelligence_api_endpoints_and_tenant_isolation ________
+tests/test_workforce_intelligence.py:304: in test_workforce_intelligence_api_endpoints_and_tenant_isolation
+    assert res.status_code == 200
+E   assert 403 == 200
+E    +  where 403 = <Response [403 Forbidden]>.status_code
+=============================== warnings summary ===============================
+../.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1277
+  /Users/JAI/rsf/.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1277: PytestAssertRewriteWarning: Module already imported so cannot be rewritten: anyio
+    self._mark_plugins_for_rewrite(hook)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_assessments_and_ai.py::test_ai_provider_abstraction_and_graceful_fallback
+FAILED tests/test_assessments_and_ai.py::test_career_readiness_api_endpoint
+FAILED tests/test_career_mobility_hub.py::test_cm08_to_cm11_employee_aspirations_and_privacy_isolation
+FAILED tests/test_career_mobility_hub.py::test_cm16_career_move_decisions_and_human_approval_governance
+FAILED tests/test_framework_generator.py::test_kb_retrieval_no_company_required_and_insufficient_data_without_market_dataset
+FAILED tests/test_framework_generator.py::test_ambiguity_clarification_flow
+FAILED tests/test_framework_generator.py::test_llm_fallback_for_non_spreadsheet_roles_and_csv_export
+FAILED tests/test_framework_generator.py::test_fresher_two_layer_framework_and_experienced_seniority
+FAILED tests/test_framework_generator.py::test_five_priority_roles_market_jd_research_validation_and_persistence
+FAILED tests/test_framework_generator.py::test_fresher_excludes_mandatory_work_experience_and_keeps_lsrw_aptitude
+FAILED tests/test_framework_generator.py::test_taxonomy_18_domains_multi_stack_and_super_admin_extensibility
+FAILED tests/test_framework_generator.py::test_data_management_permissions_templates_excel_preview_confirm_and_rollback
+FAILED tests/test_postgres_integration.py::test_postgres_end_to_end_signup_generate_and_market_trends
+FAILED tests/test_role_abbreviation_canonical.py::test_typographical_variations
+FAILED tests/test_role_intelligence.py::test_dynamic_unlisted_domain_fallback_never_returns_generic_sql
+FAILED tests/test_search_synonyms.py::test_clean_and_correct_role_title_and_typo_resolution
+FAILED tests/test_workforce_intelligence.py::test_workforce_intelligence_api_endpoints_and_tenant_isolation
+17 failed, 143 passed, 1 warning in 204.84s (0:03:24)

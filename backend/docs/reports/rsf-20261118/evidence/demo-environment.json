@@ -1,0 +1,11 @@
+{
+  "database_name": "rsf_sql_demo_91765cbf_test",
+  "backend_port": 8024,
+  "frontend_port": 3024,
+  "fixture_ids": [
+    "DEMO-JPY",
+    "DEMO-SPY",
+    "SQLDEMO-E001"
+  ],
+  "source_workbook_modified": false
+}

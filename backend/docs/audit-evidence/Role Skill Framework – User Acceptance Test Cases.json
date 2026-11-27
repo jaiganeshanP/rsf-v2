@@ -1,0 +1,336 @@
+{
+  "Test cases": [
+    [
+      "Test ID",
+      "Area",
+      "What to do (as an end user)",
+      "Expected result",
+      "Status",
+      "Priority",
+      "PRD ref",
+      "Tester notes"
+    ],
+    [
+      "TC01",
+      "Setup / data import",
+      "Load the v3 sample workbook (or open the seeded data). Open the Summary or Dashboard.",
+      "3 companies, 12 departments, 36 roles, 65 skills, 278 mappings (268 active + 10 archived). Duplicate Pixel IDs = 0. Archived rows leaking into the framework view = 0.",
+      "Not run",
+      "P0",
+      "PRD 8.12, 33.4",
+      null
+    ],
+    [
+      "TC02",
+      "M01 Organisation",
+      "Log in as the FinEdge HR admin. Open Organisation, list the departments, then the roles.",
+      "4 departments (Data & Analytics, Technology & Engineering, Risk & Compliance, Product & Operations) and 12 roles (R001 to R012). No MediCore or CloudNova data appears anywhere.",
+      "Not run",
+      "P0",
+      "PRD 5.4",
+      null
+    ],
+    [
+      "TC03",
+      "M01 Tenant isolation",
+      "While logged in as FinEdge, paste the address of a MediCore role (for example R013 Clinical Data Analyst) into the browser.",
+      "Access denied or not found. No MediCore name, role or skill is shown.",
+      "Not run",
+      "P0",
+      "PRD 5.4, 26.3",
+      null
+    ],
+    [
+      "TC04",
+      "M02 / M16 Role Explorer",
+      "Search 'Backend Developer', then 'BI'. Filter by department.",
+      "FinEdge shows only R004 Backend Developer. 'BI' finds BI Analyst (R002). The department filter narrows the list correctly.",
+      "Not run",
+      "P1",
+      "PRD 6.7, 20",
+      null
+    ],
+    [
+      "TC05",
+      "M03 Skill Library",
+      "Open the Skill Library. Search 'Python 2'. Then tick 'include archived' and search again.",
+      "60 skills show as Active. Python 2 is not found by default. With archived included it appears as 'Archived (all roles)', with its definition and history kept (same for AngularJS 1.x, Hadoop MapReduce, ICD-9-CM, LIBOR).",
+      "Not run",
+      "P0",
+      "PRD 7.8",
+      null
+    ],
+    [
+      "TC06",
+      "M03 Duplicates",
+      "Try to create a new skill called 'SQL Querying'.",
+      "The system warns that SQL already exists and offers: use existing, add as alias, create a different skill, or request a library update. No silent duplicate is created.",
+      "Not run",
+      "P1",
+      "PRD 7.5",
+      null
+    ],
+    [
+      "TC07",
+      "M04 Role-skill mapping",
+      "Open the Financial Data Analyst (R001) framework.",
+      "12 active skills, each with one Pixel ID (for example PX-R001-S001 SQL, Mandatory, Level 4 Advanced, High). No 'Role Skill ID' or 'Framework ID' is on screen. LIBOR Rate Reporting is not listed. A quiet link says '1 archived skill: view'.",
+      "Not run",
+      "P0",
+      "PRD 8.7, 8.12",
+      null
+    ],
+    [
+      "TC08",
+      "M04 Archived view",
+      "Open Data Engineer (R031) and click the archived link.",
+      "A separate, read-only list of 2: PX-R031-S053 Python 2 (End of life) and PX-R031-S055 Hadoop MapReduce (Replaced by successor), each with archive date 2026-10-31 and reason. Closing it returns to the active-only list of 10 skills.",
+      "Not run",
+      "P0",
+      "PRD 8.10",
+      null
+    ],
+    [
+      "TC09",
+      "M04 / M06 Archive",
+      "As HR admin, archive jQuery on CloudNova Frontend Developer (PX-R026-S049). First try without a reason.",
+      "Blocked without a reason category and text. With a reason: the mapping leaves the R026 list (8 to 7 active), appears in the archived panel (1 to 2), requirement type becomes Legacy only, and an audit event records user, time and reason.",
+      "Not run",
+      "P0",
+      "PRD 8.9 AR-05, 08, 10",
+      null
+    ],
+    [
+      "TC10",
+      "M04 Restore and ID stability",
+      "Restore PX-R026-S049. Then rename the role or the skill and check the ID again.",
+      "It returns as Active with the same Pixel ID, trend Declining, type Optional and a review flag. A second audit event is written. The Pixel ID is unchanged after rename, archive and restore.",
+      "Not run",
+      "P0",
+      "PRD 8.7 PX-03, AR-09",
+      null
+    ],
+    [
+      "TC11",
+      "M04 Edge cases",
+      "Try to archive a Draft mapping. Then archive skills on Patient Services Coordinator (R020, 4 skills) until one is left.",
+      "A Draft can only be withdrawn, not archived. Archiving the last active skill shows a warning and asks you to confirm.",
+      "Not run",
+      "P1",
+      "PRD 8.9 AR-06, AR-07",
+      null
+    ],
+    [
+      "TC12",
+      "M05 Proficiency",
+      "Open a mapping (for example SQL, Level 4) and read the level definition.",
+      "Levels run Awareness, Foundational, Competent, Advanced, Expert, each with a descriptor (4 = handles complex tasks, optimises methods, guides others). Confirm the scale is 5 levels, not 4.",
+      "Not run",
+      "P0",
+      "PRD 9.2",
+      null
+    ],
+    [
+      "TC13",
+      "M06 Governance",
+      "As a department manager, change Python on PX-R001-S002 from Level 4 to 3 and submit. Then, as HR, approve it.",
+      "The change goes to review and is not live until approved. History shows old value, new value, who, when and who approved. Gap analysis keeps using Level 4 until it is published.",
+      "Not run",
+      "P0",
+      "PRD 10.4, 10.5",
+      null
+    ],
+    [
+      "TC14",
+      "M07 / M08 Employee profile",
+      "Add an employee to R001. Enter a self-assessed SQL level of 3, then have the manager validate level 4.",
+      "The profile shows the self-declared level and the validated level as separate values, each with who and when. They are never merged.",
+      "Not run",
+      "P1",
+      "PRD 12.4",
+      null
+    ],
+    [
+      "TC15",
+      "M10 Gap analysis",
+      "For an employee with validated SQL 2, open Skill Gaps for R001. Look at a skill not yet assessed and at a skill that has been archived for the role.",
+      "SQL gap = 4 - 2 = 2. An unassessed skill shows 'not assessed', not level 0. Archived skills are excluded from gaps but stay in the employee history marked as retired.",
+      "Not run",
+      "P0",
+      "PRD 14.2, 8.11",
+      null
+    ],
+    [
+      "TC16",
+      "M13 Dashboard",
+      "Open the Workforce dashboard and filter by industry.",
+      "268 active mappings: Current 217, Emerging 32, Declining 19 (FinEdge 93, MediCore 78, CloudNova 97). Archived appear only as '+N archived'. Active + archived = 278.",
+      "Not run",
+      "P1",
+      "PRD 17.6",
+      null
+    ],
+    [
+      "TC17",
+      "Search and export",
+      "Search 'PX-R001-S001', then the old ID 'RS0001'. Export the R001 framework.",
+      "The Pixel ID finds the SQL mapping. RS0001 resolves to the same Pixel ID through the crosswalk. The export has Pixel ID in column 1 and no archived rows.",
+      "Not run",
+      "P1",
+      "PRD 8.7 PX-05, PX-06",
+      null
+    ],
+    [
+      "TC18",
+      "M12 / M17 / M18 Later modules",
+      "Open Career Mobility, Workforce Planning and Role Evolution. Try one task in each: compare two roles, make a 12-month plan, view a skill trend.",
+      "Each either works as the PRD describes (explained numbers, advisory wording such as 'evolving') or is clearly marked not built. The report claims 30%, 20% and 15%.",
+      "Not run",
+      "P2",
+      "PRD 16, 21, 22",
+      null
+    ]
+  ],
+  "Questions to ask": [
+    [
+      "#",
+      "Who asks",
+      "Question to ask the tool",
+      "Where to look",
+      "What a good answer looks like"
+    ],
+    [
+      "Q1",
+      "HR admin",
+      "What skills does a Financial Data Analyst at FinEdge need, and at what level?",
+      "Role Explorer, then R001",
+      "12 active skills with Pixel IDs. SQL and Python at Level 4 Advanced, Mandatory. Each level has a definition."
+    ],
+    [
+      "Q2",
+      "HR admin",
+      "Which skills in my framework are declining, and should we retire any?",
+      "Skill trend filter: Declining",
+      "19 mappings, all Optional (for example SAS, Excel VBA, jQuery, Puppet). Each has a reason and a confidence score."
+    ],
+    [
+      "Q3",
+      "HR admin",
+      "Which skills have already been retired, and why?",
+      "Archived view (on request)",
+      "10 archived mappings across 5 skills. Each shows reason category, reason text and date 2026-10-31. Listed apart from active skills."
+    ],
+    [
+      "Q4",
+      "HR admin",
+      "Which new skills are emerging in my industry?",
+      "Skill trend filter: Emerging",
+      "32 mappings (for example Generative AI for Data Analytics, dbt, ISO 20022). Marked as knowledge-based, not verified."
+    ],
+    [
+      "Q5",
+      "Department head",
+      "Is the same skill treated differently by industry or role?",
+      "Compare SAS in a FinEdge role and in Public Health Data Analyst (R023)",
+      "Declining for banking roles, Current for the public-health role. The trend belongs to the role and industry, not the skill alone."
+    ],
+    [
+      "Q6",
+      "Manager",
+      "Where is my team weakest against what their roles need?",
+      "Team skill gaps",
+      "Gaps ranked by size and importance. Skills nobody has assessed are shown as 'not assessed', not as zero."
+    ],
+    [
+      "Q7",
+      "Employee",
+      "What do I need to learn to move from my role to another one?",
+      "Career Mobility, compare roles",
+      "A skill-by-skill comparison with an explained readiness indicator. Advisory only, never a promotion decision."
+    ],
+    [
+      "Q8",
+      "Employee",
+      "What should I work on next?",
+      "Development plan",
+      "Activities linked to my gaps. Archived skills are not suggested."
+    ],
+    [
+      "Q9",
+      "Auditor or HR head",
+      "Who changed this requirement, when, and who approved it?",
+      "Change history on PX-R001-S002",
+      "Old value, new value, user, time, approver and reason. Nothing overwritten."
+    ],
+    [
+      "Q10",
+      "Executive",
+      "Does any role have no active skills mapped?",
+      "Dashboard and role list",
+      "36 roles, none empty. The smallest is Patient Services Coordinator (R020) with 4 active skills."
+    ],
+    [
+      "Q11",
+      "Anyone",
+      "Can I trust this trend label?",
+      "Evidence status and confidence on a mapping",
+      "Shows confidence (0.50 to 0.76 in the sample) and says the trend is not yet verified against job postings."
+    ]
+  ],
+  "Score": [
+    [
+      "Measure",
+      "Value"
+    ],
+    [
+      "Total tests",
+      18
+    ],
+    [
+      "Pass",
+      0
+    ],
+    [
+      "Fail",
+      0
+    ],
+    [
+      "Blocked",
+      0
+    ],
+    [
+      "Not run",
+      18
+    ],
+    [
+      "Pass rate (all tests)",
+      0
+    ],
+    [
+      "P0 tests",
+      11
+    ],
+    [
+      "P0 passed",
+      0
+    ],
+    [
+      "P0 pass rate",
+      0
+    ]
+  ],
+  "Dropdown options": [
+    [
+      "Not run"
+    ],
+    [
+      "Pass"
+    ],
+    [
+      "Fail"
+    ],
+    [
+      "Blocked"
+    ]
+  ]
+}

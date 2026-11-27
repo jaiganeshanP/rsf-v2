@@ -1,0 +1,419 @@
+{
+  "config": {
+    "argv": [
+      "/usr/local/bin/node",
+      "/Users/JAI/rsf/frontend/node_modules/.bin/playwright",
+      "test",
+      "e2e/manual-framework-review.spec.ts",
+      "e2e/framework-generator.spec.ts",
+      "e2e/role-abbreviation-canonical.spec.ts",
+      "--reporter=json"
+    ],
+    "configFile": "/Users/JAI/rsf/frontend/playwright.config.ts",
+    "rootDir": "/Users/JAI/rsf/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/JAI/rsf/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/JAI/rsf/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "snapshotDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "channel": "chrome",
+          "headless": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "framework-generator.spec.ts",
+      "file": "framework-generator.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "signup, supported template, approved role framework and authenticated export",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 29220,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/^Strength:\\s+(Good|Fair|Strong)/)\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/^Strength:\\s+(Good|Fair|Strong)/) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/^Strength:\\s+(Good|Fair|Strong)/)\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/^Strength:\\s+(Good|Fair|Strong)/)\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/^Strength:\\s+(Good|Fair|Strong)/) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/^Strength:\\s+(Good|Fair|Strong)/)\u001b[22m\n\n    at /Users/JAI/rsf/frontend/e2e/framework-generator.spec.ts:12:67",
+                    "location": {
+                      "file": "/Users/JAI/rsf/frontend/e2e/framework-generator.spec.ts",
+                      "column": 67,
+                      "line": 12
+                    },
+                    "snippet": " \u001b[90m 10 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"Email address\"\u001b[39m)\u001b[33m.\u001b[39mfill(uniqueEmail)\u001b[33m;\u001b[39m\n \u001b[90m 11 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"Password (minimum 8 characters)\"\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m\"strongpass123\"\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[35m/^Strength:\\s+(Good|Fair|Strong)/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"Confirm password\"\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m\"strongpass123\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 14 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"Create account\"\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 15 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/JAI/rsf/frontend/e2e/framework-generator.spec.ts",
+                        "column": 67,
+                        "line": 12
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/^Strength:\\s+(Good|Fair|Strong)/)\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/^Strength:\\s+(Good|Fair|Strong)/) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/^Strength:\\s+(Good|Fair|Strong)/)\u001b[22m\n\n\n  10 |   await page.getByLabel(\"Email address\").fill(uniqueEmail);\n  11 |   await page.getByLabel(\"Password (minimum 8 characters)\").fill(\"strongpass123\");\n> 12 |   await expect(page.getByText(/^Strength:\\s+(Good|Fair|Strong)/)).toBeVisible();\n     |                                                                   ^\n  13 |   await page.getByLabel(\"Confirm password\").fill(\"strongpass123\");\n  14 |   await page.getByRole(\"button\", { name: \"Create account\" }).click();\n  15 |\n    at /Users/JAI/rsf/frontend/e2e/framework-generator.spec.ts:12:67"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T16:37:48.264Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/JAI/rsf/frontend/test-results/framework-generator-signup-d4267-rk-and-authenticated-export/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/JAI/rsf/frontend/e2e/framework-generator.spec.ts",
+                    "column": 67,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "48406f04334381cb7b38-adc7692d3b984c2ba149",
+          "file": "framework-generator.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "organization portal: skill trend filter, archived-on-request, and gap analysis",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10519,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T16:38:30.098Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48406f04334381cb7b38-59fe9c667c3cde16e94f",
+          "file": "framework-generator.spec.ts",
+          "line": 112,
+          "column": 1
+        },
+        {
+          "title": "forgot password flow updates user password and signs in cleanly",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10227,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T16:38:41.313Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48406f04334381cb7b38-3f2a5afff4a28603657e",
+          "file": "framework-generator.spec.ts",
+          "line": 142,
+          "column": 1
+        },
+        {
+          "title": "interactive tutorial tour guides user through key functionalities with skip option",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2630,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T16:38:51.568Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48406f04334381cb7b38-a33078b4c149e47c5996",
+          "file": "framework-generator.spec.ts",
+          "line": 180,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "manual-framework-review.spec.ts",
+      "file": "manual-framework-review.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "unavailable generation offers a manual framework with supporting references",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2365,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alert')\nExpected substring: \u001b[32m\"AI provider payment required\"\u001b[39m\nError: strict mode violation: getByRole('alert') resolved to 2 elements:\n    1) <div role=\"alert\" class=\"rounded-lg border border-red-200 bg-red-50 p-4 text-xs text-red-900 space-y-2 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-200\">…</div> aka getByRole('alert').filter({ hasText: 'AI provider payment required' })\n    2) <div role=\"alert\" aria-live=\"assertive\" id=\"__next-route-announcer__\"></div> aka locator('[id=\"__next-route-announcer__\"]')\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('alert') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alert')\nExpected substring: \u001b[32m\"AI provider payment required\"\u001b[39m\nError: strict mode violation: getByRole('alert') resolved to 2 elements:\n    1) <div role=\"alert\" class=\"rounded-lg border border-red-200 bg-red-50 p-4 text-xs text-red-900 space-y-2 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-200\">…</div> aka getByRole('alert').filter({ hasText: 'AI provider payment required' })\n    2) <div role=\"alert\" aria-live=\"assertive\" id=\"__next-route-announcer__\"></div> aka locator('[id=\"__next-route-announcer__\"]')\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('alert') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert')\u001b[22m\n\n    at /Users/JAI/rsf/frontend/e2e/manual-framework-review.spec.ts:18:41",
+                    "location": {
+                      "file": "/Users/JAI/rsf/frontend/e2e/manual-framework-review.spec.ts",
+                      "column": 41,
+                      "line": 18
+                    },
+                    "snippet": " \u001b[90m 16 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"Job Role\"\u001b[39m\u001b[33m,\u001b[39m {exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m\"Pressure Vessel Inspector\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 17 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m {name\u001b[33m:\u001b[39m \u001b[32m\"Generate Framework\"\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 18 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"alert\"\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m\"AI provider payment required\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[32m\"Submit your framework for HR/Admin review\"\u001b[39m\u001b[33m,\u001b[39m {exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 20 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"Manual framework competencies\"\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m\"Vessel Inspection | 3 | Inspect vessel integrity against supplied standards. | Employer inspection standard section 3\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 21 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m {name\u001b[33m:\u001b[39m \u001b[32m\"Submit Framework for Review\"\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/JAI/rsf/frontend/e2e/manual-framework-review.spec.ts",
+                        "column": 41,
+                        "line": 18
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alert')\nExpected substring: \u001b[32m\"AI provider payment required\"\u001b[39m\nError: strict mode violation: getByRole('alert') resolved to 2 elements:\n    1) <div role=\"alert\" class=\"rounded-lg border border-red-200 bg-red-50 p-4 text-xs text-red-900 space-y-2 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-200\">…</div> aka getByRole('alert').filter({ hasText: 'AI provider payment required' })\n    2) <div role=\"alert\" aria-live=\"assertive\" id=\"__next-route-announcer__\"></div> aka locator('[id=\"__next-route-announcer__\"]')\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('alert') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert')\u001b[22m\n\n\n  16 |   await page.getByLabel(\"Job Role\", {exact: true}).fill(\"Pressure Vessel Inspector\");\n  17 |   await page.getByRole(\"button\", {name: \"Generate Framework\", exact: true}).click();\n> 18 |   await expect(page.getByRole(\"alert\")).toContainText(\"AI provider payment required\");\n     |                                         ^\n  19 |   await page.getByText(\"Submit your framework for HR/Admin review\", {exact: true}).click();\n  20 |   await page.getByLabel(\"Manual framework competencies\").fill(\"Vessel Inspection | 3 | Inspect vessel integrity against supplied standards. | Employer inspection standard section 3\");\n  21 |   await page.getByRole(\"button\", {name: \"Submit Framework for Review\", exact: true}).click();\n    at /Users/JAI/rsf/frontend/e2e/manual-framework-review.spec.ts:18:41"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T16:38:54.225Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/JAI/rsf/frontend/test-results/manual-framework-review-un-3722a--with-supporting-references/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/JAI/rsf/frontend/e2e/manual-framework-review.spec.ts",
+                    "column": 41,
+                    "line": 18
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "34394825ccb09798c402-6b33c1cafdd4ac924765",
+          "file": "manual-framework-review.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "role-abbreviation-canonical.spec.ts",
+      "file": "role-abbreviation-canonical.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "RoleSkillMap Smart Role Abbreviation & Canonical Title Resolution",
+          "file": "role-abbreviation-canonical.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CFO expansion, PM ambiguity clarification, and Auditor specialization workflows",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/JAI/rsf/frontend/e2e/role-abbreviation-canonical.spec.ts",
+                        "line": 7,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 15530,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "BROWSER CONSOLE ERROR: Failed to load resource: the server responded with a status of 404 (Not Found)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T16:39:00.196Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "/Users/JAI/rsf/frontend/e2e/role-abbreviation-canonical.spec.ts",
+                            "line": 7,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e1927a3696c6ab9c8ed0-952e64102badf68092e6",
+              "file": "role-abbreviation-canonical.spec.ts",
+              "line": 4,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-19T16:37:47.412Z",
+    "duration": 87556.19099999999,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

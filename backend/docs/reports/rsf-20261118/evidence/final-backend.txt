@@ -1,0 +1,315 @@
+Isolated regression database: roleskillmap_audit_3e1fe4e6_test
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial_schema, Initial RoleSkillMap schema.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial_schema, Initial RoleSkillMap schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial_schema -> 0002_framework_generator_v1, Add market postings and generated frameworks tables for v1.0 generator.
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial_schema -> 0002_framework_generator_v1, Add market postings and generated frameworks tables for v1.0 generator.
+INFO  [alembic.runtime.migration] Running upgrade 0002_framework_generator_v1 -> 0003_org_and_admin_workflows, Add framework_approvals table for Admin Portal approval workflow.
+INFO  [alembic.runtime.migration] Running upgrade 0002_framework_generator_v1 -> 0003_org_and_admin_workflows, Add framework_approvals table for Admin Portal approval workflow.
+INFO  [alembic.runtime.migration] Running upgrade 0003_org_and_admin_workflows -> 0004_validated_role_skills, Add validated_role_skills table and job-description fields on market_job_postings.
+INFO  [alembic.runtime.migration] Running upgrade 0003_org_and_admin_workflows -> 0004_validated_role_skills, Add validated_role_skills table and job-description fields on market_job_postings.
+INFO  [alembic.runtime.migration] Running upgrade 0004_validated_role_skills -> 0005_global_collection_engine, Add Global Intelligence & Automated Web Data Collection Engine tables (17 models).
+INFO  [alembic.runtime.migration] Running upgrade 0004_validated_role_skills -> 0005_global_collection_engine, Add Global Intelligence & Automated Web Data Collection Engine tables (17 models).
+INFO  [alembic.runtime.migration] Running upgrade 0005_global_collection_engine -> 0006_universal_taxonomy, universal_career_and_taxonomy
+INFO  [alembic.runtime.migration] Running upgrade 0005_global_collection_engine -> 0006_universal_taxonomy, universal_career_and_taxonomy
+INFO  [alembic.runtime.migration] Running upgrade 0006_universal_taxonomy -> 0007_learning_module, learning_module_and_streaks
+INFO  [alembic.runtime.migration] Running upgrade 0006_universal_taxonomy -> 0007_learning_module, learning_module_and_streaks
+INFO  [alembic.runtime.migration] Running upgrade 0007_learning_module -> 0008_database_hardening, database_hardening_foreign_keys_and_responsibilities
+INFO  [alembic.runtime.migration] Running upgrade 0007_learning_module -> 0008_database_hardening, database_hardening_foreign_keys_and_responsibilities
+INFO  [alembic.runtime.migration] Running upgrade 0008_database_hardening -> 0009_assessment_management, assessment_management_models_and_tables
+INFO  [alembic.runtime.migration] Running upgrade 0008_database_hardening -> 0009_assessment_management, assessment_management_models_and_tables
+INFO  [alembic.runtime.migration] Running upgrade 0009_assessment_management -> 0010_adaptive_skill_mapping, adaptive_skill_mapping_and_competencies
+INFO  [alembic.runtime.migration] Running upgrade 0009_assessment_management -> 0010_adaptive_skill_mapping, adaptive_skill_mapping_and_competencies
+INFO  [alembic.runtime.migration] Running upgrade 0010_adaptive_skill_mapping -> 0011_prior_skill_recognition, prior_skill_recognition_and_competency_validation_engine
+INFO  [alembic.runtime.migration] Running upgrade 0010_adaptive_skill_mapping -> 0011_prior_skill_recognition, prior_skill_recognition_and_competency_validation_engine
+INFO  [alembic.runtime.migration] Running upgrade 0011_prior_skill_recognition -> 0012_role_abbreviations, smart_role_abbreviation_and_canonical_title_resolution
+INFO  [alembic.runtime.migration] Running upgrade 0011_prior_skill_recognition -> 0012_role_abbreviations, smart_role_abbreviation_and_canonical_title_resolution
+INFO  [alembic.runtime.migration] Running upgrade 0012_role_abbreviations -> 0013_career_mobility_hub, career_mobility_hub_cm01_to_cm16
+INFO  [alembic.runtime.migration] Running upgrade 0012_role_abbreviations -> 0013_career_mobility_hub, career_mobility_hub_cm01_to_cm16
+INFO  [alembic.runtime.migration] Running upgrade 0013_career_mobility_hub -> 0014_workforce_planning, workforce_planning_module_17
+INFO  [alembic.runtime.migration] Running upgrade 0013_career_mobility_hub -> 0014_workforce_planning, workforce_planning_module_17
+INFO  [alembic.runtime.migration] Running upgrade 0014_workforce_planning -> 0015_skill_library, Skill library ownership and versioned metadata.
+INFO  [alembic.runtime.migration] Running upgrade 0014_workforce_planning -> 0015_skill_library, Skill library ownership and versioned metadata.
+INFO  [alembic.runtime.migration] Running upgrade 0015_skill_library -> 0016_organisation_governance, Add department hierarchy and reviewed mapping change proposals.
+INFO  [alembic.runtime.migration] Running upgrade 0015_skill_library -> 0016_organisation_governance, Add department hierarchy and reviewed mapping change proposals.
+INFO  [alembic.runtime.migration] Running upgrade 0016_organisation_governance -> 0017_skill_identity_uniqueness, Backfill immutable skill identities and prevent concurrent name duplicates.
+INFO  [alembic.runtime.migration] Running upgrade 0016_organisation_governance -> 0017_skill_identity_uniqueness, Backfill immutable skill identities and prevent concurrent name duplicates.
+INFO  [alembic.runtime.migration] Running upgrade 0017_skill_identity_uniqueness -> 0018_role_identity_taxonomy, Persist configured role identities, approved aliases and separate seniority.
+INFO  [alembic.runtime.migration] Running upgrade 0017_skill_identity_uniqueness -> 0018_role_identity_taxonomy, Persist configured role identities, approved aliases and separate seniority.
+INFO  [alembic.runtime.migration] Running upgrade 0018_role_identity_taxonomy -> 0019_update_ck_users_role, Update ck_users_role to include org_admin and super_admin.
+INFO  [alembic.runtime.migration] Running upgrade 0018_role_identity_taxonomy -> 0019_update_ck_users_role, Update ck_users_role to include org_admin and super_admin.
+INFO  [alembic.runtime.migration] Running upgrade 0019_update_ck_users_role -> 0020_auth_email_tokens, Auth email delivery, security tokens, and rate limits.
+INFO  [alembic.runtime.migration] Running upgrade 0019_update_ck_users_role -> 0020_auth_email_tokens, Auth email delivery, security tokens, and rate limits.
+INFO  [alembic.runtime.migration] Running upgrade 0020_auth_email_tokens -> 0021_canonical_role_references, Persist source-backed canonical IDs without changing existing exports.
+INFO  [alembic.runtime.migration] Running upgrade 0020_auth_email_tokens -> 0021_canonical_role_references, Persist source-backed canonical IDs without changing existing exports.
+INFO  [alembic.runtime.migration] Running upgrade 0021_canonical_role_references -> 0022_industry_taxonomy, Add industry competency variations and taxonomy role requests tables.
+INFO  [alembic.runtime.migration] Running upgrade 0021_canonical_role_references -> 0022_industry_taxonomy, Add industry competency variations and taxonomy role requests tables.
+...............F..FFF................................................... [ 28%]
+........................................................................ [ 57%]
+........................................................F............... [ 85%]
+....................................                                     [100%]
+=================================== FAILURES ===================================
+_____________________ test_forgot_and_reset_password_flow ______________________
+tests/test_auth_signup.py:149: in test_forgot_and_reset_password_flow
+    req = auth_client.post(
+../.venv/lib/python3.12/site-packages/starlette/testclient.py:593: in post
+    return super().post(
+../.venv/lib/python3.12/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+../.venv/lib/python3.12/site-packages/starlette/testclient.py:484: in request
+    return super().request(
+../.venv/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+../.venv/lib/python3.12/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+../.venv/lib/python3.12/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+../.venv/lib/python3.12/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+../.venv/lib/python3.12/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+../.venv/lib/python3.12/site-packages/starlette/testclient.py:377: in handle_request
+    raise exc
+../.venv/lib/python3.12/site-packages/starlette/testclient.py:374: in handle_request
+    portal.call(self.app, scope, receive, send)
+../.venv/lib/python3.12/site-packages/anyio/from_thread.py:347: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+../../.pyenv/versions/3.12.9/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+../../.pyenv/versions/3.12.9/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+../.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+../.venv/lib/python3.12/site-packages/fastapi/applications.py:1054: in __call__
+    await super().__call__(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/applications.py:113: in __call__
+    await self.middleware_stack(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:187: in __call__
+    raise exc
+../.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:165: in __call__
+    await self.app(scope, receive, _send)
+../.venv/lib/python3.12/site-packages/starlette/middleware/cors.py:85: in __call__
+    await self.app(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:62: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+../.venv/lib/python3.12/site-packages/starlette/routing.py:715: in __call__
+    await self.middleware_stack(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/routing.py:735: in app
+    await route.handle(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/routing.py:288: in handle
+    await self.app(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/routing.py:76: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+../.venv/lib/python3.12/site-packages/starlette/routing.py:73: in app
+    response = await f(request)
+../.venv/lib/python3.12/site-packages/fastapi/routing.py:301: in app
+    raw_response = await run_endpoint_function(
+../.venv/lib/python3.12/site-packages/fastapi/routing.py:214: in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+../.venv/lib/python3.12/site-packages/starlette/concurrency.py:39: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+../.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+../.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+../.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+app/main.py:285: in auth_forgot_password
+    _, token = request_password_reset(
+app/services/token_service.py:237: in request_password_reset
+    delivery_result = dispatch_email(db, outbound, provider=email_provider or get_email_provider(settings))
+E   NameError: name 'get_email_provider' is not defined
+_________________________ test_expired_token_rejected __________________________
+tests/test_auth_signup.py:227: in test_expired_token_rejected
+    req = auth_client.post(
+../.venv/lib/python3.12/site-packages/starlette/testclient.py:593: in post
+    return super().post(
+../.venv/lib/python3.12/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+../.venv/lib/python3.12/site-packages/starlette/testclient.py:484: in request
+    return super().request(
+../.venv/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+../.venv/lib/python3.12/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+../.venv/lib/python3.12/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+../.venv/lib/python3.12/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+../.venv/lib/python3.12/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+../.venv/lib/python3.12/site-packages/starlette/testclient.py:377: in handle_request
+    raise exc
+../.venv/lib/python3.12/site-packages/starlette/testclient.py:374: in handle_request
+    portal.call(self.app, scope, receive, send)
+../.venv/lib/python3.12/site-packages/anyio/from_thread.py:347: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+../../.pyenv/versions/3.12.9/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+../../.pyenv/versions/3.12.9/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+../.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+../.venv/lib/python3.12/site-packages/fastapi/applications.py:1054: in __call__
+    await super().__call__(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/applications.py:113: in __call__
+    await self.middleware_stack(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:187: in __call__
+    raise exc
+../.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:165: in __call__
+    await self.app(scope, receive, _send)
+../.venv/lib/python3.12/site-packages/starlette/middleware/cors.py:85: in __call__
+    await self.app(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:62: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+../.venv/lib/python3.12/site-packages/starlette/routing.py:715: in __call__
+    await self.middleware_stack(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/routing.py:735: in app
+    await route.handle(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/routing.py:288: in handle
+    await self.app(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/routing.py:76: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+../.venv/lib/python3.12/site-packages/starlette/routing.py:73: in app
+    response = await f(request)
+../.venv/lib/python3.12/site-packages/fastapi/routing.py:301: in app
+    raw_response = await run_endpoint_function(
+../.venv/lib/python3.12/site-packages/fastapi/routing.py:214: in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+../.venv/lib/python3.12/site-packages/starlette/concurrency.py:39: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+../.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+../.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+../.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+app/main.py:285: in auth_forgot_password
+    _, token = request_password_reset(
+app/services/token_service.py:237: in request_password_reset
+    delivery_result = dispatch_email(db, outbound, provider=email_provider or get_email_provider(settings))
+E   NameError: name 'get_email_provider' is not defined
+____________ test_duplicate_reset_request_invalidates_prior_tokens _____________
+tests/test_auth_signup.py:265: in test_duplicate_reset_request_invalidates_prior_tokens
+    req1 = auth_client.post(
+../.venv/lib/python3.12/site-packages/starlette/testclient.py:593: in post
+    return super().post(
+../.venv/lib/python3.12/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+../.venv/lib/python3.12/site-packages/starlette/testclient.py:484: in request
+    return super().request(
+../.venv/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+../.venv/lib/python3.12/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+../.venv/lib/python3.12/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+../.venv/lib/python3.12/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+../.venv/lib/python3.12/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+../.venv/lib/python3.12/site-packages/starlette/testclient.py:377: in handle_request
+    raise exc
+../.venv/lib/python3.12/site-packages/starlette/testclient.py:374: in handle_request
+    portal.call(self.app, scope, receive, send)
+../.venv/lib/python3.12/site-packages/anyio/from_thread.py:347: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+../../.pyenv/versions/3.12.9/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+../../.pyenv/versions/3.12.9/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+../.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+../.venv/lib/python3.12/site-packages/fastapi/applications.py:1054: in __call__
+    await super().__call__(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/applications.py:113: in __call__
+    await self.middleware_stack(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:187: in __call__
+    raise exc
+../.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:165: in __call__
+    await self.app(scope, receive, _send)
+../.venv/lib/python3.12/site-packages/starlette/middleware/cors.py:85: in __call__
+    await self.app(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:62: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+../.venv/lib/python3.12/site-packages/starlette/routing.py:715: in __call__
+    await self.middleware_stack(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/routing.py:735: in app
+    await route.handle(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/routing.py:288: in handle
+    await self.app(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/routing.py:76: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+../.venv/lib/python3.12/site-packages/starlette/routing.py:73: in app
+    response = await f(request)
+../.venv/lib/python3.12/site-packages/fastapi/routing.py:301: in app
+    raw_response = await run_endpoint_function(
+../.venv/lib/python3.12/site-packages/fastapi/routing.py:214: in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+../.venv/lib/python3.12/site-packages/starlette/concurrency.py:39: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+../.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+../.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+../.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+app/main.py:285: in auth_forgot_password
+    _, token = request_password_reset(
+app/services/token_service.py:237: in request_password_reset
+    delivery_result = dispatch_email(db, outbound, provider=email_provider or get_email_provider(settings))
+E   NameError: name 'get_email_provider' is not defined
+________________ test_smtp_config_missing_logs_actionable_error ________________
+tests/test_auth_signup.py:298: in test_smtp_config_missing_logs_actionable_error
+    monkeypatch.setattr(get_settings(), "smtp_host", "")
+E   NameError: name 'get_settings' is not defined
+______ test_role_search_api_expands_abbreviations_across_roles_and_skills ______
+tests/test_search_synonyms.py:114: in test_role_search_api_expands_abbreviations_across_roles_and_skills
+    assert any(r["role_name"] == "Cloud Engineer" for r in k8s["results"])
+E   assert False
+E    +  where False = any(<generator object test_role_search_api_expands_abbreviations_across_roles_and_skills.<locals>.<genexpr> at 0x111d48860>)
+=============================== warnings summary ===============================
+../.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1277
+  /Users/JAI/rsf/.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1277: PytestAssertRewriteWarning: Module already imported so cannot be rewritten: anyio
+    self._mark_plugins_for_rewrite(hook)
+
+app/services/email/provider.py:226
+  /Users/JAI/rsf/backend/app/services/email/provider.py:226: PytestCollectionWarning: cannot collect test class 'TestEmailProvider' because it has a __init__ constructor (from: tests/test_auth_signup.py)
+    class TestEmailProvider(BaseEmailProvider):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/JAI/rsf/docs/reports/rsf-20261118/evidence/final-backend.xml -
+=========================== short test summary info ============================
+FAILED tests/test_auth_signup.py::test_forgot_and_reset_password_flow - NameE...
+FAILED tests/test_auth_signup.py::test_expired_token_rejected - NameError: na...
+FAILED tests/test_auth_signup.py::test_duplicate_reset_request_invalidates_prior_tokens
+FAILED tests/test_auth_signup.py::test_smtp_config_missing_logs_actionable_error
+FAILED tests/test_search_synonyms.py::test_role_search_api_expands_abbreviations_across_roles_and_skills
+5 failed, 247 passed, 2 warnings in 175.52s (0:02:55)

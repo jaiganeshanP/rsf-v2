@@ -1,0 +1,2156 @@
+{
+  "config": {
+    "argv": [
+      "/usr/local/bin/node",
+      "/Users/JAI/rsf/frontend/node_modules/.bin/playwright",
+      "test",
+      "--reporter=line,json",
+      "--output=/Users/JAI/rsf/docs/uat/execution-20261119/evidence/browser-final-artifacts"
+    ],
+    "configFile": "/Users/JAI/rsf/frontend/playwright.config.ts",
+    "rootDir": "/Users/JAI/rsf/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/browser-final-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/browser-final-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "snapshotDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:13092",
+          "channel": "chrome",
+          "headless": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "assessment-workflow.spec.ts",
+      "file": "assessment-workflow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows",
+          "file": "assessment-workflow.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Employee signs in, views assessments portal, tasks queue, and streaks heatmap",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2837,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:33:06.665Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f07f9bd6f48d9840532c-fe3b216640a0e2430172",
+              "file": "assessment-workflow.spec.ts",
+              "line": 4,
+              "column": 3
+            },
+            {
+              "title": "Manager signs in, views direct reports, career readiness and pending evaluations",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1654,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:33:10.038Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f07f9bd6f48d9840532c-96795ed70615d0774f0d",
+              "file": "assessment-workflow.spec.ts",
+              "line": 44,
+              "column": 3
+            },
+            {
+              "title": "End-to-end Assessment Attempt, auto-grading and results verification",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/JAI/rsf/frontend/e2e/assessment-workflow.spec.ts",
+                        "line": 66,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2241,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:33:11.717Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "/Users/JAI/rsf/frontend/e2e/assessment-workflow.spec.ts",
+                            "line": 66,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f07f9bd6f48d9840532c-81a299e5d8b6fba97fde",
+              "file": "assessment-workflow.spec.ts",
+              "line": 65,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "auth-password-reset.spec.ts",
+      "file": "auth-password-reset.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Forgot and Reset Password Flow",
+          "file": "auth-password-reset.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1. Forgot Password UI: validation, loading state, and generic acknowledgement",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 642,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:33:13.984Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "43190d4ed49921514d68-52019bb1e9b6911e1f21",
+              "file": "auth-password-reset.spec.ts",
+              "line": 20,
+              "column": 3
+            },
+            {
+              "title": "2. Reset Password UI: token in URL updates password successfully and allows sign in",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 60044,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/JAI/rsf/frontend/e2e/auth-password-reset.spec.ts",
+                            "column": 65,
+                            "line": 75
+                          },
+                          "message": "Error: locator.click: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: 'Return to Sign In' })\u001b[22m\n\n\n  73 |\n  74 |     // Click Return to Sign In link\n> 75 |     await page.getByRole(\"link\", { name: \"Return to Sign In\" }).click();\n     |                                                                 ^\n  76 |     await expect(page).toHaveURL(/\\/login/);\n  77 |\n  78 |     // Old password fails at login\n    at /Users/JAI/rsf/frontend/e2e/auth-password-reset.spec.ts:75:65"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:33:15.182Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/browser-final-artifacts/auth-password-reset-Forgot-f9b62-essfully-and-allows-sign-in/error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "43190d4ed49921514d68-aab53e352f16df21faa9",
+              "file": "auth-password-reset.spec.ts",
+              "line": 47,
+              "column": 3
+            },
+            {
+              "title": "3. Expired or Invalid Token displays error and option to request new link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1914,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:34:16.951Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "43190d4ed49921514d68-d863593cf2e1c265997f",
+              "file": "auth-password-reset.spec.ts",
+              "line": 90,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "career-mobility.spec.ts",
+      "file": "career-mobility.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Career Mobility Hub (CM-01 through CM-16) Verification",
+          "file": "career-mobility.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "User visits /mobility and verifies navigation, tabs, comparator, and governance queue",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3442,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:34:20.389Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "96fb7f82693a608478ab-b6eebeee3312e17a559c",
+              "file": "career-mobility.spec.ts",
+              "line": 4,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "competency-validation.spec.ts",
+      "file": "competency-validation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "RoleSkillMap v0.6.0 Prior Skill Recognition & Competency Validation",
+          "file": "competency-validation.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Employee submits evidence, views normalized claims, launches diagnostic, and inspects experience gaps",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2885,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:34:23.887Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e329c4b266e37cac5d95-23c0f7ccb756b0817dbb",
+              "file": "competency-validation.spec.ts",
+              "line": 4,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "employee-development-workflow.spec.ts",
+      "file": "employee-development-workflow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Role Skill Framework End-to-End Employee Development Workflow",
+          "file": "employee-development-workflow.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Platform Admin logs in, redirects to /admin, accesses org portal, and previews employee view",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3081,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:34:26.809Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b97379225c5dcad3e97c-20c13b87d3db3793ac3f",
+              "file": "employee-development-workflow.spec.ts",
+              "line": 4,
+              "column": 3
+            },
+            {
+              "title": "Employee signs in, views assessments, and verifies single-choice and multiple-choice question UI",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2766,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:34:29.932Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b97379225c5dcad3e97c-5aefd0a2d13a5d8527b2",
+              "file": "employee-development-workflow.spec.ts",
+              "line": 45,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "framework-generator.spec.ts",
+      "file": "framework-generator.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "signup, supported template, approved role framework and authenticated export",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9565,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:34:32.757Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48406f04334381cb7b38-adc7692d3b984c2ba149",
+          "file": "framework-generator.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "organization portal: skill trend filter, archived-on-request, and gap analysis",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3547,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:34:42.366Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48406f04334381cb7b38-59fe9c667c3cde16e94f",
+          "file": "framework-generator.spec.ts",
+          "line": 112,
+          "column": 1
+        },
+        {
+          "title": "forgot password flow updates user password and signs in cleanly",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6768,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:34:45.958Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48406f04334381cb7b38-3f2a5afff4a28603657e",
+          "file": "framework-generator.spec.ts",
+          "line": 142,
+          "column": 1
+        },
+        {
+          "title": "interactive tutorial tour guides user through key functionalities with skip option",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3105,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:34:52.754Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48406f04334381cb7b38-a33078b4c149e47c5996",
+          "file": "framework-generator.spec.ts",
+          "line": 180,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "header-streak.spec.ts",
+      "file": "header-streak.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Header Learning Streak Widget Verification Across Routes",
+          "file": "header-streak.spec.ts",
+          "line": 15,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Streak pill renders consistently across employee core routes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6034,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:34:55.975Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7ce4a39dc22b53829b45-bb07219f1fcc60d1db87",
+              "file": "header-streak.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "Hovering reveals popover card with streak stats and deep link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4124,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:35:02.051Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7ce4a39dc22b53829b45-6b212a75871403316d97",
+              "file": "header-streak.spec.ts",
+              "line": 42,
+              "column": 3
+            },
+            {
+              "title": "Mobile viewport responsive streak icon",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2990,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:35:06.216Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7ce4a39dc22b53829b45-080c087315f5cde3d001",
+              "file": "header-streak.spec.ts",
+              "line": 69,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "industry-taxonomy-food-officer.spec.ts",
+      "file": "industry-taxonomy-food-officer.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Industry Taxonomy & Food Officer Intelligent Role Clarification",
+          "file": "industry-taxonomy-food-officer.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "searching 'Food Officer' displays all 5 specialization choices and selection populates verified context",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2387,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:35:09.251Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffbd6dea8aebd5bc8914-71a48a7fd6071a23d30a",
+              "file": "industry-taxonomy-food-officer.spec.ts",
+              "line": 12,
+              "column": 3
+            },
+            {
+              "title": "searching an unknown role shows the authorized review request empty state and allows submission",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2585,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:35:11.702Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffbd6dea8aebd5bc8914-4f0481cbe2052384ff3e",
+              "file": "industry-taxonomy-food-officer.spec.ts",
+              "line": 52,
+              "column": 3
+            },
+            {
+              "title": "context filters include pathway and dynamic specialization filters",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1209,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:35:14.351Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffbd6dea8aebd5bc8914-d0b402d2c18c066c7a4b",
+              "file": "industry-taxonomy-food-officer.spec.ts",
+              "line": 95,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "management-evidence.spec.ts",
+      "file": "management-evidence.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC12 extended: read approved SQL L4 descriptor in the actual mapping tooltip",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4104,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:35:15.598Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1563c99df33abf2f7342-a0677cb81dafb9334cfd",
+          "file": "management-evidence.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "TC15 extended: retired competency remains in employee history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3045,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:35:19.739Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1563c99df33abf2f7342-1c5a4f8ebb6186002f38",
+          "file": "management-evidence.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "TC17 extended: browser Pixel/legacy search and active-only CSV download",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3726,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:35:22.832Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "active-framework.csv",
+                      "contentType": "text/csv",
+                      "body": "UGl4ZWwgSUQsUm9sZSBOYW1lLERvbWFpbixJbmR1c3RyeSxBcHByb3ZhbCBJRCxTa2lsbCBJRCxTa2lsbCBOYW1lLFNraWxsIENhdGVnb3J5LFNraWxsIFR5cGUsRGVmaW5pdGlvbixTa2lsbCBMZXZlbCxSZXF1aXJlZCBQcm9maWNpZW5jeSxJbXBvcnRhbmNlLFNraWxsIFRyZW5kLFRyZW5kIFJhdGlvLE1hcmtldCBGcmVxdWVuY3ksQ29uZmlkZW5jZSBTY29yZSxTb3VyY2UgVHlwZSxWYWxpZGF0aW9uIFN0YXR1cyxDYW5vbmljYWwgUm9sZSBJRCxSZXF1aXJlZCBQcm9maWNpZW5jeSBEZXNjcmlwdGlvbixSb2xlIFNlbmlvcml0eSxSb2xlIFBhdGh3YXkNClBYLVIwMDEtUzAwMSxGaW5hbmNpYWwgRGF0YSBBbmFseXN0LERhdGEgJiBBbmFseXRpY3MsQmFua2luZyAmIEZpbmFuY2lhbCBTZXJ2aWNlcyxQZW5kaW5nIGFwcHJvdmFsLFMwMDEsU1FMLFByb2dyYW1taW5nICYgUXVlcnkgTGFuZ3VhZ2VzLFJvbGUtU3BlY2lmaWMsUXVlcnkgYW5kIG1hbmlwdWxhdGUgc3RydWN0dXJlZCBkYXRhIGluIHJlbGF0aW9uYWwgZGF0YWJhc2VzLixBZHZhbmNlZCw0LEhpZ2gsSW5zdWZmaWNpZW50IGRhdGEsSW5zdWZmaWNpZW50IGRhdGEsSW5zdWZmaWNpZW50IGRhdGEsSW5zdWZmaWNpZW50IGRhdGEsT3JnYW5pemF0aW9uLFZhbGlkYXRlZCxPRkZJQ0lBTC1SMDAxLCJIYW5kbGVzIGNvbXBsZXggdGFza3MsIG9wdGltaXNlcyBtZXRob2RzIGFuZCBndWlkZXMgb3RoZXJzLiIsTWlkLWxldmVsLGluZGl2aWR1YWxfY29udHJpYnV0b3INClBYLVIwMDEtUzAwMixGaW5hbmNpYWwgRGF0YSBBbmFseXN0LERhdGEgJiBBbmFseXRpY3MsQmFua2luZyAmIEZpbmFuY2lhbCBTZXJ2aWNlcyxQZW5kaW5nIGFwcHJvdmFsLFMwMDIsUHl0aG9uLFByb2dyYW1taW5nICYgUXVlcnkgTGFuZ3VhZ2VzLFJvbGUtU3BlY2lmaWMsIlVzZSBQeXRob24gZm9yIHNjcmlwdGluZywgYXV0b21hdGlvbiBhbmQgZGF0YSBwcm9jZXNzaW5nLiIsQWR2YW5jZWQsNCxIaWdoLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLE9yZ2FuaXphdGlvbixWYWxpZGF0ZWQsT0ZGSUNJQUwtUjAwMSwiSGFuZGxlcyBjb21wbGV4IHRhc2tzLCBvcHRpbWlzZXMgbWV0aG9kcyBhbmQgZ3VpZGVzIG90aGVycy4iLE1pZC1sZXZlbCxpbmRpdmlkdWFsX2NvbnRyaWJ1dG9yDQpQWC1SMDAxLVMwMDMsRmluYW5jaWFsIERhdGEgQW5hbHlzdCxEYXRhICYgQW5hbHl0aWNzLEJhbmtpbmcgJiBGaW5hbmNpYWwgU2VydmljZXMsUGVuZGluZyBhcHByb3ZhbCxTMDAzLE1pY3Jvc29mdCBFeGNlbCxUb29scyAmIEFwcGxpY2F0aW9ucyxSb2xlLVNwZWNpZmljLCJVc2Ugc3ByZWFkc2hlZXRzLCBmb3JtdWxhcywgcGl2b3QgdGFibGVzIGFuZCBhbmFseXNpcyBmZWF0dXJlcy4iLENvbXBldGVudCwzLEhpZ2gsSW5zdWZmaWNpZW50IGRhdGEsSW5zdWZmaWNpZW50IGRhdGEsSW5zdWZmaWNpZW50IGRhdGEsSW5zdWZmaWNpZW50IGRhdGEsT3JnYW5pemF0aW9uLFZhbGlkYXRlZCxPRkZJQ0lBTC1SMDAxLFBlcmZvcm1zIHJvdXRpbmUgYW5kIHZhcmllZCB0YXNrcyBpbmRlcGVuZGVudGx5OyBzZWxlY3RzIHN1aXRhYmxlIG1ldGhvZHMuLE1pZC1sZXZlbCxpbmRpdmlkdWFsX2NvbnRyaWJ1dG9yDQpQWC1SMDAxLVMwMDQsRmluYW5jaWFsIERhdGEgQW5hbHlzdCxEYXRhICYgQW5hbHl0aWNzLEJhbmtpbmcgJiBGaW5hbmNpYWwgU2VydmljZXMsUGVuZGluZyBhcHByb3ZhbCxTMDA0LFBvd2VyIEJJLFNvZnR3YXJlICYgUGxhdGZvcm1zLFJvbGUtU3BlY2lmaWMsIkJ1aWxkIGRhdGEgbW9kZWxzLCByZXBvcnRzIGFuZCBpbnRlcmFjdGl2ZSBkYXNoYm9hcmRzLiIsQ29tcGV0ZW50LDMsTWVkaXVtLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLE9yZ2FuaXphdGlvbixWYWxpZGF0ZWQsT0ZGSUNJQUwtUjAwMSxQZXJmb3JtcyByb3V0aW5lIGFuZCB2YXJpZWQgdGFza3MgaW5kZXBlbmRlbnRseTsgc2VsZWN0cyBzdWl0YWJsZSBtZXRob2RzLixNaWQtbGV2ZWwsaW5kaXZpZHVhbF9jb250cmlidXRvcg0KUFgtUjAwMS1TMDA2LEZpbmFuY2lhbCBEYXRhIEFuYWx5c3QsRGF0YSAmIEFuYWx5dGljcyxCYW5raW5nICYgRmluYW5jaWFsIFNlcnZpY2VzLFBlbmRpbmcgYXBwcm92YWwsUzAwNixTdGF0aXN0aWNhbCBBbmFseXNpcyxUZWNobmljYWwgTWV0aG9kcyxSb2xlLVNwZWNpZmljLEFwcGx5IHN0YXRpc3RpY2FsIHRlY2huaXF1ZXMgdG8gYW5hbHlzZSBkYXRhIGFuZCB0ZXN0IGh5cG90aGVzZXMuLENvbXBldGVudCwzLE1lZGl1bSxJbnN1ZmZpY2llbnQgZGF0YSxJbnN1ZmZpY2llbnQgZGF0YSxJbnN1ZmZpY2llbnQgZGF0YSxJbnN1ZmZpY2llbnQgZGF0YSxPcmdhbml6YXRpb24sVmFsaWRhdGVkLE9GRklDSUFMLVIwMDEsUGVyZm9ybXMgcm91dGluZSBhbmQgdmFyaWVkIHRhc2tzIGluZGVwZW5kZW50bHk7IHNlbGVjdHMgc3VpdGFibGUgbWV0aG9kcy4sTWlkLWxldmVsLGluZGl2aWR1YWxfY29udHJpYnV0b3INClBYLVIwMDEtUzAwNyxGaW5hbmNpYWwgRGF0YSBBbmFseXN0LERhdGEgJiBBbmFseXRpY3MsQmFua2luZyAmIEZpbmFuY2lhbCBTZXJ2aWNlcyxQZW5kaW5nIGFwcHJvdmFsLFMwMDcsRGF0YSBNb2RlbGxpbmcsVGVjaG5pY2FsIE1ldGhvZHMsUm9sZS1TcGVjaWZpYywiRGVzaWduIGxvZ2ljYWwgZGF0YSBzdHJ1Y3R1cmVzLCByZWxhdGlvbnNoaXBzIGFuZCBhbmFseXRpY2FsIG1vZGVscy4iLENvbXBldGVudCwzLE1lZGl1bSxJbnN1ZmZpY2llbnQgZGF0YSxJbnN1ZmZpY2llbnQgZGF0YSxJbnN1ZmZpY2llbnQgZGF0YSxJbnN1ZmZpY2llbnQgZGF0YSxPcmdhbml6YXRpb24sVmFsaWRhdGVkLE9GRklDSUFMLVIwMDEsUGVyZm9ybXMgcm91dGluZSBhbmQgdmFyaWVkIHRhc2tzIGluZGVwZW5kZW50bHk7IHNlbGVjdHMgc3VpdGFibGUgbWV0aG9kcy4sTWlkLWxldmVsLGluZGl2aWR1YWxfY29udHJpYnV0b3INClBYLVIwMDEtUzAwOSxGaW5hbmNpYWwgRGF0YSBBbmFseXN0LERhdGEgJiBBbmFseXRpY3MsQmFua2luZyAmIEZpbmFuY2lhbCBTZXJ2aWNlcyxQZW5kaW5nIGFwcHJvdmFsLFMwMDksR2VuZXJhdGl2ZSBBSSBmb3IgRGF0YSBBbmFseXRpY3MsRnJhbWV3b3JrcyAmIFRlY2hub2xvZ2llcyxSb2xlLVNwZWNpZmljLCJVc2UgZ2VuZXJhdGl2ZSBBSSB0byBhc3Npc3QgYW5hbHlzaXMsIHF1ZXJ5IGRyYWZ0aW5nIGFuZCByZXBvcnRpbmcgd2l0aCB2YWxpZGF0aW9uLiIsRm91bmRhdGlvbmFsLDIsTG93LEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLE9yZ2FuaXphdGlvbixWYWxpZGF0ZWQsT0ZGSUNJQUwtUjAwMSxQZXJmb3JtcyByb3V0aW5lIHRhc2tzIHdpdGggZ3VpZGFuY2UgYW5kIGVzdGFibGlzaGVkIHByb2NlZHVyZXMuLE1pZC1sZXZlbCxpbmRpdmlkdWFsX2NvbnRyaWJ1dG9yDQpQWC1SMDAxLVMwMTAsRmluYW5jaWFsIERhdGEgQW5hbHlzdCxEYXRhICYgQW5hbHl0aWNzLEJhbmtpbmcgJiBGaW5hbmNpYWwgU2VydmljZXMsUGVuZGluZyBhcHByb3ZhbCxTMDEwLENyZWRpdCBSaXNrIEFuYWx5c2lzLENvcmUgRG9tYWluLFJvbGUtU3BlY2lmaWMsQW5hbHlzZSBib3Jyb3dlciBhbmQgcG9ydGZvbGlvIGluZm9ybWF0aW9uIHRvIGFzc2VzcyBjcmVkaXQgcmlzay4sRm91bmRhdGlvbmFsLDIsTG93LEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLE9yZ2FuaXphdGlvbixWYWxpZGF0ZWQsT0ZGSUNJQUwtUjAwMSxQZXJmb3JtcyByb3V0aW5lIHRhc2tzIHdpdGggZ3VpZGFuY2UgYW5kIGVzdGFibGlzaGVkIHByb2NlZHVyZXMuLE1pZC1sZXZlbCxpbmRpdmlkdWFsX2NvbnRyaWJ1dG9yDQpQWC1SMDAxLVMwMTIsRmluYW5jaWFsIERhdGEgQW5hbHlzdCxEYXRhICYgQW5hbHl0aWNzLEJhbmtpbmcgJiBGaW5hbmNpYWwgU2VydmljZXMsUGVuZGluZyBhcHByb3ZhbCxTMDEyLFJlZ3VsYXRvcnkgUmVwb3J0aW5nLENvcmUgRG9tYWluLFJvbGUtU3BlY2lmaWMsUHJlcGFyZSBhbmQgdmFsaWRhdGUgcmVwb3J0cyByZXF1aXJlZCBieSBmaW5hbmNpYWwgcmVndWxhdG9ycy4sRm91bmRhdGlvbmFsLDIsTG93LEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLE9yZ2FuaXphdGlvbixWYWxpZGF0ZWQsT0ZGSUNJQUwtUjAwMSxQZXJmb3JtcyByb3V0aW5lIHRhc2tzIHdpdGggZ3VpZGFuY2UgYW5kIGVzdGFibGlzaGVkIHByb2NlZHVyZXMuLE1pZC1sZXZlbCxpbmRpdmlkdWFsX2NvbnRyaWJ1dG9yDQpQWC1SMDAxLVMwNDUsRmluYW5jaWFsIERhdGEgQW5hbHlzdCxEYXRhICYgQW5hbHl0aWNzLEJhbmtpbmcgJiBGaW5hbmNpYWwgU2VydmljZXMsUGVuZGluZyBhcHByb3ZhbCxTMDQ1LFNBUyAoQmFzZSAvIEVudGVycHJpc2UgR3VpZGUpLFByb2dyYW1taW5nICYgUXVlcnkgTGFuZ3VhZ2VzLFJvbGUtU3BlY2lmaWMsIlByZXBhcmUsIGFuYWx5c2UgYW5kIHJlcG9ydCBkYXRhIHVzaW5nIFNBUyBwcm9ncmFtcyBhbmQgU0FTIEVudGVycHJpc2UgR3VpZGUuIixGb3VuZGF0aW9uYWwsMixNZWRpdW0sSW5zdWZmaWNpZW50IGRhdGEsSW5zdWZmaWNpZW50IGRhdGEsSW5zdWZmaWNpZW50IGRhdGEsSW5zdWZmaWNpZW50IGRhdGEsT3JnYW5pemF0aW9uLFZhbGlkYXRlZCxPRkZJQ0lBTC1SMDAxLFBlcmZvcm1zIHJvdXRpbmUgdGFza3Mgd2l0aCBndWlkYW5jZSBhbmQgZXN0YWJsaXNoZWQgcHJvY2VkdXJlcy4sTWlkLWxldmVsLGluZGl2aWR1YWxfY29udHJpYnV0b3INClBYLVIwMDEtUzA0NixGaW5hbmNpYWwgRGF0YSBBbmFseXN0LERhdGEgJiBBbmFseXRpY3MsQmFua2luZyAmIEZpbmFuY2lhbCBTZXJ2aWNlcyxQZW5kaW5nIGFwcHJvdmFsLFMwNDYsRXhjZWwgVkJBIE1hY3JvcyxQcm9ncmFtbWluZyAmIFF1ZXJ5IExhbmd1YWdlcyxSb2xlLVNwZWNpZmljLEF1dG9tYXRlIHNwcmVhZHNoZWV0IHRhc2tzIGJ5IHdyaXRpbmcgVkJBIG1hY3Jvcy4sRm91bmRhdGlvbmFsLDIsTG93LEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLE9yZ2FuaXphdGlvbixWYWxpZGF0ZWQsT0ZGSUNJQUwtUjAwMSxQZXJmb3JtcyByb3V0aW5lIHRhc2tzIHdpdGggZ3VpZGFuY2UgYW5kIGVzdGFibGlzaGVkIHByb2NlZHVyZXMuLE1pZC1sZXZlbCxpbmRpdmlkdWFsX2NvbnRyaWJ1dG9yDQpQWC1SMDAxLVMwNjMsRmluYW5jaWFsIERhdGEgQW5hbHlzdCxEYXRhICYgQW5hbHl0aWNzLEJhbmtpbmcgJiBGaW5hbmNpYWwgU2VydmljZXMsUGVuZGluZyBhcHByb3ZhbCxTMDYzLElTTyAyMDAyMiBQYXltZW50IERhdGEsQ29yZSBEb21haW4sUm9sZS1TcGVjaWZpYyxJbnRlcnByZXQgYW5kIG1hcCBzdHJ1Y3R1cmVkIHBheW1lbnQgbWVzc2FnZXMgdW5kZXIgdGhlIElTTyAyMDAyMiBzdGFuZGFyZC4sRm91bmRhdGlvbmFsLDIsTWVkaXVtLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLEluc3VmZmljaWVudCBkYXRhLE9yZ2FuaXphdGlvbixWYWxpZGF0ZWQsT0ZGSUNJQUwtUjAwMSxQZXJmb3JtcyByb3V0aW5lIHRhc2tzIHdpdGggZ3VpZGFuY2UgYW5kIGVzdGFibGlzaGVkIHByb2NlZHVyZXMuLE1pZC1sZXZlbCxpbmRpdmlkdWFsX2NvbnRyaWJ1dG9yDQo="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1563c99df33abf2f7342-8cd9595711d5445d55e6",
+          "file": "management-evidence.spec.ts",
+          "line": 10,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "management-uat.spec.ts",
+      "file": "management-uat.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC01/TC16: official seed reconciliation and actual active-only counts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2956,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:35:26.606Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "reconciliation",
+                      "contentType": "application/json",
+                      "body": "ewogICJzb3VyY2VfZmlsZW5hbWUiOiAiUm9sZV9Ta2lsbF9GcmFtZXdvcmtfM19Db21wYW5pZXNfM19Eb21haW5zX1JlYWRhYmxlX3YzXzEueGxzeCIsCiAgInNvdXJjZV9zaGEyNTYiOiAiZmVmYjc3Zjk2ZGMwNzZiNTg5OGEyYjcwZDRhZjNmOGVlYmQzY2VjOWQ1MmE3ZGJhZGFmN2NkYzVkNWVhN2RkYyIsCiAgImltcG9ydGVkX2F0IjogIjIwMjYtMTEtMTlUMTE6MDE6MzkuMzQ2NDgzKzA1OjMwIiwKICAiY29tcGFuaWVzIjogMywKICAiZGVwYXJ0bWVudHMiOiAxMiwKICAicm9sZXMiOiAzNiwKICAic2tpbGxzX3RvdGFsIjogNjUsCiAgInNraWxsc19hY3RpdmUiOiA2MCwKICAic2tpbGxzX2FyY2hpdmVkX2FsbF9yb2xlcyI6IDUsCiAgImFyY2hpdmVkX2FsbF9yb2xlc19za2lsbF9pZHMiOiBbCiAgICAiUzA1MyIsCiAgICAiUzA1NCIsCiAgICAiUzA1NSIsCiAgICAiUzA1NiIsCiAgICAiUzA1NyIKICBdLAogICJtYXBwaW5nc19hY3RpdmUiOiAyNjgsCiAgIm1hcHBpbmdzX2FyY2hpdmVkIjogMTAsCiAgIm1hcHBpbmdzX3RvdGFsIjogMjc4LAogICJkdXBsaWNhdGVfcGl4ZWxfaWRzIjogMCwKICAiYXJjaGl2ZWRfbGVha2luZ19pbnRvX2FjdGl2ZV92aWV3IjogMCwKICAiY3Jvc3N3YWxrX3Jvd3MiOiAyNzgsCiAgImZjcHJfcHJvdmlzaW9uYWxfcm93cyI6IDcyLAogICJ0cmVuZF90YXhvbm9teV9yb3dzIjogNCwKICAidHJlbmRfY2hhbmdlX3Jvd3MiOiAxMCwKICAidHJlbmRfZXhhbXBsZV9yb3dzIjogMjcsCiAgInRyZW5kX2JyZWFrZG93bl9hY3RpdmUiOiB7CiAgICAiQ3VycmVudCI6IDIxNywKICAgICJFbWVyZ2luZyI6IDMyLAogICAgIkRlY2xpbmluZyI6IDE5CiAgfSwKICAibWFwcGluZ3Nfd2l0aF92ZXJpZmllZF9ldmlkZW5jZSI6IDAsCiAgInBhc3NlZCI6IHRydWUsCiAgImZhaWx1cmVzIjogW10KfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5ae6f7a441d1f39bef4-dcee66a7b8bf15d8fcd6",
+          "file": "management-uat.spec.ts",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "TC02/TC03/TC04: FinEdge roles, departments, canonical search and cross-tenant denial",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3826,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:35:29.595Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5ae6f7a441d1f39bef4-c2b83dd2c491bdd48541",
+          "file": "management-uat.spec.ts",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "TC06: manual skill duplicate review and preview-confirm-rollback upload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4503,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:35:33.467Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5ae6f7a441d1f39bef4-a891f49cfc841efb64a9",
+          "file": "management-uat.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "TC07/TC12/TC17: R001 active framework, approved L1-L5 definitions and crosswalk",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3596,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:35:38.024Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "SQL-levels",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJpZCI6IDEsCiAgICAic2tpbGxfaWQiOiAiUzAwMSIsCiAgICAic2tpbGxfbmFtZSI6ICJTUUwiLAogICAgImxldmVsIjogMSwKICAgICJsZWFybmluZ19vdXRjb21lcyI6IFsKICAgICAgIlVuZGVyc3RhbmQgcmVsYXRpb25hbCB0YWJsZXMsIGRhdGEgdHlwZXMsIHByaW1hcnkga2V5cywgYW5kIGZvcmVpZ24ga2V5cy4iLAogICAgICAiV3JpdGUgYmFzaWMgU0VMRUNUIHF1ZXJpZXMgd2l0aCBXSEVSRSBmaWx0ZXJpbmcsIGxvZ2ljYWwgb3BlcmF0b3JzLCBhbmQgTlVMTCBjaGVja3MuIiwKICAgICAgIlNvcnQsIHBhZ2luYXRlLCBhbmQgYWxpYXMgcXVlcnkgb3V0cHV0cyB1c2luZyBPUkRFUiBCWSwgTElNSVQsIGFuZCBBUy4iCiAgICBdLAogICAgImNvbmNlcHRzX2FuZF9zdWJza2lsbHMiOiBbCiAgICAgICJTRUxFQ1QsIEZST00sIFdIRVJFIGNsYXVzZXMiLAogICAgICAiQ29tcGFyaXNvbiBvcGVyYXRvcnMgKD0sICE9LCA8LCA+LCA8PSwgPj0pIiwKICAgICAgIkxvZ2ljYWwgb3BlcmF0b3JzIChBTkQsIE9SLCBOT1QpIiwKICAgICAgIklOLCBCRVRXRUVOLCBJUyBOVUxMLCBMSUtFL0lMSUtFIiwKICAgICAgIk9SREVSIEJZIChBU0MsIERFU0MpLCBMSU1JVCwgT0ZGU0VUIgogICAgXSwKICAgICJwcmFjdGljYWxfZXhlcmNpc2VzIjogWwogICAgICB7CiAgICAgICAgInRpdGxlIjogIkN1c3RvbWVyIERpcmVjdG9yeSBRdWVyeSIsCiAgICAgICAgInRhc2tfdHlwZSI6ICJjb2RpbmdfZXhlcmNpc2UiLAogICAgICAgICJkZXNjcmlwdGlvbiI6ICJGaWx0ZXIgYWN0aXZlIGFjY291bnRzIGJ5IGNvdW50cnkgYW5kIHJlZ2lzdHJhdGlvbiBkYXRlIHdpdGggZGV0ZXJtaW5pc3RpYyBvcmRlcmluZyBhbmQgcGFnaW5hdGlvbi4iCiAgICAgIH0KICAgIF0sCiAgICAiZXhwZWN0ZWRfcGVyZm9ybWFuY2UiOiAiV3JpdGVzIHZhbGlkIHNpbmdsZS10YWJsZSBTRUxFQ1QgcXVlcmllcyB3aXRoIGZpbHRlcmluZywgc29ydGluZywgYW5kIHBhZ2luYXRpb24gdW5kZXIgbWluaW1hbCBzdXBlcnZpc2lvbi4iLAogICAgImFzc2Vzc21lbnRfY3JpdGVyaWEiOiBbCiAgICAgICJRdWVyeSBzeW50YXggYWRoZXJlcyB0byBBTlNJIFNRTCBzdGFuZGFyZHMiLAogICAgICAiQWNjdXJhdGUgZmlsdGVyaW5nIGxvZ2ljIHdpdGggemVybyB1bmludGVuZGVkIHJvd3MiLAogICAgICAiRGV0ZXJtaW5pc3RpYyBzb3J0IG9yZGVycyBhbmQgYWxpYXNlcyIKICAgIF0sCiAgICAiZXZpZGVuY2Vfb2ZfcHJvZmljaWVuY3kiOiAiRXhlY3V0YWJsZSBTUUwgc2NyaXB0IHF1ZXJ5aW5nIGEgcmVsYXRpb25hbCBkYXRhYmFzZSBzY2hlbWEuIiwKICAgICJlc3RpbWF0ZWRfbGVhcm5pbmdfaG91cnMiOiAxMgogIH0sCiAgewogICAgImlkIjogMiwKICAgICJza2lsbF9pZCI6ICJTMDAxIiwKICAgICJza2lsbF9uYW1lIjogIlNRTCIsCiAgICAibGV2ZWwiOiAyLAogICAgImxlYXJuaW5nX291dGNvbWVzIjogWwogICAgICAiQ29tYmluZSByZWxhdGlvbmFsIGVudGl0aWVzIHVzaW5nIElOTkVSLCBMRUZULCBSSUdIVCwgYW5kIEZVTEwgT1VURVIgam9pbnMuIiwKICAgICAgIkFnZ3JlZ2F0ZSBtdWx0aS1yb3cgZGF0YXNldHMgdXNpbmcgR1JPVVAgQlksIEhBVklORywgYW5kIHN0YW5kYXJkIGFnZ3JlZ2F0aW9uIGZ1bmN0aW9ucy4iLAogICAgICAiQXBwbHkgc2NhbGFyIHRyYW5zZm9ybWF0aW9ucyBmb3IgZGF0ZXMsIHN0cmluZ3MsIGFuZCBudW1lcmljIHJvdW5kaW5nLiIKICAgIF0sCiAgICAiY29uY2VwdHNfYW5kX3N1YnNraWxscyI6IFsKICAgICAgIklOTkVSIEpPSU4sIExFRlQgT1VURVIgSk9JTiwgUklHSFQgT1VURVIgSk9JTiwgRlVMTCBPVVRFUiBKT0lOIiwKICAgICAgIkdST1VQIEJZIGFuZCBIQVZJTkcgZmlsdGVyaW5nIiwKICAgICAgIkFnZ3JlZ2F0ZSBmdW5jdGlvbnMgKENPVU5ULCBTVU0sIEFWRywgTUlOLCBNQVgpIiwKICAgICAgIlNjYWxhciBmdW5jdGlvbnMgKENPQUxFU0NFLCBVUFBFUiwgTE9XRVIsIERBVEVfVFJVTkMsIEVYVFJBQ1QpIiwKICAgICAgIkJhc2ljIHN1YnF1ZXJpZXMgaW4gV0hFUkUgYW5kIEZST00gY2xhdXNlcyIKICAgIF0sCiAgICAicHJhY3RpY2FsX2V4ZXJjaXNlcyI6IFsKICAgICAgewogICAgICAgICJ0aXRsZSI6ICJNb250aGx5IFJldmVudWUgUmVwb3J0IiwKICAgICAgICAidGFza190eXBlIjogInF1ZXJ5X3Byb2plY3QiLAogICAgICAgICJkZXNjcmlwdGlvbiI6ICJBZ2dyZWdhdGUgY3VzdG9tZXIgb3JkZXIgdG90YWxzIGJ5IHByb2R1Y3QgY2F0ZWdvcnkgd2l0aCB0aHJlc2hvbGQgZmlsdGVycyBhbmQgY3VycmVuY3kgcm91bmRpbmcuIgogICAgICB9CiAgICBdLAogICAgImV4cGVjdGVkX3BlcmZvcm1hbmNlIjogIkF1dG9ub21vdXNseSB3cml0ZXMgbXVsdGktdGFibGUgam9pbiBhbmQgZ3JvdXBpbmcgcXVlcmllcyB3aXRob3V0IENhcnRlc2lhbiBwcm9kdWN0cy4iLAogICAgImFzc2Vzc21lbnRfY3JpdGVyaWEiOiBbCiAgICAgICJDb3JyZWN0IGpvaW4ga2V5cyBhbmQgam9pbiB0eXBlcyIsCiAgICAgICJQcm9wZXIgZGlzdGluY3Rpb24gYmV0d2VlbiBXSEVSRSBhbmQgSEFWSU5HIGZpbHRlcnMiLAogICAgICAiQWNjdXJhdGUgYWdncmVnYXRlIGNhbGN1bGF0aW9ucyBhbmQgTlVMTCBoYW5kbGluZyIKICAgIF0sCiAgICAiZXZpZGVuY2Vfb2ZfcHJvZmljaWVuY3kiOiAiVmFsaWRhdGVkIG11bHRpLXRhYmxlIHJlcG9ydGluZyBxdWVyeSBhZ2FpbnN0IHRyYW5zYWN0aW9uYWwgc2NoZW1hLiIsCiAgICAiZXN0aW1hdGVkX2xlYXJuaW5nX2hvdXJzIjogMjAKICB9LAogIHsKICAgICJpZCI6IDMsCiAgICAic2tpbGxfaWQiOiAiUzAwMSIsCiAgICAic2tpbGxfbmFtZSI6ICJTUUwiLAogICAgImxldmVsIjogMywKICAgICJsZWFybmluZ19vdXRjb21lcyI6IFsKICAgICAgIkNvbnN0cnVjdCBjb21wbGV4IGFuYWx5dGljYWwgcXVlcmllcyB1c2luZyBTUUwgV2luZG93IEZ1bmN0aW9ucyAoUk9XX05VTUJFUiwgUkFOSywgTEFHLCBMRUFELCBQQVJUSVRJT04gQlkpLiIsCiAgICAgICJTdHJ1Y3R1cmUgbW9kdWxhciwgcmVhZGFibGUsIGFuZCByZXVzYWJsZSBxdWVyaWVzIHVzaW5nIENvbW1vbiBUYWJsZSBFeHByZXNzaW9ucyAoV0lUSCBDVEVzKS4iLAogICAgICAiRGVzaWduIHRyYW5zYWN0aW9uYWwgaW50ZWdyaXR5IHdpdGggQkVHSU4sIENPTU1JVCwgUk9MTEJBQ0sgYW5kIGlzb2xhdGlvbiBjb250cm9scy4iCiAgICBdLAogICAgImNvbmNlcHRzX2FuZF9zdWJza2lsbHMiOiBbCiAgICAgICJPVkVSIGNsYXVzZSB3aXRoIFBBUlRJVElPTiBCWSBhbmQgT1JERVIgQlkiLAogICAgICAiV2luZG93IGZ1bmN0aW9ucyAoUk9XX05VTUJFUiwgUkFOSywgREVOU0VfUkFOSywgTEFHLCBMRUFELCBOVElMRSkiLAogICAgICAiQ29tbW9uIFRhYmxlIEV4cHJlc3Npb25zIChXSVRIIGNsYXVzZSwgcmVjdXJzaXZlIENURXMpIiwKICAgICAgIlRyYW5zYWN0aW9ucyAmIEFDSUQgcHJvcGVydGllcyIsCiAgICAgICJTdWJxdWVyaWVzIChDb3JyZWxhdGVkIHN1YnF1ZXJpZXMsIEVYSVNUUywgTk9UIEVYSVNUUykiCiAgICBdLAogICAgInByYWN0aWNhbF9leGVyY2lzZXMiOiBbCiAgICAgIHsKICAgICAgICAidGl0bGUiOiAiQ29ob3J0IFJldGVudGlvbiAmIFJ1bm5pbmcgVG90YWxzIiwKICAgICAgICAidGFza190eXBlIjogImFuYWx5dGljYWxfc2NyaXB0IiwKICAgICAgICAiZGVzY3JpcHRpb24iOiAiV3JpdGUgQ1RFLWJhc2VkIGNvaG9ydCByZXRlbnRpb24gcXVlcnkgY2FsY3VsYXRpbmcgcnVubmluZyBtb250aGx5IHJldmVudWUgYW5kIHBlcmlvZC1vdmVyLXBlcmlvZCBkZWx0YXMuIgogICAgICB9CiAgICBdLAogICAgImV4cGVjdGVkX3BlcmZvcm1hbmNlIjogIkRlc2lnbnMgY29tcGxleCBhbmFseXRpY2FsIHF1ZXJpZXMgYW5kIHJvYnVzdCB0cmFuc2FjdGlvbmFsIHVwZGF0ZXMgd2l0aG91dCBzdXBlcnZpc2lvbi4iLAogICAgImFzc2Vzc21lbnRfY3JpdGVyaWEiOiBbCiAgICAgICJDb3JyZWN0IHdpbmRvdyBmcmFtZSBkZWZpbml0aW9ucyBhbmQgcGFydGl0aW9uaW5nIHNlbWFudGljcyIsCiAgICAgICJaZXJvIGRhdGEgYW5vbWFsaWVzIHVuZGVyIGNvbmN1cnJlbnQgdHJhbnNhY3Rpb25zIiwKICAgICAgIkNsZWFuIENURSBtb2R1bGFyaXR5IGFuZCBtYWludGFpbmFiaWxpdHkiCiAgICBdLAogICAgImV2aWRlbmNlX29mX3Byb2ZpY2llbmN5IjogIkNvbXBsZXggZmluYW5jaWFsIHJlcG9ydGluZyBzY3JpcHQgd2l0aCB2ZXJpZmllZCBtYXRoZW1hdGljYWwgYWNjdXJhY3kuIiwKICAgICJlc3RpbWF0ZWRfbGVhcm5pbmdfaG91cnMiOiAzMAogIH0sCiAgewogICAgImlkIjogNCwKICAgICJza2lsbF9pZCI6ICJTMDAxIiwKICAgICJza2lsbF9uYW1lIjogIlNRTCIsCiAgICAibGV2ZWwiOiA0LAogICAgImxlYXJuaW5nX291dGNvbWVzIjogWwogICAgICAiQW5hbHl6ZSBxdWVyeSBleGVjdXRpb24gcGxhbnMgdXNpbmcgRVhQTEFJTiBBTkFMWVpFIHRvIGlkZW50aWZ5IHNlcXVlbnRpYWwgc2NhbnMgYW5kIGNvc3RseSBqb2lucy4iLAogICAgICAiRGVzaWduIGFuZCBvcHRpbWl6ZSB0YWJsZSBpbmRleGluZyBzdHJhdGVnaWVzIChCLVRyZWUsIEdJTiwgUGFydGlhbCwgQ29tcG9zaXRlIGluZGV4ZXMpLiIsCiAgICAgICJJbXBsZW1lbnQgZGF0YWJhc2UgcGFydGl0aW9uaW5nLCB2YWN1dW1pbmcgc3RyYXRlZ2llcywgYW5kIGNvbmN1cnJlbmN5IGxvY2sgdHVuaW5nLiIKICAgIF0sCiAgICAiY29uY2VwdHNfYW5kX3N1YnNraWxscyI6IFsKICAgICAgIkVYUExBSU4gQU5BTFlaRSBjb3N0LCBhY3R1YWwgdGltZSwgbG9vcHMsIHJvd3MsIG1lbW9yeSIsCiAgICAgICJCLVRyZWUsIEdJTiwgQ29tcG9zaXRlLCBhbmQgUGFydGlhbCBpbmRleGVzIiwKICAgICAgIkpvaW4gYWxnb3JpdGhtcyAoSGFzaCBKb2luLCBNZXJnZSBKb2luLCBOZXN0ZWQgTG9vcCkiLAogICAgICAiVGFibGUgcGFydGl0aW9uaW5nIChSYW5nZSwgTGlzdCwgSGFzaCkgYW5kIHBhcnRpdGlvbiBwcnVuaW5nIiwKICAgICAgIkxvY2sgY29udGVudGlvbiAoUm93L1RhYmxlIGxvY2tzLCBEZWFkbG9jayBkZXRlY3Rpb24pIgogICAgXSwKICAgICJwcmFjdGljYWxfZXhlcmNpc2VzIjogWwogICAgICB7CiAgICAgICAgInRpdGxlIjogIlF1ZXJ5IExhdGVuY3kgT3B0aW1pemF0aW9uIiwKICAgICAgICAidGFza190eXBlIjogInBlcmZvcm1hbmNlX3R1bmluZyIsCiAgICAgICAgImRlc2NyaXB0aW9uIjogIk9wdGltaXplIGFuIHVuaW5kZXhlZCBzbG93LXJ1bm5pbmcgbGVkZ2VyIHF1ZXJ5ICg+NXMpIGRvd24gdG8gPDUwbXMgdXNpbmcgaW5kZXhpbmcgYW5kIHBhcnRpdGlvbiBwcnVuaW5nLiIKICAgICAgfQogICAgXSwKICAgICJleHBlY3RlZF9wZXJmb3JtYW5jZSI6ICJEaWFnbm9zZXMgZGF0YWJhc2UgYm90dGxlbmVja3MsIGRlc2lnbnMgc2NoZW1hIG1pZ3JhdGlvbnMsIGFuZCBvcHRpbWl6ZXMgbWlzc2lvbi1jcml0aWNhbCBxdWVyeSBsYXRlbmN5LiIsCiAgICAiYXNzZXNzbWVudF9jcml0ZXJpYSI6IFsKICAgICAgIk1lYXN1cmFibGUgPjEweCByZWR1Y3Rpb24gaW4gcXVlcnkgZXhlY3V0aW9uIHRpbWUiLAogICAgICAiT3B0aW1hbCBpbmRleCBzY2FuIHZzIHNlcXVlbnRpYWwgc2NhbiIsCiAgICAgICJNaW5pbWFsIGxvY2sgaG9sZCB0aW1lcyBhbmQgemVybyBkZWFkbG9ja3MiCiAgICBdLAogICAgImV2aWRlbmNlX29mX3Byb2ZpY2llbmN5IjogIlBlcmZvcm1hbmNlIHR1bmluZyByZXBvcnQgd2l0aCBiZWZvcmUvYWZ0ZXIgcXVlcnkgZXhlY3V0aW9uIHBsYW5zLiIsCiAgICAiZXN0aW1hdGVkX2xlYXJuaW5nX2hvdXJzIjogNDAKICB9LAogIHsKICAgICJpZCI6IDUsCiAgICAic2tpbGxfaWQiOiAiUzAwMSIsCiAgICAic2tpbGxfbmFtZSI6ICJTUUwiLAogICAgImxldmVsIjogNSwKICAgICJsZWFybmluZ19vdXRjb21lcyI6IFsKICAgICAgIkFyY2hpdGVjdCBlbnRlcnByaXNlIGRhdGFiYXNlIGhpZ2gtYXZhaWxhYmlsaXR5LCByZXBsaWNhdGlvbiB0b3BvbG9naWVzLCBhbmQgc2hhcmRpbmcuIiwKICAgICAgIkdvdmVybiBvcmdhbml6YXRpb24td2lkZSBkYXRhIG1vZGVsaW5nLCBzY2hlbWEgbWlncmF0aW9uIHN0cmF0ZWdpZXMsIGFuZCBkaXNhc3RlciByZWNvdmVyeS4iLAogICAgICAiRGlyZWN0IHplcm8tZG93bnRpbWUgc2NoZW1hIGV2b2x1dGlvbiBwYXR0ZXJucyBhbmQgbXVsdGktdGVuYW50IGRhdGFiYXNlIHBhcnRpdGlvbmluZy4iCiAgICBdLAogICAgImNvbmNlcHRzX2FuZF9zdWJza2lsbHMiOiBbCiAgICAgICJTdHJlYW1pbmcgYW5kIGxvZ2ljYWwgcmVwbGljYXRpb24sIGZhaWxvdmVyIGF1dG9tYXRpb24iLAogICAgICAiWmVyby1kb3dudGltZSBzY2hlbWEgbWlncmF0aW9ucyAoZXhwYW5kLWNvbnRyYWN0IHBhdHRlcm4pIiwKICAgICAgIkRpc3RyaWJ1dGVkIGRhdGFiYXNlIGFyY2hpdGVjdHVyZXMgYW5kIGNvbm5lY3Rpb24gcG9vbGluZyIsCiAgICAgICJFbnRlcnByaXNlIGRhdGEgZ292ZXJuYW5jZSwgY29tcGxpYW5jZSBhdWRpdGluZywgZW5jcnlwdGlvbiBhdCByZXN0IiwKICAgICAgIkRpc2FzdGVyIHJlY292ZXJ5IFJQTy9SVE8gY29tcGxpYW5jZSIKICAgIF0sCiAgICAicHJhY3RpY2FsX2V4ZXJjaXNlcyI6IFsKICAgICAgewogICAgICAgICJ0aXRsZSI6ICJFbnRlcnByaXNlIERhdGFiYXNlIEhBIEJsdWVwcmludCIsCiAgICAgICAgInRhc2tfdHlwZSI6ICJhcmNoaXRlY3R1cmVfYmx1ZXByaW50IiwKICAgICAgICAiZGVzY3JpcHRpb24iOiAiQXJjaGl0ZWN0IGFjdGl2ZS1wYXNzaXZlIG11bHRpLXJlZ2lvbiBkYXRhYmFzZSBmYWlsb3ZlciB0b3BvbG9neSB3aXRoIGF1dG9tYXRlZCBoZWFsdGggY2hlY2tzLiIKICAgICAgfQogICAgXSwKICAgICJleHBlY3RlZF9wZXJmb3JtYW5jZSI6ICJQcmluY2lwYWwgZGF0YWJhc2UgYXJjaGl0ZWN0IHNldHRpbmcgY29tcGFueS13aWRlIHBlcnNpc3RlbmNlIHN0YW5kYXJkcyBhbmQgcmVwbGljYXRpb24gc3RyYXRlZ2llcy4iLAogICAgImFzc2Vzc21lbnRfY3JpdGVyaWEiOiBbCiAgICAgICJIaWdoLWF2YWlsYWJpbGl0eSBSVE8vUlBPIHRhcmdldHMgbWV0IiwKICAgICAgIlplcm8gZG93bnRpbWUgbWlncmF0aW9uIGFyY2hpdGVjdHVyZSIsCiAgICAgICJTZWN1cml0eSwgZW5jcnlwdGlvbiwgYW5kIGF1ZGl0IGNvbXBsaWFuY2UiCiAgICBdLAogICAgImV2aWRlbmNlX29mX3Byb2ZpY2llbmN5IjogIkVudGVycHJpc2UgRGF0YWJhc2UgQXJjaGl0ZWN0dXJlIFN0cmF0ZWd5IERvY3VtZW50LiIsCiAgICAiZXN0aW1hdGVkX2xlYXJuaW5nX2hvdXJzIjogNTAKICB9Cl0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5ae6f7a441d1f39bef4-b8f811b1ff9814eb2082",
+          "file": "management-uat.spec.ts",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "TC08: authorised CloudNova R031 archived panel and stable original records",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2354,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:35:41.678Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5ae6f7a441d1f39bef4-dc2085a1d39450973ead",
+          "file": "management-uat.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "TC09/TC10: archive with reason, restore, review flag and immutable Pixel ID after rename",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2615,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:35:44.069Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5ae6f7a441d1f39bef4-afca295ed35906729e21",
+          "file": "management-uat.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "TC13: manager proposal leaves Python L4 published until HR approves",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3517,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:35:46.716Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5ae6f7a441d1f39bef4-c260c90ec575152f3291",
+          "file": "management-uat.spec.ts",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "Management regression: canonical CHRO, CA and unknown role browser search",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2398,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:35:50.259Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5ae6f7a441d1f39bef4-9a423ead6889b1f4ef29",
+          "file": "management-uat.spec.ts",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "Management regression: independent company signup and department hierarchy",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2280,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:35:52.685Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5ae6f7a441d1f39bef4-6fcb4643c8e547046464",
+          "file": "management-uat.spec.ts",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "TC11 partial: last active mapping requires explicit confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1831,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:35:54.988Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5ae6f7a441d1f39bef4-24a35617963463804fa5",
+          "file": "management-uat.spec.ts",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "TC14 partial / TC15: separate declarations and validated levels, SQL gap and archive exclusion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2890,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:35:56.840Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "gap-result",
+                      "contentType": "application/json",
+                      "body": "ewogICJlbXBsb3llZSI6IHsKICAgICJlbXBsb3llZV9pZCI6ICJFMDAxIiwKICAgICJmdWxsX25hbWUiOiAiUmFodWwgU2hhcm1hIChEZW1vKSIsCiAgICAiY29tcGFueV9pZCI6ICJDMDAxIiwKICAgICJkZXBhcnRtZW50X2lkIjogIkQwMDEiLAogICAgImN1cnJlbnRfcm9sZV9pZCI6ICJSMDAxIiwKICAgICJpc19zeW50aGV0aWNfZGVtbyI6IHRydWUKICB9LAogICJyb2xlIjogewogICAgInJvbGVfaWQiOiAiUjAwMSIsCiAgICAiam9iX3RpdGxlIjogIkZpbmFuY2lhbCBEYXRhIEFuYWx5c3QiLAogICAgImpvYl9mYW1pbHkiOiAiRGF0YSBBbmFseXN0IiwKICAgICJjYXJlZXJfbGV2ZWwiOiAiTWlkLWxldmVsIiwKICAgICJjb21wYW55X2lkIjogIkMwMDEiLAogICAgImNvbXBhbnlfbmFtZSI6ICJGaW5FZGdlIFRlY2hub2xvZ2llcyIsCiAgICAiZGVwYXJ0bWVudF9uYW1lIjogIkRhdGEgJiBBbmFseXRpY3MiCiAgfSwKICAiYXJjaGl2ZWRfZXhjbHVkZWRfY291bnQiOiAxLAogICJzdW1tYXJ5IjogewogICAgInRvdGFsX3JlcXVpcmVkX3NraWxscyI6IDEyLAogICAgImFzc2Vzc2VkX3NraWxsc19jb3VudCI6IDMsCiAgICAibWV0X3NraWxsc19jb3VudCI6IDEsCiAgICAiYmVsb3dfcmVxdWlyZW1lbnRfY291bnQiOiAyLAogICAgIm5vdF9hc3Nlc3NlZF9jb3VudCI6IDksCiAgICAiZXhjZWVkZWRfc2tpbGxzX2NvdW50IjogMCwKICAgICJhc3Nlc3NtZW50X2NvdmVyYWdlX3BlcmNlbnQiOiAyNSwKICAgICJhc3Nlc3NlZF9tYXRjaF9yYXRlX3BlcmNlbnQiOiAzMy4zLAogICAgImRlbW9uc3RyYXRlZF9jb3ZlcmFnZV9wZXJjZW50IjogOC4zLAogICAgInJvbGVfbWF0Y2hfc3RhdHVzIjogImluY29tcGxldGVfYXNzZXNzbWVudCIKICB9LAogICJpdGVtcyI6IFsKICAgIHsKICAgICAgInBpeGVsX2lkIjogIlBYLVIwMDEtUzAwMSIsCiAgICAgICJza2lsbF9pZCI6ICJTMDAxIiwKICAgICAgInNraWxsX25hbWUiOiAiU1FMIiwKICAgICAgImNhdGVnb3J5IjogIlByb2dyYW1taW5nICYgUXVlcnkgTGFuZ3VhZ2VzIiwKICAgICAgInJlcXVpcmVtZW50X3R5cGUiOiAiTWFuZGF0b3J5IiwKICAgICAgImltcG9ydGFuY2UiOiAiSGlnaCIsCiAgICAgICJyZXF1aXJlZF9sZXZlbCI6IDQsCiAgICAgICJyZXF1aXJlZF9wcm9maWNpZW5jeV9uYW1lIjogIkFkdmFuY2VkIiwKICAgICAgInN0YXR1cyI6ICJiZWxvd19yZXF1aXJlbWVudCIsCiAgICAgICJzdGF0dXNfbGFiZWwiOiAiVXBncmFkZSBOZWVkZWQiLAogICAgICAiYWN0dWFsX2xldmVsIjogMiwKICAgICAgImFjdHVhbF9wcm9maWNpZW5jeV9uYW1lIjogIkZvdW5kYXRpb25hbCIsCiAgICAgICJnYXBfbGV2ZWxzIjogMiwKICAgICAgInJlY29tbWVuZGVkX2xldmVscyI6IFsKICAgICAgICAzLAogICAgICAgIDQKICAgICAgXSwKICAgICAgInByb2dyZXNzaW9uX2xhYmVsIjogIkwzIOKGkiBMNCIsCiAgICAgICJuZXh0X3JlY29tbWVuZGVkX2xldmVsIjogMywKICAgICAgInNraXBfbGV2ZWxzIjogWwogICAgICAgIDEsCiAgICAgICAgMgogICAgICBdLAogICAgICAic2tpcF9tZXNzYWdlIjogIkxldmVscyAxICYgMiBhbHJlYWR5IGRlbW9uc3RyYXRlZCBhbmQgc2tpcHBlZC4iLAogICAgICAicGxhY2VtZW50X2Fzc2Vzc21lbnRfb2ZmZXJlZCI6IGZhbHNlLAogICAgICAicGxhY2VtZW50X21lc3NhZ2UiOiBudWxsLAogICAgICAib2ZmaWNpYWxfcHJvdmVuYW5jZSI6ICJWYWxpZGF0ZWQiLAogICAgICAib2ZmaWNpYWxfYXNzZXNzZWRfb24iOiAiMjAyNi0xMS0xOSIsCiAgICAgICJvZmZpY2lhbF9hc3Nlc3Nvcl9uYW1lIjogbnVsbCwKICAgICAgIm9mZmljaWFsX2V2aWRlbmNlIjogIlVBVCBnYXAgY2FsY3VsYXRpb24gaW5wdXQiLAogICAgICAidW52ZXJpZmllZF9sZXZlbCI6IDMsCiAgICAgICJ1bnZlcmlmaWVkX3Byb2ZpY2llbmN5X25hbWUiOiAiQ29tcGV0ZW50IiwKICAgICAgInVudmVyaWZpZWRfcHJvdmVuYW5jZSI6ICJTZWxmLWFzc2Vzc2VkIiwKICAgICAgInVudmVyaWZpZWRfYXNzZXNzZWRfb24iOiAiMjAyNi0xMS0xOSIsCiAgICAgICJzZWxmX2Fzc2Vzc2VkX3N0YXR1cyI6ICJwZW5kaW5nX3ZlcmlmaWNhdGlvbiIsCiAgICAgICJzZWxmX2Fzc2Vzc2VkX2xhYmVsIjogIlNlbGYtYXNzZXNzZWQgTDMsIHBlbmRpbmcgdmVyaWZpY2F0aW9uIiwKICAgICAgImlzX3ZlcmlmaWVkIjogdHJ1ZSwKICAgICAgInJ1bGVfY29kZSI6ICJQUk9HUkVTU0lPTl9MMl9MNCIKICAgIH0sCiAgICB7CiAgICAgICJwaXhlbF9pZCI6ICJQWC1SMDAxLVMwMDIiLAogICAgICAic2tpbGxfaWQiOiAiUzAwMiIsCiAgICAgICJza2lsbF9uYW1lIjogIlB5dGhvbiIsCiAgICAgICJjYXRlZ29yeSI6ICJQcm9ncmFtbWluZyAmIFF1ZXJ5IExhbmd1YWdlcyIsCiAgICAgICJyZXF1aXJlbWVudF90eXBlIjogIk1hbmRhdG9yeSIsCiAgICAgICJpbXBvcnRhbmNlIjogIkhpZ2giLAogICAgICAicmVxdWlyZWRfbGV2ZWwiOiA0LAogICAgICAicmVxdWlyZWRfcHJvZmljaWVuY3lfbmFtZSI6ICJBZHZhbmNlZCIsCiAgICAgICJzdGF0dXMiOiAiYmVsb3dfcmVxdWlyZW1lbnQiLAogICAgICAic3RhdHVzX2xhYmVsIjogIlVwZ3JhZGUgTmVlZGVkIiwKICAgICAgImFjdHVhbF9sZXZlbCI6IDIsCiAgICAgICJhY3R1YWxfcHJvZmljaWVuY3lfbmFtZSI6ICJGb3VuZGF0aW9uYWwiLAogICAgICAiZ2FwX2xldmVscyI6IDIsCiAgICAgICJyZWNvbW1lbmRlZF9sZXZlbHMiOiBbCiAgICAgICAgMywKICAgICAgICA0CiAgICAgIF0sCiAgICAgICJwcm9ncmVzc2lvbl9sYWJlbCI6ICJMMyDihpIgTDQiLAogICAgICAibmV4dF9yZWNvbW1lbmRlZF9sZXZlbCI6IDMsCiAgICAgICJza2lwX2xldmVscyI6IFsKICAgICAgICAxLAogICAgICAgIDIKICAgICAgXSwKICAgICAgInNraXBfbWVzc2FnZSI6ICJMZXZlbHMgMSAmIDIgYWxyZWFkeSBkZW1vbnN0cmF0ZWQgYW5kIHNraXBwZWQuIiwKICAgICAgInBsYWNlbWVudF9hc3Nlc3NtZW50X29mZmVyZWQiOiBmYWxzZSwKICAgICAgInBsYWNlbWVudF9tZXNzYWdlIjogbnVsbCwKICAgICAgIm9mZmljaWFsX3Byb3ZlbmFuY2UiOiAiTWFuYWdlciBhc3Nlc3NlZCIsCiAgICAgICJvZmZpY2lhbF9hc3Nlc3NlZF9vbiI6ICIyMDI2LTA4LTE1IiwKICAgICAgIm9mZmljaWFsX2Fzc2Vzc29yX25hbWUiOiAiRmluRWRnZSBNYW5hZ2VyIChEZW1vKSIsCiAgICAgICJvZmZpY2lhbF9ldmlkZW5jZSI6ICJSZXZpZXdlZCBxdWFydGVybHkgRVRMIHNjcmlwdHM7IHJlcXVpcmVzIG1lbnRvcmluZyBvbiBwYW5kYXMgb3B0aW1pc2F0aW9uLiIsCiAgICAgICJ1bnZlcmlmaWVkX2xldmVsIjogNCwKICAgICAgInVudmVyaWZpZWRfcHJvZmljaWVuY3lfbmFtZSI6ICJBZHZhbmNlZCIsCiAgICAgICJ1bnZlcmlmaWVkX3Byb3ZlbmFuY2UiOiAiU2VsZi1hc3Nlc3NlZCIsCiAgICAgICJ1bnZlcmlmaWVkX2Fzc2Vzc2VkX29uIjogIjIwMjYtMTAtMjAiLAogICAgICAic2VsZl9hc3Nlc3NlZF9zdGF0dXMiOiAicGVuZGluZ192ZXJpZmljYXRpb24iLAogICAgICAic2VsZl9hc3Nlc3NlZF9sYWJlbCI6ICJTZWxmLWFzc2Vzc2VkIEw0LCBwZW5kaW5nIHZlcmlmaWNhdGlvbiIsCiAgICAgICJpc192ZXJpZmllZCI6IHRydWUsCiAgICAgICJydWxlX2NvZGUiOiAiUFJPR1JFU1NJT05fTDJfTDQiCiAgICB9LAogICAgewogICAgICAicGl4ZWxfaWQiOiAiUFgtUjAwMS1TMDAzIiwKICAgICAgInNraWxsX2lkIjogIlMwMDMiLAogICAgICAic2tpbGxfbmFtZSI6ICJNaWNyb3NvZnQgRXhjZWwiLAogICAgICAiY2F0ZWdvcnkiOiAiVG9vbHMgJiBBcHBsaWNhdGlvbnMiLAogICAgICAicmVxdWlyZW1lbnRfdHlwZSI6ICJNYW5kYXRvcnkiLAogICAgICAiaW1wb3J0YW5jZSI6ICJIaWdoIiwKICAgICAgInJlcXVpcmVkX2xldmVsIjogMywKICAgICAgInJlcXVpcmVkX3Byb2ZpY2llbmN5X25hbWUiOiAiQ29tcGV0ZW50IiwKICAgICAgInN0YXR1cyI6ICJtZWV0c19yZXF1aXJlbWVudCIsCiAgICAgICJzdGF0dXNfbGFiZWwiOiAiUmVxdWlyZW1lbnQgTWV0IiwKICAgICAgImFjdHVhbF9sZXZlbCI6IDMsCiAgICAgICJhY3R1YWxfcHJvZmljaWVuY3lfbmFtZSI6ICJDb21wZXRlbnQiLAogICAgICAiZ2FwX2xldmVscyI6IDAsCiAgICAgICJyZWNvbW1lbmRlZF9sZXZlbHMiOiBbXSwKICAgICAgInByb2dyZXNzaW9uX2xhYmVsIjogIlJlcXVpcmVtZW50IE1ldCIsCiAgICAgICJuZXh0X3JlY29tbWVuZGVkX2xldmVsIjogbnVsbCwKICAgICAgInNraXBfbGV2ZWxzIjogWwogICAgICAgIDEsCiAgICAgICAgMiwKICAgICAgICAzCiAgICAgIF0sCiAgICAgICJza2lwX21lc3NhZ2UiOiAiUmVxdWlyZW1lbnQgTWV0OiBDb21wdWxzb3J5IGJlZ2lubmVyIGFuZCBpbnRlcm1lZGlhdGUgdHJhaW5pbmcgKEwx4oCTTDMpIHNraXBwZWQuIiwKICAgICAgInBsYWNlbWVudF9hc3Nlc3NtZW50X29mZmVyZWQiOiBmYWxzZSwKICAgICAgInBsYWNlbWVudF9tZXNzYWdlIjogbnVsbCwKICAgICAgIm9mZmljaWFsX3Byb3ZlbmFuY2UiOiAiVmFsaWRhdGVkIiwKICAgICAgIm9mZmljaWFsX2Fzc2Vzc2VkX29uIjogIjIwMjYtMDctMjAiLAogICAgICAib2ZmaWNpYWxfYXNzZXNzb3JfbmFtZSI6ICJTcHJlYWRzaGVldCBBc3Nlc3NtZW50IiwKICAgICAgIm9mZmljaWFsX2V2aWRlbmNlIjogIlBhc3NlZCBmaW5hbmNpYWwgcmVjb25jaWxpYXRpb24gcGl2b3QgJiBsb29rdXAgYmVuY2htYXJrLiIsCiAgICAgICJ1bnZlcmlmaWVkX2xldmVsIjogbnVsbCwKICAgICAgInVudmVyaWZpZWRfcHJvZmljaWVuY3lfbmFtZSI6IG51bGwsCiAgICAgICJ1bnZlcmlmaWVkX3Byb3ZlbmFuY2UiOiBudWxsLAogICAgICAidW52ZXJpZmllZF9hc3Nlc3NlZF9vbiI6IG51bGwsCiAgICAgICJzZWxmX2Fzc2Vzc2VkX3N0YXR1cyI6IG51bGwsCiAgICAgICJzZWxmX2Fzc2Vzc2VkX2xhYmVsIjogbnVsbCwKICAgICAgImlzX3ZlcmlmaWVkIjogdHJ1ZSwKICAgICAgInJ1bGVfY29kZSI6ICJSRVFVSVJFTUVOVF9NRVRfU0tJUFBFRCIKICAgIH0sCiAgICB7CiAgICAgICJwaXhlbF9pZCI6ICJQWC1SMDAxLVMwMDQiLAogICAgICAic2tpbGxfaWQiOiAiUzAwNCIsCiAgICAgICJza2lsbF9uYW1lIjogIlBvd2VyIEJJIiwKICAgICAgImNhdGVnb3J5IjogIlNvZnR3YXJlICYgUGxhdGZvcm1zIiwKICAgICAgInJlcXVpcmVtZW50X3R5cGUiOiAiTWFuZGF0b3J5IiwKICAgICAgImltcG9ydGFuY2UiOiAiTWVkaXVtIiwKICAgICAgInJlcXVpcmVkX2xldmVsIjogMywKICAgICAgInJlcXVpcmVkX3Byb2ZpY2llbmN5X25hbWUiOiAiQ29tcGV0ZW50IiwKICAgICAgInN0YXR1cyI6ICJub3RfYXNzZXNzZWQiLAogICAgICAic3RhdHVzX2xhYmVsIjogIk5vdCBBc3Nlc3NlZCIsCiAgICAgICJhY3R1YWxfbGV2ZWwiOiBudWxsLAogICAgICAiYWN0dWFsX3Byb2ZpY2llbmN5X25hbWUiOiBudWxsLAogICAgICAiZ2FwX2xldmVscyI6IG51bGwsCiAgICAgICJyZWNvbW1lbmRlZF9sZXZlbHMiOiBbXSwKICAgICAgInByb2dyZXNzaW9uX2xhYmVsIjogIlBsYWNlbWVudCBBc3Nlc3NtZW50IE5lZWRlZCIsCiAgICAgICJuZXh0X3JlY29tbWVuZGVkX2xldmVsIjogbnVsbCwKICAgICAgInNraXBfbGV2ZWxzIjogW10sCiAgICAgICJza2lwX21lc3NhZ2UiOiBudWxsLAogICAgICAicGxhY2VtZW50X2Fzc2Vzc21lbnRfb2ZmZXJlZCI6IHRydWUsCiAgICAgICJwbGFjZW1lbnRfbWVzc2FnZSI6ICJQbGFjZW1lbnQgYXNzZXNzbWVudCByZWNvbW1lbmRlZCBiZWZvcmUgZGVjaWRpbmcgd2hpY2ggbGV2ZWxzIHRvIHNraXAuIiwKICAgICAgIm9mZmljaWFsX3Byb3ZlbmFuY2UiOiBudWxsLAogICAgICAib2ZmaWNpYWxfYXNzZXNzZWRfb24iOiBudWxsLAogICAgICAib2ZmaWNpYWxfYXNzZXNzb3JfbmFtZSI6IG51bGwsCiAgICAgICJvZmZpY2lhbF9ldmlkZW5jZSI6IG51bGwsCiAgICAgICJ1bnZlcmlmaWVkX2xldmVsIjogNCwKICAgICAgInVudmVyaWZpZWRfcHJvZmljaWVuY3lfbmFtZSI6ICJBZHZhbmNlZCIsCiAgICAgICJ1bnZlcmlmaWVkX3Byb3ZlbmFuY2UiOiAiU2VsZi1hc3Nlc3NlZCIsCiAgICAgICJ1bnZlcmlmaWVkX2Fzc2Vzc2VkX29uIjogIjIwMjYtMTAtMDUiLAogICAgICAic2VsZl9hc3Nlc3NlZF9zdGF0dXMiOiAicGVuZGluZ192ZXJpZmljYXRpb24iLAogICAgICAic2VsZl9hc3Nlc3NlZF9sYWJlbCI6ICJTZWxmLWFzc2Vzc2VkIEw0LCBwZW5kaW5nIHZlcmlmaWNhdGlvbiIsCiAgICAgICJpc192ZXJpZmllZCI6IGZhbHNlLAogICAgICAicnVsZV9jb2RlIjogIlBMQUNFTUVOVF9ORUVERUQiCiAgICB9LAogICAgewogICAgICAicGl4ZWxfaWQiOiAiUFgtUjAwMS1TMDA2IiwKICAgICAgInNraWxsX2lkIjogIlMwMDYiLAogICAgICAic2tpbGxfbmFtZSI6ICJTdGF0aXN0aWNhbCBBbmFseXNpcyIsCiAgICAgICJjYXRlZ29yeSI6ICJUZWNobmljYWwgTWV0aG9kcyIsCiAgICAgICJyZXF1aXJlbWVudF90eXBlIjogIk1hbmRhdG9yeSIsCiAgICAgICJpbXBvcnRhbmNlIjogIk1lZGl1bSIsCiAgICAgICJyZXF1aXJlZF9sZXZlbCI6IDMsCiAgICAgICJyZXF1aXJlZF9wcm9maWNpZW5jeV9uYW1lIjogIkNvbXBldGVudCIsCiAgICAgICJzdGF0dXMiOiAibm90X2Fzc2Vzc2VkIiwKICAgICAgInN0YXR1c19sYWJlbCI6ICJOb3QgQXNzZXNzZWQiLAogICAgICAiYWN0dWFsX2xldmVsIjogbnVsbCwKICAgICAgImFjdHVhbF9wcm9maWNpZW5jeV9uYW1lIjogbnVsbCwKICAgICAgImdhcF9sZXZlbHMiOiBudWxsLAogICAgICAicmVjb21tZW5kZWRfbGV2ZWxzIjogW10sCiAgICAgICJwcm9ncmVzc2lvbl9sYWJlbCI6ICJQbGFjZW1lbnQgQXNzZXNzbWVudCBOZWVkZWQiLAogICAgICAibmV4dF9yZWNvbW1lbmRlZF9sZXZlbCI6IG51bGwsCiAgICAgICJza2lwX2xldmVscyI6IFtdLAogICAgICAic2tpcF9tZXNzYWdlIjogbnVsbCwKICAgICAgInBsYWNlbWVudF9hc3Nlc3NtZW50X29mZmVyZWQiOiB0cnVlLAogICAgICAicGxhY2VtZW50X21lc3NhZ2UiOiAiUGxhY2VtZW50IGFzc2Vzc21lbnQgcmVjb21tZW5kZWQgYmVmb3JlIGRlY2lkaW5nIHdoaWNoIGxldmVscyB0byBza2lwLiIsCiAgICAgICJvZmZpY2lhbF9wcm92ZW5hbmNlIjogbnVsbCwKICAgICAgIm9mZmljaWFsX2Fzc2Vzc2VkX29uIjogbnVsbCwKICAgICAgIm9mZmljaWFsX2Fzc2Vzc29yX25hbWUiOiBudWxsLAogICAgICAib2ZmaWNpYWxfZXZpZGVuY2UiOiBudWxsLAogICAgICAidW52ZXJpZmllZF9sZXZlbCI6IG51bGwsCiAgICAgICJ1bnZlcmlmaWVkX3Byb2ZpY2llbmN5X25hbWUiOiBudWxsLAogICAgICAidW52ZXJpZmllZF9wcm92ZW5hbmNlIjogbnVsbCwKICAgICAgInVudmVyaWZpZWRfYXNzZXNzZWRfb24iOiBudWxsLAogICAgICAic2VsZl9hc3Nlc3NlZF9zdGF0dXMiOiBudWxsLAogICAgICAic2VsZl9hc3Nlc3NlZF9sYWJlbCI6IG51bGwsCiAgICAgICJpc192ZXJpZmllZCI6IGZhbHNlLAogICAgICAicnVsZV9jb2RlIjogIlBMQUNFTUVOVF9ORUVERUQiCiAgICB9LAogICAgewogICAgICAicGl4ZWxfaWQiOiAiUFgtUjAwMS1TMDA3IiwKICAgICAgInNraWxsX2lkIjogIlMwMDciLAogICAgICAic2tpbGxfbmFtZSI6ICJEYXRhIE1vZGVsbGluZyIsCiAgICAgICJjYXRlZ29yeSI6ICJUZWNobmljYWwgTWV0aG9kcyIsCiAgICAgICJyZXF1aXJlbWVudF90eXBlIjogIk9wdGlvbmFsIiwKICAgICAgImltcG9ydGFuY2UiOiAiTWVkaXVtIiwKICAgICAgInJlcXVpcmVkX2xldmVsIjogMywKICAgICAgInJlcXVpcmVkX3Byb2ZpY2llbmN5X25hbWUiOiAiQ29tcGV0ZW50IiwKICAgICAgInN0YXR1cyI6ICJub3RfYXNzZXNzZWQiLAogICAgICAic3RhdHVzX2xhYmVsIjogIk5vdCBBc3Nlc3NlZCIsCiAgICAgICJhY3R1YWxfbGV2ZWwiOiBudWxsLAogICAgICAiYWN0dWFsX3Byb2ZpY2llbmN5X25hbWUiOiBudWxsLAogICAgICAiZ2FwX2xldmVscyI6IG51bGwsCiAgICAgICJyZWNvbW1lbmRlZF9sZXZlbHMiOiBbXSwKICAgICAgInByb2dyZXNzaW9uX2xhYmVsIjogIlBsYWNlbWVudCBBc3Nlc3NtZW50IE5lZWRlZCIsCiAgICAgICJuZXh0X3JlY29tbWVuZGVkX2xldmVsIjogbnVsbCwKICAgICAgInNraXBfbGV2ZWxzIjogW10sCiAgICAgICJza2lwX21lc3NhZ2UiOiBudWxsLAogICAgICAicGxhY2VtZW50X2Fzc2Vzc21lbnRfb2ZmZXJlZCI6IHRydWUsCiAgICAgICJwbGFjZW1lbnRfbWVzc2FnZSI6ICJQbGFjZW1lbnQgYXNzZXNzbWVudCByZWNvbW1lbmRlZCBiZWZvcmUgZGVjaWRpbmcgd2hpY2ggbGV2ZWxzIHRvIHNraXAuIiwKICAgICAgIm9mZmljaWFsX3Byb3ZlbmFuY2UiOiBudWxsLAogICAgICAib2ZmaWNpYWxfYXNzZXNzZWRfb24iOiBudWxsLAogICAgICAib2ZmaWNpYWxfYXNzZXNzb3JfbmFtZSI6IG51bGwsCiAgICAgICJvZmZpY2lhbF9ldmlkZW5jZSI6IG51bGwsCiAgICAgICJ1bnZlcmlmaWVkX2xldmVsIjogbnVsbCwKICAgICAgInVudmVyaWZpZWRfcHJvZmljaWVuY3lfbmFtZSI6IG51bGwsCiAgICAgICJ1bnZlcmlmaWVkX3Byb3ZlbmFuY2UiOiBudWxsLAogICAgICAidW52ZXJpZmllZF9hc3Nlc3NlZF9vbiI6IG51bGwsCiAgICAgICJzZWxmX2Fzc2Vzc2VkX3N0YXR1cyI6IG51bGwsCiAgICAgICJzZWxmX2Fzc2Vzc2VkX2xhYmVsIjogbnVsbCwKICAgICAgImlzX3ZlcmlmaWVkIjogZmFsc2UsCiAgICAgICJydWxlX2NvZGUiOiAiUExBQ0VNRU5UX05FRURFRCIKICAgIH0sCiAgICB7CiAgICAgICJwaXhlbF9pZCI6ICJQWC1SMDAxLVMwMDkiLAogICAgICAic2tpbGxfaWQiOiAiUzAwOSIsCiAgICAgICJza2lsbF9uYW1lIjogIkdlbmVyYXRpdmUgQUkgZm9yIERhdGEgQW5hbHl0aWNzIiwKICAgICAgImNhdGVnb3J5IjogIkZyYW1ld29ya3MgJiBUZWNobm9sb2dpZXMiLAogICAgICAicmVxdWlyZW1lbnRfdHlwZSI6ICJPcHRpb25hbCIsCiAgICAgICJpbXBvcnRhbmNlIjogIkxvdyIsCiAgICAgICJyZXF1aXJlZF9sZXZlbCI6IDIsCiAgICAgICJyZXF1aXJlZF9wcm9maWNpZW5jeV9uYW1lIjogIkZvdW5kYXRpb25hbCIsCiAgICAgICJzdGF0dXMiOiAibm90X2Fzc2Vzc2VkIiwKICAgICAgInN0YXR1c19sYWJlbCI6ICJOb3QgQXNzZXNzZWQiLAogICAgICAiYWN0dWFsX2xldmVsIjogbnVsbCwKICAgICAgImFjdHVhbF9wcm9maWNpZW5jeV9uYW1lIjogbnVsbCwKICAgICAgImdhcF9sZXZlbHMiOiBudWxsLAogICAgICAicmVjb21tZW5kZWRfbGV2ZWxzIjogW10sCiAgICAgICJwcm9ncmVzc2lvbl9sYWJlbCI6ICJQbGFjZW1lbnQgQXNzZXNzbWVudCBOZWVkZWQiLAogICAgICAibmV4dF9yZWNvbW1lbmRlZF9sZXZlbCI6IG51bGwsCiAgICAgICJza2lwX2xldmVscyI6IFtdLAogICAgICAic2tpcF9tZXNzYWdlIjogbnVsbCwKICAgICAgInBsYWNlbWVudF9hc3Nlc3NtZW50X29mZmVyZWQiOiB0cnVlLAogICAgICAicGxhY2VtZW50X21lc3NhZ2UiOiAiUGxhY2VtZW50IGFzc2Vzc21lbnQgcmVjb21tZW5kZWQgYmVmb3JlIGRlY2lkaW5nIHdoaWNoIGxldmVscyB0byBza2lwLiIsCiAgICAgICJvZmZpY2lhbF9wcm92ZW5hbmNlIjogbnVsbCwKICAgICAgIm9mZmljaWFsX2Fzc2Vzc2VkX29uIjogbnVsbCwKICAgICAgIm9mZmljaWFsX2Fzc2Vzc29yX25hbWUiOiBudWxsLAogICAgICAib2ZmaWNpYWxfZXZpZGVuY2UiOiBudWxsLAogICAgICAidW52ZXJpZmllZF9sZXZlbCI6IG51bGwsCiAgICAgICJ1bnZlcmlmaWVkX3Byb2ZpY2llbmN5X25hbWUiOiBudWxsLAogICAgICAidW52ZXJpZmllZF9wcm92ZW5hbmNlIjogbnVsbCwKICAgICAgInVudmVyaWZpZWRfYXNzZXNzZWRfb24iOiBudWxsLAogICAgICAic2VsZl9hc3Nlc3NlZF9zdGF0dXMiOiBudWxsLAogICAgICAic2VsZl9hc3Nlc3NlZF9sYWJlbCI6IG51bGwsCiAgICAgICJpc192ZXJpZmllZCI6IGZhbHNlLAogICAgICAicnVsZV9jb2RlIjogIlBMQUNFTUVOVF9ORUVERUQiCiAgICB9LAogICAgewogICAgICAicGl4ZWxfaWQiOiAiUFgtUjAwMS1TMDEwIiwKICAgICAgInNraWxsX2lkIjogIlMwMTAiLAogICAgICAic2tpbGxfbmFtZSI6ICJDcmVkaXQgUmlzayBBbmFseXNpcyIsCiAgICAgICJjYXRlZ29yeSI6ICJJbmR1c3RyeSBLbm93bGVkZ2UiLAogICAgICAicmVxdWlyZW1lbnRfdHlwZSI6ICJPcHRpb25hbCIsCiAgICAgICJpbXBvcnRhbmNlIjogIkxvdyIsCiAgICAgICJyZXF1aXJlZF9sZXZlbCI6IDIsCiAgICAgICJyZXF1aXJlZF9wcm9maWNpZW5jeV9uYW1lIjogIkZvdW5kYXRpb25hbCIsCiAgICAgICJzdGF0dXMiOiAibm90X2Fzc2Vzc2VkIiwKICAgICAgInN0YXR1c19sYWJlbCI6ICJOb3QgQXNzZXNzZWQiLAogICAgICAiYWN0dWFsX2xldmVsIjogbnVsbCwKICAgICAgImFjdHVhbF9wcm9maWNpZW5jeV9uYW1lIjogbnVsbCwKICAgICAgImdhcF9sZXZlbHMiOiBudWxsLAogICAgICAicmVjb21tZW5kZWRfbGV2ZWxzIjogW10sCiAgICAgICJwcm9ncmVzc2lvbl9sYWJlbCI6ICJQbGFjZW1lbnQgQXNzZXNzbWVudCBOZWVkZWQiLAogICAgICAibmV4dF9yZWNvbW1lbmRlZF9sZXZlbCI6IG51bGwsCiAgICAgICJza2lwX2xldmVscyI6IFtdLAogICAgICAic2tpcF9tZXNzYWdlIjogbnVsbCwKICAgICAgInBsYWNlbWVudF9hc3Nlc3NtZW50X29mZmVyZWQiOiB0cnVlLAogICAgICAicGxhY2VtZW50X21lc3NhZ2UiOiAiUGxhY2VtZW50IGFzc2Vzc21lbnQgcmVjb21tZW5kZWQgYmVmb3JlIGRlY2lkaW5nIHdoaWNoIGxldmVscyB0byBza2lwLiIsCiAgICAgICJvZmZpY2lhbF9wcm92ZW5hbmNlIjogbnVsbCwKICAgICAgIm9mZmljaWFsX2Fzc2Vzc2VkX29uIjogbnVsbCwKICAgICAgIm9mZmljaWFsX2Fzc2Vzc29yX25hbWUiOiBudWxsLAogICAgICAib2ZmaWNpYWxfZXZpZGVuY2UiOiBudWxsLAogICAgICAidW52ZXJpZmllZF9sZXZlbCI6IG51bGwsCiAgICAgICJ1bnZlcmlmaWVkX3Byb2ZpY2llbmN5X25hbWUiOiBudWxsLAogICAgICAidW52ZXJpZmllZF9wcm92ZW5hbmNlIjogbnVsbCwKICAgICAgInVudmVyaWZpZWRfYXNzZXNzZWRfb24iOiBudWxsLAogICAgICAic2VsZl9hc3Nlc3NlZF9zdGF0dXMiOiBudWxsLAogICAgICAic2VsZl9hc3Nlc3NlZF9sYWJlbCI6IG51bGwsCiAgICAgICJpc192ZXJpZmllZCI6IGZhbHNlLAogICAgICAicnVsZV9jb2RlIjogIlBMQUNFTUVOVF9ORUVERUQiCiAgICB9LAogICAgewogICAgICAicGl4ZWxfaWQiOiAiUFgtUjAwMS1TMDEyIiwKICAgICAgInNraWxsX2lkIjogIlMwMTIiLAogICAgICAic2tpbGxfbmFtZSI6ICJSZWd1bGF0b3J5IFJlcG9ydGluZyIsCiAgICAgICJjYXRlZ29yeSI6ICJJbmR1c3RyeSBLbm93bGVkZ2UiLAogICAgICAicmVxdWlyZW1lbnRfdHlwZSI6ICJPcHRpb25hbCIsCiAgICAgICJpbXBvcnRhbmNlIjogIkxvdyIsCiAgICAgICJyZXF1aXJlZF9sZXZlbCI6IDIsCiAgICAgICJyZXF1aXJlZF9wcm9maWNpZW5jeV9uYW1lIjogIkZvdW5kYXRpb25hbCIsCiAgICAgICJzdGF0dXMiOiAibm90X2Fzc2Vzc2VkIiwKICAgICAgInN0YXR1c19sYWJlbCI6ICJOb3QgQXNzZXNzZWQiLAogICAgICAiYWN0dWFsX2xldmVsIjogbnVsbCwKICAgICAgImFjdHVhbF9wcm9maWNpZW5jeV9uYW1lIjogbnVsbCwKICAgICAgImdhcF9sZXZlbHMiOiBudWxsLAogICAgICAicmVjb21tZW5kZWRfbGV2ZWxzIjogW10sCiAgICAgICJwcm9ncmVzc2lvbl9sYWJlbCI6ICJQbGFjZW1lbnQgQXNzZXNzbWVudCBOZWVkZWQiLAogICAgICAibmV4dF9yZWNvbW1lbmRlZF9sZXZlbCI6IG51bGwsCiAgICAgICJza2lwX2xldmVscyI6IFtdLAogICAgICAic2tpcF9tZXNzYWdlIjogbnVsbCwKICAgICAgInBsYWNlbWVudF9hc3Nlc3NtZW50X29mZmVyZWQiOiB0cnVlLAogICAgICAicGxhY2VtZW50X21lc3NhZ2UiOiAiUGxhY2VtZW50IGFzc2Vzc21lbnQgcmVjb21tZW5kZWQgYmVmb3JlIGRlY2lkaW5nIHdoaWNoIGxldmVscyB0byBza2lwLiIsCiAgICAgICJvZmZpY2lhbF9wcm92ZW5hbmNlIjogbnVsbCwKICAgICAgIm9mZmljaWFsX2Fzc2Vzc2VkX29uIjogbnVsbCwKICAgICAgIm9mZmljaWFsX2Fzc2Vzc29yX25hbWUiOiBudWxsLAogICAgICAib2ZmaWNpYWxfZXZpZGVuY2UiOiBudWxsLAogICAgICAidW52ZXJpZmllZF9sZXZlbCI6IG51bGwsCiAgICAgICJ1bnZlcmlmaWVkX3Byb2ZpY2llbmN5X25hbWUiOiBudWxsLAogICAgICAidW52ZXJpZmllZF9wcm92ZW5hbmNlIjogbnVsbCwKICAgICAgInVudmVyaWZpZWRfYXNzZXNzZWRfb24iOiBudWxsLAogICAgICAic2VsZl9hc3Nlc3NlZF9zdGF0dXMiOiBudWxsLAogICAgICAic2VsZl9hc3Nlc3NlZF9sYWJlbCI6IG51bGwsCiAgICAgICJpc192ZXJpZmllZCI6IGZhbHNlLAogICAgICAicnVsZV9jb2RlIjogIlBMQUNFTUVOVF9ORUVERUQiCiAgICB9LAogICAgewogICAgICAicGl4ZWxfaWQiOiAiUFgtUjAwMS1TMDQ1IiwKICAgICAgInNraWxsX2lkIjogIlMwNDUiLAogICAgICAic2tpbGxfbmFtZSI6ICJTQVMgKEJhc2UgLyBFbnRlcnByaXNlIEd1aWRlKSIsCiAgICAgICJjYXRlZ29yeSI6ICJQcm9ncmFtbWluZyAmIFF1ZXJ5IExhbmd1YWdlcyIsCiAgICAgICJyZXF1aXJlbWVudF90eXBlIjogIk9wdGlvbmFsIiwKICAgICAgImltcG9ydGFuY2UiOiAiTWVkaXVtIiwKICAgICAgInJlcXVpcmVkX2xldmVsIjogMiwKICAgICAgInJlcXVpcmVkX3Byb2ZpY2llbmN5X25hbWUiOiAiRm91bmRhdGlvbmFsIiwKICAgICAgInN0YXR1cyI6ICJub3RfYXNzZXNzZWQiLAogICAgICAic3RhdHVzX2xhYmVsIjogIk5vdCBBc3Nlc3NlZCIsCiAgICAgICJhY3R1YWxfbGV2ZWwiOiBudWxsLAogICAgICAiYWN0dWFsX3Byb2ZpY2llbmN5X25hbWUiOiBudWxsLAogICAgICAiZ2FwX2xldmVscyI6IG51bGwsCiAgICAgICJyZWNvbW1lbmRlZF9sZXZlbHMiOiBbXSwKICAgICAgInByb2dyZXNzaW9uX2xhYmVsIjogIlBsYWNlbWVudCBBc3Nlc3NtZW50IE5lZWRlZCIsCiAgICAgICJuZXh0X3JlY29tbWVuZGVkX2xldmVsIjogbnVsbCwKICAgICAgInNraXBfbGV2ZWxzIjogW10sCiAgICAgICJza2lwX21lc3NhZ2UiOiBudWxsLAogICAgICAicGxhY2VtZW50X2Fzc2Vzc21lbnRfb2ZmZXJlZCI6IHRydWUsCiAgICAgICJwbGFjZW1lbnRfbWVzc2FnZSI6ICJQbGFjZW1lbnQgYXNzZXNzbWVudCByZWNvbW1lbmRlZCBiZWZvcmUgZGVjaWRpbmcgd2hpY2ggbGV2ZWxzIHRvIHNraXAuIiwKICAgICAgIm9mZmljaWFsX3Byb3ZlbmFuY2UiOiBudWxsLAogICAgICAib2ZmaWNpYWxfYXNzZXNzZWRfb24iOiBudWxsLAogICAgICAib2ZmaWNpYWxfYXNzZXNzb3JfbmFtZSI6IG51bGwsCiAgICAgICJvZmZpY2lhbF9ldmlkZW5jZSI6IG51bGwsCiAgICAgICJ1bnZlcmlmaWVkX2xldmVsIjogbnVsbCwKICAgICAgInVudmVyaWZpZWRfcHJvZmljaWVuY3lfbmFtZSI6IG51bGwsCiAgICAgICJ1bnZlcmlmaWVkX3Byb3ZlbmFuY2UiOiBudWxsLAogICAgICAidW52ZXJpZmllZF9hc3Nlc3NlZF9vbiI6IG51bGwsCiAgICAgICJzZWxmX2Fzc2Vzc2VkX3N0YXR1cyI6IG51bGwsCiAgICAgICJzZWxmX2Fzc2Vzc2VkX2xhYmVsIjogbnVsbCwKICAgICAgImlzX3ZlcmlmaWVkIjogZmFsc2UsCiAgICAgICJydWxlX2NvZGUiOiAiUExBQ0VNRU5UX05FRURFRCIKICAgIH0sCiAgICB7CiAgICAgICJwaXhlbF9pZCI6ICJQWC1SMDAxLVMwNDYiLAogICAgICAic2tpbGxfaWQiOiAiUzA0NiIsCiAgICAgICJza2lsbF9uYW1lIjogIkV4Y2VsIFZCQSBNYWNyb3MiLAogICAgICAiY2F0ZWdvcnkiOiAiUHJvZ3JhbW1pbmcgJiBRdWVyeSBMYW5ndWFnZXMiLAogICAgICAicmVxdWlyZW1lbnRfdHlwZSI6ICJPcHRpb25hbCIsCiAgICAgICJpbXBvcnRhbmNlIjogIkxvdyIsCiAgICAgICJyZXF1aXJlZF9sZXZlbCI6IDIsCiAgICAgICJyZXF1aXJlZF9wcm9maWNpZW5jeV9uYW1lIjogIkZvdW5kYXRpb25hbCIsCiAgICAgICJzdGF0dXMiOiAibm90X2Fzc2Vzc2VkIiwKICAgICAgInN0YXR1c19sYWJlbCI6ICJOb3QgQXNzZXNzZWQiLAogICAgICAiYWN0dWFsX2xldmVsIjogbnVsbCwKICAgICAgImFjdHVhbF9wcm9maWNpZW5jeV9uYW1lIjogbnVsbCwKICAgICAgImdhcF9sZXZlbHMiOiBudWxsLAogICAgICAicmVjb21tZW5kZWRfbGV2ZWxzIjogW10sCiAgICAgICJwcm9ncmVzc2lvbl9sYWJlbCI6ICJQbGFjZW1lbnQgQXNzZXNzbWVudCBOZWVkZWQiLAogICAgICAibmV4dF9yZWNvbW1lbmRlZF9sZXZlbCI6IG51bGwsCiAgICAgICJza2lwX2xldmVscyI6IFtdLAogICAgICAic2tpcF9tZXNzYWdlIjogbnVsbCwKICAgICAgInBsYWNlbWVudF9hc3Nlc3NtZW50X29mZmVyZWQiOiB0cnVlLAogICAgICAicGxhY2VtZW50X21lc3NhZ2UiOiAiUGxhY2VtZW50IGFzc2Vzc21lbnQgcmVjb21tZW5kZWQgYmVmb3JlIGRlY2lkaW5nIHdoaWNoIGxldmVscyB0byBza2lwLiIsCiAgICAgICJvZmZpY2lhbF9wcm92ZW5hbmNlIjogbnVsbCwKICAgICAgIm9mZmljaWFsX2Fzc2Vzc2VkX29uIjogbnVsbCwKICAgICAgIm9mZmljaWFsX2Fzc2Vzc29yX25hbWUiOiBudWxsLAogICAgICAib2ZmaWNpYWxfZXZpZGVuY2UiOiBudWxsLAogICAgICAidW52ZXJpZmllZF9sZXZlbCI6IG51bGwsCiAgICAgICJ1bnZlcmlmaWVkX3Byb2ZpY2llbmN5X25hbWUiOiBudWxsLAogICAgICAidW52ZXJpZmllZF9wcm92ZW5hbmNlIjogbnVsbCwKICAgICAgInVudmVyaWZpZWRfYXNzZXNzZWRfb24iOiBudWxsLAogICAgICAic2VsZl9hc3Nlc3NlZF9zdGF0dXMiOiBudWxsLAogICAgICAic2VsZl9hc3Nlc3NlZF9sYWJlbCI6IG51bGwsCiAgICAgICJpc192ZXJpZmllZCI6IGZhbHNlLAogICAgICAicnVsZV9jb2RlIjogIlBMQUNFTUVOVF9ORUVERUQiCiAgICB9LAogICAgewogICAgICAicGl4ZWxfaWQiOiAiUFgtUjAwMS1TMDYzIiwKICAgICAgInNraWxsX2lkIjogIlMwNjMiLAogICAgICAic2tpbGxfbmFtZSI6ICJJU08gMjAwMjIgUGF5bWVudCBEYXRhIiwKICAgICAgImNhdGVnb3J5IjogIkluZHVzdHJ5IEtub3dsZWRnZSIsCiAgICAgICJyZXF1aXJlbWVudF90eXBlIjogIk9wdGlvbmFsIiwKICAgICAgImltcG9ydGFuY2UiOiAiTWVkaXVtIiwKICAgICAgInJlcXVpcmVkX2xldmVsIjogMiwKICAgICAgInJlcXVpcmVkX3Byb2ZpY2llbmN5X25hbWUiOiAiRm91bmRhdGlvbmFsIiwKICAgICAgInN0YXR1cyI6ICJub3RfYXNzZXNzZWQiLAogICAgICAic3RhdHVzX2xhYmVsIjogIk5vdCBBc3Nlc3NlZCIsCiAgICAgICJhY3R1YWxfbGV2ZWwiOiBudWxsLAogICAgICAiYWN0dWFsX3Byb2ZpY2llbmN5X25hbWUiOiBudWxsLAogICAgICAiZ2FwX2xldmVscyI6IG51bGwsCiAgICAgICJyZWNvbW1lbmRlZF9sZXZlbHMiOiBbXSwKICAgICAgInByb2dyZXNzaW9uX2xhYmVsIjogIlBsYWNlbWVudCBBc3Nlc3NtZW50IE5lZWRlZCIsCiAgICAgICJuZXh0X3JlY29tbWVuZGVkX2xldmVsIjogbnVsbCwKICAgICAgInNraXBfbGV2ZWxzIjogW10sCiAgICAgICJza2lwX21lc3NhZ2UiOiBudWxsLAogICAgICAicGxhY2VtZW50X2Fzc2Vzc21lbnRfb2ZmZXJlZCI6IHRydWUsCiAgICAgICJwbGFjZW1lbnRfbWVzc2FnZSI6ICJQbGFjZW1lbnQgYXNzZXNzbWVudCByZWNvbW1lbmRlZCBiZWZvcmUgZGVjaWRpbmcgd2hpY2ggbGV2ZWxzIHRvIHNraXAuIiwKICAgICAgIm9mZmljaWFsX3Byb3ZlbmFuY2UiOiBudWxsLAogICAgICAib2ZmaWNpYWxfYXNzZXNzZWRfb24iOiBudWxsLAogICAgICAib2ZmaWNpYWxfYXNzZXNzb3JfbmFtZSI6IG51bGwsCiAgICAgICJvZmZpY2lhbF9ldmlkZW5jZSI6IG51bGwsCiAgICAgICJ1bnZlcmlmaWVkX2xldmVsIjogbnVsbCwKICAgICAgInVudmVyaWZpZWRfcHJvZmljaWVuY3lfbmFtZSI6IG51bGwsCiAgICAgICJ1bnZlcmlmaWVkX3Byb3ZlbmFuY2UiOiBudWxsLAogICAgICAidW52ZXJpZmllZF9hc3Nlc3NlZF9vbiI6IG51bGwsCiAgICAgICJzZWxmX2Fzc2Vzc2VkX3N0YXR1cyI6IG51bGwsCiAgICAgICJzZWxmX2Fzc2Vzc2VkX2xhYmVsIjogbnVsbCwKICAgICAgImlzX3ZlcmlmaWVkIjogZmFsc2UsCiAgICAgICJydWxlX2NvZGUiOiAiUExBQ0VNRU5UX05FRURFRCIKICAgIH0KICBdCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5ae6f7a441d1f39bef4-9597217a5a93fea251e7",
+          "file": "management-uat.spec.ts",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "TC18: role comparator and honest unavailable planning/evolution modules",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1991,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:35:59.754Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5ae6f7a441d1f39bef4-b0e4b246920ba1f91942",
+          "file": "management-uat.spec.ts",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "Super Admin Health Dashboard renders database latency, migrations, and module CRUD matrix",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2004,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:36:01.769Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5ae6f7a441d1f39bef4-1bbc320a02acf834fd55",
+          "file": "management-uat.spec.ts",
+          "line": 38,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "market-demand-map.spec.ts",
+      "file": "market-demand-map.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Market datasets show verified evidence or an honest empty state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2217,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:36:03.811Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "057653eacce27f90c82c-1b7153865701634ffd80",
+          "file": "market-demand-map.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "role-abbreviation-canonical.spec.ts",
+      "file": "role-abbreviation-canonical.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "RoleSkillMap Smart Role Abbreviation & Canonical Title Resolution",
+          "file": "role-abbreviation-canonical.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CFO expansion, PM ambiguity clarification, and Auditor specialization workflows",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/JAI/rsf/frontend/e2e/role-abbreviation-canonical.spec.ts",
+                        "line": 7,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4902,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:36:06.062Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "/Users/JAI/rsf/frontend/e2e/role-abbreviation-canonical.spec.ts",
+                            "line": 7,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e1927a3696c6ab9c8ed0-952e64102badf68092e6",
+              "file": "role-abbreviation-canonical.spec.ts",
+              "line": 4,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "skill-id-resolution.spec.ts",
+      "file": "skill-id-resolution.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Skill ID resolution and duplicate prevention",
+          "file": "skill-id-resolution.spec.ts",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "normalised and alias duplicates offer existing record; a similar name requires review",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires a migrated isolated PostgreSQL browser environment.",
+                      "location": {
+                        "file": "/Users/JAI/rsf/frontend/e2e/skill-id-resolution.spec.ts",
+                        "line": 14,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:36:10.993Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires a migrated isolated PostgreSQL browser environment.",
+                          "location": {
+                            "file": "/Users/JAI/rsf/frontend/e2e/skill-id-resolution.spec.ts",
+                            "line": 14,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "ddae8eb74d4be3c5ad45-ca5b0c3bef76be56089b",
+              "file": "skill-id-resolution.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "structured controls create a tenant skill without manual IDs and retain relationships",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires a migrated isolated PostgreSQL browser environment.",
+                      "location": {
+                        "file": "/Users/JAI/rsf/frontend/e2e/skill-id-resolution.spec.ts",
+                        "line": 14,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:36:10.993Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires a migrated isolated PostgreSQL browser environment.",
+                          "location": {
+                            "file": "/Users/JAI/rsf/frontend/e2e/skill-id-resolution.spec.ts",
+                            "line": 14,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "ddae8eb74d4be3c5ad45-48079bddd9a333714d12",
+              "file": "skill-id-resolution.spec.ts",
+              "line": 48,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "skill-intelligence.spec.ts",
+      "file": "skill-intelligence.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CV upload requires consent and exposes claims for review",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2887,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:36:11.003Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b6e5c1a4e582ce058a08-72d6d432fe6b780d1348",
+          "file": "skill-intelligence.spec.ts",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "mobile sidebar and current streak remain accessible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2552,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:36:13.924Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b6e5c1a4e582ce058a08-af624b59faef857936ce",
+          "file": "skill-intelligence.spec.ts",
+          "line": 32,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "skill-library-uat.spec.ts",
+      "file": "skill-library-uat.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Skill Library disposable PostgreSQL UAT",
+          "file": "skill-library-uat.spec.ts",
+          "line": 22,
+          "column": 6,
+          "specs": [
+            {
+              "title": "global and company create, edit, archive, restore and refresh",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires the dedicated disposable UAT frontend.",
+                      "location": {
+                        "file": "/Users/JAI/rsf/frontend/e2e/skill-library-uat.spec.ts",
+                        "line": 23,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:36:16.520Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires the dedicated disposable UAT frontend.",
+                          "location": {
+                            "file": "/Users/JAI/rsf/frontend/e2e/skill-library-uat.spec.ts",
+                            "line": 23,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6e5190e8878455d23f6a-e40fb1c60d2671a8fa27",
+              "file": "skill-library-uat.spec.ts",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "CSV and Excel import, refresh, download and CSV rollback",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Requires the dedicated disposable UAT frontend.",
+                      "location": {
+                        "file": "/Users/JAI/rsf/frontend/e2e/skill-library-uat.spec.ts",
+                        "line": 23,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:36:16.520Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Requires the dedicated disposable UAT frontend.",
+                          "location": {
+                            "file": "/Users/JAI/rsf/frontend/e2e/skill-library-uat.spec.ts",
+                            "line": 23,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6e5190e8878455d23f6a-1f618b49db04e17cac71",
+              "file": "skill-library-uat.spec.ts",
+              "line": 97,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "skill-library.spec.ts",
+      "file": "skill-library.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC05: FinEdge HR opens M03 via navigation and verifies active/archive definition and history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12124,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:36:16.528Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48cb612a27d9dea99e27-b57ba0ef2021450d10df",
+          "file": "skill-library.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "tooltip-verification.spec.ts",
+      "file": "tooltip-verification.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "verify proficiency hover tooltip has dev card and no black native tooltip",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "slow",
+                  "location": {
+                    "file": "/Users/JAI/rsf/frontend/e2e/tooltip-verification.spec.ts",
+                    "line": 4,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4462,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:36:28.701Z",
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/JAI/rsf/frontend/e2e/tooltip-verification.spec.ts",
+                        "line": 4,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c4d643bab8c47c71778-ce7f727806450b3caa01",
+          "file": "tooltip-verification.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "workforce-intelligence.spec.ts",
+      "file": "workforce-intelligence.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Workforce Intelligence Dashboard (Module 13) Verification",
+          "file": "workforce-intelligence.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "User visits /intelligence and verifies KPI cards, privacy suppression, heatmap, and pipeline",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5043,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:36:33.210Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "350b334c4594424153f2-781dfa748fb049e17fcf",
+              "file": "workforce-intelligence.spec.ts",
+              "line": 4,
+              "column": 3
+            },
+            {
+              "title": "TC16: platform inventory filters industries and company analytics suppress small groups",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5987,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:36:38.292Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "350b334c4594424153f2-0c28f7ca46e4f8c38048",
+              "file": "workforce-intelligence.spec.ts",
+              "line": 50,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-19T05:33:05.797Z",
+    "duration": 219481.254,
+    "expected": 43,
+    "skipped": 4,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

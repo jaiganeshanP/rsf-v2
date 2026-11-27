@@ -1,0 +1,41 @@
+{
+  "input": {
+    "dataset_type": "job_descriptions"
+  },
+  "output": {
+    "batches": [
+      {
+        "batch_uid": "IMP-8F168576A8",
+        "status": "PREVIEW",
+        "valid_rows": 0,
+        "error_rows": 2,
+        "duplicate_rows": 1,
+        "inserted_count": 0
+      },
+      {
+        "batch_uid": "IMP-1299E01A23",
+        "status": "COMMITTED",
+        "valid_rows": 1,
+        "error_rows": 2,
+        "duplicate_rows": 0,
+        "inserted_count": 1
+      },
+      {
+        "batch_uid": "IMP-D39B71D336",
+        "status": "PREVIEW",
+        "valid_rows": 0,
+        "error_rows": 2,
+        "duplicate_rows": 1,
+        "inserted_count": 0
+      },
+      {
+        "batch_uid": "IMP-2104D61735",
+        "status": "ROLLED_BACK",
+        "valid_rows": 1,
+        "error_rows": 2,
+        "duplicate_rows": 0,
+        "inserted_count": 1
+      }
+    ]
+  }
+}

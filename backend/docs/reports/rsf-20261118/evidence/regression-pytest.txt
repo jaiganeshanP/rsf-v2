@@ -1,0 +1,392 @@
+Isolated regression database: roleskillmap_audit_68459e21_test
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial_schema, Initial RoleSkillMap schema.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial_schema, Initial RoleSkillMap schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial_schema -> 0002_framework_generator_v1, Add market postings and generated frameworks tables for v1.0 generator.
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial_schema -> 0002_framework_generator_v1, Add market postings and generated frameworks tables for v1.0 generator.
+INFO  [alembic.runtime.migration] Running upgrade 0002_framework_generator_v1 -> 0003_org_and_admin_workflows, Add framework_approvals table for Admin Portal approval workflow.
+INFO  [alembic.runtime.migration] Running upgrade 0002_framework_generator_v1 -> 0003_org_and_admin_workflows, Add framework_approvals table for Admin Portal approval workflow.
+INFO  [alembic.runtime.migration] Running upgrade 0003_org_and_admin_workflows -> 0004_validated_role_skills, Add validated_role_skills table and job-description fields on market_job_postings.
+INFO  [alembic.runtime.migration] Running upgrade 0003_org_and_admin_workflows -> 0004_validated_role_skills, Add validated_role_skills table and job-description fields on market_job_postings.
+INFO  [alembic.runtime.migration] Running upgrade 0004_validated_role_skills -> 0005_global_collection_engine, Add Global Intelligence & Automated Web Data Collection Engine tables (17 models).
+INFO  [alembic.runtime.migration] Running upgrade 0004_validated_role_skills -> 0005_global_collection_engine, Add Global Intelligence & Automated Web Data Collection Engine tables (17 models).
+INFO  [alembic.runtime.migration] Running upgrade 0005_global_collection_engine -> 0006_universal_taxonomy, universal_career_and_taxonomy
+INFO  [alembic.runtime.migration] Running upgrade 0005_global_collection_engine -> 0006_universal_taxonomy, universal_career_and_taxonomy
+INFO  [alembic.runtime.migration] Running upgrade 0006_universal_taxonomy -> 0007_learning_module, learning_module_and_streaks
+INFO  [alembic.runtime.migration] Running upgrade 0006_universal_taxonomy -> 0007_learning_module, learning_module_and_streaks
+INFO  [alembic.runtime.migration] Running upgrade 0007_learning_module -> 0008_database_hardening, database_hardening_foreign_keys_and_responsibilities
+INFO  [alembic.runtime.migration] Running upgrade 0007_learning_module -> 0008_database_hardening, database_hardening_foreign_keys_and_responsibilities
+INFO  [alembic.runtime.migration] Running upgrade 0008_database_hardening -> 0009_assessment_management, assessment_management_models_and_tables
+INFO  [alembic.runtime.migration] Running upgrade 0008_database_hardening -> 0009_assessment_management, assessment_management_models_and_tables
+INFO  [alembic.runtime.migration] Running upgrade 0009_assessment_management -> 0010_adaptive_skill_mapping, adaptive_skill_mapping_and_competencies
+INFO  [alembic.runtime.migration] Running upgrade 0009_assessment_management -> 0010_adaptive_skill_mapping, adaptive_skill_mapping_and_competencies
+INFO  [alembic.runtime.migration] Running upgrade 0010_adaptive_skill_mapping -> 0011_prior_skill_recognition, prior_skill_recognition_and_competency_validation_engine
+INFO  [alembic.runtime.migration] Running upgrade 0010_adaptive_skill_mapping -> 0011_prior_skill_recognition, prior_skill_recognition_and_competency_validation_engine
+INFO  [alembic.runtime.migration] Running upgrade 0011_prior_skill_recognition -> 0012_role_abbreviations, smart_role_abbreviation_and_canonical_title_resolution
+INFO  [alembic.runtime.migration] Running upgrade 0011_prior_skill_recognition -> 0012_role_abbreviations, smart_role_abbreviation_and_canonical_title_resolution
+INFO  [alembic.runtime.migration] Running upgrade 0012_role_abbreviations -> 0013_career_mobility_hub, career_mobility_hub_cm01_to_cm16
+INFO  [alembic.runtime.migration] Running upgrade 0012_role_abbreviations -> 0013_career_mobility_hub, career_mobility_hub_cm01_to_cm16
+INFO  [alembic.runtime.migration] Running upgrade 0013_career_mobility_hub -> 0014_workforce_planning, workforce_planning_module_17
+INFO  [alembic.runtime.migration] Running upgrade 0013_career_mobility_hub -> 0014_workforce_planning, workforce_planning_module_17
+INFO  [alembic.runtime.migration] Running upgrade 0014_workforce_planning -> 0015_skill_library, Skill library ownership and versioned metadata.
+INFO  [alembic.runtime.migration] Running upgrade 0014_workforce_planning -> 0015_skill_library, Skill library ownership and versioned metadata.
+INFO  [alembic.runtime.migration] Running upgrade 0015_skill_library -> 0016_organisation_governance, Add department hierarchy and reviewed mapping change proposals.
+INFO  [alembic.runtime.migration] Running upgrade 0015_skill_library -> 0016_organisation_governance, Add department hierarchy and reviewed mapping change proposals.
+INFO  [alembic.runtime.migration] Running upgrade 0016_organisation_governance -> 0017_skill_identity_uniqueness, Backfill immutable skill identities and prevent concurrent name duplicates.
+INFO  [alembic.runtime.migration] Running upgrade 0016_organisation_governance -> 0017_skill_identity_uniqueness, Backfill immutable skill identities and prevent concurrent name duplicates.
+INFO  [alembic.runtime.migration] Running upgrade 0017_skill_identity_uniqueness -> 0018_role_identity_taxonomy, Persist configured role identities, approved aliases and separate seniority.
+INFO  [alembic.runtime.migration] Running upgrade 0017_skill_identity_uniqueness -> 0018_role_identity_taxonomy, Persist configured role identities, approved aliases and separate seniority.
+INFO  [alembic.runtime.migration] Running upgrade 0018_role_identity_taxonomy -> 0019_update_ck_users_role, Update ck_users_role to include org_admin and super_admin.
+INFO  [alembic.runtime.migration] Running upgrade 0018_role_identity_taxonomy -> 0019_update_ck_users_role, Update ck_users_role to include org_admin and super_admin.
+INFO  [alembic.runtime.migration] Running upgrade 0019_update_ck_users_role -> 0020_auth_email_tokens, Auth email delivery, security tokens, and rate limits.
+INFO  [alembic.runtime.migration] Running upgrade 0019_update_ck_users_role -> 0020_auth_email_tokens, Auth email delivery, security tokens, and rate limits.
+INFO  [alembic.runtime.migration] Running upgrade 0020_auth_email_tokens -> 0021_canonical_role_references, Persist source-backed canonical IDs without changing existing exports.
+INFO  [alembic.runtime.migration] Running upgrade 0020_auth_email_tokens -> 0021_canonical_role_references, Persist source-backed canonical IDs without changing existing exports.
+INFO  [alembic.runtime.migration] Running upgrade 0021_canonical_role_references -> 0022_industry_taxonomy, Add industry competency variations and taxonomy role requests tables.
+INFO  [alembic.runtime.migration] Running upgrade 0021_canonical_role_references -> 0022_industry_taxonomy, Add industry competency variations and taxonomy role requests tables.
+...............F...................F..F....F.FFF........................ [ 29%]
+..F..F..F....F.F.F..FFFFFF..F.........F..F.F....F....F....FFFFFFFFFFFFFF [ 58%]
+....FF.....F.........FF...FFFFFF..FF...........F.F.F..F................. [ 87%]
+...............................                                          [100%]
+=================================== FAILURES ===================================
+_____________________ test_forgot_and_reset_password_flow ______________________
+tests/test_auth_signup.py:121: in test_forgot_and_reset_password_flow
+    assert reset_token
+E   assert None
+----------------------------- Captured stderr call -----------------------------
+WARNI [app.email] Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+WARNI [app.email] Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+WARNI [app.email] Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+WARNI [app.email] Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+WARNI [app.email] Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+WARNI [app.email] Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+------------------------------ Captured log call -------------------------------
+WARNING  app.email:provider.py:176 Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+WARNING  app.email:provider.py:176 Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+WARNING  app.email:provider.py:176 Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+WARNING  app.email:provider.py:176 Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+WARNING  app.email:provider.py:176 Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+WARNING  app.email:provider.py:176 Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+_ test_kb_retrieval_no_company_required_and_insufficient_data_without_market_dataset _
+tests/test_framework_generator.py:138: in test_kb_retrieval_no_company_required_and_insufficient_data_without_market_dataset
+    assert body["status"] == "ok"
+E   AssertionError: assert 'clarification_needed' == 'ok'
+E     
+E     - ok
+E     + clarification_needed
+____ test_market_posting_trend_ratio_and_period_over_period_classification _____
+tests/test_framework_generator.py:327: in test_market_posting_trend_ratio_and_period_over_period_classification
+    assert body["evidence"]["unique_postings"] == 60
+E   TypeError: 'NoneType' object is not subscriptable
+__________ test_super_admin_only_rbac_for_sources_validation_and_csv ___________
+tests/test_framework_generator.py:646: in test_super_admin_only_rbac_for_sources_validation_and_csv
+    assert gen_client.get("/api/v1/collection/overview").status_code == 401
+E   AssertionError: assert 200 == 401
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = get('/api/v1/collection/overview')
+E    +      where get = <starlette.testclient.TestClient object at 0x112e62ba0>.get
+___ test_fresher_preserves_official_role_requirements_without_lsrw_injection ___
+tests/test_framework_generator.py:757: in test_fresher_preserves_official_role_requirements_without_lsrw_injection
+    assert len(fresher_rows)==12
+E   assert 0 == 12
+E    +  where 0 = len([])
+______ test_taxonomy_18_domains_multi_stack_and_super_admin_extensibility ______
+tests/test_framework_generator.py:854: in test_taxonomy_18_domains_multi_stack_and_super_admin_extensibility
+    assert any(r["skill_name"] == "Qiskit" for r in custom_gen.json()["framework"])
+E   assert False
+E    +  where False = any(<generator object test_taxonomy_18_domains_multi_stack_and_super_admin_extensibility.<locals>.<genexpr> at 0x113f0f510>)
+_ test_data_management_permissions_templates_excel_preview_confirm_and_rollback _
+tests/test_framework_generator.py:868: in test_data_management_permissions_templates_excel_preview_confirm_and_rollback
+    assert gen_client.get("/api/v1/data-management/datasets").status_code == 401
+E   AssertionError: assert 200 == 401
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = get('/api/v1/data-management/datasets')
+E    +      where get = <starlette.testclient.TestClient object at 0x1143e0140>.get
+_ test_identity_is_exact_or_explicit_alias[Chartered Accountant-Chartered Accountant] _
+tests/test_management_role_regressions.py:29: in test_identity_is_exact_or_explicit_alias
+    assert res['canonical_title']==expected
+E   KeyError: 'canonical_title'
+_ test_identity_is_exact_or_explicit_alias[SDE-Software Development Engineer] __
+tests/test_management_role_regressions.py:29: in test_identity_is_exact_or_explicit_alias
+    assert res['canonical_title']==expected
+E   KeyError: 'canonical_title'
+_ test_identity_is_exact_or_explicit_alias[Clinical Data Analyst-Clinical Data Analyst] _
+tests/test_management_role_regressions.py:29: in test_identity_is_exact_or_explicit_alias
+    assert res['canonical_title']==expected
+E   KeyError: 'canonical_title'
+_ test_unknown_never_generates_arbitrary_contextual_framework[CHRO unknown xyz] _
+tests/test_management_role_regressions.py:37: in test_unknown_never_generates_arbitrary_contextual_framework
+    assert resolve_role_input(catalog,query)['status']=='unknown'
+E   AssertionError: assert 'unambiguous' == 'unknown'
+E     
+E     - unknown
+E     + unambiguous
+______ test_official_framework_keeps_levels_ids_and_has_no_injected_lsrw _______
+tests/test_management_role_regressions.py:57: in test_official_framework_keeps_levels_ids_and_has_no_injected_lsrw
+    assert result['status']=='ok'
+E   AssertionError: assert 'clarification_needed' == 'ok'
+E     
+E     - ok
+E     + clarification_needed
+____ test_unavailable_supported_evidence_does_not_become_related_occupation ____
+tests/test_management_role_regressions.py:74: in test_unavailable_supported_evidence_does_not_become_related_occupation
+    with pytest.raises(HTTPException) as e:
+E   Failed: DID NOT RAISE <class 'fastapi.exceptions.HTTPException'>
+__ test_sprint_role_short_forms[SR Python Dev-Senior Python Developer-Senior] __
+tests/test_management_role_regressions.py:119: in test_sprint_role_short_forms
+    assert resolved["canonical_title"] == title
+E   KeyError: 'canonical_title'
+_ test_sprint_role_short_forms[Sr. Python Developer-Senior Python Developer-Senior] _
+tests/test_management_role_regressions.py:119: in test_sprint_role_short_forms
+    assert resolved["canonical_title"] == title
+E   KeyError: 'canonical_title'
+____ test_sprint_role_short_forms[JR Java Dev-Junior Java Developer-Junior] ____
+tests/test_management_role_regressions.py:119: in test_sprint_role_short_forms
+    assert resolved["canonical_title"] == title
+E   KeyError: 'canonical_title'
+__ test_sprint_role_short_forms[SDE I-Software Development Engineer I-Junior] __
+tests/test_management_role_regressions.py:119: in test_sprint_role_short_forms
+    assert resolved["canonical_title"] == title
+E   KeyError: 'canonical_title'
+_ test_sprint_role_short_forms[SDE II-Software Development Engineer II-Mid-level] _
+tests/test_management_role_regressions.py:119: in test_sprint_role_short_forms
+    assert resolved["canonical_title"] == title
+E   KeyError: 'canonical_title'
+________ test_sprint_role_short_forms[SWE-Software Engineer-Mid-level] _________
+tests/test_management_role_regressions.py:119: in test_sprint_role_short_forms
+    assert resolved["canonical_title"] == title
+E   KeyError: 'canonical_title'
+_________________ test_confirmed_sde_grade_survives_generation _________________
+tests/test_management_role_regressions.py:137: in test_confirmed_sde_grade_survives_generation
+    job_role=resolved["canonical_title"],
+E   KeyError: 'canonical_title'
+__________ test_postgres_end_to_end_signup_generate_and_market_trends __________
+tests/test_postgres_integration.py:140: in test_postgres_end_to_end_signup_generate_and_market_trends
+    assert kb_body["status"] == "ok"
+E   AssertionError: assert 'clarification_needed' == 'ok'
+E     
+E     - ok
+E     + clarification_needed
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+____________________ test_auditor_specialization_selection _____________________
+tests/test_role_abbreviation_canonical.py:94: in test_auditor_specialization_selection
+    assert it_aud["status"] in ("unambiguous", "exact")
+E   AssertionError: assert 'ambiguous' in ('unambiguous', 'exact')
+________________________ test_typographical_variations _________________________
+tests/test_role_abbreviation_canonical.py:137: in test_typographical_variations
+    assert res_aud["canonical_role_id"] == "CAN-AUD-IT"
+E   KeyError: 'canonical_role_id'
+_____________ test_p0_1_software_developer_resolves_to_can_eng_sde _____________
+tests/test_role_abbreviation_canonical.py:240: in test_p0_1_software_developer_resolves_to_can_eng_sde
+    assert resolved["status"] in ("unambiguous", "exact")
+E   AssertionError: assert 'ambiguous' in ('unambiguous', 'exact')
+___ test_alias_columns_missing_fields_preview_idempotency_and_partial_import ___
+tests/test_rsf_import_acceptance.py:30: in test_alias_columns_missing_fields_preview_idempotency_and_partial_import
+    assert (preview["valid_rows"],preview["error_rows"])==(1,2)
+E   assert (0, 3) == (1, 2)
+E     
+E     At index 0 diff: 0 != 1
+E     Use -v to get more diff
+___ test_persisted_canonical_identity[SR Python Dev-Senior Python Developer] ___
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+__ test_persisted_canonical_identity[Sr. Python Dev-Senior Python Developer] ___
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+_ test_persisted_canonical_identity[Senior Python Developer-Senior Python Developer] _
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+_ test_persisted_canonical_identity[sr python developer-Senior Python Developer] _
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+_____ test_persisted_canonical_identity[JR Java Dev-Junior Java Developer] _____
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+_ test_persisted_canonical_identity[Jr. Java Developer-Junior Java Developer] __
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+_ test_persisted_canonical_identity[Jr. SDE-Junior Software Development Engineer] _
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+_ test_persisted_canonical_identity[junior sde-Junior Software Development Engineer] _
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+___ test_persisted_canonical_identity[SDE 1-Software Development Engineer I] ___
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+___ test_persisted_canonical_identity[SDE I-Software Development Engineer I] ___
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+__ test_persisted_canonical_identity[SDE II-Software Development Engineer II] __
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+__ test_persisted_canonical_identity[sde 2-Software Development Engineer II] ___
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+___ test_persisted_canonical_identity[sde1-Software Development Engineer I] ____
+tests/test_rsf_taxonomy_acceptance.py:45: in test_persisted_canonical_identity
+    assert resolve_role_input(taxonomy,title)["canonical_role_id"]==record.canonical_role_id
+E   KeyError: 'canonical_role_id'
+__ test_persisted_canonical_identity[sde-2-Software Development Engineer II] ___
+tests/test_rsf_taxonomy_acceptance.py:45: in test_persisted_canonical_identity
+    assert resolve_role_input(taxonomy,title)["canonical_role_id"]==record.canonical_role_id
+E   KeyError: 'canonical_role_id'
+___________ test_persisted_canonical_identity[SWE-Software Engineer] ___________
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+______ test_persisted_canonical_identity[software eng-Software Engineer] _______
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+_ test_persisted_canonical_identity[hr business partner-Human Resources Business Partner] _
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+__________ test_persisted_canonical_identity[CA-Chartered Accountant] __________
+tests/test_rsf_taxonomy_acceptance.py:45: in test_persisted_canonical_identity
+    assert resolve_role_input(taxonomy,title)["canonical_role_id"]==record.canonical_role_id
+E   KeyError: 'canonical_role_id'
+_ test_persisted_canonical_identity[chartered accountant-Chartered Accountant] _
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+_ test_persisted_canonical_identity[Junior Python Developer-Junior Python Developer] _
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+___ test_persisted_canonical_identity[jr python dev-Junior Python Developer] ___
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+_ test_persisted_canonical_identity[Fresher Python Developer-Fresher Python Developer] _
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+__ test_persisted_canonical_identity[fresher java dev-Fresher Java Developer] __
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+____ test_persisted_canonical_identity[Sr. Java Dev-Senior Java Developer] _____
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+____ test_persisted_canonical_identity[Senior SWE-Senior Software Engineer] ____
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+_ test_persisted_canonical_identity[Financial Data Analyst-Financial Data Analyst] _
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+_ test_persisted_canonical_identity[Clinical Data Analyst-Clinical Data Analyst] _
+tests/test_rsf_taxonomy_acceptance.py:39: in test_persisted_canonical_identity
+    assert result["canonical_title"]==title
+E   KeyError: 'canonical_title'
+_________ test_no_records_created_for_unknown_query[CHRO unknown xyz] __________
+tests/test_rsf_taxonomy_acceptance.py:65: in test_no_records_created_for_unknown_query
+    assert resolve_role_input(taxonomy,query)["status"]=="unknown"
+E   AssertionError: assert 'unambiguous' == 'unknown'
+E     
+E     - unknown
+E     + unambiguous
+_______________ test_sde_grades_have_distinct_immutable_records ________________
+tests/test_rsf_taxonomy_acceptance.py:70: in test_sde_grades_have_distinct_immutable_records
+    ids=[resolve_role_input(taxonomy,q)["canonical_role_id"] for q in ("SDE","SDE I","SDE II","SDE III")]
+E   KeyError: 'canonical_role_id'
+______ test_role_search_api_expands_abbreviations_across_roles_and_skills ______
+tests/test_search_synonyms.py:114: in test_role_search_api_expands_abbreviations_across_roles_and_skills
+    assert any(r["role_name"] == "Cloud Engineer" for r in k8s["results"])
+E   assert False
+E    +  where False = any(<generator object test_role_search_api_expands_abbreviations_across_roles_and_skills.<locals>.<genexpr> at 0x113b3a400>)
+____________ test_clean_and_correct_role_title_and_typo_resolution _____________
+tests/test_search_synonyms.py:191: in test_clean_and_correct_role_title_and_typo_resolution
+    assert body["status"] == "ok"
+E   AssertionError: assert 'clarification_needed' == 'ok'
+E     
+E     - ok
+E     + clarification_needed
+=============================== warnings summary ===============================
+../.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1277
+  /Users/JAI/rsf/.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1277: PytestAssertRewriteWarning: Module already imported so cannot be rewritten: anyio
+    self._mark_plugins_for_rewrite(hook)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/JAI/rsf/docs/reports/rsf-20261118/evidence/regression-pytest.xml -
+=========================== short test summary info ============================
+FAILED tests/test_auth_signup.py::test_forgot_and_reset_password_flow - asser...
+FAILED tests/test_framework_generator.py::test_kb_retrieval_no_company_required_and_insufficient_data_without_market_dataset
+FAILED tests/test_framework_generator.py::test_market_posting_trend_ratio_and_period_over_period_classification
+FAILED tests/test_framework_generator.py::test_super_admin_only_rbac_for_sources_validation_and_csv
+FAILED tests/test_framework_generator.py::test_fresher_preserves_official_role_requirements_without_lsrw_injection
+FAILED tests/test_framework_generator.py::test_taxonomy_18_domains_multi_stack_and_super_admin_extensibility
+FAILED tests/test_framework_generator.py::test_data_management_permissions_templates_excel_preview_confirm_and_rollback
+FAILED tests/test_management_role_regressions.py::test_identity_is_exact_or_explicit_alias[Chartered Accountant-Chartered Accountant]
+FAILED tests/test_management_role_regressions.py::test_identity_is_exact_or_explicit_alias[SDE-Software Development Engineer]
+FAILED tests/test_management_role_regressions.py::test_identity_is_exact_or_explicit_alias[Clinical Data Analyst-Clinical Data Analyst]
+FAILED tests/test_management_role_regressions.py::test_unknown_never_generates_arbitrary_contextual_framework[CHRO unknown xyz]
+FAILED tests/test_management_role_regressions.py::test_official_framework_keeps_levels_ids_and_has_no_injected_lsrw
+FAILED tests/test_management_role_regressions.py::test_unavailable_supported_evidence_does_not_become_related_occupation
+FAILED tests/test_management_role_regressions.py::test_sprint_role_short_forms[SR Python Dev-Senior Python Developer-Senior]
+FAILED tests/test_management_role_regressions.py::test_sprint_role_short_forms[Sr. Python Developer-Senior Python Developer-Senior]
+FAILED tests/test_management_role_regressions.py::test_sprint_role_short_forms[JR Java Dev-Junior Java Developer-Junior]
+FAILED tests/test_management_role_regressions.py::test_sprint_role_short_forms[SDE I-Software Development Engineer I-Junior]
+FAILED tests/test_management_role_regressions.py::test_sprint_role_short_forms[SDE II-Software Development Engineer II-Mid-level]
+FAILED tests/test_management_role_regressions.py::test_sprint_role_short_forms[SWE-Software Engineer-Mid-level]
+FAILED tests/test_management_role_regressions.py::test_confirmed_sde_grade_survives_generation
+FAILED tests/test_postgres_integration.py::test_postgres_end_to_end_signup_generate_and_market_trends
+FAILED tests/test_role_abbreviation_canonical.py::test_auditor_specialization_selection
+FAILED tests/test_role_abbreviation_canonical.py::test_typographical_variations
+FAILED tests/test_role_abbreviation_canonical.py::test_p0_1_software_developer_resolves_to_can_eng_sde
+FAILED tests/test_rsf_import_acceptance.py::test_alias_columns_missing_fields_preview_idempotency_and_partial_import
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[SR Python Dev-Senior Python Developer]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[Sr. Python Dev-Senior Python Developer]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[Senior Python Developer-Senior Python Developer]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[sr python developer-Senior Python Developer]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[JR Java Dev-Junior Java Developer]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[Jr. Java Developer-Junior Java Developer]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[Jr. SDE-Junior Software Development Engineer]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[junior sde-Junior Software Development Engineer]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[SDE 1-Software Development Engineer I]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[SDE I-Software Development Engineer I]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[SDE II-Software Development Engineer II]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[sde 2-Software Development Engineer II]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[sde1-Software Development Engineer I]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[sde-2-Software Development Engineer II]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[SWE-Software Engineer]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[software eng-Software Engineer]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[hr business partner-Human Resources Business Partner]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[CA-Chartered Accountant]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[chartered accountant-Chartered Accountant]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[Junior Python Developer-Junior Python Developer]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[jr python dev-Junior Python Developer]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[Fresher Python Developer-Fresher Python Developer]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[fresher java dev-Fresher Java Developer]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[Sr. Java Dev-Senior Java Developer]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[Senior SWE-Senior Software Engineer]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[Financial Data Analyst-Financial Data Analyst]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_persisted_canonical_identity[Clinical Data Analyst-Clinical Data Analyst]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_no_records_created_for_unknown_query[CHRO unknown xyz]
+FAILED tests/test_rsf_taxonomy_acceptance.py::test_sde_grades_have_distinct_immutable_records
+FAILED tests/test_search_synonyms.py::test_role_search_api_expands_abbreviations_across_roles_and_skills
+FAILED tests/test_search_synonyms.py::test_clean_and_correct_role_title_and_typo_resolution
+56 failed, 191 passed, 1 warning in 404.56s (0:06:44)

@@ -1,0 +1,90 @@
+
+Running 39 tests using 1 worker
+
+(node:30159) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:30159) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/39] e2e/assessment-workflow.spec.ts:4:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › Employee signs in, views assessments portal, tasks queue, and streaks heatmap
+[2/39] e2e/assessment-workflow.spec.ts:44:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › Manager signs in, views direct reports, career readiness and pending evaluations
+[3/39] e2e/assessment-workflow.spec.ts:65:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › End-to-end Assessment Attempt, auto-grading and results verification
+[4/39] e2e/career-mobility.spec.ts:4:3 › Career Mobility Hub (CM-01 through CM-16) Verification › User visits /mobility and verifies navigation, tabs, comparator, and governance queue
+[5/39] e2e/competency-validation.spec.ts:4:3 › RoleSkillMap v0.6.0 Prior Skill Recognition & Competency Validation › Employee submits evidence, views normalized claims, launches diagnostic, and inspects experience gaps
+[6/39] e2e/employee-development-workflow.spec.ts:4:3 › Role Skill Framework End-to-End Employee Development Workflow › Platform Admin logs in, redirects to /admin, accesses org portal, and previews employee view
+[7/39] e2e/employee-development-workflow.spec.ts:45:3 › Role Skill Framework End-to-End Employee Development Workflow › Employee signs in, views assessments, and verifies single-choice and multiple-choice question UI
+[8/39] e2e/framework-generator.spec.ts:3:1 › signup, supported template, approved role framework and authenticated export
+[9/39] e2e/framework-generator.spec.ts:112:1 › organization portal: skill trend filter, archived-on-request, and gap analysis
+[10/39] e2e/framework-generator.spec.ts:142:1 › forgot password flow updates user password and signs in cleanly
+  1) e2e/framework-generator.spec.ts:142:1 › forgot password flow updates user password and signs in cleanly 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: page.waitForResponse: Test timeout of 60000ms exceeded.
+
+      156 |
+      157 |   await page.getByLabel("Email address").fill(email);
+    > 158 |   const resetResponse = page.waitForResponse(response => response.url().endsWith("/api/v1/auth/forgot-password") && response.request().method() === "POST");
+          |                              ^
+      159 |   await page.getByRole("button", { name: "Send reset instructions", exact:true }).click();
+      160 |   await expect(page.getByText(/If an account exists for this email/)).toBeVisible();
+      161 |   const resetData = await (await resetResponse).json();
+        at /Users/JAI/rsf/frontend/e2e/framework-generator.spec.ts:158:30
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Send reset link' })
+
+
+      157 |   await page.getByLabel("Email address").fill(email);
+      158 |   const resetResponse = page.waitForResponse(response => response.url().endsWith("/api/v1/auth/forgot-password") && response.request().method() === "POST");
+    > 159 |   await page.getByRole("button", { name: "Send reset instructions", exact:true }).click();
+          |                                                               ^
+      160 |   await expect(page.getByText(/If an account exists for this email/)).toBeVisible();
+      161 |   const resetData = await (await resetResponse).json();
+      162 |   // The isolated E2E server exposes test-delivery links; production keeps tokens out of responses.
+        at /Users/JAI/rsf/frontend/e2e/framework-generator.spec.ts:159:63
+
+    Error Context: test-results/framework-generator-forgot-79d8b-ssword-and-signs-in-cleanly/error-context.md
+
+
+(node:30321) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:30321) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[11/39] e2e/framework-generator.spec.ts:180:1 › interactive tutorial tour guides user through key functionalities with skip option
+[12/39] e2e/header-streak.spec.ts:16:3 › Header Learning Streak Widget Verification Across Routes › Streak pill renders consistently across employee core routes
+[13/39] e2e/header-streak.spec.ts:42:3 › Header Learning Streak Widget Verification Across Routes › Hovering reveals popover card with streak stats and deep link
+[14/39] e2e/header-streak.spec.ts:69:3 › Header Learning Streak Widget Verification Across Routes › Mobile viewport responsive streak icon
+[15/39] e2e/management-evidence.spec.ts:6:1 › TC12 extended: read approved SQL L4 descriptor in the actual mapping tooltip
+[16/39] e2e/management-evidence.spec.ts:8:1 › TC15 extended: retired competency remains in employee history
+[17/39] e2e/management-evidence.spec.ts:10:1 › TC17 extended: browser Pixel/legacy search and active-only CSV download
+[18/39] e2e/management-uat.spec.ts:13:1 › TC01/TC16: official seed reconciliation and actual active-only counts
+[19/39] e2e/management-uat.spec.ts:15:1 › TC02/TC03/TC04: FinEdge roles, departments, canonical search and cross-tenant denial
+[20/39] e2e/management-uat.spec.ts:18:1 › TC06: manual skill duplicate review and preview-confirm-rollback upload
+[21/39] e2e/management-uat.spec.ts:20:1 › TC07/TC12/TC17: R001 active framework, approved L1-L5 definitions and crosswalk
+[22/39] e2e/management-uat.spec.ts:22:1 › TC08: authorised CloudNova R031 archived panel and stable original records
+[23/39] e2e/management-uat.spec.ts:24:1 › TC09/TC10: archive with reason, restore, review flag and immutable Pixel ID after rename
+[24/39] e2e/management-uat.spec.ts:26:1 › TC13: manager proposal leaves Python L4 published until HR approves
+[25/39] e2e/management-uat.spec.ts:28:1 › Management regression: canonical CHRO, CA and unknown role browser search
+[26/39] e2e/management-uat.spec.ts:30:1 › Management regression: independent company signup and department hierarchy
+[27/39] e2e/management-uat.spec.ts:32:1 › TC11 partial: last active mapping requires explicit confirmation
+[28/39] e2e/management-uat.spec.ts:34:1 › TC14 partial / TC15: separate declarations and validated levels, SQL gap and archive exclusion
+[29/39] e2e/management-uat.spec.ts:36:1 › TC18: role comparator and honest unavailable planning/evolution modules
+[30/39] e2e/management-uat.spec.ts:38:1 › Super Admin Health Dashboard renders database latency, migrations, and module CRUD matrix
+[31/39] e2e/market-demand-map.spec.ts:3:1 › Market datasets show verified evidence or an honest empty state
+[32/39] e2e/role-abbreviation-canonical.spec.ts:4:3 › RoleSkillMap Smart Role Abbreviation & Canonical Title Resolution › CFO expansion, PM ambiguity clarification, and Auditor specialization workflows
+[33/39] e2e/skill-intelligence.spec.ts:12:1 › CV upload requires consent and exposes claims for review
+[34/39] e2e/skill-intelligence.spec.ts:32:1 › mobile sidebar and current streak remain accessible
+[35/39] e2e/skill-library-uat.spec.ts:26:3 › Skill Library disposable PostgreSQL UAT › global and company create, edit, archive, restore and refresh
+[36/39] e2e/skill-library-uat.spec.ts:97:3 › Skill Library disposable PostgreSQL UAT › CSV and Excel import, refresh, download and CSV rollback
+[37/39] e2e/skill-library.spec.ts:3:1 › TC05: FinEdge HR opens M03 via navigation and verifies active/archive definition and history
+[38/39] e2e/tooltip-verification.spec.ts:3:1 › verify proficiency hover tooltip has dev card and no black native tooltip
+[39/39] e2e/workforce-intelligence.spec.ts:4:3 › Workforce Intelligence Dashboard (Module 13) Verification › User visits /intelligence and verifies KPI cards, privacy suppression, heatmap, and pipeline
+  1 failed
+    e2e/framework-generator.spec.ts:142:1 › forgot password flow updates user password and signs in cleanly 
+  2 skipped
+  36 passed (2.4m)

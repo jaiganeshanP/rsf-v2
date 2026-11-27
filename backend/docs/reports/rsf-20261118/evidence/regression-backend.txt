@@ -1,0 +1,152 @@
+INFO:     Started server process [29302]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8024 (Press CTRL+C to quit)
+INFO:     127.0.0.1:65508 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65519 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65525 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65528 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65526 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65527 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65531 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65533 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65534 - "GET /api/v1/learning/tasks/daily?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49155 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49156 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49157 - "GET /api/v1/learning/activity-heatmap?employee_id=E001&days=365 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49169 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49170 - "GET /api/v1/learning/streaks?employee_id=M001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49173 - "GET /api/v1/validation/review-requests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49174 - "GET /api/v1/org/employees HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49175 - "GET /api/v1/assessments/evaluations/pending HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49178 - "GET /api/v1/org/employees/M001/career-readiness/R001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49177 - "GET /api/v1/org/employees/E002/career-readiness/R004 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49176 - "GET /api/v1/org/employees/E001/career-readiness/R001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49182 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49189 - "GET /api/v1/org/employees HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49186 - "GET /api/v1/validation/review-requests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49190 - "GET /api/v1/assessments/evaluations/pending HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49183 - "GET /api/v1/learning/streaks?employee_id=M001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49193 - "GET /api/v1/org/employees/E002/career-readiness/R004 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49192 - "GET /api/v1/org/employees/E001/career-readiness/R001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49194 - "GET /api/v1/org/employees/M001/career-readiness/R001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49216 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49217 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49218 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49222 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49219 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49224 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49227 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49231 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49232 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49228 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49233 - "POST /api/v1/assessments/1/start?assignment_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49235 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49238 - "GET /api/v1/assessments/attempts/ATT-2D5F4ABBF3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49239 - "POST /api/v1/assessments/attempts/ATT-2D5F4ABBF3/submit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49242 - "GET /api/v1/assessments/attempts/ATT-2D5F4ABBF3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49253 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49254 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49259 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49256 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49257 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49260 - "GET /api/v1/org/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49261 - "GET /api/v1/mobility/compare?source_role_id=R001&target_role_id=R002 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49267 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49264 - "GET /api/v1/mobility/aspirations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49272 - "GET /api/v1/mobility/paths HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49274 - "GET /api/v1/mobility/decisions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49284 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49285 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49288 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49289 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49291 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49296 - "GET /api/v1/validation/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49294 - "GET /api/v1/validation/skills HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49293 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49297 - "GET /api/v1/validation/employees/E001/claims HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49300 - "GET /api/v1/validation/gaps/E001/R008 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49312 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49318 - "GET /api/v1/admin/frameworks HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49316 - "GET /api/v1/taxonomy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49320 - "GET /api/v1/admin/reconciliation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49323 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49328 - "GET /api/v1/org/employees HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49327 - "GET /api/v1/org/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49326 - "GET /api/v1/org/companies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49335 - "GET /api/v1/org/employees/E001/preview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49345 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49348 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49353 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49351 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49352 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49355 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49356 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49357 - "GET /api/v1/learning/tasks/daily?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49363 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49364 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/v1/learning/activity-heatmap?employee_id=E001&days=365 HTTP/1.1" 200 OK
+Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+INFO:     127.0.0.1:49377 - "POST /api/v1/auth/signup HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49390 - "GET /api/v1/roles/suggestions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49391 - "GET /api/v1/filters HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49392 - "GET /api/v1/taxonomy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49395 - "GET /api/v1/roles/suggestions?q=JR HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49396 - "GET /api/v1/roles/search?q=JR HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49399 - "GET /api/v1/roles/search?q=wheel%20alaignment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49398 - "GET /api/v1/roles/suggestions?q=wheel%20alaignment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49403 - "GET /api/v1/roles/suggestions?q=managing%20dir HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49404 - "GET /api/v1/roles/search?q=managing%20dir HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49407 - "GET /api/v1/roles/suggestions?q=cnc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49408 - "GET /api/v1/roles/search?q=cnc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49411 - "GET /api/v1/roles/suggestions?q=video%20editor HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49412 - "GET /api/v1/roles/search?q=video%20editor HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49415 - "GET /api/v1/roles/suggestions?q=SEO%20Analyst HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49416 - "GET /api/v1/roles/search?q=SEO%20Analyst HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49418 - "POST /api/v1/frameworks/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49423 - "GET /api/v1/frameworks/TEMP-FW-8BC62B HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49424 - "POST /api/v1/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49425 - "GET /api/v1/frameworks/TEMP-FW-8BC62B HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49426 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49435 - "GET /api/v1/org/employees HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /api/v1/org/companies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49434 - "GET /api/v1/org/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49442 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49441 - "GET /api/v1/taxonomy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49440 - "GET /api/v1/filters HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49439 - "GET /api/v1/roles/suggestions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49444 - "GET /api/v1/roles/search?q=Financial%20Data%20Analyst HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49443 - "GET /api/v1/roles/suggestions?q=Financial%20Data%20Analyst HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49450 - "POST /api/v1/frameworks/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49451 - "GET /api/v1/frameworks/FW-R001-D6C07D HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49452 - "GET /api/v1/frameworks/FW-R001-D6C07D/export?format=csv HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49463 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49467 - "GET /api/v1/org/employees HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49466 - "GET /api/v1/org/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49465 - "GET /api/v1/org/companies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49472 - "GET /api/v1/org/roles?skill_trend=Declining HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49476 - "GET /api/v1/org/roles/R001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49477 - "GET /api/v1/org/roles/R001/archived-skills HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49480 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49481 - "GET /api/v1/org/companies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49484 - "GET /api/v1/org/employees HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49482 - "GET /api/v1/org/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49495 - "GET /api/v1/learning/roadmaps?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49494 - "GET /api/v1/org/employees/E001/career-readiness/R001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49493 - "GET /api/v1/org/employees/E001/gaps/R001 HTTP/1.1" 200 OK
+Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+Temporary email connection failure: SMTP Connection error connecting to localhost:1025: [Errno 61] Connection refused
+INFO:     127.0.0.1:49506 - "POST /api/v1/auth/signup HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49514 - "GET /api/v1/roles/suggestions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49515 - "GET /api/v1/filters HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49516 - "GET /api/v1/taxonomy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49517 - "POST /api/v1/auth/logout HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [29302]

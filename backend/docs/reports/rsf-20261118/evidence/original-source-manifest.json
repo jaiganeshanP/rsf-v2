@@ -1,0 +1,18 @@
+{
+  "docs/Enterprise_Role_and_Skill_Intelligence_Platform_PRD_v3.0.docx": {
+    "sha256": "473a64f9d8280881bed3b8f06ce1798e560acd0db8b9156ce9661284dc58811e",
+    "bytes": 3607132
+  },
+  "docs/RoleSkillMap_Consolidated_Project_Document.docx": {
+    "sha256": "b379dd90797fd9cd13ec139cfc91e1e9402d270e37dd6f8c85ea6b511fa38f2b",
+    "bytes": 43797
+  },
+  "data/Role_Skill_Framework_3_Companies_3_Domains_Readable_v3_1.xlsx": {
+    "sha256": "fefb77f96dc076b5898a2b70d4af3f8eebd3cec9d52a7dbadaf7cdc5d5ea7ddc",
+    "bytes": 82237
+  },
+  "data/Role Skill Framework \u2013 User Acceptance Test Cases.xlsx": {
+    "sha256": "a0aa4c56476ccba775a50f5f9a48af5a20f94805772824ee768bea6145d80e59",
+    "bytes": 16909
+  }
+}

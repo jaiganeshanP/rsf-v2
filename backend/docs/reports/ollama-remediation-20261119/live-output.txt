@@ -1,0 +1,12 @@
+installed_model PASS
+real_minimal_invocation PASS
+safe_diagnostic PASS
+foreman_ambiguity PASS
+existing_approved_framework PASS
+disambiguated_foreman PASS
+disambiguated_foreman_persistence PASS
+disambiguated_foreman_review_queue PASS
+unknown_role_draft PASS
+unknown_role_draft_persistence PASS
+unknown_role_draft_review_queue PASS
+existing_records_unchanged PASS

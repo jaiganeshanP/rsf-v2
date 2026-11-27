@@ -1,0 +1,359 @@
+{
+  "config": {
+    "argv": [
+      "/Users/JAI/.nvm/versions/node/v22.23.4/bin/node",
+      "/Users/JAI/rsf/frontend/node_modules/.bin/playwright",
+      "test",
+      "e2e/skill-library-uat.spec.ts",
+      "e2e/skill-id-resolution.spec.ts",
+      "--reporter=line,json",
+      "--output=/Users/JAI/rsf/docs/uat/execution-20261119/evidence/final-browser/skill-browser-artifacts"
+    ],
+    "configFile": "/Users/JAI/rsf/frontend/playwright.config.ts",
+    "rootDir": "/Users/JAI/rsf/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/final-browser/skill-browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/final-browser/skill-browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "snapshotDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:13096",
+          "channel": "chrome",
+          "headless": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "skill-id-resolution.spec.ts",
+      "file": "skill-id-resolution.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Skill ID resolution and duplicate prevention",
+          "file": "skill-id-resolution.spec.ts",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC06: SQL Querying offers all four choices without creating a duplicate",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9608,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T09:50:10.087Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ddae8eb74d4be3c5ad45-d1ddd21da752a815bb5f",
+              "file": "skill-id-resolution.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "normalised and alias duplicates offer existing record; a similar name requires review",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7172,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T09:50:20.855Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ddae8eb74d4be3c5ad45-ca5b0c3bef76be56089b",
+              "file": "skill-id-resolution.spec.ts",
+              "line": 53,
+              "column": 3
+            },
+            {
+              "title": "structured controls create a tenant skill without manual IDs and retain relationships",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 60139,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/JAI/rsf/frontend/e2e/skill-id-resolution.spec.ts",
+                            "column": 45,
+                            "line": 98
+                          },
+                          "message": "Error: locator.selectOption: Test timeout of 60000ms exceeded.\nBrowser logs:\n\n<launching> /Applications/Google Chrome.app/Contents/MacOS/Google Chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/88/947f8kz56fddjg2gn538y_mm0000gn/T/playwright_chromiumdev_profile-ifS1Fr --remote-debugging-pipe --no-startup-window\n<launched> pid=10233\n[pid=10233][err] [10237:123641:1119/152011.807881:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglQueryDeviceAttribEXT: Bad attribute.\n[pid=10233][err] [10237:123641:1119/152011.808804:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123715:1119/152011.809075:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123641:1119/152011.810088:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglQueryDeviceAttribEXT: Bad attribute.\n[pid=10233][err] [10237:123641:1119/152011.810176:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123715:1119/152011.810504:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123641:1119/152011.810943:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglQueryDeviceAttribEXT: Bad attribute.\n[pid=10233][err] [10237:123641:1119/152011.811064:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123715:1119/152011.811174:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123641:1119/152021.067265:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglQueryDeviceAttribEXT: Bad attribute.\n[pid=10233][err] [10237:123641:1119/152021.067391:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123715:1119/152021.067558:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123641:1119/152021.068117:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglQueryDeviceAttribEXT: Bad attribute.\n[pid=10233][err] [10237:123641:1119/152021.068194:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123715:1119/152021.068335:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123641:1119/152021.068929:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglQueryDeviceAttribEXT: Bad attribute.\n[pid=10233][err] [10237:123641:1119/152021.069011:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123715:1119/152021.069168:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10233:123621:1119/152021.095584:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\n[pid=10233][err] Trying to load the allocator multiple times. This is *not* supported.\n[pid=10233][err] [10237:123641:1119/152023.132171:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglQueryDeviceAttribEXT: Bad attribute.\n[pid=10233][err] [10237:123641:1119/152023.132296:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123715:1119/152023.132516:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123641:1119/152028.255622:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglQueryDeviceAttribEXT: Bad attribute.\n[pid=10233][err] [10237:123641:1119/152028.255743:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123715:1119/152028.255913:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123641:1119/152028.256601:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglQueryDeviceAttribEXT: Bad attribute.\n[pid=10233][err] [10237:123641:1119/152028.256695:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123715:1119/152028.256888:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123641:1119/152028.257362:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglQueryDeviceAttribEXT: Bad attribute.\n[pid=10233][err] [10237:123641:1119/152028.257447:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10237:123715:1119/152028.257616:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[pid=10233][err] [10233:123621:1119/152047.052033:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT\n[pid=10233] <gracefully close start>\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Skill editor' }).getByLabel('Parent Skill')\u001b[22m\n\u001b[2m    - locator resolved to <select aria-label=\"Parent Skill\" class=\"rounded border border-slate-300 bg-transparent p-2 dark:border-slate-600\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    114 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m        - did not find some options\u001b[22m\n\u001b[2m      - retrying select option action\u001b[22m\n\u001b[2m        - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible and enabled\u001b[22m\n\n\n   96 |     await editor.getByLabel(\"Skill Type\").selectOption({ label: \"Technical\" });\n   97 |     await editor.getByLabel(\"Search existing skills\").fill(\"S001\");\n>  98 |     await editor.getByLabel(\"Parent Skill\").selectOption(\"S001\");\n      |                                             ^\n   99 |     await editor.getByLabel(\"Search existing skills\").fill(\"S002\");\n  100 |     await editor.getByLabel(\"Add Related Skill\").selectOption(\"S002\");\n  101 |     await editor.getByRole(\"button\", { name: \"Add related skill\" }).click();\n    at /Users/JAI/rsf/frontend/e2e/skill-id-resolution.spec.ts:98:45"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T09:50:28.069Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/final-browser/skill-browser-artifacts/skill-id-resolution-Skill--cf36a-Ds-and-retain-relationships/error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ddae8eb74d4be3c5ad45-48079bddd9a333714d12",
+              "file": "skill-id-resolution.spec.ts",
+              "line": 85,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "skill-library-uat.spec.ts",
+      "file": "skill-library-uat.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Skill Library disposable PostgreSQL UAT",
+          "file": "skill-library-uat.spec.ts",
+          "line": 22,
+          "column": 6,
+          "specs": [
+            {
+              "title": "global and company create, edit, archive, restore and refresh",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 19849,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'Skill editor' }).getByText('Perform the browser check', { exact: true })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: 'Skill editor' }).getByText('Perform the browser check', { exact: true }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'Skill editor' }).getByText('Perform the browser check', { exact: true })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'Skill editor' }).getByText('Perform the browser check', { exact: true })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: 'Skill editor' }).getByText('Perform the browser check', { exact: true }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'Skill editor' }).getByText('Perform the browser check', { exact: true })\u001b[22m\n\n    at /Users/JAI/rsf/frontend/e2e/skill-library-uat.spec.ts:68:82",
+                        "location": {
+                          "file": "/Users/JAI/rsf/frontend/e2e/skill-library-uat.spec.ts",
+                          "column": 82,
+                          "line": 68
+                        },
+                        "snippet": " \u001b[90m 66 |\u001b[39m     \u001b[36mawait\u001b[39m expect(row)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 67 |\u001b[39m     \u001b[36mawait\u001b[39m row\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"Edit\"\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 68 |\u001b[39m     \u001b[36mawait\u001b[39m expect(editor\u001b[33m.\u001b[39mgetByText(\u001b[32m\"Perform the browser check\"\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 69 |\u001b[39m     \u001b[36mawait\u001b[39m expect(editor\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"L1 Definition\"\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m\"L1 completes the browser check with observable evidence.\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 70 |\u001b[39m     \u001b[36mawait\u001b[39m expect(editor\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"Review Date\"\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m\"2027-02-20\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 71 |\u001b[39m     \u001b[36mawait\u001b[39m editor\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"definition\"\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mfill(\u001b[32m\"Revised disposable company definition\"\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/JAI/rsf/frontend/e2e/skill-library-uat.spec.ts",
+                            "column": 82,
+                            "line": 68
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'Skill editor' }).getByText('Perform the browser check', { exact: true })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: 'Skill editor' }).getByText('Perform the browser check', { exact: true }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'Skill editor' }).getByText('Perform the browser check', { exact: true })\u001b[22m\n\n\n  66 |     await expect(row).toBeVisible();\n  67 |     await row.getByRole(\"button\", { name: \"Edit\", exact: true }).click();\n> 68 |     await expect(editor.getByText(\"Perform the browser check\", { exact: true })).toBeVisible();\n     |                                                                                  ^\n  69 |     await expect(editor.getByLabel(\"L1 Definition\")).toHaveValue(\"L1 completes the browser check with observable evidence.\");\n  70 |     await expect(editor.getByLabel(\"Review Date\", { exact: true })).toHaveValue(\"2027-02-20\");\n  71 |     await editor.getByLabel(\"definition\", { exact: true }).fill(\"Revised disposable company definition\");\n    at /Users/JAI/rsf/frontend/e2e/skill-library-uat.spec.ts:68:82"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T09:51:29.393Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/final-browser/skill-browser-artifacts/skill-library-uat-Skill-Li-d4048-archive-restore-and-refresh/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/JAI/rsf/frontend/e2e/skill-library-uat.spec.ts",
+                        "column": 82,
+                        "line": 68
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6e5190e8878455d23f6a-e40fb1c60d2671a8fa27",
+              "file": "skill-library-uat.spec.ts",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "CSV and Excel import, refresh, download and CSV rollback",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5215,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T09:51:52.503Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6e5190e8878455d23f6a-1f618b49db04e17cac71",
+              "file": "skill-library-uat.spec.ts",
+              "line": 105,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-19T09:50:08.557Z",
+    "duration": 110323.582,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "config": {
+    "argv": [
+      "/Users/JAI/.nvm/versions/node/v22.23.4/bin/node",
+      "/Users/JAI/rsf/frontend/node_modules/.bin/playwright",
+      "test",
+      "e2e/management-evidence.spec.ts",
+      "--grep",
+      "TC14:",
+      "--reporter=line,json",
+      "--output=/Users/JAI/rsf/docs/uat/execution-20261119/evidence/targeted-rerun/employee-browser-artifacts"
+    ],
+    "configFile": "/Users/JAI/rsf/frontend/playwright.config.ts",
+    "rootDir": "/Users/JAI/rsf/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/targeted-rerun/employee-browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/targeted-rerun/employee-browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "snapshotDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:13096",
+          "channel": "chrome",
+          "headless": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "management-evidence.spec.ts",
+      "file": "management-evidence.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC14: add an R001 employee and preserve self and manager assessment history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10244,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T09:55:19.739Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "tc14-assessment-history",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJpZCI6IDE1LAogICAgImFzc2Vzc21lbnRfdWlkIjogIkFTTS1BMDczRDAwOTc3QUYiLAogICAgImFzc2Vzc2VkX2xldmVsIjogNCwKICAgICJwcm9maWNpZW5jeV9uYW1lIjogIkFkdmFuY2VkIiwKICAgICJwcm92ZW5hbmNlIjogIlZhbGlkYXRlZCIsCiAgICAiaXNfb2ZmaWNpYWwiOiB0cnVlLAogICAgImFzc2Vzc2VkX29uIjogIjIwMjYtMTEtMTkiLAogICAgImFzc2Vzc29yX2lkIjogIjMiLAogICAgImFzc2Vzc29yX25hbWUiOiBudWxsLAogICAgImV2aWRlbmNlIjogbnVsbCwKICAgICJzb3VyY2Vfc3lzdGVtIjogIm1hbnVhbCIsCiAgICAiaXNfc3ludGhldGljX2RlbW8iOiBmYWxzZSwKICAgICJyZWNvcmRlZF9hdCI6ICIyMDI2LTExLTE5VDE1OjI1OjI5LjA0NjM2MSswNTozMCIKICB9LAogIHsKICAgICJpZCI6IDE0LAogICAgImFzc2Vzc21lbnRfdWlkIjogIkFTTS1FOUI4QTcwRDM5MTAiLAogICAgImFzc2Vzc2VkX2xldmVsIjogMywKICAgICJwcm9maWNpZW5jeV9uYW1lIjogIkNvbXBldGVudCIsCiAgICAicHJvdmVuYW5jZSI6ICJTZWxmLWFzc2Vzc2VkIiwKICAgICJpc19vZmZpY2lhbCI6IGZhbHNlLAogICAgImFzc2Vzc2VkX29uIjogIjIwMjYtMTEtMTkiLAogICAgImFzc2Vzc29yX2lkIjogIjEzIiwKICAgICJhc3Nlc3Nvcl9uYW1lIjogbnVsbCwKICAgICJldmlkZW5jZSI6IG51bGwsCiAgICAic291cmNlX3N5c3RlbSI6ICJtYW51YWwiLAogICAgImlzX3N5bnRoZXRpY19kZW1vIjogZmFsc2UsCiAgICAicmVjb3JkZWRfYXQiOiAiMjAyNi0xMS0xOVQxNToyNToyNi45MTU2OTArMDU6MzAiCiAgfQpd"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1563c99df33abf2f7342-c6f1a2a0271b46c0d177",
+          "file": "management-evidence.spec.ts",
+          "line": 12,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-19T09:55:18.959Z",
+    "duration": 12847.714,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

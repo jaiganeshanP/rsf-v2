@@ -1,0 +1,174 @@
+{
+  "protected_before_all_tests": {
+    "skills": {
+      "rows": 65,
+      "sha256": "4c7f0dc6166cde93ef3d3057789dcb4a0988bb5ee32a2ae1f9cfce781d1d2ade"
+    },
+    "role_skill_mappings": {
+      "rows": 278,
+      "sha256": "1404969d58de69290edc24803b111ef409b008c588bfcab522eaa33c5952342e"
+    },
+    "mapping_lifecycle_events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "employee_skill_assessments": {
+      "rows": 7,
+      "sha256": "60c10eac0a7ddc3e5f9e63a4d7a1cc2f84b1e75a678e29f817b7fd82e62d6571"
+    },
+    "master_term_mappings": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "protected_after_browser": {
+    "skills": {
+      "rows": 65,
+      "sha256": "4c7f0dc6166cde93ef3d3057789dcb4a0988bb5ee32a2ae1f9cfce781d1d2ade"
+    },
+    "role_skill_mappings": {
+      "rows": 278,
+      "sha256": "1404969d58de69290edc24803b111ef409b008c588bfcab522eaa33c5952342e"
+    },
+    "mapping_lifecycle_events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "employee_skill_assessments": {
+      "rows": 7,
+      "sha256": "60c10eac0a7ddc3e5f9e63a4d7a1cc2f84b1e75a678e29f817b7fd82e62d6571"
+    },
+    "master_term_mappings": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "browser_created_skill_rows": [
+    {
+      "id": "CS6c54b586711a4db3b595d99292",
+      "name": "UAT Browser Company 1795001151392",
+      "definition": "Revised disposable company definition",
+      "company_id": "C001",
+      "version": 4,
+      "details": {
+        "source": "",
+        "aliases": [
+          "Browser Alias 1795001151392"
+        ],
+        "external_id": null,
+        "review_date": "2027-02-20",
+        "related_skills": [],
+        "parent_skill_id": null,
+        "library_archived": false,
+        "assessment_criteria": "Perform the browser check",
+        "proficiency_definitions": "L1 completes the check"
+      }
+    },
+    {
+      "id": "CSf2ec73a07fe44a8b9bc87250d1",
+      "name": "UAT Browser Global 1795001151392",
+      "definition": "Disposable global definition",
+      "company_id": null,
+      "version": 1,
+      "details": {
+        "source": "",
+        "aliases": [],
+        "external_id": null,
+        "review_date": null,
+        "related_skills": [],
+        "parent_skill_id": null,
+        "assessment_criteria": "",
+        "proficiency_definitions": ""
+      }
+    },
+    {
+      "id": "CS60f47614d0644e3ba122256b23",
+      "name": "UAT Browser Spreadsheet Final",
+      "definition": "Disposable workbook",
+      "company_id": "C001",
+      "version": 1,
+      "details": {
+        "source": "",
+        "aliases": [],
+        "external_id": null,
+        "review_date": null,
+        "related_skills": [],
+        "parent_skill_id": null,
+        "assessment_criteria": "",
+        "proficiency_definitions": ""
+      }
+    },
+    {
+      "id": "CSe64500c89897439c907f55fefa",
+      "name": "UAT Browser Spreadsheet Fixture",
+      "definition": "Disposable workbook",
+      "company_id": "C001",
+      "version": 1,
+      "details": {
+        "source": "",
+        "aliases": [],
+        "external_id": null,
+        "review_date": null,
+        "related_skills": [],
+        "parent_skill_id": null,
+        "assessment_criteria": "",
+        "proficiency_definitions": ""
+      }
+    }
+  ],
+  "browser_company_audit": [
+    {
+      "id": "CS6c54b586711a4db3b595d99292",
+      "change_type": "create"
+    },
+    {
+      "id": "CS6c54b586711a4db3b595d99292",
+      "change_type": "update"
+    },
+    {
+      "id": "CS6c54b586711a4db3b595d99292",
+      "change_type": "archive"
+    },
+    {
+      "id": "CS6c54b586711a4db3b595d99292",
+      "change_type": "restore"
+    }
+  ],
+  "csv_import_batches": [
+    {
+      "batch_uid": "SKIMP-6B4850DAD89749D9",
+      "status": "ROLLED_BACK",
+      "created_ids": [
+        "CSbbb6745a1eba47e89a234bd0d3"
+      ]
+    },
+    {
+      "batch_uid": "SKIMP-DE9CD3ED68124DF2",
+      "status": "ROLLED_BACK",
+      "created_ids": [
+        "CS08ce2ac9c9914689aad557ed9a"
+      ]
+    },
+    {
+      "batch_uid": "SKIMP-24733DA4AD814585",
+      "status": "ROLLED_BACK",
+      "created_ids": [
+        "CS66a2f213eea1488a9aacc2ddee"
+      ]
+    },
+    {
+      "batch_uid": "SKIMP-FC5CAA12AA25491A",
+      "status": "ROLLED_BACK",
+      "created_ids": [
+        "CS6ac22a7720bb452c91e4ca470e"
+      ]
+    },
+    {
+      "batch_uid": "SKIMP-600E262CDCCD4E28",
+      "status": "ROLLED_BACK",
+      "created_ids": [
+        "CS9248b270e221434d838dd25f77"
+      ]
+    }
+  ]
+}

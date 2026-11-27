@@ -1,0 +1,70 @@
+......................F........................                          [100%]
+=================================== FAILURES ===================================
+_________ test_failure_offers_lower_diagnostic_and_foundation_learning _________
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2115: in _exec_insertmany_context
+    dialect.do_execute(
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:942: in do_execute
+    cursor.execute(statement, parameters)
+E   psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "assessment_questions_question_uid_key"
+E   DETAIL:  Key (question_uid)=(Q-DIAG-S002-L3-2-473c) already exists.
+
+The above exception was the direct cause of the following exception:
+tests/test_v060_competency_validation.py:428: in test_failure_offers_lower_diagnostic_and_foundation_learning
+    diag_data = generate_diagnostic_assessment(
+app/services/diagnostic_engine.py:267: in generate_diagnostic_assessment
+    db.commit()
+../.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2032: in commit
+    trans.commit(_to_root=True)
+<string>:2: in commit
+    ???
+../.venv/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:139: in _go
+    ret_value = fn(self, *arg, **kw)
+../.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1313: in commit
+    self._prepare_impl()
+<string>:2: in _prepare_impl
+    ???
+../.venv/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:139: in _go
+    ret_value = fn(self, *arg, **kw)
+../.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1288: in _prepare_impl
+    self.session.flush()
+../.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4353: in flush
+    self._flush(objects)
+../.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4488: in _flush
+    with util.safe_reraise():
+../.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:146: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+../.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4449: in _flush
+    flush_context.execute()
+../.venv/lib/python3.12/site-packages/sqlalchemy/orm/unitofwork.py:466: in execute
+    rec.execute(self)
+../.venv/lib/python3.12/site-packages/sqlalchemy/orm/unitofwork.py:642: in execute
+    util.preloaded.orm_persistence.save_obj(
+../.venv/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py:93: in save_obj
+    _emit_insert_statements(
+../.venv/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py:1143: in _emit_insert_statements
+    result = connection.execute(
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1416: in execute
+    return meth(
+../.venv/lib/python3.12/site-packages/sqlalchemy/sql/elements.py:515: in _execute_on_connection
+    return connection._execute_clauseelement(
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1638: in _execute_clauseelement
+    ret = self._execute_context(
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1841: in _execute_context
+    return self._exec_insertmany_context(dialect, context)
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2123: in _exec_insertmany_context
+    self._handle_dbapi_exception(
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2352: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2115: in _exec_insertmany_context
+    dialect.do_execute(
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:942: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlalchemy.exc.IntegrityError: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "assessment_questions_question_uid_key"
+E   DETAIL:  Key (question_uid)=(Q-DIAG-S002-L3-2-473c) already exists.
+E   
+E   [SQL: INSERT INTO assessment_questions (question_uid, assessment_id, skill_id, question_text, question_type, options_json, correct_answers_json, explanation, rubric_json, points, sequence_order) SELECT p0::VARCHAR, p1::INTEGER, p2::VARCHAR, p3::TEXT, p4::V ... 2766 characters truncated ... RETURNING assessment_questions.id, assessment_questions.created_at, assessment_questions.id AS id__1]
+E   [parameters: {'sequence_order__0': 1, 'explanation__0': 'Option A reflects the correct benchmark for Python L3 (Async patterns, query optimization, independent API design, error handling).', 'assessment_id__0': 265, 'points__0': 10.0, 'correct_answers_json__0': '["A"]', 'rubric_json__0': 'null', 'options_json__0': '[{"key": "A", "text": "Directly apply asyncio, async/await, Tasks, Event Loops adhering to official Competent & Independent standards with proper res ... (217 characters truncated) ... d hardcoded configuration parameters."}, {"key": "D", "text": "Delegate all lifecycle management to arbitrary external clients without validation."}]', 'question_type__0': 'multiple_choice', 'question_uid__0': 'Q-DIAG-S002-L3-1-fd74', 'skill_id__0': 'S002', 'question_text__0': '[Python - Level 3] Regarding asyncio, async/await, Tasks, Event Loops: Which approach represents the standard industry practice at the Competent & Independent benchmark?', 'sequence_order__1': 2, 'explanation__1': 'Option A reflects the correct benchmark for Python L3 (Async patterns, query optimization, independent API design, error handling).', 'assessment_id__1': 265, 'points__1': 10.0, 'correct_answers_json__1': '["A"]', 'rubric_json__1': 'null', 'options_json__1': '[{"key": "A", "text": "Directly apply Decorators (*args, **kwargs, functools.wraps) adhering to official Competent & Independent standards with prope ... (227 characters truncated) ... d hardcoded configuration parameters."}, {"key": "D", "text": "Delegate all lifecycle management to arbitrary external clients without validation."}]', 'question_type__1': 'multiple_choice', 'question_uid__1': 'Q-DIAG-S002-L3-2-473c', 'skill_id__1': 'S002', 'question_text__1': '[Python - Level 3] Regarding Decorators (*args, **kwargs, functools.wraps): Which approach represents the standard industry practice at the Competent & Independent benchmark?', 'sequence_order__2': 3, 'explanation__2': 'Option A reflects the correct benchmark for Python L3 (Async patterns, query optimization, independent API design, error handling).', 'assessment_id__2': 265, 'points__2': 10.0, 'correct_answers_json__2': '["A"]', 'rubric_json__2': 'null', 'options_json__2': '[{"key": "A", "text": "Directly apply Context managers (__enter__, __exit__) adhering to official Competent & Independent standards with proper resou ... (213 characters truncated) ... d hardcoded configuration parameters."}, {"key": "D", "text": "Delegate all lifecycle management to arbitrary external clients without validation."}]', 'question_type__2': 'multiple_choice', 'question_uid__2': 'Q-DIAG-S002-L3-3-3d20', 'skill_id__2': 'S002', 'question_text__2': '[Python - Level 3] Regarding Context managers (__enter__, __exit__): Which approach represents the standard industry practice at the Competent & Independent benchmark?', 'sequence_order__3': 4, 'explanation__3': 'Option A reflects the correct benchmark for Python L3 (Async patterns, query optimization, independent API design, error handling).', 'assessment_id__3': 265, 'points__3': 10.0, 'correct_answers_json__3': '["A"]', 'rubric_json__3': 'null', 'options_json__3': '[{"key": "A", "text": "Directly apply pytest fixtures, monkeypatch, pytest-asyncio adhering to official Competent & Independent standards with proper ... (225 characters truncated) ... d hardcoded configuration parameters."}, {"key": "D", "text": "Delegate all lifecycle management to arbitrary external clients without validation."}]', 'question_type__3': 'multiple_choice', 'question_uid__3': 'Q-DIAG-S002-L3-4-31b6', 'skill_id__3': 'S002', 'question_text__3': '[Python - Level 3] Regarding pytest fixtures, monkeypatch, pytest-asyncio: Which approach represents the standard industry practice at the Competent & Independent benchmark?', 'sequence_order__4': 5, 'explanation__4': 'Option A reflects the correct benchmark for Python L3 (Async patterns, query optimization, independent API design, error handling).', 'assessment_id__4': 265, 'points__4': 10.0, 'correct_answers_json__4': '["A"]', 'rubric_json__4': 'null' ... 10 parameters truncated ... 'rubric_json__5': 'null', 'options_json__5': '[{"key": "A", "text": "Directly apply asyncio, async/await, Tasks, Event Loops adhering to official Competent & Independent standards with proper res ... (217 characters truncated) ... d hardcoded configuration parameters."}, {"key": "D", "text": "Delegate all lifecycle management to arbitrary external clients without validation."}]', 'question_type__5': 'multiple_choice', 'question_uid__5': 'Q-DIAG-S002-L3-6-af2b', 'skill_id__5': 'S002', 'question_text__5': '[Python - Level 3] Regarding asyncio, async/await, Tasks, Event Loops: Which approach represents the standard industry practice at the Competent & Independent benchmark?', 'sequence_order__6': 7, 'explanation__6': 'Option A reflects the correct benchmark for Python L3 (Async patterns, query optimization, independent API design, error handling).', 'assessment_id__6': 265, 'points__6': 10.0, 'correct_answers_json__6': '["A"]', 'rubric_json__6': 'null', 'options_json__6': '[{"key": "A", "text": "Directly apply Decorators (*args, **kwargs, functools.wraps) adhering to official Competent & Independent standards with prope ... (227 characters truncated) ... d hardcoded configuration parameters."}, {"key": "D", "text": "Delegate all lifecycle management to arbitrary external clients without validation."}]', 'question_type__6': 'multiple_choice', 'question_uid__6': 'Q-DIAG-S002-L3-7-9a7b', 'skill_id__6': 'S002', 'question_text__6': '[Python - Level 3] Regarding Decorators (*args, **kwargs, functools.wraps): Which approach represents the standard industry practice at the Competent & Independent benchmark?', 'sequence_order__7': 8, 'explanation__7': 'Option A reflects the correct benchmark for Python L3 (Async patterns, query optimization, independent API design, error handling).', 'assessment_id__7': 265, 'points__7': 10.0, 'correct_answers_json__7': '["A"]', 'rubric_json__7': 'null', 'options_json__7': '[{"key": "A", "text": "Directly apply Context managers (__enter__, __exit__) adhering to official Competent & Independent standards with proper resou ... (213 characters truncated) ... d hardcoded configuration parameters."}, {"key": "D", "text": "Delegate all lifecycle management to arbitrary external clients without validation."}]', 'question_type__7': 'multiple_choice', 'question_uid__7': 'Q-DIAG-S002-L3-8-21e9', 'skill_id__7': 'S002', 'question_text__7': '[Python - Level 3] Regarding Context managers (__enter__, __exit__): Which approach represents the standard industry practice at the Competent & Independent benchmark?', 'sequence_order__8': 9, 'explanation__8': 'Evaluates practical applied proficiency for Python at Level 3.', 'assessment_id__8': 265, 'points__8': 10.0, 'correct_answers_json__8': '["correct_implementation"]', 'rubric_json__8': '{"criteria": ["Correct architectural approach and idiomatic code structure", "Robust exception handling, concurrency safety, and edge-case coverage", "Adherence to production scalability and performance standards"], "max_score": 10.0}', 'options_json__8': 'null', 'question_type__8': 'open_ended', 'question_uid__8': 'Q-DIAG-S002-L3-9-cea1', 'skill_id__8': 'S002', 'question_text__8': "[Python - Level 3 Practical] Implement a production-grade solution: Design an implementation satisfying: 'Build asynchronous I/O workflows using asyn ... (58 characters truncated) ... atch, pytest-asyncio'. Performance expectation: Develops production-grade asynchronous services, robust pytest test suites, and typed domain models..", 'sequence_order__9': 10, 'explanation__9': 'Evaluates practical applied proficiency for Python at Level 3.', 'assessment_id__9': 265, 'points__9': 10.0, 'correct_answers_json__9': '["correct_implementation"]', 'rubric_json__9': '{"criteria": ["Correct architectural approach and idiomatic code structure", "Robust exception handling, concurrency safety, and edge-case coverage", "Adherence to production scalability and performance standards"], "max_score": 10.0}', 'options_json__9': 'null', 'question_type__9': 'coding', 'question_uid__9': 'Q-DIAG-S002-L3-10-cc76', 'skill_id__9': 'S002', 'question_text__9': "[Python - Level 3 Practical] Implement a production-grade solution: Design an implementation satisfying: 'Create advanced function decorators and con ... (43 characters truncated) ...  Pydantic validation'. Performance expectation: Develops production-grade asynchronous services, robust pytest test suites, and typed domain models.."}]
+E   (Background on this error at: https://sqlalche.me/e/20/gkpj)
+=========================== short test summary info ============================
+FAILED tests/test_v060_competency_validation.py::test_failure_offers_lower_diagnostic_and_foundation_learning
+1 failed, 46 passed in 237.39s (0:03:57)

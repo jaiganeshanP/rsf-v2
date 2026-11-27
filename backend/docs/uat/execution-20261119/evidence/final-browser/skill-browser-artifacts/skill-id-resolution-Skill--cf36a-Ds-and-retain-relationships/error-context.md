@@ -1,0 +1,921 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: skill-id-resolution.spec.ts >> Skill ID resolution and duplicate prevention >> structured controls create a tenant skill without manual IDs and retain relationships
+- Location: e2e/skill-id-resolution.spec.ts:85:3
+
+# Error details
+
+```
+Test timeout of 60000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f1e1]:
+  - generic [ref=f1e2]:
+    - complementary "Application sidebar" [ref=f1e3]:
+      - generic [ref=f1e4]:
+        - link "Role Skill Framework" [ref=f1e5] [cursor=pointer]:
+          - /url: /
+        - button "Collapse sidebar" [expanded] [ref=f1e12] [cursor=pointer]
+      - button "Search navigation" [ref=f1e17] [cursor=pointer]:
+        - generic [ref=f1e21]: Search pages
+      - navigation "Role navigation" [ref=f1e22]:
+        - generic [ref=f1e23]:
+          - paragraph [ref=f1e24]: Workspace
+          - generic [ref=f1e25]:
+            - link "Role frameworks" [ref=f1e26] [cursor=pointer]:
+              - /url: /
+            - link "Market data" [ref=f1e32] [cursor=pointer]:
+              - /url: /market-data
+            - link "Organisation" [ref=f1e36] [cursor=pointer]:
+              - /url: /org
+            - link "Career mobility" [ref=f1e42] [cursor=pointer]:
+              - /url: /mobility
+        - generic [ref=f1e47]:
+          - paragraph [ref=f1e48]: Management
+          - generic [ref=f1e49]:
+            - link "Team validation" [ref=f1e50] [cursor=pointer]:
+              - /url: /manager
+            - link "Workforce intelligence" [ref=f1e57] [cursor=pointer]:
+              - /url: /intelligence
+            - link "Workforce planning" [ref=f1e62] [cursor=pointer]:
+              - /url: /planning
+            - link "Framework evolution" [ref=f1e68] [cursor=pointer]:
+              - /url: /evolution
+            - link "Skill Library" [ref=f1e74] [cursor=pointer]:
+              - /url: /skills
+            - link "Organisation setup & reviews" [ref=f1e80] [cursor=pointer]:
+              - /url: /org/manage
+            - link "Data management" [ref=f1e85] [cursor=pointer]:
+              - /url: /data-management
+      - generic [ref=f1e91]:
+        - paragraph [ref=f1e92]: FinEdge HR Admin (Demo)
+        - paragraph [ref=f1e93]: hr admin workspace
+    - generic [ref=f1e94]:
+      - banner [ref=f1e95]:
+        - generic [ref=f1e96]:
+          - generic [ref=f1e97]:
+            - button "Toggle sidebar" [expanded] [ref=f1e98] [cursor=pointer]
+            - generic [ref=f1e103]:
+              - paragraph [ref=f1e104]: Skill Library
+              - paragraph [ref=f1e105]: Your skills. Your next step.
+          - generic [ref=f1e106]:
+            - button "More" [ref=f1e108] [cursor=pointer]
+            - button "Start tutorial tour" [ref=f1e113] [cursor=pointer]:
+              - generic [ref=f1e117]: Tour
+            - button "Switch to dark theme" [ref=f1e118] [cursor=pointer]
+            - button "Customize theme" [ref=f1e121] [cursor=pointer]
+            - generic "FinEdge HR Admin (Demo)" [ref=f1e128]:
+              - generic [aria-hidden] [ref=f1e129]: FH
+              - button "Sign out" [ref=f1e131] [cursor=pointer]
+      - main [ref=f1e135]:
+        - generic [ref=f1e136]:
+          - generic [ref=f1e137]:
+            - generic [ref=f1e138]:
+              - heading "Skill Library" [level=1] [ref=f1e139]
+              - paragraph [ref=f1e140]: Master skill definitions, aliases and mapping history
+            - generic [ref=f1e141]:
+              - button "Export CSV" [ref=f1e142] [cursor=pointer]
+              - button "Export Excel" [ref=f1e143] [cursor=pointer]
+              - generic [ref=f1e144] [cursor=pointer]:
+                - text: Import CSV / Excel
+                - button "Import skills" [ref=f1e145]
+              - button "Create company skill" [ref=f1e146] [cursor=pointer]
+          - paragraph [ref=f1e147]:
+            - strong [ref=f1e148]: 60 active skills
+            - text: · The active count reflects role mappings in the selected library view. Include Archived shows archived and unmapped skills.
+          - generic [ref=f1e149]:
+            - generic [ref=f1e150]:
+              - text: Library view
+              - combobox "Library view" [ref=f1e151]:
+                - option "Master library (all companies)" [selected]
+                - option "My organisation"
+            - generic [ref=f1e152]:
+              - text: Search skills
+              - textbox "Search skills" [ref=f1e153]:
+                - /placeholder: Name or synonym
+            - generic [ref=f1e154]:
+              - text: Category
+              - combobox "Category" [ref=f1e155]:
+                - option "All categories" [selected]
+                - option "Frameworks & Technologies"
+                - option "Industry Knowledge"
+                - option "Programming & Query Languages"
+                - option "Software & Platforms"
+                - option "Technical Methods"
+                - option "Tools & Applications"
+            - generic [ref=f1e156]:
+              - text: Type
+              - combobox "Type" [ref=f1e157]:
+                - option "All types" [selected]
+                - option "Technical / functional / industry"
+            - generic [ref=f1e158]:
+              - checkbox "Include Archived" [ref=f1e159]
+              - text: Include Archived
+          - region "Skill editor" [ref=f1e160]:
+            - generic [ref=f1e161]:
+              - heading "Create company skill" [level=2] [ref=f1e162]
+              - paragraph [ref=f1e163]: Fields use the authorised Skill Library taxonomy. IDs are assigned only after server-side identity checks pass.
+            - generic [ref=f1e164]:
+              - generic [ref=f1e165]:
+                - generic [ref=f1e166]:
+                  - text: Skill Name
+                  - textbox "name" [ref=f1e167]: Browser structured skill 1795081828429
+                  - generic [ref=f1e168]: Searches canonical names, aliases, archives and permitted scopes after you pause typing.
+                - generic [ref=f1e169]:
+                  - text: Category
+                  - combobox "Category" [ref=f1e170]:
+                    - option "Frameworks & Technologies"
+                    - option "Functional"
+                    - option "Industry Knowledge"
+                    - option "Programming & Query Languages"
+                    - option "Software & Platforms"
+                    - option "Technical" [selected]
+                    - option "Technical Methods"
+                    - option "Tools & Applications"
+                - generic [ref=f1e171]:
+                  - text: Skill Type
+                  - combobox "Skill Type" [ref=f1e172]:
+                    - option "Functional"
+                    - option "Technical" [selected]
+                    - option "Technical / functional / industry"
+                - generic [ref=f1e173]:
+                  - text: Definition
+                  - textbox "definition" [ref=f1e174]: A browser-created structured skill with observable evidence.
+              - region "Relationships" [ref=f1e175]:
+                - heading "Relationships" [level=3] [ref=f1e176]
+                - paragraph [ref=f1e177]: Select existing Skill IDs; parent and related skills are validated against your authorised tenant scope.
+                - generic [ref=f1e178]:
+                  - text: Search existing skills
+                  - textbox "Search existing skills" [active] [ref=f1e179]:
+                    - /placeholder: Skill ID, name, or status
+                    - text: S001
+                - generic [ref=f1e180]:
+                  - text: Parent Skill
+                  - combobox "Parent Skill" [ref=f1e181]:
+                    - option "No parent skill" [selected]
+                - generic [ref=f1e182]:
+                  - combobox "Add Related Skill" [ref=f1e183]:
+                    - option "Select related skill" [selected]
+                  - button "Add related skill" [disabled] [ref=f1e184]
+              - region "Aliases" [ref=f1e185]:
+                - heading "Approved aliases" [level=3] [ref=f1e186]
+                - generic [ref=f1e187]:
+                  - textbox "Add Alias" [ref=f1e188]
+                  - button "Add alias" [disabled] [ref=f1e189]
+              - region "Proficiency definitions" [ref=f1e190]:
+                - heading "Proficiency definitions (approved L1–L5 scale)" [level=3] [ref=f1e191]
+                - paragraph [ref=f1e192]: Describe observable performance for each level. If you define one level, define all five.
+                - generic [ref=f1e193]:
+                  - generic [ref=f1e194]:
+                    - text: L1
+                    - textbox "L1 Definition" [ref=f1e195]
+                  - generic [ref=f1e196]:
+                    - text: L2
+                    - textbox "L2 Definition" [ref=f1e197]
+                  - generic [ref=f1e198]:
+                    - text: L3
+                    - textbox "L3 Definition" [ref=f1e199]
+                  - generic [ref=f1e200]:
+                    - text: L4
+                    - textbox "L4 Definition" [ref=f1e201]
+                  - generic [ref=f1e202]:
+                    - text: L5
+                    - textbox "L5 Definition" [ref=f1e203]
+              - region "Assessment criteria" [ref=f1e204]:
+                - heading "Assessment criteria" [level=3] [ref=f1e205]
+                - paragraph [ref=f1e206]: Capture evidence, approved methods and measurable outcomes.
+                - group "Assessment methods" [ref=f1e207]:
+                  - generic [ref=f1e209]:
+                    - generic [ref=f1e210]:
+                      - checkbox "Work sample" [ref=f1e211]
+                      - text: Work sample
+                    - generic [ref=f1e212]:
+                      - checkbox "Practical demonstration" [ref=f1e213]
+                      - text: Practical demonstration
+                    - generic [ref=f1e214]:
+                      - checkbox "Knowledge assessment" [ref=f1e215]
+                      - text: Knowledge assessment
+                    - generic [ref=f1e216]:
+                      - checkbox "Manager observation" [ref=f1e217]
+                      - text: Manager observation
+                    - generic [ref=f1e218]:
+                      - checkbox "Portfolio review" [ref=f1e219]
+                      - text: Portfolio review
+                    - generic [ref=f1e220]:
+                      - checkbox "Credential verification" [ref=f1e221]
+                      - text: Credential verification
+                - generic [ref=f1e222]:
+                  - textbox "Add Evidence" [ref=f1e223]
+                  - button "Add evidence" [disabled] [ref=f1e224]
+                - generic [ref=f1e225]:
+                  - textbox "Add Measurable Outcome" [ref=f1e226]
+                  - button "Add outcome" [disabled] [ref=f1e227]
+              - region "Source evidence" [ref=f1e228]:
+                - heading "Source evidence" [level=3] [ref=f1e229]
+                - generic [ref=f1e230]:
+                  - text: Source Type
+                  - combobox "Source Type" [ref=f1e231]:
+                    - option "Not recorded" [selected]
+                    - option "Master Library"
+                    - option "Organisation"
+                    - option "Industry Framework"
+                    - option "Licensed Dataset"
+                    - option "Market Research"
+                    - option "Job Analysis"
+                - generic [ref=f1e232]:
+                  - text: Reference URL or document
+                  - textbox "Source Reference" [ref=f1e233]:
+                    - /placeholder: https://… or document:…
+                - generic [ref=f1e234]:
+                  - text: Evidence
+                  - textbox "Source Evidence" [ref=f1e235]
+                - generic [ref=f1e236]:
+                  - text: Review Date
+                  - textbox "Review Date" [ref=f1e237]
+              - region "Skill identity matches" [ref=f1e238]:
+                - paragraph [ref=f1e239]: No existing equivalent found. The backend checks again before assigning an ID.
+              - generic [ref=f1e240]:
+                - button "Save skill" [ref=f1e241] [cursor=pointer]
+                - button "Cancel" [ref=f1e242] [cursor=pointer]
+          - paragraph [ref=f1e243]: 60 skills found
+          - table [ref=f1e245]:
+            - rowgroup [ref=f1e246]:
+              - row [ref=f1e247]:
+                - columnheader "Skill" [ref=f1e248]
+                - columnheader "Category / type" [ref=f1e249]
+                - columnheader "Status" [ref=f1e250]
+                - columnheader "Roles mapped" [ref=f1e251]
+                - columnheader "Archived mappings" [ref=f1e252]
+                - columnheader "Actions" [ref=f1e253]
+            - rowgroup [ref=f1e254]:
+              - row [ref=f1e255]:
+                - cell "AI Model Risk Management S064 · Global · v1" [ref=f1e256]:
+                  - button "AI Model Risk Management" [ref=f1e257] [cursor=pointer]
+                  - generic [ref=f1e258]: S064 · Global · v1
+                - cell "Industry Knowledge Technical / functional / industry" [ref=f1e259]:
+                  - text: Industry Knowledge
+                  - generic [ref=f1e260]: Technical / functional / industry
+                - cell "Active" [ref=f1e261]
+                - cell "3" [ref=f1e262]
+                - cell "0" [ref=f1e263]
+                - cell [ref=f1e264]
+              - row [ref=f1e265]:
+                - cell "AI-Assisted Clinical Documentation Review S065 · Global · v1" [ref=f1e266]:
+                  - button "AI-Assisted Clinical Documentation Review" [ref=f1e267] [cursor=pointer]
+                  - generic [ref=f1e268]: S065 · Global · v1
+                - cell "Industry Knowledge Technical / functional / industry" [ref=f1e269]:
+                  - text: Industry Knowledge
+                  - generic [ref=f1e270]: Technical / functional / industry
+                - cell "Active" [ref=f1e271]
+                - cell "3" [ref=f1e272]
+                - cell "0" [ref=f1e273]
+                - cell [ref=f1e274]
+              - row [ref=f1e275]:
+                - cell "AML Transaction Monitoring S011 · Global · v1" [ref=f1e276]:
+                  - button "AML Transaction Monitoring" [ref=f1e277] [cursor=pointer]
+                  - generic [ref=f1e278]: S011 · Global · v1
+                - cell "Industry Knowledge Technical / functional / industry" [ref=f1e279]:
+                  - text: Industry Knowledge
+                  - generic [ref=f1e280]: Technical / functional / industry
+                - cell "Active" [ref=f1e281]
+                - cell "1" [ref=f1e282]
+                - cell "0" [ref=f1e283]
+                - cell [ref=f1e284]
+              - row [ref=f1e285]:
+                - cell "API Integration S042 · Global · v1" [ref=f1e286]:
+                  - button "API Integration" [ref=f1e287] [cursor=pointer]
+                  - generic [ref=f1e288]: S042 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e289]:
+                  - text: Technical Methods
+                  - generic [ref=f1e290]: Technical / functional / industry
+                - cell "Active" [ref=f1e291]
+                - cell "3" [ref=f1e292]
+                - cell "0" [ref=f1e293]
+                - cell [ref=f1e294]
+              - row [ref=f1e295]:
+                - cell "AWS Cloud Services S023 · Global · v1" [ref=f1e296]:
+                  - button "AWS Cloud Services" [ref=f1e297] [cursor=pointer]
+                  - generic [ref=f1e298]: S023 · Global · v1
+                - cell "Software & Platforms Technical / functional / industry" [ref=f1e299]:
+                  - text: Software & Platforms
+                  - generic [ref=f1e300]: Technical / functional / industry
+                - cell "Active" [ref=f1e301]
+                - cell "5" [ref=f1e302]
+                - cell "0" [ref=f1e303]
+                - cell [ref=f1e304]
+              - row [ref=f1e305]:
+                - cell "Agile Delivery S040 · Global · v1" [ref=f1e306]:
+                  - button "Agile Delivery" [ref=f1e307] [cursor=pointer]
+                  - generic [ref=f1e308]: S040 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e309]:
+                  - text: Technical Methods
+                  - generic [ref=f1e310]: Technical / functional / industry
+                - cell "Active" [ref=f1e311]
+                - cell "4" [ref=f1e312]
+                - cell "0" [ref=f1e313]
+                - cell [ref=f1e314]
+              - row [ref=f1e315]:
+                - cell "Apache Spark S036 · Global · v1" [ref=f1e316]:
+                  - button "Apache Spark" [ref=f1e317] [cursor=pointer]
+                  - generic [ref=f1e318]: S036 · Global · v1
+                - cell "Frameworks & Technologies Technical / functional / industry" [ref=f1e319]:
+                  - text: Frameworks & Technologies
+                  - generic [ref=f1e320]: Technical / functional / industry
+                - cell "Active" [ref=f1e321]
+                - cell "2" [ref=f1e322]
+                - cell "0" [ref=f1e323]
+                - cell [ref=f1e324]
+              - row [ref=f1e325]:
+                - cell "Automated Testing S019 · Global · v1" [ref=f1e326]:
+                  - button "Automated Testing" [ref=f1e327] [cursor=pointer]
+                  - generic [ref=f1e328]: S019 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e329]:
+                  - text: Technical Methods
+                  - generic [ref=f1e330]: Technical / functional / industry
+                - cell "Active" [ref=f1e331]
+                - cell "7" [ref=f1e332]
+                - cell "0" [ref=f1e333]
+                - cell [ref=f1e334]
+              - row [ref=f1e335]:
+                - cell "CI/CD S024 · Global · v1" [ref=f1e336]:
+                  - button "CI/CD" [ref=f1e337] [cursor=pointer]
+                  - generic [ref=f1e338]: S024 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e339]:
+                  - text: Technical Methods
+                  - generic [ref=f1e340]: Technical / functional / industry
+                - cell "Active" [ref=f1e341]
+                - cell "5" [ref=f1e342]
+                - cell "0" [ref=f1e343]
+                - cell [ref=f1e344]
+              - row [ref=f1e345]:
+                - cell "Clinical Data Quality S031 · Global · v1" [ref=f1e346]:
+                  - button "Clinical Data Quality" [ref=f1e347] [cursor=pointer]
+                  - generic [ref=f1e348]: S031 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e349]:
+                  - text: Technical Methods
+                  - generic [ref=f1e350]: Technical / functional / industry
+                - cell "Active" [ref=f1e351]
+                - cell "3" [ref=f1e352]
+                - cell "0" [ref=f1e353]
+                - cell [ref=f1e354]
+              - row [ref=f1e355]:
+                - cell "Clinical Data Standards S029 · Global · v1" [ref=f1e356]:
+                  - button "Clinical Data Standards" [ref=f1e357] [cursor=pointer]
+                  - generic [ref=f1e358]: S029 · Global · v1
+                - cell "Industry Knowledge Technical / functional / industry" [ref=f1e359]:
+                  - text: Industry Knowledge
+                  - generic [ref=f1e360]: Technical / functional / industry
+                - cell "Active" [ref=f1e361]
+                - cell "5" [ref=f1e362]
+                - cell "0" [ref=f1e363]
+                - cell [ref=f1e364]
+              - row [ref=f1e365]:
+                - cell "Clinical Workflow Analysis S034 · Global · v1" [ref=f1e366]:
+                  - button "Clinical Workflow Analysis" [ref=f1e367] [cursor=pointer]
+                  - generic [ref=f1e368]: S034 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e369]:
+                  - text: Technical Methods
+                  - generic [ref=f1e370]: Technical / functional / industry
+                - cell "Active" [ref=f1e371]
+                - cell "3" [ref=f1e372]
+                - cell "0" [ref=f1e373]
+                - cell [ref=f1e374]
+              - row [ref=f1e375]:
+                - cell "Cloud Cost Management (FinOps) S062 · Global · v1" [ref=f1e376]:
+                  - button "Cloud Cost Management (FinOps)" [ref=f1e377] [cursor=pointer]
+                  - generic [ref=f1e378]: S062 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e379]:
+                  - text: Technical Methods
+                  - generic [ref=f1e380]: Technical / functional / industry
+                - cell "Active" [ref=f1e381]
+                - cell "2" [ref=f1e382]
+                - cell "0" [ref=f1e383]
+                - cell [ref=f1e384]
+              - row [ref=f1e385]:
+                - cell "Cloud Data Warehousing S037 · Global · v1" [ref=f1e386]:
+                  - button "Cloud Data Warehousing" [ref=f1e387] [cursor=pointer]
+                  - generic [ref=f1e388]: S037 · Global · v1
+                - cell "Software & Platforms Technical / functional / industry" [ref=f1e389]:
+                  - text: Software & Platforms
+                  - generic [ref=f1e390]: Technical / functional / industry
+                - cell "Active" [ref=f1e391]
+                - cell "3" [ref=f1e392]
+                - cell "0" [ref=f1e393]
+                - cell [ref=f1e394]
+              - row [ref=f1e395]:
+                - cell "Credit Risk Analysis S010 · Global · v1" [ref=f1e396]:
+                  - button "Credit Risk Analysis" [ref=f1e397] [cursor=pointer]
+                  - generic [ref=f1e398]: S010 · Global · v1
+                - cell "Industry Knowledge Technical / functional / industry" [ref=f1e399]:
+                  - text: Industry Knowledge
+                  - generic [ref=f1e400]: Technical / functional / industry
+                - cell "Active" [ref=f1e401]
+                - cell "2" [ref=f1e402]
+                - cell "0" [ref=f1e403]
+                - cell [ref=f1e404]
+              - row [ref=f1e405]:
+                - cell "Crystal Reports S048 · Global · v1" [ref=f1e406]:
+                  - button "Crystal Reports" [ref=f1e407] [cursor=pointer]
+                  - generic [ref=f1e408]: S048 · Global · v1
+                - cell "Software & Platforms Technical / functional / industry" [ref=f1e409]:
+                  - text: Software & Platforms
+                  - generic [ref=f1e410]: Technical / functional / industry
+                - cell "Active" [ref=f1e411]
+                - cell "2" [ref=f1e412]
+                - cell "0" [ref=f1e413]
+                - cell [ref=f1e414]
+              - row [ref=f1e415]:
+                - cell "Data Governance S043 · Global · v1" [ref=f1e416]:
+                  - button "Data Governance" [ref=f1e417] [cursor=pointer]
+                  - generic [ref=f1e418]: S043 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e419]:
+                  - text: Technical Methods
+                  - generic [ref=f1e420]: Technical / functional / industry
+                - cell "Active" [ref=f1e421]
+                - cell "7" [ref=f1e422]
+                - cell "0" [ref=f1e423]
+                - cell [ref=f1e424]
+              - row [ref=f1e425]:
+                - cell "Data Lakehouse Table Formats (Iceberg / Delta Lake) S060 · Global · v1" [ref=f1e426]:
+                  - button "Data Lakehouse Table Formats (Iceberg / Delta Lake)" [ref=f1e427] [cursor=pointer]
+                  - generic [ref=f1e428]: S060 · Global · v1
+                - cell "Frameworks & Technologies Technical / functional / industry" [ref=f1e429]:
+                  - text: Frameworks & Technologies
+                  - generic [ref=f1e430]: Technical / functional / industry
+                - cell "Active" [ref=f1e431]
+                - cell "2" [ref=f1e432]
+                - cell "0" [ref=f1e433]
+                - cell [ref=f1e434]
+              - row [ref=f1e435]:
+                - cell "Data Modelling S007 · Global · v1" [ref=f1e436]:
+                  - button "Data Modelling" [ref=f1e437] [cursor=pointer]
+                  - generic [ref=f1e438]: S007 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e439]:
+                  - text: Technical Methods
+                  - generic [ref=f1e440]: Technical / functional / industry
+                - cell "Active" [ref=f1e441]
+                - cell "3" [ref=f1e442]
+                - cell "0" [ref=f1e443]
+                - cell [ref=f1e444]
+              - row [ref=f1e445]:
+                - cell "Docker S021 · Global · v1" [ref=f1e446]:
+                  - button "Docker" [ref=f1e447] [cursor=pointer]
+                  - generic [ref=f1e448]: S021 · Global · v1
+                - cell "Frameworks & Technologies Technical / functional / industry" [ref=f1e449]:
+                  - text: Frameworks & Technologies
+                  - generic [ref=f1e450]: Technical / functional / industry
+                - cell "Active" [ref=f1e451]
+                - cell "7" [ref=f1e452]
+                - cell "0" [ref=f1e453]
+                - cell [ref=f1e454]
+              - row [ref=f1e455]:
+                - cell "ETL Processes S008 · Global · v1" [ref=f1e456]:
+                  - button "ETL Processes" [ref=f1e457] [cursor=pointer]
+                  - generic [ref=f1e458]: S008 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e459]:
+                  - text: Technical Methods
+                  - generic [ref=f1e460]: Technical / functional / industry
+                - cell "Active" [ref=f1e461]
+                - cell "1" [ref=f1e462]
+                - cell "0" [ref=f1e463]
+                - cell [ref=f1e464]
+              - row [ref=f1e465]:
+                - cell "Electronic Health Records (EHR) S028 · Global · v1" [ref=f1e466]:
+                  - button "Electronic Health Records (EHR)" [ref=f1e467] [cursor=pointer]
+                  - generic [ref=f1e468]: S028 · Global · v1
+                - cell "Software & Platforms Technical / functional / industry" [ref=f1e469]:
+                  - text: Software & Platforms
+                  - generic [ref=f1e470]: Technical / functional / industry
+                - cell "Active" [ref=f1e471]
+                - cell "7" [ref=f1e472]
+                - cell "0" [ref=f1e473]
+                - cell [ref=f1e474]
+              - row [ref=f1e475]:
+                - cell "Excel VBA Macros S046 · Global · v1" [ref=f1e476]:
+                  - button "Excel VBA Macros" [ref=f1e477] [cursor=pointer]
+                  - generic [ref=f1e478]: S046 · Global · v1
+                - cell "Programming & Query Languages Technical / functional / industry" [ref=f1e479]:
+                  - text: Programming & Query Languages
+                  - generic [ref=f1e480]: Technical / functional / industry
+                - cell "Active" [ref=f1e481]
+                - cell "3" [ref=f1e482]
+                - cell "0" [ref=f1e483]
+                - cell [ref=f1e484]
+              - row [ref=f1e485]:
+                - cell "Generative AI for Data Analytics S009 · Global · v1" [ref=f1e486]:
+                  - button "Generative AI for Data Analytics" [ref=f1e487] [cursor=pointer]
+                  - generic [ref=f1e488]: S009 · Global · v1
+                - cell "Frameworks & Technologies Technical / functional / industry" [ref=f1e489]:
+                  - text: Frameworks & Technologies
+                  - generic [ref=f1e490]: Technical / functional / industry
+                - cell "Active" [ref=f1e491]
+                - cell "9" [ref=f1e492]
+                - cell "0" [ref=f1e493]
+                - cell [ref=f1e494]
+              - row [ref=f1e495]:
+                - cell "Git S020 · Global · v1" [ref=f1e496]:
+                  - button "Git" [ref=f1e497] [cursor=pointer]
+                  - generic [ref=f1e498]: S020 · Global · v1
+                - cell "Tools & Applications Technical / functional / industry" [ref=f1e499]:
+                  - text: Tools & Applications
+                  - generic [ref=f1e500]: Technical / functional / industry
+                - cell "Active" [ref=f1e501]
+                - cell "9" [ref=f1e502]
+                - cell "0" [ref=f1e503]
+                - cell [ref=f1e504]
+              - row [ref=f1e505]:
+                - cell "HL7 FHIR S027 · Global · v1" [ref=f1e506]:
+                  - button "HL7 FHIR" [ref=f1e507] [cursor=pointer]
+                  - generic [ref=f1e508]: S027 · Global · v1
+                - cell "Industry Knowledge Technical / functional / industry" [ref=f1e509]:
+                  - text: Industry Knowledge
+                  - generic [ref=f1e510]: Technical / functional / industry
+                - cell "Active" [ref=f1e511]
+                - cell "2" [ref=f1e512]
+                - cell "0" [ref=f1e513]
+                - cell [ref=f1e514]
+              - row [ref=f1e515]:
+                - cell "Healthcare Data Privacy S030 · Global · v1" [ref=f1e516]:
+                  - button "Healthcare Data Privacy" [ref=f1e517] [cursor=pointer]
+                  - generic [ref=f1e518]: S030 · Global · v1
+                - cell "Industry Knowledge Technical / functional / industry" [ref=f1e519]:
+                  - text: Industry Knowledge
+                  - generic [ref=f1e520]: Technical / functional / industry
+                - cell "Active" [ref=f1e521]
+                - cell "9" [ref=f1e522]
+                - cell "0" [ref=f1e523]
+                - cell [ref=f1e524]
+              - row [ref=f1e525]:
+                - cell "Healthcare Interoperability S032 · Global · v1" [ref=f1e526]:
+                  - button "Healthcare Interoperability" [ref=f1e527] [cursor=pointer]
+                  - generic [ref=f1e528]: S032 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e529]:
+                  - text: Technical Methods
+                  - generic [ref=f1e530]: Technical / functional / industry
+                - cell "Active" [ref=f1e531]
+                - cell "3" [ref=f1e532]
+                - cell "0" [ref=f1e533]
+                - cell [ref=f1e534]
+              - row [ref=f1e535]:
+                - cell "ISO 20022 Payment Data S063 · Global · v1" [ref=f1e536]:
+                  - button "ISO 20022 Payment Data" [ref=f1e537] [cursor=pointer]
+                  - generic [ref=f1e538]: S063 · Global · v1
+                - cell "Industry Knowledge Technical / functional / industry" [ref=f1e539]:
+                  - text: Industry Knowledge
+                  - generic [ref=f1e540]: Technical / functional / industry
+                - cell "Active" [ref=f1e541]
+                - cell "3" [ref=f1e542]
+                - cell "0" [ref=f1e543]
+                - cell [ref=f1e544]
+              - row [ref=f1e545]:
+                - cell "Informatica PowerCenter S052 · Global · v1" [ref=f1e546]:
+                  - button "Informatica PowerCenter" [ref=f1e547] [cursor=pointer]
+                  - generic [ref=f1e548]: S052 · Global · v1
+                - cell "Software & Platforms Technical / functional / industry" [ref=f1e549]:
+                  - text: Software & Platforms
+                  - generic [ref=f1e550]: Technical / functional / industry
+                - cell "Active" [ref=f1e551]
+                - cell "2" [ref=f1e552]
+                - cell "0" [ref=f1e553]
+                - cell [ref=f1e554]
+              - row [ref=f1e555]:
+                - cell "Information Security Fundamentals S044 · Global · v1" [ref=f1e556]:
+                  - button "Information Security Fundamentals" [ref=f1e557] [cursor=pointer]
+                  - generic [ref=f1e558]: S044 · Global · v1
+                - cell "Industry Knowledge Technical / functional / industry" [ref=f1e559]:
+                  - text: Industry Knowledge
+                  - generic [ref=f1e560]: Technical / functional / industry
+                - cell "Active" [ref=f1e561]
+                - cell "10" [ref=f1e562]
+                - cell "0" [ref=f1e563]
+                - cell [ref=f1e564]
+              - row [ref=f1e565]:
+                - cell "Java S013 · Global · v1" [ref=f1e566]:
+                  - button "Java" [ref=f1e567] [cursor=pointer]
+                  - generic [ref=f1e568]: S013 · Global · v1
+                - cell "Programming & Query Languages Technical / functional / industry" [ref=f1e569]:
+                  - text: Programming & Query Languages
+                  - generic [ref=f1e570]: Technical / functional / industry
+                - cell "Active" [ref=f1e571]
+                - cell "5" [ref=f1e572]
+                - cell "0" [ref=f1e573]
+                - cell [ref=f1e574]
+              - row [ref=f1e575]:
+                - cell "JavaScript S014 · Global · v1" [ref=f1e576]:
+                  - button "JavaScript" [ref=f1e577] [cursor=pointer]
+                  - generic [ref=f1e578]: S014 · Global · v1
+                - cell "Programming & Query Languages Technical / functional / industry" [ref=f1e579]:
+                  - text: Programming & Query Languages
+                  - generic [ref=f1e580]: Technical / functional / industry
+                - cell "Active" [ref=f1e581]
+                - cell "3" [ref=f1e582]
+                - cell "0" [ref=f1e583]
+                - cell [ref=f1e584]
+              - row [ref=f1e585]:
+                - cell "Kubernetes S022 · Global · v1" [ref=f1e586]:
+                  - button "Kubernetes" [ref=f1e587] [cursor=pointer]
+                  - generic [ref=f1e588]: S022 · Global · v1
+                - cell "Frameworks & Technologies Technical / functional / industry" [ref=f1e589]:
+                  - text: Frameworks & Technologies
+                  - generic [ref=f1e590]: Technical / functional / industry
+                - cell "Active" [ref=f1e591]
+                - cell "3" [ref=f1e592]
+                - cell "0" [ref=f1e593]
+                - cell [ref=f1e594]
+              - row [ref=f1e595]:
+                - cell "Linux Administration S025 · Global · v1" [ref=f1e596]:
+                  - button "Linux Administration" [ref=f1e597] [cursor=pointer]
+                  - generic [ref=f1e598]: S025 · Global · v1
+                - cell "Tools & Applications Technical / functional / industry" [ref=f1e599]:
+                  - text: Tools & Applications
+                  - generic [ref=f1e600]: Technical / functional / industry
+                - cell "Active" [ref=f1e601]
+                - cell "4" [ref=f1e602]
+                - cell "0" [ref=f1e603]
+                - cell [ref=f1e604]
+              - row [ref=f1e605]:
+                - cell "Machine Learning S035 · Global · v1" [ref=f1e606]:
+                  - button "Machine Learning" [ref=f1e607] [cursor=pointer]
+                  - generic [ref=f1e608]: S035 · Global · v1
+                - cell "Frameworks & Technologies Technical / functional / industry" [ref=f1e609]:
+                  - text: Frameworks & Technologies
+                  - generic [ref=f1e610]: Technical / functional / industry
+                - cell "Active" [ref=f1e611]
+                - cell "1" [ref=f1e612]
+                - cell "0" [ref=f1e613]
+                - cell [ref=f1e614]
+              - row [ref=f1e615]:
+                - cell "Microsoft Excel S003 · Global · v1" [ref=f1e616]:
+                  - button "Microsoft Excel" [ref=f1e617] [cursor=pointer]
+                  - generic [ref=f1e618]: S003 · Global · v1
+                - cell "Tools & Applications Technical / functional / industry" [ref=f1e619]:
+                  - text: Tools & Applications
+                  - generic [ref=f1e620]: Technical / functional / industry
+                - cell "Active" [ref=f1e621]
+                - cell "17" [ref=f1e622]
+                - cell "0" [ref=f1e623]
+                - cell [ref=f1e624]
+              - row [ref=f1e625]:
+                - cell "Monitoring & Observability S026 · Global · v1" [ref=f1e626]:
+                  - button "Monitoring & Observability" [ref=f1e627] [cursor=pointer]
+                  - generic [ref=f1e628]: S026 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e629]:
+                  - text: Technical Methods
+                  - generic [ref=f1e630]: Technical / functional / industry
+                - cell "Active" [ref=f1e631]
+                - cell "3" [ref=f1e632]
+                - cell "0" [ref=f1e633]
+                - cell [ref=f1e634]
+              - row [ref=f1e635]:
+                - cell "Node.js S017 · Global · v1" [ref=f1e636]:
+                  - button "Node.js" [ref=f1e637] [cursor=pointer]
+                  - generic [ref=f1e638]: S017 · Global · v1
+                - cell "Frameworks & Technologies Technical / functional / industry" [ref=f1e639]:
+                  - text: Frameworks & Technologies
+                  - generic [ref=f1e640]: Technical / functional / industry
+                - cell "Active" [ref=f1e641]
+                - cell "3" [ref=f1e642]
+                - cell "0" [ref=f1e643]
+                - cell [ref=f1e644]
+              - row [ref=f1e645]:
+                - cell "OpenTelemetry S061 · Global · v1" [ref=f1e646]:
+                  - button "OpenTelemetry" [ref=f1e647] [cursor=pointer]
+                  - generic [ref=f1e648]: S061 · Global · v1
+                - cell "Frameworks & Technologies Technical / functional / industry" [ref=f1e649]:
+                  - text: Frameworks & Technologies
+                  - generic [ref=f1e650]: Technical / functional / industry
+                - cell "Active" [ref=f1e651]
+                - cell "2" [ref=f1e652]
+                - cell "0" [ref=f1e653]
+                - cell [ref=f1e654]
+              - row [ref=f1e655]:
+                - cell "Power BI S004 · Global · v1" [ref=f1e656]:
+                  - button "Power BI" [ref=f1e657] [cursor=pointer]
+                  - generic [ref=f1e658]: S004 · Global · v1
+                - cell "Software & Platforms Technical / functional / industry" [ref=f1e659]:
+                  - text: Software & Platforms
+                  - generic [ref=f1e660]: Technical / functional / industry
+                - cell "Active" [ref=f1e661]
+                - cell "4" [ref=f1e662]
+                - cell "0" [ref=f1e663]
+                - cell [ref=f1e664]
+              - row [ref=f1e665]:
+                - cell "Product Analytics S038 · Global · v1" [ref=f1e666]:
+                  - button "Product Analytics" [ref=f1e667] [cursor=pointer]
+                  - generic [ref=f1e668]: S038 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e669]:
+                  - text: Technical Methods
+                  - generic [ref=f1e670]: Technical / functional / industry
+                - cell "Active" [ref=f1e671]
+                - cell "5" [ref=f1e672]
+                - cell "0" [ref=f1e673]
+                - cell [ref=f1e674]
+              - row [ref=f1e675]:
+                - cell "Project Planning S041 · Global · v1" [ref=f1e676]:
+                  - button "Project Planning" [ref=f1e677] [cursor=pointer]
+                  - generic [ref=f1e678]: S041 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e679]:
+                  - text: Technical Methods
+                  - generic [ref=f1e680]: Technical / functional / industry
+                - cell "Active" [ref=f1e681]
+                - cell "5" [ref=f1e682]
+                - cell "0" [ref=f1e683]
+                - cell [ref=f1e684]
+              - row [ref=f1e685]:
+                - cell "Puppet Configuration Management S051 · Global · v1" [ref=f1e686]:
+                  - button "Puppet Configuration Management" [ref=f1e687] [cursor=pointer]
+                  - generic [ref=f1e688]: S051 · Global · v1
+                - cell "Tools & Applications Technical / functional / industry" [ref=f1e689]:
+                  - text: Tools & Applications
+                  - generic [ref=f1e690]: Technical / functional / industry
+                - cell "Active" [ref=f1e691]
+                - cell "2" [ref=f1e692]
+                - cell "0" [ref=f1e693]
+                - cell [ref=f1e694]
+              - row [ref=f1e695]:
+                - cell "Python S002 · Global · v1" [ref=f1e696]:
+                  - button "Python" [ref=f1e697] [cursor=pointer]
+                  - generic [ref=f1e698]: S002 · Global · v1
+                - cell "Programming & Query Languages Technical / functional / industry" [ref=f1e699]:
+                  - text: Programming & Query Languages
+                  - generic [ref=f1e700]: Technical / functional / industry
+                - cell "Active" [ref=f1e701]
+                - cell "7" [ref=f1e702]
+                - cell "0" [ref=f1e703]
+                - cell [ref=f1e704]
+              - row [ref=f1e705]:
+                - cell "QlikView S047 · Global · v1" [ref=f1e706]:
+                  - button "QlikView" [ref=f1e707] [cursor=pointer]
+                  - generic [ref=f1e708]: S047 · Global · v1
+                - cell "Software & Platforms Technical / functional / industry" [ref=f1e709]:
+                  - text: Software & Platforms
+                  - generic [ref=f1e710]: Technical / functional / industry
+                - cell "Active" [ref=f1e711]
+                - cell "2" [ref=f1e712]
+                - cell "0" [ref=f1e713]
+                - cell [ref=f1e714]
+              - row [ref=f1e715]:
+                - cell "REST API Design S018 · Global · v1" [ref=f1e716]:
+                  - button "REST API Design" [ref=f1e717] [cursor=pointer]
+                  - generic [ref=f1e718]: S018 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e719]:
+                  - text: Technical Methods
+                  - generic [ref=f1e720]: Technical / functional / industry
+                - cell "Active" [ref=f1e721]
+                - cell "8" [ref=f1e722]
+                - cell "0" [ref=f1e723]
+                - cell [ref=f1e724]
+              - row [ref=f1e725]:
+                - cell "React S016 · Global · v1" [ref=f1e726]:
+                  - button "React" [ref=f1e727] [cursor=pointer]
+                  - generic [ref=f1e728]: S016 · Global · v1
+                - cell "Frameworks & Technologies Technical / functional / industry" [ref=f1e729]:
+                  - text: Frameworks & Technologies
+                  - generic [ref=f1e730]: Technical / functional / industry
+                - cell "Active" [ref=f1e731]
+                - cell "3" [ref=f1e732]
+                - cell "0" [ref=f1e733]
+                - cell [ref=f1e734]
+              - row [ref=f1e735]:
+                - cell "Regulatory Reporting S012 · Global · v1" [ref=f1e736]:
+                  - button "Regulatory Reporting" [ref=f1e737] [cursor=pointer]
+                  - generic [ref=f1e738]: S012 · Global · v1
+                - cell "Industry Knowledge Technical / functional / industry" [ref=f1e739]:
+                  - text: Industry Knowledge
+                  - generic [ref=f1e740]: Technical / functional / industry
+                - cell "Active" [ref=f1e741]
+                - cell "5" [ref=f1e742]
+                - cell "0" [ref=f1e743]
+                - cell [ref=f1e744]
+              - row [ref=f1e745]:
+                - cell "Requirements Analysis S039 · Global · v1" [ref=f1e746]:
+                  - button "Requirements Analysis" [ref=f1e747] [cursor=pointer]
+                  - generic [ref=f1e748]: S039 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e749]:
+                  - text: Technical Methods
+                  - generic [ref=f1e750]: Technical / functional / industry
+                - cell "Active" [ref=f1e751]
+                - cell "10" [ref=f1e752]
+                - cell "0" [ref=f1e753]
+                - cell [ref=f1e754]
+              - row [ref=f1e755]:
+                - cell "Retrieval-Augmented Generation Applications S059 · Global · v1" [ref=f1e756]:
+                  - button "Retrieval-Augmented Generation Applications" [ref=f1e757] [cursor=pointer]
+                  - generic [ref=f1e758]: S059 · Global · v1
+                - cell "Frameworks & Technologies Technical / functional / industry" [ref=f1e759]:
+                  - text: Frameworks & Technologies
+                  - generic [ref=f1e760]: Technical / functional / industry
+                - cell "Active" [ref=f1e761]
+                - cell "2" [ref=f1e762]
+                - cell "0" [ref=f1e763]
+                - cell [ref=f1e764]
+              - row [ref=f1e765]:
+                - cell "Revenue Cycle Management S033 · Global · v1" [ref=f1e766]:
+                  - button "Revenue Cycle Management" [ref=f1e767] [cursor=pointer]
+                  - generic [ref=f1e768]: S033 · Global · v1
+                - cell "Industry Knowledge Technical / functional / industry" [ref=f1e769]:
+                  - text: Industry Knowledge
+                  - generic [ref=f1e770]: Technical / functional / industry
+                - cell "Active" [ref=f1e771]
+                - cell "2" [ref=f1e772]
+                - cell "0" [ref=f1e773]
+                - cell [ref=f1e774]
+              - row [ref=f1e775]:
+                - cell "SAS (Base / Enterprise Guide) S045 · Global · v1" [ref=f1e776]:
+                  - button "SAS (Base / Enterprise Guide)" [ref=f1e777] [cursor=pointer]
+                  - generic [ref=f1e778]: S045 · Global · v1
+                - cell "Programming & Query Languages Technical / functional / industry" [ref=f1e779]:
+                  - text: Programming & Query Languages
+                  - generic [ref=f1e780]: Technical / functional / industry
+                - cell "Active" [ref=f1e781]
+                - cell "3" [ref=f1e782]
+                - cell "0" [ref=f1e783]
+                - cell [ref=f1e784]
+              - row [ref=f1e785]:
+                - cell "SOAP Web Services S050 · Global · v1" [ref=f1e786]:
+                  - button "SOAP Web Services" [ref=f1e787] [cursor=pointer]
+                  - generic [ref=f1e788]: S050 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e789]:
+                  - text: Technical Methods
+                  - generic [ref=f1e790]: Technical / functional / industry
+                - cell "Active" [ref=f1e791]
+                - cell "3" [ref=f1e792]
+                - cell "0" [ref=f1e793]
+                - cell [ref=f1e794]
+              - row [ref=f1e795]:
+                - cell "SQL S001 · Global · v1" [ref=f1e796]:
+                  - button "SQL" [ref=f1e797] [cursor=pointer]
+                  - generic [ref=f1e798]: S001 · Global · v1
+                - cell "Programming & Query Languages Technical / functional / industry" [ref=f1e799]:
+                  - text: Programming & Query Languages
+                  - generic [ref=f1e800]: Technical / functional / industry
+                - cell "Active" [ref=f1e801]
+                - cell "14" [ref=f1e802]
+                - cell "0" [ref=f1e803]
+                - cell [ref=f1e804]
+              - row [ref=f1e805]:
+                - cell "Statistical Analysis S006 · Global · v1" [ref=f1e806]:
+                  - button "Statistical Analysis" [ref=f1e807] [cursor=pointer]
+                  - generic [ref=f1e808]: S006 · Global · v1
+                - cell "Technical Methods Technical / functional / industry" [ref=f1e809]:
+                  - text: Technical Methods
+                  - generic [ref=f1e810]: Technical / functional / industry
+                - cell "Active" [ref=f1e811]
+                - cell "12" [ref=f1e812]
+                - cell "0" [ref=f1e813]
+                - cell [ref=f1e814]
+              - row [ref=f1e815]:
+                - cell "Tableau S005 · Global · v1" [ref=f1e816]:
+                  - button "Tableau" [ref=f1e817] [cursor=pointer]
+                  - generic [ref=f1e818]: S005 · Global · v1
+                - cell "Software & Platforms Technical / functional / industry" [ref=f1e819]:
+                  - text: Software & Platforms
+                  - generic [ref=f1e820]: Technical / functional / industry
+                - cell "Active" [ref=f1e821]
+                - cell "1" [ref=f1e822]
+                - cell "0" [ref=f1e823]
+                - cell [ref=f1e824]
+              - row [ref=f1e825]:
+                - cell "TypeScript S015 · Global · v1" [ref=f1e826]:
+                  - button "TypeScript" [ref=f1e827] [cursor=pointer]
+                  - generic [ref=f1e828]: S015 · Global · v1
+                - cell "Programming & Query Languages Technical / functional / industry" [ref=f1e829]:
+                  - text: Programming & Query Languages
+                  - generic [ref=f1e830]: Technical / functional / industry
+                - cell "Active" [ref=f1e831]
+                - cell "3" [ref=f1e832]
+                - cell "0" [ref=f1e833]
+                - cell [ref=f1e834]
+              - row [ref=f1e835]:
+                - cell "dbt (data build tool) S058 · Global · v1" [ref=f1e836]:
+                  - button "dbt (data build tool)" [ref=f1e837] [cursor=pointer]
+                  - generic [ref=f1e838]: S058 · Global · v1
+                - cell "Frameworks & Technologies Technical / functional / industry" [ref=f1e839]:
+                  - text: Frameworks & Technologies
+                  - generic [ref=f1e840]: Technical / functional / industry
+                - cell "Active" [ref=f1e841]
+                - cell "3" [ref=f1e842]
+                - cell "0" [ref=f1e843]
+                - cell [ref=f1e844]
+              - row [ref=f1e845]:
+                - cell "jQuery S049 · Global · v1" [ref=f1e846]:
+                  - button "jQuery" [ref=f1e847] [cursor=pointer]
+                  - generic [ref=f1e848]: S049 · Global · v1
+                - cell "Frameworks & Technologies Technical / functional / industry" [ref=f1e849]:
+                  - text: Frameworks & Technologies
+                  - generic [ref=f1e850]: Technical / functional / industry
+                - cell "Active" [ref=f1e851]
+                - cell "3" [ref=f1e852]
+                - cell "0" [ref=f1e853]
+                - cell [ref=f1e854]
+  - alert [ref=f1e855]
+```

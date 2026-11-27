@@ -1,0 +1,39 @@
+{
+  "reference_hash_unchanged": true,
+  "database_counts": {
+    "companies": 3,
+    "departments": 12,
+    "job_roles": 36,
+    "skills": 65,
+    "role_skill_mappings": 278,
+    "pixel_id_crosswalk": 278,
+    "proficiency_levels": 5
+  },
+  "migration_versions": [
+    "0017_skill_identity_uniqueness"
+  ],
+  "foreign_key_violations": [],
+  "duplicate_pairs": [],
+  "removed_api_routes": [],
+  "added_api_routes": [
+    "/api/v1/org/departments",
+    "/api/v1/org/departments/{department_id}",
+    "/api/v1/org/mapping-proposals",
+    "/api/v1/org/mapping-proposals/{proposal_id}/review",
+    "/api/v1/org/mapping-proposals/{proposal_id}/withdraw",
+    "/api/v1/org/mappings/{pixel_id}/proposals",
+    "/api/v1/org/members",
+    "/api/v1/org/role-skill-mappings/{identifier}",
+    "/api/v1/skills/import/{batch_uid}/confirm",
+    "/api/v1/skills/import/{batch_uid}/rollback"
+  ],
+  "frontend_route_counts": [
+    24,
+    27
+  ],
+  "added_frontend_routes": [
+    "/evolution",
+    "/org/manage",
+    "/planning"
+  ]
+}

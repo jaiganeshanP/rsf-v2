@@ -1,0 +1,168 @@
+{
+  "config": {
+    "argv": [
+      "/Users/JAI/.nvm/versions/node/v22.23.4/bin/node",
+      "/Users/JAI/rsf/frontend/node_modules/.bin/playwright",
+      "test",
+      "e2e/management-evidence.spec.ts",
+      "--grep",
+      "TC14:",
+      "--reporter=line,json",
+      "--output=/Users/JAI/rsf/docs/uat/execution-20261119/evidence/employee-browser-artifacts"
+    ],
+    "configFile": "/Users/JAI/rsf/frontend/playwright.config.ts",
+    "rootDir": "/Users/JAI/rsf/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/employee-browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/employee-browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "snapshotDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:13094",
+          "channel": "chrome",
+          "headless": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "management-evidence.spec.ts",
+      "file": "management-evidence.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC14: add an R001 employee and preserve self and manager assessment history",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 60058,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/JAI/rsf/frontend/e2e/management-evidence.spec.ts",
+                        "column": 57,
+                        "line": 24
+                      },
+                      "message": "Error: locator.selectOption: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('section').filter({ has: getByRole('heading', { name: 'Create organisation account' }) }).getByLabel('Job role', { exact: true })\u001b[22m\n\n\n  22 |   await account.getByLabel(\"Account role\").selectOption(\"employee\");\n  23 |   await account.getByLabel(\"Create a new employee profile\").check();\n> 24 |   await account.getByLabel(\"Job role\", { exact: true }).selectOption(\"R001\");\n     |                                                         ^\n  25 |   await expect(account.getByRole(\"option\", { name: /\\(R013\\)/ })).toHaveCount(0);\n  26 |   await account.getByLabel(\"Manager employee ID (optional)\").fill(\"M001\");\n  27 |   const created = page.waitForResponse((response) => response.url().endsWith(\"/api/v1/org/members\") && response.request().method() === \"POST\");\n    at /Users/JAI/rsf/frontend/e2e/management-evidence.spec.ts:24:57"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:42:39.319Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/employee-browser-artifacts/management-evidence-TC14-a-aad80--manager-assessment-history/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1563c99df33abf2f7342-c6f1a2a0271b46c0d177",
+          "file": "management-evidence.spec.ts",
+          "line": 12,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-19T05:42:38.588Z",
+    "duration": 62130.417,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

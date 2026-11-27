@@ -1,0 +1,61 @@
+
+> roleskillmap-web@0.1.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 54s
+   Skipping linting
+   Checking validity of types ...
+
+   We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+   The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+   	- include was updated to add '.next-audit-build/types/**/*.ts'
+
+   Collecting page data ...
+   Generating static pages (0/20) ...
+   Generating static pages (5/20) 
+   Generating static pages (10/20) 
+   Generating static pages (15/20) 
+ ✓ Generating static pages (20/20)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    8.44 kB         180 kB
+├ ○ /_not-found                            998 B         104 kB
+├ ○ /admin                               3.21 kB         123 kB
+├ ○ /assessments                         6.41 kB         128 kB
+├ ƒ /assessments/[attemptUid]            6.72 kB         126 kB
+├ ƒ /assessments/[attemptUid]/result     5.36 kB         123 kB
+├ ○ /data-management                      4.9 kB         124 kB
+├ ○ /forgot-password                     5.05 kB         114 kB
+├ ƒ /frameworks/[pixelId]                21.3 kB         148 kB
+├ ○ /intelligence                        7.37 kB         113 kB
+├ ○ /learning/streaks                    6.09 kB         123 kB
+├ ○ /learning/tasks                      5.86 kB         127 kB
+├ ○ /learning/validation                 12.7 kB         134 kB
+├ ○ /login                                5.8 kB         115 kB
+├ ○ /manager                             9.91 kB         129 kB
+├ ○ /market-data                         4.95 kB         134 kB
+├ ○ /mobility                            8.72 kB         117 kB
+├ ○ /org                                  2.9 kB         120 kB
+├ ƒ /org/gaps/[employeeId]/[roleId]      12.2 kB         132 kB
+├ ƒ /org/preview/[employeeId]               7 kB         124 kB
+├ ƒ /org/roles/[roleId]                  4.47 kB         122 kB
+├ ○ /signup                              5.67 kB         115 kB
+├ ○ /skills                              4.22 kB         118 kB
+├ ○ /sources                              9.4 kB         131 kB
+└ ƒ /sources/[sourceId]                  8.73 kB         131 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/1255-b84741b894bb9354.js      46.6 kB
+  ├ chunks/4bd1b696-f785427dddbba9fb.js  54.2 kB
+  └ other shared chunks (total)          1.93 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

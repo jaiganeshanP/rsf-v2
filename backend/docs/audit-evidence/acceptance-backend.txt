@@ -1,0 +1,1384 @@
+INFO:     Started server process [9189]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8014 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54140 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54141 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54142 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54146 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54145 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54147 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54151 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54152 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54154 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54153 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54156 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54162 - "GET /api/v1/learning/tasks/daily?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54161 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54163 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54168 - "GET /api/v1/learning/activity-heatmap?employee_id=E001&days=365 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54167 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54185 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54186 - "GET /api/v1/learning/streaks?employee_id=M001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54191 - "GET /api/v1/assessments/evaluations/pending HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54189 - "GET /api/v1/validation/review-requests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54190 - "GET /api/v1/org/employees HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54198 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54205 - "GET /api/v1/assessments/evaluations/pending HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54202 - "GET /api/v1/learning/streaks?employee_id=M001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54204 - "GET /api/v1/org/employees HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54203 - "GET /api/v1/validation/review-requests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54211 - "GET /api/v1/org/employees/E002/career-readiness/R004 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54213 - "GET /api/v1/org/employees/E001/career-readiness/R001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54212 - "GET /api/v1/org/employees/M001/career-readiness/R001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54224 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54228 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54232 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54230 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54231 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54235 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54245 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54247 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54244 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54246 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54249 - "POST /api/v1/assessments/1/start?assignment_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54250 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54254 - "GET /api/v1/assessments/attempts/ATT-1E0E101D08 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54256 - "POST /api/v1/assessments/attempts/ATT-1E0E101D08/submit HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/routers/assessments.py", line 206, in api_submit_attempt
+    att = svc.submit_assessment_attempt(db, attempt_uid, payload, current_user)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/assessment_engine.py", line 914, in submit_assessment_attempt
+    duration_min = max(15, int((att.submitted_at - att.started_at).total_seconds() / 60))
+                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes
+INFO:     127.0.0.1:54259 - "POST /api/v1/assessments/attempts/ATT-1E0E101D08/submit HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/routers/assessments.py", line 206, in api_submit_attempt
+    att = svc.submit_assessment_attempt(db, attempt_uid, payload, current_user)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/assessment_engine.py", line 914, in submit_assessment_attempt
+    duration_min = max(15, int((att.submitted_at - att.started_at).total_seconds() / 60))
+                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes
+INFO:     127.0.0.1:54277 - "POST /api/v1/assessments/attempts/ATT-1E0E101D08/submit HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/routers/assessments.py", line 206, in api_submit_attempt
+    att = svc.submit_assessment_attempt(db, attempt_uid, payload, current_user)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/assessment_engine.py", line 914, in submit_assessment_attempt
+    duration_min = max(15, int((att.submitted_at - att.started_at).total_seconds() / 60))
+                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes
+INFO:     127.0.0.1:54284 - "POST /api/v1/assessments/attempts/ATT-1E0E101D08/submit HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/routers/assessments.py", line 206, in api_submit_attempt
+    att = svc.submit_assessment_attempt(db, attempt_uid, payload, current_user)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/assessment_engine.py", line 914, in submit_assessment_attempt
+    duration_min = max(15, int((att.submitted_at - att.started_at).total_seconds() / 60))
+                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes
+INFO:     127.0.0.1:54288 - "POST /api/v1/assessments/attempts/ATT-1E0E101D08/submit HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/routers/assessments.py", line 206, in api_submit_attempt
+    att = svc.submit_assessment_attempt(db, attempt_uid, payload, current_user)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/assessment_engine.py", line 914, in submit_assessment_attempt
+    duration_min = max(15, int((att.submitted_at - att.started_at).total_seconds() / 60))
+                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes
+INFO:     127.0.0.1:54291 - "POST /api/v1/assessments/attempts/ATT-1E0E101D08/submit HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/routers/assessments.py", line 206, in api_submit_attempt
+    att = svc.submit_assessment_attempt(db, attempt_uid, payload, current_user)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/assessment_engine.py", line 914, in submit_assessment_attempt
+    duration_min = max(15, int((att.submitted_at - att.started_at).total_seconds() / 60))
+                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes
+INFO:     127.0.0.1:54295 - "POST /api/v1/assessments/attempts/ATT-1E0E101D08/submit HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/routers/assessments.py", line 206, in api_submit_attempt
+    att = svc.submit_assessment_attempt(db, attempt_uid, payload, current_user)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/assessment_engine.py", line 914, in submit_assessment_attempt
+    duration_min = max(15, int((att.submitted_at - att.started_at).total_seconds() / 60))
+                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes
+INFO:     127.0.0.1:54298 - "POST /api/v1/assessments/attempts/ATT-1E0E101D08/submit HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/routers/assessments.py", line 206, in api_submit_attempt
+    att = svc.submit_assessment_attempt(db, attempt_uid, payload, current_user)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/assessment_engine.py", line 914, in submit_assessment_attempt
+    duration_min = max(15, int((att.submitted_at - att.started_at).total_seconds() / 60))
+                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes
+INFO:     127.0.0.1:54305 - "POST /api/v1/assessments/attempts/ATT-1E0E101D08/submit HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/routers/assessments.py", line 206, in api_submit_attempt
+    att = svc.submit_assessment_attempt(db, attempt_uid, payload, current_user)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/assessment_engine.py", line 914, in submit_assessment_attempt
+    duration_min = max(15, int((att.submitted_at - att.started_at).total_seconds() / 60))
+                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes
+INFO:     127.0.0.1:54309 - "POST /api/v1/assessments/attempts/ATT-1E0E101D08/submit HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/routers/assessments.py", line 206, in api_submit_attempt
+    att = svc.submit_assessment_attempt(db, attempt_uid, payload, current_user)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/assessment_engine.py", line 914, in submit_assessment_attempt
+    duration_min = max(15, int((att.submitted_at - att.started_at).total_seconds() / 60))
+                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes
+INFO:     127.0.0.1:54317 - "POST /api/v1/assessments/attempts/ATT-1E0E101D08/submit HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/routers/assessments.py", line 206, in api_submit_attempt
+    att = svc.submit_assessment_attempt(db, attempt_uid, payload, current_user)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/assessment_engine.py", line 914, in submit_assessment_attempt
+    duration_min = max(15, int((att.submitted_at - att.started_at).total_seconds() / 60))
+                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes
+INFO:     127.0.0.1:54324 - "POST /api/v1/assessments/attempts/ATT-1E0E101D08/submit HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/routers/assessments.py", line 206, in api_submit_attempt
+    att = svc.submit_assessment_attempt(db, attempt_uid, payload, current_user)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/assessment_engine.py", line 914, in submit_assessment_attempt
+    duration_min = max(15, int((att.submitted_at - att.started_at).total_seconds() / 60))
+                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes
+INFO:     127.0.0.1:54330 - "POST /api/v1/assessments/attempts/ATT-1E0E101D08/submit HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/routers/assessments.py", line 206, in api_submit_attempt
+    att = svc.submit_assessment_attempt(db, attempt_uid, payload, current_user)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/assessment_engine.py", line 914, in submit_assessment_attempt
+    duration_min = max(15, int((att.submitted_at - att.started_at).total_seconds() / 60))
+                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes
+INFO:     127.0.0.1:54338 - "POST /api/v1/assessments/attempts/ATT-1E0E101D08/submit HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/routers/assessments.py", line 206, in api_submit_attempt
+    att = svc.submit_assessment_attempt(db, attempt_uid, payload, current_user)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/assessment_engine.py", line 914, in submit_assessment_attempt
+    duration_min = max(15, int((att.submitted_at - att.started_at).total_seconds() / 60))
+                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes
+INFO:     127.0.0.1:54340 - "POST /api/v1/assessments/attempts/ATT-1E0E101D08/submit HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/routers/assessments.py", line 206, in api_submit_attempt
+    att = svc.submit_assessment_attempt(db, attempt_uid, payload, current_user)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/assessment_engine.py", line 914, in submit_assessment_attempt
+    duration_min = max(15, int((att.submitted_at - att.started_at).total_seconds() / 60))
+                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes
+INFO:     127.0.0.1:54386 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54390 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54392 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54394 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54393 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54403 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54401 - "GET /api/v1/org/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54402 - "GET /api/v1/mobility/compare?source_role_id=R001&target_role_id=R002 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54404 - "GET /api/v1/mobility/aspirations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54408 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54409 - "GET /api/v1/org/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54411 - "GET /api/v1/mobility/paths HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54410 - "GET /api/v1/mobility/compare?source_role_id=R001&target_role_id=R002 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54415 - "GET /api/v1/mobility/decisions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54413 - "GET /api/v1/mobility/aspirations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54417 - "GET /api/v1/mobility/paths HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54419 - "GET /api/v1/mobility/decisions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54446 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54447 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54452 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54451 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54450 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54454 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54462 - "GET /api/v1/validation/employees/E001/claims HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54461 - "GET /api/v1/validation/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54459 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54460 - "GET /api/v1/validation/skills HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54463 - "GET /api/v1/validation/gaps/E001/R008 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54482 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54491 - "GET /api/v1/admin/frameworks HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54490 - "GET /api/v1/taxonomy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54492 - "GET /api/v1/admin/reconciliation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54500 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54503 - "GET /api/v1/org/companies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54505 - "GET /api/v1/org/employees HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54504 - "GET /api/v1/org/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54513 - "GET /api/v1/org/employees/E001/preview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54533 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54535 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54539 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54540 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54537 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54542 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54547 - "GET /api/v1/learning/tasks/daily?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54546 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54548 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54553 - "GET /api/v1/learning/activity-heatmap?employee_id=E001&days=365 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54552 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54567 - "POST /api/v1/auth/signup HTTP/1.1" 201 Created
+INFO:     127.0.0.1:54571 - "GET /api/v1/filters HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54572 - "GET /api/v1/taxonomy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54570 - "GET /api/v1/roles/suggestions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54573 - "GET /api/v1/roles/suggestions?q=JR HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54574 - "GET /api/v1/roles/search?q=JR HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54577 - "GET /api/v1/roles/suggestions?q=wheel%20alaignment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54578 - "GET /api/v1/roles/search?q=wheel%20alaignment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54581 - "GET /api/v1/roles/suggestions?q=managing%20dir HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54582 - "GET /api/v1/roles/search?q=managing%20dir HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54585 - "GET /api/v1/roles/suggestions?q=cnc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54586 - "GET /api/v1/roles/search?q=cnc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54589 - "GET /api/v1/roles/suggestions?q=video%20editor HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54590 - "GET /api/v1/roles/search?q=video%20editor HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54594 - "GET /api/v1/roles/search?q=SEO%20Analyst HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54596 - "POST /api/v1/frameworks/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54593 - "GET /api/v1/roles/suggestions?q=SEO%20Analyst HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2115, in _exec_insertmany_context
+    dialect.do_execute(
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 942, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.IntegrityError: UNIQUE constraint failed: role_abbreviation_mappings.canonical_role_id
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/main.py", line 305, in api_role_suggestions
+    return list_role_suggestions(db, q=q, limit=limit, company_id=(current_user.company_id or "__UNASSIGNED__") if current_user and current_user.role not in ("platform_admin","super_admin") else None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/kb_retrieval.py", line 256, in list_role_suggestions
+    search_data = search_roles_expanded(db, q=q, limit=limit, company_id=company_id)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/kb_retrieval.py", line 127, in search_roles_expanded
+    ensure_canonical_abbreviations_seeded(db)
+  File "/Users/JAI/rsf/backend/app/services/canonical_role_engine.py", line 345, in ensure_canonical_abbreviations_seeded
+    db.flush()
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 4353, in flush
+    self._flush(objects)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 4488, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 146, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 4449, in _flush
+    flush_context.execute()
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/orm/unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/orm/unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py", line 1143, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+    return meth(
+           ^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/sql/elements.py", line 515, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1638, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1841, in _execute_context
+    return self._exec_insertmany_context(dialect, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2123, in _exec_insertmany_context
+    self._handle_dbapi_exception(
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2352, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2115, in _exec_insertmany_context
+    dialect.do_execute(
+  File "/Users/JAI/rsf/.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 942, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: role_abbreviation_mappings.canonical_role_id
+[SQL: INSERT INTO role_abbreviation_mappings (abbreviation, canonical_role_id, canonical_title, display_abbreviation, domain, industry, seniority, pathway_type, disambiguation_hint, is_ambiguous, aliases_json, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, created_at]
+[parameters: ('cfo', 'CAN-FIN-CFO', 'Chief Financial Officer', 'CFO', 'Finance & Accounting', 'Banking & Financial Services', 'Executive', 'executive', 'Executive financial strategy, capital allocation, treasury & P&L governance', 0, '["cfo", "c.f.o.", "chief financial officer", "chief finance officer", "cf0", "chief finacial officer"]', 1)]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+INFO:     127.0.0.1:54599 - "GET /api/v1/frameworks/TEMP-FW-34D66E HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54600 - "POST /api/v1/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54602 - "GET /api/v1/frameworks/TEMP-FW-34D66E HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54609 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54611 - "GET /api/v1/org/companies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54614 - "GET /api/v1/org/employees HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54613 - "GET /api/v1/org/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54621 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54619 - "GET /api/v1/filters HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54618 - "GET /api/v1/roles/suggestions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54620 - "GET /api/v1/taxonomy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54627 - "GET /api/v1/roles/search?q=Financial%20Data%20Analyst HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54626 - "GET /api/v1/roles/suggestions?q=Financial%20Data%20Analyst HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54628 - "POST /api/v1/frameworks/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54629 - "GET /api/v1/frameworks/FW-R001-B840F9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54630 - "GET /api/v1/frameworks/FW-R001-B840F9/export?format=csv HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54638 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54643 - "GET /api/v1/org/companies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54645 - "GET /api/v1/org/employees HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54644 - "GET /api/v1/org/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54650 - "GET /api/v1/org/roles?skill_trend=Declining HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54651 - "GET /api/v1/org/roles/R001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54652 - "GET /api/v1/org/roles/R001/archived-skills HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54655 - "GET /api/v1/learning/roadmaps?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54653 - "GET /api/v1/org/employees/E001/gaps/R001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54654 - "GET /api/v1/org/employees/E001/career-readiness/R001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54668 - "POST /api/v1/auth/signup HTTP/1.1" 201 Created
+INFO:     127.0.0.1:54670 - "GET /api/v1/filters HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54669 - "GET /api/v1/roles/suggestions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54671 - "GET /api/v1/taxonomy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54672 - "POST /api/v1/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54683 - "POST /api/v1/auth/forgot-password HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54684 - "POST /api/v1/auth/reset-password HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54685 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54689 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54692 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54691 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54706 - "GET /api/v1/taxonomy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54705 - "GET /api/v1/filters HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54704 - "GET /api/v1/roles/suggestions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54716 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54717 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54718 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54722 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54721 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54723 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54731 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54729 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54730 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54728 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54732 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54738 - "GET /api/v1/learning/tasks/daily?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54737 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54740 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54744 - "GET /api/v1/learning/activity-heatmap?employee_id=E001&days=365 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54743 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54746 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54745 - "GET /api/v1/market-datasets/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54750 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54754 - "GET /api/v1/taxonomy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54755 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54752 - "GET /api/v1/roles/suggestions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54753 - "GET /api/v1/filters HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54758 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54773 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54776 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54782 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54780 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54781 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54783 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54787 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54790 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54788 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54789 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54793 - "GET /api/v1/learning/activity-heatmap?employee_id=E001&days=365 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54803 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54804 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54808 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54809 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54810 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54811 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54813 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54818 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54816 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "GET /api/v1/market-datasets/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54850 - "GET /api/v1/filters HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54851 - "GET /api/v1/taxonomy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54849 - "GET /api/v1/roles/suggestions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54853 - "GET /api/v1/roles/suggestions?q=CFO HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54854 - "GET /api/v1/roles/search?q=CFO HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54856 - "GET /api/v1/roles/search?q=Chief%20Financial%20Officer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54855 - "GET /api/v1/roles/suggestions?q=Chief%20Financial%20Officer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54858 - "POST /api/v1/frameworks/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54860 - "GET /api/v1/frameworks/TEMP-FW-7C0425 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54864 - "GET /api/v1/filters HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54866 - "GET /api/v1/taxonomy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54862 - "GET /api/v1/roles/suggestions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54870 - "GET /api/v1/roles/suggestions?q=PM HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54871 - "GET /api/v1/roles/search?q=PM HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54873 - "GET /api/v1/roles/suggestions?q=Project%20Manager HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54874 - "GET /api/v1/roles/search?q=Project%20Manager HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54876 - "POST /api/v1/frameworks/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54878 - "GET /api/v1/frameworks/TEMP-FW-04F2D1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54883 - "GET /api/v1/filters HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54884 - "GET /api/v1/taxonomy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54881 - "GET /api/v1/roles/suggestions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54888 - "GET /api/v1/roles/suggestions?q=Auditor HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54889 - "GET /api/v1/roles/search?q=Auditor HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54892 - "GET /api/v1/roles/search?q=IT%20Auditor HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54890 - "GET /api/v1/roles/suggestions?q=IT%20Auditor HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54894 - "POST /api/v1/frameworks/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54896 - "GET /api/v1/frameworks/TEMP-FW-AEA82B HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54900 - "GET /api/v1/filters HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54902 - "GET /api/v1/taxonomy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54899 - "GET /api/v1/roles/suggestions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54907 - "GET /api/v1/roles/suggestions?q=it%20audtor HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54908 - "GET /api/v1/roles/search?q=it%20audtor HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54926 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54927 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54928 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54930 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54929 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54933 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54940 - "GET /api/v1/validation/employees/E001/claims HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54937 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54939 - "GET /api/v1/validation/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54938 - "GET /api/v1/validation/skills HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54941 - "POST /api/v1/validation/cv/preview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54951 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54952 - "GET /api/v1/learning/streaks?employee_id=E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54955 - "GET /api/v1/assessments/schedules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54953 - "GET /api/v1/assessments/my-assignments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54954 - "GET /api/v1/assessments?is_active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54974 - "POST /api/v1/frameworks/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54981 - "GET /api/v1/frameworks/TEMP-FW-46A205 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55006 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55016 - "GET /api/v1/org/companies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55017 - "GET /api/v1/org/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55018 - "GET /api/v1/org/employees HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55024 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55022 - "GET /api/v1/intelligence/heatmap HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55027 - "GET /api/v1/intelligence/heatmap HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55023 - "GET /api/v1/intelligence/pipeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55021 - "GET /api/v1/intelligence/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55028 - "GET /api/v1/intelligence/pipeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55032 - "GET /api/v1/intelligence/summary HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [9189]

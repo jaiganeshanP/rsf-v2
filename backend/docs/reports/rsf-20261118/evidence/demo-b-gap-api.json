@@ -1,0 +1,114 @@
+{
+  "input": {
+    "employee_id": "SQLDEMO-E001",
+    "target_role_id": "DEMO-SPY"
+  },
+  "output": {
+    "employee": {
+      "employee_id": "SQLDEMO-E001",
+      "full_name": "Synthetic SQL Demo Employee",
+      "company_id": "C001",
+      "department_id": "D001",
+      "current_role_id": "DEMO-JPY",
+      "is_synthetic_demo": true
+    },
+    "role": {
+      "role_id": "DEMO-SPY",
+      "job_title": "Senior Python Developer",
+      "job_family": "SQL demo fixture / Software Engineering",
+      "career_level": "Senior",
+      "company_id": "C001",
+      "company_name": "FinEdge Technologies",
+      "department_name": "Data & Analytics"
+    },
+    "archived_excluded_count": 0,
+    "summary": {
+      "total_required_skills": 2,
+      "assessed_skills_count": 1,
+      "met_skills_count": 0,
+      "below_requirement_count": 1,
+      "not_assessed_count": 1,
+      "exceeded_skills_count": 0,
+      "assessment_coverage_percent": 50,
+      "assessed_match_rate_percent": 0,
+      "demonstrated_coverage_percent": 0,
+      "role_match_status": "incomplete_assessment"
+    },
+    "items": [
+      {
+        "pixel_id": "PX-DEMO-SPY-S001",
+        "skill_id": "S001",
+        "skill_name": "SQL",
+        "category": "Programming & Query Languages",
+        "requirement_type": "Mandatory",
+        "importance": "High",
+        "required_level": 3,
+        "required_proficiency_name": "Competent",
+        "status": "not_assessed",
+        "status_label": "Not Assessed",
+        "actual_level": null,
+        "actual_proficiency_name": null,
+        "gap_levels": null,
+        "recommended_levels": [],
+        "progression_label": "Placement Assessment Needed",
+        "next_recommended_level": null,
+        "skip_levels": [],
+        "skip_message": null,
+        "placement_assessment_offered": true,
+        "placement_message": "Placement assessment recommended before deciding which levels to skip.",
+        "official_provenance": null,
+        "official_assessed_on": null,
+        "official_assessor_name": null,
+        "official_evidence": null,
+        "unverified_level": null,
+        "unverified_proficiency_name": null,
+        "unverified_provenance": null,
+        "unverified_assessed_on": null,
+        "self_assessed_status": null,
+        "self_assessed_label": null,
+        "is_verified": false,
+        "rule_code": "PLACEMENT_NEEDED"
+      },
+      {
+        "pixel_id": "PX-DEMO-SPY-S002",
+        "skill_id": "S002",
+        "skill_name": "Python",
+        "category": "Programming & Query Languages",
+        "requirement_type": "Mandatory",
+        "importance": "High",
+        "required_level": 4,
+        "required_proficiency_name": "Advanced",
+        "status": "below_requirement",
+        "status_label": "Upgrade Needed",
+        "actual_level": 2,
+        "actual_proficiency_name": "Foundational",
+        "gap_levels": 2,
+        "recommended_levels": [
+          3,
+          4
+        ],
+        "progression_label": "L3 → L4",
+        "next_recommended_level": 3,
+        "skip_levels": [
+          1,
+          2
+        ],
+        "skip_message": "Levels 1 & 2 already demonstrated and skipped.",
+        "placement_assessment_offered": false,
+        "placement_message": null,
+        "official_provenance": "Validated",
+        "official_assessed_on": "2026-11-18",
+        "official_assessor_name": "Synthetic fixture reviewer",
+        "official_evidence": "Approved isolated fixture for demonstrating L2 to L4 progression, not real employee evidence",
+        "unverified_level": null,
+        "unverified_proficiency_name": null,
+        "unverified_provenance": null,
+        "unverified_assessed_on": null,
+        "self_assessed_status": null,
+        "self_assessed_label": null,
+        "is_verified": true,
+        "rule_code": "PROGRESSION_L2_L4"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+.......F.....................                                            [100%]
+=================================== FAILURES ===================================
+__________ test_public_search_and_generation_cannot_read_tenant_roles __________
+backend/tests/test_management_governance_rbac.py:165: in test_public_search_and_generation_cannot_read_tenant_roles
+    assert resolved.get("canonical_role_id")!="OFFICIAL-R001"
+E   AssertionError: assert 'OFFICIAL-R001' != 'OFFICIAL-R001'
+E    +  where 'OFFICIAL-R001' = <built-in method get of dict object at 0x112821d40>('canonical_role_id')
+E    +    where <built-in method get of dict object at 0x112821d40> = {'canonical_role_id': 'OFFICIAL-R001', 'canonical_title': 'Financial Data Analyst', 'disambiguation_hint': 'Organisation role in Banking & Financial Services', 'display_title': 'Financial Data Analyst', ...}.get
+=========================== short test summary info ============================
+FAILED backend/tests/test_management_governance_rbac.py::test_public_search_and_generation_cannot_read_tenant_roles
+1 failed, 28 passed in 50.23s

@@ -1,0 +1,75 @@
+
+> roleskillmap-web@0.1.0 test:e2e
+> playwright test e2e/skill-intelligence.spec.ts e2e/employee-development-workflow.spec.ts e2e/competency-validation.spec.ts e2e/header-streak.spec.ts --max-failures=2 --reporter=line
+
+
+Running 8 tests using 1 worker
+
+(node:39566) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:39566) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/8] e2e/competency-validation.spec.ts:4:3 › RoleSkillMap v0.6.0 Prior Skill Recognition & Competency Validation › Employee submits evidence, views normalized claims, launches diagnostic, and inspects experience gaps
+  1) e2e/competency-validation.spec.ts:4:3 › RoleSkillMap v0.6.0 Prior Skill Recognition & Competency Validation › Employee submits evidence, views normalized claims, launches diagnostic, and inspects experience gaps 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: page.goto: Test timeout of 60000ms exceeded.
+    Call log:
+      - navigating to "http://localhost:3003/login", waiting until "load"
+
+
+      11 |
+      12 |     // 1. Sign in as employee Rahul Sharma
+    > 13 |     await page.goto("/login");
+         |                ^
+      14 |     await page.getByLabel("Email address").fill("emp.finedge@rsf.local");
+      15 |     await page.getByLabel("Password").fill("demo-password-123");
+      16 |     await page.getByRole("button", { name: "Sign in" }).click();
+        at /Users/JAI/rsf/frontend/e2e/competency-validation.spec.ts:13:16
+
+    Error Context: test-results/competency-validation-Role-029bd-nd-inspects-experience-gaps/error-context.md
+
+
+(node:39649) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:39649) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[2/8] e2e/employee-development-workflow.spec.ts:4:3 › Role Skill Framework End-to-End Employee Development Workflow › Platform Admin logs in, redirects to /admin, accesses org portal, and previews employee view
+  2) e2e/employee-development-workflow.spec.ts:4:3 › Role Skill Framework End-to-End Employee Development Workflow › Platform Admin logs in, redirects to /admin, accesses org portal, and previews employee view 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/admin/
+    Received string:  "http://localhost:3003/login"
+    Timeout: 15000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 15000ms
+        27 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://localhost:3003/login"
+
+
+      10 |
+      11 |     // Verify role-based redirection to /admin
+    > 12 |     await expect(page).toHaveURL(/\/admin/);
+         |                        ^
+      13 |     await expect(page.getByText("Platform Admin")).toBeVisible();
+      14 |
+      15 |     // 2. Navigate to Organization Portal
+        at /Users/JAI/rsf/frontend/e2e/employee-development-workflow.spec.ts:12:24
+
+    Error Context: test-results/employee-development-workf-47d5a--and-previews-employee-view/error-context.md
+
+
+Testing stopped early after 2 maximum allowed failures.
+
+  2 failed
+    e2e/competency-validation.spec.ts:4:3 › RoleSkillMap v0.6.0 Prior Skill Recognition & Competency Validation › Employee submits evidence, views normalized claims, launches diagnostic, and inspects experience gaps 
+    e2e/employee-development-workflow.spec.ts:4:3 › Role Skill Framework End-to-End Employee Development Workflow › Platform Admin logs in, redirects to /admin, accesses org portal, and previews employee view 
+  6 did not run
+  1 error was not a part of any test, see above for details

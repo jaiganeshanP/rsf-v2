@@ -1,0 +1,29 @@
+data/Role Skill Framework – User Acceptance Test Cases.xlsx a0aa4c56476ccba775a50f5f9a48af5a20f94805772824ee768bea6145d80e59
+Test cases 18
+Questions to ask 11
+Score 9
+Dropdown options 3
+data/Role_Skill_Framework_3_Companies_3_Domains_Readable_v3_1.xlsx fefb77f96dc076b5898a2b70d4af3f8eebd3cec9d52a7dbadaf7cdc5d5ea7ddc
+README 13
+Summary 28
+Trend_Examples 27
+Role_Skill_Framework 268
+Companies 3
+Departments 12
+Job_Roles 36
+Skills_Library 65
+FCPR_Provisional 72
+Proficiency_Levels 5
+Trend_Taxonomy 5
+Trend_Changes 11
+Pixel_ID_Crosswalk 278
+Archived_Skills 10
+Unique skill IDs 65
+Skill lifecycle {'Active': 60, 'Archived (all roles)': 5}
+Unique Pixel IDs 278 duplicates []
+Active/archived overlap []
+Crosswalk missing/extra [] []
+Crosswalk duplicate legacy mapping IDs []
+Active Skill Trend {'Current': 217, 'Emerging': 32, 'Declining': 19}
+Active Company {'FinEdge Technologies': 93, 'MediCore Health Systems': 78, 'CloudNova Solutions': 97}
+R031 archived [('PX-R031-S053', '2026-10-31 00:00:00', 'End of life'), ('PX-R031-S055', '2026-10-31 00:00:00', 'Replaced by successor')]

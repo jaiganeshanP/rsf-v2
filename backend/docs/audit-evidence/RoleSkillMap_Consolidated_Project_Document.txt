@@ -1,0 +1,230 @@
+RoleSkillMap
+Consolidated Product, Architecture & Implementation Document
+ABC Technologies Excel Framework • Dynamic Role Explorer • Skill Gap Analysis • Assessment History
+Document detail
+Value
+Prepared
+10 November 2026
+Current backend
+Python + FastAPI
+Target architecture
+React / Next.js + FastAPI or Django REST Framework + PostgreSQL
+Authoritative source
+ABC Technologies Excel role and skill framework
+Latest package
+roleskillmap_assessment_history_update.zip
+Fresh verification for this document
+19 automated unit tests passed
+
+1. Executive summary
+RoleSkillMap is a role-exploration and employee-development product. Users search for a role, inspect official skills and proficiency expectations, compare those requirements with recorded employee assessments, identify development gaps, and ultimately follow a personalized learning plan.
+The current deliverable is a FastAPI backend starter covering framework import, role search and detail, skill-to-responsibility mapping, assessment provenance/history, and gap reporting. PostgreSQL is the intended deployment database. The current package's unit tests were freshly executed for this document; live PostgreSQL deployment and a connected Next.js frontend have not been verified.
+2. Agreed product experience
+Search any role by title, identifier, or supported role metadata.
+Display role overview and official framework information.
+Group skills into skill categories.
+Separate mandatory and preferred requirements.
+Display required proficiency levels and proficiency descriptors.
+Link mapped skills to role responsibilities and show unresolved references as data-quality warnings.
+Compare employee actual skills with role requirements and identify skill gaps.
+Distinguish below-requirement skills from skills that have not been assessed.
+Generate personalized learning roadmaps with estimated study time and daily tasks.
+Track learning activity, task completion, streaks, assessments, and career readiness.
+Use a provider-independent LLM integration for learning suggestions without allowing AI output to modify official requirements or assessment records.
+3. Architecture
+Layer
+Preferred technology
+Current status
+Frontend
+React / Next.js
+Target; no connected frontend repository was available.
+API backend
+FastAPI or Django REST Framework
+FastAPI starter is present with role, gap, and assessment-history endpoints.
+Database
+PostgreSQL
+Schema and migration are supplied; live PostgreSQL connection remains unverified.
+Framework import
+Python Excel importer
+Importer reads workbook headers and upserts source records.
+AI integration
+Provider-independent LLM adapter
+Future layer; AI suggestions must be stored separately.
+Testing
+Python unittest
+19 tests in the latest package passed in a fresh run.
+
+4. Data governance and source-of-truth rules
+4.1 Official role requirements
+The ABC Technologies workbook is the source of truth for role requirements. Role_Skill_Map supplies required proficiency levels and mandatory/preferred requirement type. Role overview, category metadata, proficiency descriptors, and responsibilities must be served from imported framework data. Missing descriptors and unresolved responsibility links must be reported, not invented by an LLM.
+4.2 Employee assessments
+Employee proficiency comes only from recorded assessment data. employee_skill_assessments is the assessment event/history table and preserves provenance, date, assessor/evidence fields when supplied, source system, and record timestamp. employee_skills remains a compatibility/current-state projection; gap analysis reads history.
+Assessment provenance
+Official gap-analysis treatment
+Validated
+Eligible as official actual proficiency.
+Manager assessed
+Eligible as official actual proficiency.
+Self-assessed
+Visible as unverified; does not close an official gap.
+Unknown / missing provenance
+Not treated as official proficiency.
+No assessment
+Not assessed; actual level and gap remain null.
+
+The latest eligible official assessment is selected independently from the latest unverified assessment. A newer self-assessment cannot override an earlier validated or manager-assessed level. Missing assessment must never be converted to proficiency level zero.
+5. Current backend capabilities and API
+Capability
+Endpoint / artifact
+Behaviour
+Role search
+GET /api/roles?q={query}
+Searches imported role catalogue.
+Role detail
+GET /api/roles/{role_id}
+Returns overview, categories, requirements, levels, descriptors, responsibility links, and data-quality metadata.
+Employee gap analysis
+GET /api/employees/{employee_id}/gaps/{role_id}
+Compares role requirements with official assessment history; unverified levels are separate.
+Assessment history
+GET /api/employees/{employee_id}/skills/{skill_id}/assessments
+Returns paginated skill assessment history, newest first.
+API documentation
+/docs
+FastAPI-generated OpenAPI / Swagger interface.
+
+6. Skill-gap calculation semantics
+meets_requirement — official actual level is greater than or equal to required level.
+below_requirement — official actual level is below required level; gap_levels is required minus actual.
+not_assessed — no eligible official proficiency exists; actual_level and gap_levels remain null.
+The summary keeps these indicators separate:
+assessment_coverage_percent = assessed required skills / all required skills.
+assessed_match_rate_percent = requirements met / assessed required skills.
+demonstrated_coverage_percent = requirements met / all required skills.
+role_match_status = all_requirements_met, development_needed, incomplete_assessment, or no_requirements.
+These indicators compare role requirements with available evidence. They are not a validated performance rating or final career-readiness decision.
+7. Workbook import and responsibility mapping
+The importer reads the workbook header row (row 4 in the supplied framework version).
+Source identifiers are preserved and core role/skill tables are upserted.
+Role_Skill_Map.Resp. ref contains comma-separated responsibility sequence numbers within the role (for example 1,2), not direct responsibility IDs.
+The API resolves those sequence numbers against Role_Responsibilities records for that role.
+Unresolved references are retained and reported rather than silently discarded.
+Excel timestamps are converted to plain dates before database insertion.
+The Employee_Skills sheet is a snapshot, not a complete event log. Its stable employee/skill source key makes re-import idempotent; future assessments should use new assessment IDs/source keys.
+8. Files in the latest backend package
+File / path
+Purpose
+app/main.py
+FastAPI application and API routes.
+app/role_response.py
+Role detail response mapping and category helpers.
+app/gap_analysis.py
+Assessment-aware skill-gap calculation.
+app/assessment_history.py
+Assessment-history ranking and stable workbook identity helpers.
+schema.sql
+Database schema for a new database.
+migrations/001_employee_skill_assessments.sql
+PostgreSQL migration and backfill for assessment history.
+import_excel.py
+ABC framework workbook importer.
+tests/test_role_response_mapping.py
+Role categories and responsibility mapping tests.
+tests/test_gap_analysis.py
+Gap, provenance, coverage, and invalid-data tests.
+tests/test_assessment_history.py
+Assessment history and idempotent import tests.
+tests/test_import_excel_helpers.py
+Excel date conversion tests.
+README.md
+Setup, migration, import, API usage, semantics, and security notes.
+.env.example / requirements.txt
+Environment template and Python dependencies.
+
+9. Setup and integration instructions
+Extract roleskillmap_assessment_history_update.zip.
+Create and activate a Python 3.11+ virtual environment.
+Install dependencies: pip install -r requirements.txt.
+Copy .env.example to .env and configure DATABASE_URL for PostgreSQL.
+For a new database, apply schema.sql: psql "$DATABASE_URL" -f schema.sql.
+For an existing database created before assessment history, apply: psql "$DATABASE_URL" -f migrations/001_employee_skill_assessments.sql.
+Place ABC_Technologies_Sample_Framework_Data_v2.xlsx in the project directory and run: python import_excel.py ./ABC_Technologies_Sample_Framework_Data_v2.xlsx.
+Start the API: uvicorn app.main:app --reload.
+Open /docs and test role search, role detail, employee gaps, and assessment history.
+10. Verification report
+For this consolidated document, the latest uploaded package was extracted and its test suite was run directly using Python unittest. This is a fresh unit-test verification, not a claim that PostgreSQL or production deployment was tested.
+Verification
+Result
+Automated unit tests
+19 / 19 passed (fresh run on 10 November 2026).
+Role response mapping
+Passed: category grouping, multiple responsibility references, unresolved references retained.
+Gap analysis
+Passed: provenance, self-assessment separation, missing assessment, coverage, invalid levels, duplicate records.
+Assessment history
+Passed: latest official/unverified ranking, stable source identity, idempotent workbook update.
+Excel import helpers
+Passed: Excel timestamp conversion and null date handling.
+Live PostgreSQL migration and import
+Not verified in this environment.
+Connected Next.js frontend
+Not available / not verified.
+Authentication and production authorisation
+Not implemented in this starter; required before real employee data is exposed.
+
+Test command:python -m unittest discover -s tests -v
+11. Known blockers and risks
+No live PostgreSQL credentials/server were available; migration, importer execution, and database query behaviour need environment-level verification.
+No connected Next.js frontend repository was available; UI implementation and API wiring remain outstanding.
+Authentication, role-based access control, organisation scoping at the identity boundary, and audit controls must be implemented before real employee records are used.
+Workbook employee records are synthetic sample data and must not be represented as actual employee performance.
+Assessor and evidence fields remain null when the workbook does not provide them; the importer must not fabricate them.
+Learning roadmaps, daily tasks, learning activity, streaks, and career-readiness workflows are not yet implemented in the current starter.
+12. Recommended next implementation increments
+Priority
+Increment
+Acceptance check
+P0
+Connect PostgreSQL and run schema/migration.
+Migration succeeds; schema/indexes verified; recovery documented.
+P0
+Import the official ABC workbook.
+Imported counts reconcile with workbook; IDs and responsibility links validated.
+P0
+Add authentication and organisation-level authorisation.
+Cross-organisation access is denied; employee endpoints require authorised identity.
+P1
+Build Next.js Role Explorer.
+Search, role overview, categories, mandatory/preferred tags, descriptors, responsibilities, and warnings render from API.
+P1
+Build employee skill comparison UI.
+Official actual, unverified self-assessment, below-requirement, and not-assessed states are distinct.
+P2
+Add provider-independent LLM adapter and roadmap generation.
+Suggestions reference confirmed gaps and are stored separately; official data is immutable.
+P2
+Add learning plan/task/activity persistence.
+Estimated study hours, daily tasks, completion events, and progress history persist.
+P2
+Add streak and readiness calculations.
+Streaks derive from dated activity; readiness reports assessment coverage.
+P2
+Add assessment workflow.
+Records preserve provenance, assessor, date, evidence, and audit trail.
+
+13. Definition of done for the next release
+A fresh PostgreSQL database can be created and populated from the official ABC workbook.
+Role search and role detail are dynamically served from PostgreSQL, not hardcoded frontend data.
+Each skill requirement displays its source requirement type and proficiency level.
+Responsibility links resolve correctly or display explicit data-quality warnings.
+Employee gaps use eligible official assessments only; self-assessments remain visibly unverified.
+The Next.js UI handles loading, empty, error, and incomplete-assessment states.
+Authentication and organisation-level authorisation protect employee and assessment endpoints.
+Automated tests cover API behaviour and database integration as well as pure helper functions.
+Appendix A – API smoke-test commands
+curl 'http://127.0.0.1:8000/api/roles?q=developer'
+curl 'http://127.0.0.1:8000/api/roles/R004'
+curl 'http://127.0.0.1:8000/api/employees/E001/gaps/R001'
+curl 'http://127.0.0.1:8000/api/employees/E001/skills/S001/assessments'
+Appendix B – Package lineage
+Three successive backend packages were present in the working files: the initial Role Explorer response-mapping update, the assessment-provenance update, and the latest assessment-history update. The latest assessment-history package is the consolidated source package referenced here. Earlier packages are historical increments and should not be treated as the latest implementation.

@@ -1,0 +1,14 @@
+
+Running 4 tests using 1 worker
+
+(node:28159) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:28159) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/4] e2e/postgres.sql-demo.ts:8:1 › SQL-A: SR Python Dev resolves to PostgreSQL role, mapped skills and consistent export ID
+[2/4] e2e/postgres.sql-demo.ts:10:1 › SQL-B: current Python L2, target L4, persisted roadmap skips L1/L2
+[3/4] e2e/postgres.sql-demo.ts:12:1 › SQL-C: HR company ownership denies foreign read and mutation
+[4/4] e2e/postgres.sql-demo.ts:14:1 › SQL-D: real workbook column aliases, unresolved rows, confirmation and duplicate prevention
+  4 passed (24.5s)

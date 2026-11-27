@@ -1,0 +1,116 @@
+{
+  "configuration": {
+    "provider": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model": "google/gemini-2.5-flash",
+    "timeout": 60.0,
+    "max_retries": 1,
+    "max_tokens": 4096
+  },
+  "model_catalogue": {
+    "result": "PASS",
+    "http_status": 200,
+    "selected_model_listed": true
+  },
+  "counts_before": {
+    "role_skill_mappings": 278,
+    "assessment_attempts": 22,
+    "skills": 65,
+    "job_roles": 36,
+    "generated_frameworks": 662
+  },
+  "digests_before": {
+    "role_skill_mappings": "deaa74adbf1a226b64d9c68be33b0206",
+    "assessment_attempts": "087859b6791dbb3d9821e1fe84f4a2a8",
+    "skills": "905e5ceff19b853a070963e2bf2f4f27",
+    "job_roles": "56dc7d3cb9c955b0f90770ccf09e05db",
+    "generated_frameworks": "35708e643a450bd5bad038e261bc4a78"
+  },
+  "approval_audit": [
+    {
+      "pixel_id": "FW-R025-6A0F49",
+      "canonical_role_id": null,
+      "role_name": "Backend Developer",
+      "approval_id": "APR-4E1B8753",
+      "status": "Approved",
+      "created_by_user_id": 52
+    },
+    {
+      "pixel_id": "TEMP-FW-95ADCA",
+      "canonical_role_id": "CAN-FIN-CFO",
+      "role_name": "Chief Financial Officer",
+      "approval_id": "APR-26A75429",
+      "status": "Approved",
+      "created_by_user_id": null
+    },
+    {
+      "pixel_id": "TEMP-FW-D7683F",
+      "canonical_role_id": "CAN-FIN-CFO",
+      "role_name": "Chief Financial Officer",
+      "approval_id": "APR-4E1AD113",
+      "status": "Approved",
+      "created_by_user_id": null
+    },
+    {
+      "pixel_id": "FW-R001-F448F9",
+      "canonical_role_id": "OFFICIAL-R001",
+      "role_name": "Financial Data Analyst",
+      "approval_id": "APR-E2D06EDF",
+      "status": "Approved",
+      "created_by_user_id": 3
+    },
+    {
+      "pixel_id": "TEMP-FW-107FFA",
+      "canonical_role_id": "CAN-AMB-FOREMAN-CONST",
+      "role_name": "Construction Foreman",
+      "approval_id": "APR-5D6F6E5C",
+      "status": "Approved",
+      "created_by_user_id": null
+    }
+  ],
+  "minimal_invocation": {
+    "result": "FAIL",
+    "http_status": 402
+  },
+  "live_ai_framework": {
+    "result": "FAIL",
+    "error_type": "HTTPException",
+    "http_status": 503,
+    "detail": "AI provider payment required: Upstream account has insufficient credits. Submit this role for manual HR/Admin review or configure active AI credentials."
+  },
+  "real_framework_requests": [
+    {
+      "result": "PASS",
+      "http_status": 200,
+      "requested_role": "Financial Data Analyst",
+      "canonical_role_id": "OFFICIAL-R001",
+      "pixel_id": "FW-R001-F448F9",
+      "skill_count": 12,
+      "detail": null
+    },
+    {
+      "result": "PASS",
+      "http_status": 200,
+      "requested_role": "Chief Financial Officer",
+      "canonical_role_id": "CAN-FIN-CFO",
+      "pixel_id": "TEMP-FW-D7683F",
+      "skill_count": 10,
+      "detail": null
+    }
+  ],
+  "counts_after": {
+    "role_skill_mappings": 278,
+    "assessment_attempts": 22,
+    "skills": 65,
+    "job_roles": 36,
+    "generated_frameworks": 662
+  },
+  "digests_after": {
+    "role_skill_mappings": "deaa74adbf1a226b64d9c68be33b0206",
+    "assessment_attempts": "087859b6791dbb3d9821e1fe84f4a2a8",
+    "skills": "905e5ceff19b853a070963e2bf2f4f27",
+    "job_roles": "56dc7d3cb9c955b0f90770ccf09e05db",
+    "generated_frameworks": "35708e643a450bd5bad038e261bc4a78"
+  },
+  "existing_records_unchanged": true
+}

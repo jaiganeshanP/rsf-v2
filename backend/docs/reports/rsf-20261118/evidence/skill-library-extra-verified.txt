@@ -1,0 +1,12 @@
+
+Running 2 tests using 1 worker
+
+(node:31263) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:31263) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/2] e2e/skill-library-uat.spec.ts:26:3 › Skill Library disposable PostgreSQL UAT › global and company create, edit, archive, restore and refresh
+[2/2] e2e/skill-library-uat.spec.ts:97:3 › Skill Library disposable PostgreSQL UAT › CSV and Excel import, refresh, download and CSV rollback
+  2 passed (9.8s)

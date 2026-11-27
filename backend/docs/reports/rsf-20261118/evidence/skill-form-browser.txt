@@ -1,0 +1,62 @@
+
+Running 2 tests using 1 worker
+
+(node:34530) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:34530) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/2] e2e/skill-id-resolution.spec.ts:8:3 › Skill ID resolution and duplicate prevention › normalised and alias duplicates offer existing record; a similar name requires review
+  1) e2e/skill-id-resolution.spec.ts:8:3 › Skill ID resolution and duplicate prevention › normalised and alias duplicates offer existing record; a similar name requires review 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Create company skill', exact: true })
+
+
+      12 |     await page.getByRole("button", { name: "Sign in", exact: true }).click();
+      13 |     await page.goto("/skills");
+    > 14 |     await page.getByRole("button", { name: "Create company skill", exact: true }).click();
+         |                                                                                   ^
+      15 |
+      16 |     const editor = page.getByRole("region", { name: "Skill editor" });
+      17 |     await expect(editor.getByText("Loading approved form options…")).toBeHidden();
+        at /Users/JAI/rsf/frontend/e2e/skill-id-resolution.spec.ts:14:83
+
+    Error Context: test-results/skill-id-resolution-Skill--238af-imilar-name-requires-review/error-context.md
+
+
+(node:34562) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:34562) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[2/2] e2e/skill-id-resolution.spec.ts:39:3 › Skill ID resolution and duplicate prevention › structured controls create a tenant skill without manual IDs and retain relationships
+  2) e2e/skill-id-resolution.spec.ts:39:3 › Skill ID resolution and duplicate prevention › structured controls create a tenant skill without manual IDs and retain relationships 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Create company skill', exact: true })
+
+
+      44 |     await page.getByRole("button", { name: "Sign in", exact: true }).click();
+      45 |     await page.goto("/skills");
+    > 46 |     await page.getByRole("button", { name: "Create company skill", exact: true }).click();
+         |                                                                                   ^
+      47 |     const editor = page.getByRole("region", { name: "Skill editor" });
+      48 |     await editor.getByLabel("Skill Name", { exact: true }).fill(unique);
+      49 |     await editor.getByLabel("Definition", { exact: true }).fill("A browser-created structured skill with observable evidence.");
+        at /Users/JAI/rsf/frontend/e2e/skill-id-resolution.spec.ts:46:83
+
+    Error Context: test-results/skill-id-resolution-Skill--cf36a-Ds-and-retain-relationships/error-context.md
+
+
+  2 failed
+    e2e/skill-id-resolution.spec.ts:8:3 › Skill ID resolution and duplicate prevention › normalised and alias duplicates offer existing record; a similar name requires review 
+    e2e/skill-id-resolution.spec.ts:39:3 › Skill ID resolution and duplicate prevention › structured controls create a tenant skill without manual IDs and retain relationships 

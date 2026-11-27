@@ -1,0 +1,43 @@
+
+Running 2 tests using 1 worker
+
+(node:31181) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:31181) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/2] e2e/skill-library-uat.spec.ts:26:3 › Skill Library disposable PostgreSQL UAT › global and company create, edit, archive, restore and refresh
+[2/2] e2e/skill-library-uat.spec.ts:97:3 › Skill Library disposable PostgreSQL UAT › CSV and Excel import, refresh, download and CSV rollback
+  1) e2e/skill-library-uat.spec.ts:97:3 › Skill Library disposable PostgreSQL UAT › CSV and Excel import, refresh, download and CSV rollback 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "Sign in with an authorised"
+    Error: strict mode violation: getByRole('alert') resolved to 2 elements:
+        1) <p role="alert">Sign in with an authorised HR or Admin account to…</p> aka getByText('Sign in with an authorised HR')
+        2) <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div> aka locator('[id="__next-route-announcer__"]')
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 15000ms
+      - waiting for getByRole('alert')
+        - locator resolved to <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div>
+        - unexpected value ""
+
+
+      120 |           await reloaded.route("**/api/v1/auth/me", route => route.abort());
+      121 |           await reloaded.goto("/skills");
+    > 122 |           await expect(reloaded.getByRole("alert")).toContainText("Sign in with an authorised");
+          |                                                     ^
+      123 |           expect(await reloaded.evaluate(() => localStorage.getItem("rsf_access_token"))).toBe(originalToken);
+      124 |           await reloaded.unroute("**/api/v1/auth/me");
+      125 |           await reloaded.reload();
+        at /Users/JAI/rsf/frontend/e2e/skill-library-uat.spec.ts:122:53
+
+    Error Context: test-results/skill-library-uat-Skill-Li-4c629-h-download-and-CSV-rollback/error-context.md
+
+
+  1 failed
+    e2e/skill-library-uat.spec.ts:97:3 › Skill Library disposable PostgreSQL UAT › CSV and Excel import, refresh, download and CSV rollback 
+  1 passed (11.1s)

@@ -1,0 +1,10 @@
+{
+  "input": {
+    "foreign_role_id": "DEMO-SPY",
+    "actor_company": "C002"
+  },
+  "output": {
+    "read_status": 403,
+    "write_status": 404
+  }
+}

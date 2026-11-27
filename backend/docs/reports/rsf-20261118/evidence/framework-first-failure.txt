@@ -1,0 +1,13 @@
+.F
+=================================== FAILURES ===================================
+_ test_kb_retrieval_no_company_required_and_insufficient_data_without_market_dataset _
+tests/test_framework_generator.py:138: in test_kb_retrieval_no_company_required_and_insufficient_data_without_market_dataset
+    assert body["status"] == "ok"
+E   AssertionError: assert 'clarification_needed' == 'ok'
+E     
+E     - ok
+E     + clarification_needed
+=========================== short test summary info ============================
+FAILED tests/test_framework_generator.py::test_kb_retrieval_no_company_required_and_insufficient_data_without_market_dataset
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 1 passed in 4.09s

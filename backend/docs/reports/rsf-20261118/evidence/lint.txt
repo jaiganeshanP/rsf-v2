@@ -1,0 +1,48 @@
+
+> roleskillmap-web@0.1.0 lint
+> next lint
+
+`next lint` is deprecated and will be removed in Next.js 16.
+For new projects, use create-next-app to choose your preferred linter.
+For existing projects, migrate to the ESLint CLI:
+npx @next/codemod@canary next-lint-to-eslint-cli .
+
+
+./src/app/intelligence/page.tsx
+10:3  Warning: 'Layers' is defined but never used.  @typescript-eslint/no-unused-vars
+12:3  Warning: 'TrendingUp' is defined but never used.  @typescript-eslint/no-unused-vars
+13:3  Warning: 'ShieldAlert' is defined but never used.  @typescript-eslint/no-unused-vars
+15:3  Warning: 'CheckCircle2' is defined but never used.  @typescript-eslint/no-unused-vars
+16:3  Warning: 'Clock' is defined but never used.  @typescript-eslint/no-unused-vars
+18:3  Warning: 'ArrowRight' is defined but never used.  @typescript-eslint/no-unused-vars
+20:3  Warning: 'Filter' is defined but never used.  @typescript-eslint/no-unused-vars
+21:3  Warning: 'Eye' is defined but never used.  @typescript-eslint/no-unused-vars
+24:3  Warning: 'FileSpreadsheet' is defined but never used.  @typescript-eslint/no-unused-vars
+100:24  Warning: 'setSelectedDept' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+101:10  Warning: 'loading' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+137:6  Warning: React Hook useEffect has a missing dependency: 'loadData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/app/login/page.tsx
+11:29  Warning: 'authLoading' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/app/mobility/page.tsx
+9:3  Warning: 'TrendingUp' is defined but never used.  @typescript-eslint/no-unused-vars
+19:3  Warning: 'ChevronRight' is defined but never used.  @typescript-eslint/no-unused-vars
+22:3  Warning: 'Award' is defined but never used.  @typescript-eslint/no-unused-vars
+151:10  Warning: 'loading' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+235:6  Warning: React Hook useEffect has a missing dependency: 'loadInitialData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+259:6  Warning: React Hook useEffect has a missing dependency: 'runComparison'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/app/org/preview/[employeeId]/page.tsx
+11:3  Warning: 'Calendar' is defined but never used.  @typescript-eslint/no-unused-vars
+12:3  Warning: 'CheckCircle2' is defined but never used.  @typescript-eslint/no-unused-vars
+13:3  Warning: 'Clock' is defined but never used.  @typescript-eslint/no-unused-vars
+14:3  Warning: 'ExternalLink' is defined but never used.  @typescript-eslint/no-unused-vars
+19:3  Warning: 'User' is defined but never used.  @typescript-eslint/no-unused-vars
+26:9  Warning: 'router' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+28:11  Warning: 'user' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/ApplicationShell.tsx
+24:32  Warning: 'isLoading' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules

@@ -1,0 +1,339 @@
+{
+  "config": {
+    "argv": [
+      "/Users/JAI/.nvm/versions/node/v22.23.4/bin/node",
+      "/Users/JAI/rsf/frontend/node_modules/.bin/playwright",
+      "test",
+      "e2e/skill-library-uat.spec.ts",
+      "e2e/skill-id-resolution.spec.ts",
+      "--reporter=line,json",
+      "--output=/Users/JAI/rsf/docs/uat/execution-20261119/evidence/skill-browser-artifacts"
+    ],
+    "configFile": "/Users/JAI/rsf/frontend/playwright.config.ts",
+    "rootDir": "/Users/JAI/rsf/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/skill-browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/skill-browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "snapshotDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:13094",
+          "channel": "chrome",
+          "headless": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "skill-id-resolution.spec.ts",
+      "file": "skill-id-resolution.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Skill ID resolution and duplicate prevention",
+          "file": "skill-id-resolution.spec.ts",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "normalised and alias duplicates offer existing record; a similar name requires review",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 60172,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/JAI/rsf/frontend/e2e/skill-id-resolution.spec.ts",
+                            "column": 60,
+                            "line": 26
+                          },
+                          "message": "Error: locator.fill: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Skill editor' }).getByLabel('Definition', { exact: true })\u001b[22m\n\n\n  24 |     await expect(editor.getByText(\"Loading approved form options…\")).toBeHidden();\n  25 |     await expect(editor.getByLabel(\"Category\")).toContainText(\"Programming & Query Languages\");\n> 26 |     await editor.getByLabel(\"Definition\", { exact: true }).fill(\"A separately governed curriculum skill with observable evidence.\");\n     |                                                            ^\n  27 |     await editor.getByLabel(\"Skill Name\", { exact: true }).fill(\"  pY-thon  \");\n  28 |     await expect(editor.getByRole(\"region\", { name: \"Skill identity matches\" })).toContainText(\"Python\");\n  29 |     await expect(editor.getByRole(\"region\", { name: \"Skill identity matches\" })).toContainText(\"Confirmed existing skill\");\n    at /Users/JAI/rsf/frontend/e2e/skill-id-resolution.spec.ts:26:60"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:43:42.527Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/skill-browser-artifacts/skill-id-resolution-Skill--238af-imilar-name-requires-review/error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ddae8eb74d4be3c5ad45-ca5b0c3bef76be56089b",
+              "file": "skill-id-resolution.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "structured controls create a tenant skill without manual IDs and retain relationships",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 60147,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/JAI/rsf/frontend/e2e/skill-id-resolution.spec.ts",
+                            "column": 60,
+                            "line": 56
+                          },
+                          "message": "Error: locator.fill: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Skill editor' }).getByLabel('Skill Name', { exact: true })\u001b[22m\n\n\n  54 |   test(\"normalised and alias duplicates offer existing record; a similar name requires review\", async ({ page }) => {\n  55 |     await loginAsHr(page);\n> 56 |     await page.goto(\"/skills\");\n     |                                ^\n  57 |     const formOptionsResponse = page.waitForResponse(response => response.url().includes(\"/api/v1/skills/form-options\"));\n  58 |     await page.getByRole(\"button\", { name: \"Create company skill\", exact: true }).click();\n  59 |     expect((await formOptionsResponse).status()).toBe(200);\n    at /Users/JAI/rsf/frontend/e2e/skill-id-resolution.spec.ts:56:60"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:44:44.869Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/skill-browser-artifacts/skill-id-resolution-Skill--cf36a-Ds-and-retain-relationships/error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ddae8eb74d4be3c5ad45-48079bddd9a333714d12",
+              "file": "skill-id-resolution.spec.ts",
+              "line": 48,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "skill-library-uat.spec.ts",
+      "file": "skill-library-uat.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Skill Library disposable PostgreSQL UAT",
+          "file": "skill-library-uat.spec.ts",
+          "line": 22,
+          "column": 6,
+          "specs": [
+            {
+              "title": "global and company create, edit, archive, restore and refresh",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 150173,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 150000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 150000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 150000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/JAI/rsf/frontend/e2e/skill-library-uat.spec.ts",
+                            "column": 58,
+                            "line": 46
+                          },
+                          "message": "Error: locator.fill: Test timeout of 150000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Skill editor' }).getByLabel('Aliases (comma separated)')\u001b[22m\n\n\n  44 |     await editor.getByLabel(\"name\", { exact: true }).fill(companyName);\n  45 |     await editor.getByLabel(\"definition\", { exact: true }).fill(\"Disposable company definition\");\n> 46 |     await editor.getByLabel(\"Aliases (comma separated)\").fill(alias);\n     |                                                          ^\n  47 |     await editor.getByLabel(\"assessment criteria\", { exact: true }).fill(\"Perform the browser check\");\n  48 |     await editor.getByLabel(\"proficiency definitions\", { exact: true }).fill(\"L1 completes the check\");\n  49 |     await editor.getByLabel(\"review date\", { exact: true }).fill(\"2027-02-20\");\n    at /Users/JAI/rsf/frontend/e2e/skill-library-uat.spec.ts:46:58"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:45:46.795Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/skill-browser-artifacts/skill-library-uat-Skill-Li-d4048-archive-restore-and-refresh/error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6e5190e8878455d23f6a-e40fb1c60d2671a8fa27",
+              "file": "skill-library-uat.spec.ts",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "CSV and Excel import, refresh, download and CSV rollback",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12725,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T05:48:20.566Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6e5190e8878455d23f6a-1f618b49db04e17cac71",
+              "file": "skill-library-uat.spec.ts",
+              "line": 97,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-19T05:43:41.855Z",
+    "duration": 298906.39400000003,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

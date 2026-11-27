@@ -1,0 +1,42 @@
+{
+  "categories": [
+    "Business & Professional Skills",
+    "Frameworks & Technologies",
+    "Industry Knowledge",
+    "Interpersonal Skills",
+    "Programming & Query Languages",
+    "Software & Platforms",
+    "Technical Methods",
+    "Tools & Applications",
+    "Technical",
+    "Functional"
+  ],
+  "skill_types": [
+    "Technical / functional / industry",
+    "Interpersonal",
+    "Technical",
+    "Functional"
+  ],
+  "source_types": [
+    "Master Library",
+    "Organisation",
+    "Industry Framework",
+    "Licensed Dataset",
+    "Market Research",
+    "Job Analysis"
+  ],
+  "distinct_reason_options": [
+    "Regulatory or policy distinction",
+    "Different observable assessment evidence",
+    "Approved tenant-specific requirement",
+    "Different role context approved for review"
+  ],
+  "assessment_methods": [
+    "Work sample",
+    "Practical demonstration",
+    "Knowledge assessment",
+    "Manager observation",
+    "Portfolio review",
+    "Credential verification"
+  ]
+}

@@ -1,0 +1,9 @@
+.........F........                                                       [100%]
+=================================== FAILURES ===================================
+_ test_identity_is_exact_or_explicit_alias[Backend Developer-Backend Developer] _
+tests/test_management_role_regressions.py:26: in test_identity_is_exact_or_explicit_alias
+    assert res['canonical_title']==expected
+E   KeyError: 'canonical_title'
+=========================== short test summary info ============================
+FAILED tests/test_management_role_regressions.py::test_identity_is_exact_or_explicit_alias[Backend Developer-Backend Developer]
+1 failed, 17 passed in 68.56s (0:01:08)

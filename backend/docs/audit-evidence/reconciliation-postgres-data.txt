@@ -1,0 +1,7 @@
+Isolated PostgreSQL database roleskillmap_audit_69c59cd4_test
+Companies workbook IDs present 3 missing [] additional test IDs 10
+Departments workbook IDs present 12 missing [] additional test IDs 10
+Job_Roles workbook IDs present 36 missing [] additional test IDs 34
+Skills_Library workbook IDs present 65 missing [] additional test IDs 0
+Workbook states in PostgreSQL {'Active': 268, 'Archived': 10} differences []
+Matching legacy links 278

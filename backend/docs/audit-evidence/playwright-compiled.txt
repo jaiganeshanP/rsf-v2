@@ -1,0 +1,125 @@
+
+Running 20 tests using 1 worker
+
+(node:9235) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:9235) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/20] e2e/assessment-workflow.spec.ts:4:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › Employee signs in, views assessments portal, tasks queue, and streaks heatmap
+[2/20] e2e/assessment-workflow.spec.ts:44:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › Manager signs in, views direct reports, career readiness and pending evaluations
+[3/20] e2e/assessment-workflow.spec.ts:65:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › End-to-end Assessment Attempt, auto-grading and results verification
+  1) e2e/assessment-workflow.spec.ts:65:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › End-to-end Assessment Attempt, auto-grading and results verification 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/assessments\/[A-Z0-9_-]+\/result/i
+    Received string:  "http://127.0.0.1:3006/assessments/ATT-1E0E101D08"
+    Timeout: 15000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 15000ms
+        33 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:3006/assessments/ATT-1E0E101D08"
+
+
+      116 |
+      117 |     // Verify redirect to results page
+    > 118 |     await expect(page).toHaveURL(/\/assessments\/[A-Z0-9_-]+\/result/i);
+          |                        ^
+      119 |     await expect(page.getByText("Official Evaluation Transcript")).toBeVisible();
+      120 |     await expect(page.getByText("Achieved Score")).toBeVisible();
+      121 |     await expect(page.getByText("Anti-Degradation Active")).toBeVisible();
+        at /Users/JAI/rsf/frontend/e2e/assessment-workflow.spec.ts:118:24
+
+    Error Context: ../docs/audit-evidence/compiled-browser-artifacts/assessment-workflow-RoleSk-de403-ng-and-results-verification/error-context.md
+
+
+(node:9301) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:9301) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[4/20] e2e/career-mobility.spec.ts:4:3 › Career Mobility Hub (CM-01 through CM-16) Verification › User visits /mobility and verifies navigation, tabs, comparator, and governance queue
+[5/20] e2e/competency-validation.spec.ts:4:3 › RoleSkillMap v0.6.0 Prior Skill Recognition & Competency Validation › Employee submits evidence, views normalized claims, launches diagnostic, and inspects experience gaps
+[6/20] e2e/employee-development-workflow.spec.ts:4:3 › Role Skill Framework End-to-End Employee Development Workflow › Platform Admin logs in, redirects to /admin, accesses org portal, and previews employee view
+[7/20] e2e/employee-development-workflow.spec.ts:45:3 › Role Skill Framework End-to-End Employee Development Workflow › Employee signs in, views assessments, and verifies single-choice and multiple-choice question UI
+[8/20] e2e/framework-generator.spec.ts:3:1 › signup, supported template, approved role framework and authenticated export
+[9/20] e2e/framework-generator.spec.ts:112:1 › organization portal: skill trend filter, archived-on-request, and gap analysis
+[10/20] e2e/framework-generator.spec.ts:145:1 › forgot password flow updates user password and signs in cleanly
+[11/20] e2e/framework-generator.spec.ts:178:1 › interactive tutorial tour guides user through key functionalities with skip option
+[12/20] e2e/header-streak.spec.ts:16:3 › Header Learning Streak Widget Verification Across Routes › Streak pill renders consistently across employee core routes
+[13/20] e2e/header-streak.spec.ts:42:3 › Header Learning Streak Widget Verification Across Routes › Hovering reveals popover card with streak stats and deep link
+[14/20] e2e/header-streak.spec.ts:69:3 › Header Learning Streak Widget Verification Across Routes › Mobile viewport responsive streak icon
+[15/20] e2e/market-demand-map.spec.ts:4:3 › Market Demand & Role Intelligence Map Verification › User visits /market-data and interacts with simplified, intuitive market map
+  2) e2e/market-demand-map.spec.ts:4:3 › Market Demand & Role Intelligence Map Verification › User visits /market-data and interacts with simplified, intuitive market map 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Market Demand & Role Intelligence Map' })
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Market Demand & Role Intelligence Map' }) with timeout 15000ms
+      - waiting for getByRole('heading', { name: 'Market Demand & Role Intelligence Map' })
+
+
+      18 |     // 3. Verify Market Demand & Role Intelligence Map is visible
+      19 |     const mapHeading = page.getByRole("heading", { name: "Market Demand & Role Intelligence Map" });
+    > 20 |     await expect(mapHeading).toBeVisible();
+         |                              ^
+      21 |
+      22 |     // Verify Live Market Map badge and KPI summary chips
+      23 |     await expect(page.getByText(/Live Market Map/i)).toBeVisible();
+        at /Users/JAI/rsf/frontend/e2e/market-demand-map.spec.ts:20:30
+
+    Error Context: ../docs/audit-evidence/compiled-browser-artifacts/market-demand-map-Market-D-7652c-lified-intuitive-market-map/error-context.md
+
+
+(node:9374) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:9374) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[16/20] e2e/role-abbreviation-canonical.spec.ts:4:3 › RoleSkillMap Smart Role Abbreviation & Canonical Title Resolution › CFO expansion, PM ambiguity clarification, and Auditor specialization workflows
+e2e/role-abbreviation-canonical.spec.ts:4:3 › RoleSkillMap Smart Role Abbreviation & Canonical Title Resolution › CFO expansion, PM ambiguity clarification, and Auditor specialization workflows
+BROWSER CONSOLE ERROR: Failed to load resource: the server responded with a status of 404 (Not Found)
+
+[17/20] e2e/skill-intelligence.spec.ts:12:1 › CV upload requires consent and exposes claims for review
+[18/20] e2e/skill-intelligence.spec.ts:32:1 › mobile sidebar and current streak remain accessible
+  3) e2e/skill-intelligence.spec.ts:32:1 › mobile sidebar and current streak remain accessible ─────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      38 |   await page.getByRole("button", {name: "Close sidebar", exact: true}).click();
+      39 |   await expect(page.getByRole("navigation", {name: "Role navigation"})).toBeHidden();
+    > 40 |   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+         |                                                                                                ^
+      41 | });
+      42 |
+        at /Users/JAI/rsf/frontend/e2e/skill-intelligence.spec.ts:40:96
+
+    Error Context: ../docs/audit-evidence/compiled-browser-artifacts/skill-intelligence-mobile--7109d-nt-streak-remain-accessible/error-context.md
+
+
+(node:9406) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:9406) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[19/20] e2e/tooltip-verification.spec.ts:3:1 › verify proficiency hover tooltip has dev card and no black native tooltip
+[20/20] e2e/workforce-intelligence.spec.ts:4:3 › Workforce Intelligence Dashboard (Module 13) Verification › User visits /intelligence and verifies KPI cards, privacy suppression, heatmap, and pipeline
+  3 failed
+    e2e/assessment-workflow.spec.ts:65:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › End-to-end Assessment Attempt, auto-grading and results verification 
+    e2e/market-demand-map.spec.ts:4:3 › Market Demand & Role Intelligence Map Verification › User visits /market-data and interacts with simplified, intuitive market map 
+    e2e/skill-intelligence.spec.ts:32:1 › mobile sidebar and current streak remain accessible ──────
+  17 passed (2.0m)

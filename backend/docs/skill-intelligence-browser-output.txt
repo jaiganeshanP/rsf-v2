@@ -1,0 +1,58 @@
+
+> roleskillmap-web@0.1.0 test:e2e
+> playwright test e2e/employee-development-workflow.spec.ts e2e/competency-validation.spec.ts e2e/header-streak.spec.ts --max-failures=2 --reporter=line
+
+
+Running 6 tests using 1 worker
+
+(node:38630) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:38630) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/6] e2e/competency-validation.spec.ts:4:3 › RoleSkillMap v0.6.0 Prior Skill Recognition & Competency Validation › Employee submits evidence, views normalized claims, launches diagnostic, and inspects experience gaps
+e2e/competency-validation.spec.ts:4:3 › RoleSkillMap v0.6.0 Prior Skill Recognition & Competency Validation › Employee submits evidence, views normalized claims, launches diagnostic, and inspects experience gaps
+BROWSER CONSOLE ERROR: Failed to load resource: the server responded with a status of 404 (Not Found)
+
+[2/6] e2e/employee-development-workflow.spec.ts:4:3 › Role Skill Framework End-to-End Employee Development Workflow › Platform Admin logs in, redirects to /admin, accesses org portal, and previews employee view
+[3/6] e2e/employee-development-workflow.spec.ts:45:3 › Role Skill Framework End-to-End Employee Development Workflow › Employee signs in, views assessments, and verifies single-choice and multiple-choice question UI
+[4/6] e2e/header-streak.spec.ts:16:3 › Header Learning Streak Widget Verification Across Routes › Streak pill renders consistently across employee core routes
+[5/6] e2e/header-streak.spec.ts:42:3 › Header Learning Streak Widget Verification Across Routes › Hovering reveals popover card with streak stats and deep link
+  1) e2e/header-streak.spec.ts:42:3 › Header Learning Streak Widget Verification Across Routes › Hovering reveals popover card with streak stats and deep link 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/Learning Streak/i)
+    Expected: visible
+    Error: strict mode violation: getByText(/Learning Streak/i) resolved to 2 elements:
+        1) <span>2-Day Learning Streak</span> aka getByRole('link', { name: 'day learning streak' })
+        2) <span class="">Learning streaks</span> aka getByRole('link', { name: 'Learning streaks' })
+
+    Call log:
+      - Expect "toBeVisible" getByText(/Learning Streak/i) with timeout 15000ms
+      - waiting for getByText(/Learning Streak/i)
+
+
+      53 |
+      54 |     // Popover content checks
+    > 55 |     await expect(page.getByText(/Learning Streak/i)).toBeVisible();
+         |                                                      ^
+      56 |     await expect(page.getByText(/View Streak Heatmap & Badges/i)).toBeVisible();
+      57 |
+      58 |     // Capture screenshot with popover active
+        at /Users/JAI/rsf/frontend/e2e/header-streak.spec.ts:55:54
+
+    Error Context: test-results/header-streak-Header-Learn-55f6d--streak-stats-and-deep-link/error-context.md
+
+
+(node:38722) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:38722) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[6/6] e2e/header-streak.spec.ts:69:3 › Header Learning Streak Widget Verification Across Routes › Mobile viewport responsive streak icon
+  1 failed
+    e2e/header-streak.spec.ts:42:3 › Header Learning Streak Widget Verification Across Routes › Hovering reveals popover card with streak stats and deep link 
+  5 passed (1.2m)

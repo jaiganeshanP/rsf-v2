@@ -1,0 +1,176 @@
+{
+  "config": {
+    "argv": [
+      "/usr/local/bin/node",
+      "/Users/JAI/rsf/frontend/node_modules/.bin/playwright",
+      "test",
+      "e2e/management-evidence.spec.ts",
+      "--grep",
+      "TC14:",
+      "--reporter=line,json",
+      "--output=/Users/JAI/rsf/docs/uat/execution-20261119/evidence/final-browser/employee-rerun-artifacts"
+    ],
+    "configFile": "/Users/JAI/rsf/frontend/playwright.config.ts",
+    "rootDir": "/Users/JAI/rsf/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/final-browser/employee-rerun-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/final-browser/employee-rerun-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "snapshotDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:13096",
+          "channel": "chrome",
+          "headless": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "management-evidence.spec.ts",
+      "file": "management-evidence.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC14: add an R001 employee and preserve self and manager assessment history",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1047,
+                  "error": {
+                    "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:13096/login\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:13096/login\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:13096/login\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:13096/login\", waiting until \"load\"\u001b[22m\n\n    at login (/Users/JAI/rsf/frontend/e2e/management-evidence.spec.ts:3:73)\n    at /Users/JAI/rsf/frontend/e2e/management-evidence.spec.ts:16:9",
+                    "location": {
+                      "file": "/Users/JAI/rsf/frontend/e2e/management-evidence.spec.ts",
+                      "column": 73,
+                      "line": 3
+                    },
+                    "snippet": " \u001b[90m 1 |\u001b[39m \u001b[36mimport\u001b[39m {test\u001b[33m,\u001b[39mexpect\u001b[33m,\u001b[39mtype \u001b[33mPage\u001b[39m} \u001b[36mfrom\u001b[39m \u001b[32m\"@playwright/test\"\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 2 |\u001b[39m \u001b[36mimport\u001b[39m {readFile} \u001b[36mfrom\u001b[39m \u001b[32m\"node:fs/promises\"\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 3 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m login(page\u001b[33m:\u001b[39m\u001b[33mPage\u001b[39m\u001b[33m,\u001b[39memail\u001b[33m=\u001b[39m\u001b[32m\"hr.finedge@rsf.local\"\u001b[39m){\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m\"/login\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"Email address\"\u001b[39m)\u001b[33m.\u001b[39mfill(email)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"Password\"\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m\"demo-password-123\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m\"Sign in\"\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m\"Sign out\"\u001b[39m}))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m}\n \u001b[90m   |\u001b[39m                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 4 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m headers(page\u001b[33m:\u001b[39m\u001b[33mPage\u001b[39m){\u001b[36mreturn\u001b[39m {\u001b[33mAuthorization\u001b[39m\u001b[33m:\u001b[39m\u001b[32m`Bearer ${await page.evaluate(()=>localStorage.getItem(\"rsf_access_token\"))}`\u001b[39m}\u001b[33m;\u001b[39m}\n \u001b[90m 5 |\u001b[39m\n \u001b[90m 6 |\u001b[39m test(\u001b[32m\"TC12 extended: read approved SQL L4 descriptor in the actual mapping tooltip\"\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m login(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m\"/org/roles/R001\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m row\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByText(\u001b[32m\"PX-R001-S001\"\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mlocator(\u001b[32m\"..\"\u001b[39m)\u001b[33m.\u001b[39mlocator(\u001b[32m\"..\"\u001b[39m)\u001b[33m.\u001b[39mlocator(\u001b[32m\"..\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m badge\u001b[33m=\u001b[39mrow\u001b[33m.\u001b[39mlocator(\u001b[32m'[class*=\"group/prof\"]'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m badge\u001b[33m.\u001b[39mhover()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(badge)\u001b[33m.\u001b[39mtoContainText(\u001b[32m\"Advanced\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(badge\u001b[33m.\u001b[39mgetByText(\u001b[35m/complex|optim|guid/i\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({path\u001b[33m:\u001b[39m\u001b[32m\"../docs/audit-evidence/tc12-sql-descriptor.png\"\u001b[39m\u001b[33m,\u001b[39mfullPage\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m;\u001b[39m})\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/JAI/rsf/frontend/e2e/management-evidence.spec.ts",
+                        "column": 73,
+                        "line": 3
+                      },
+                      "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:13096/login\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:13096/login\", waiting until \"load\"\u001b[22m\n\n\n  1 | import {test,expect,type Page} from \"@playwright/test\";\n  2 | import {readFile} from \"node:fs/promises\";\n> 3 | async function login(page:Page,email=\"hr.finedge@rsf.local\"){await page.goto(\"/login\");await page.getByLabel(\"Email address\").fill(email);await page.getByLabel(\"Password\",{exact:true}).fill(\"demo-password-123\");await page.getByRole(\"button\",{name:\"Sign in\",exact:true}).click();await expect(page.getByRole(\"button\",{name:\"Sign out\"})).toBeVisible();}\n    |                                                                         ^\n  4 | async function headers(page:Page){return {Authorization:`Bearer ${await page.evaluate(()=>localStorage.getItem(\"rsf_access_token\"))}`};}\n  5 |\n  6 | test(\"TC12 extended: read approved SQL L4 descriptor in the actual mapping tooltip\",async({page})=>{await login(page);await page.goto(\"/org/roles/R001\");const row=page.getByText(\"PX-R001-S001\",{exact:true}).locator(\"..\").locator(\"..\").locator(\"..\");const badge=row.locator('[class*=\"group/prof\"]').first();await badge.hover();await expect(badge).toContainText(\"Advanced\");await expect(badge.getByText(/complex|optim|guid/i).first()).toBeVisible();await page.screenshot({path:\"../docs/audit-evidence/tc12-sql-descriptor.png\",fullPage:true});});\n    at login (/Users/JAI/rsf/frontend/e2e/management-evidence.spec.ts:3:73)\n    at /Users/JAI/rsf/frontend/e2e/management-evidence.spec.ts:16:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T09:53:02.816Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/final-browser/employee-rerun-artifacts/management-evidence-TC14-a-aad80--manager-assessment-history/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/JAI/rsf/frontend/e2e/management-evidence.spec.ts",
+                    "column": 73,
+                    "line": 3
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1563c99df33abf2f7342-c6f1a2a0271b46c0d177",
+          "file": "management-evidence.spec.ts",
+          "line": 12,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-19T09:53:01.678Z",
+    "duration": 3944.968,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

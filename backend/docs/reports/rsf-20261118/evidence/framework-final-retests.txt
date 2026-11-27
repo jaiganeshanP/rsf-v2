@@ -1,0 +1,20 @@
+.........F...F                                                           [100%]
+=================================== FAILURES ===================================
+__________ test_super_admin_only_rbac_for_sources_validation_and_csv ___________
+tests/test_framework_generator.py:646: in test_super_admin_only_rbac_for_sources_validation_and_csv
+    assert gen_client.get("/api/v1/collection/overview").status_code == 401
+E   AssertionError: assert 200 == 401
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = get('/api/v1/collection/overview')
+E    +      where get = <starlette.testclient.TestClient object at 0x1101e1880>.get
+_ test_data_management_permissions_templates_excel_preview_confirm_and_rollback _
+tests/test_framework_generator.py:868: in test_data_management_permissions_templates_excel_preview_confirm_and_rollback
+    assert gen_client.get("/api/v1/data-management/datasets").status_code == 401
+E   AssertionError: assert 200 == 401
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = get('/api/v1/data-management/datasets')
+E    +      where get = <starlette.testclient.TestClient object at 0x11036b380>.get
+=========================== short test summary info ============================
+FAILED tests/test_framework_generator.py::test_super_admin_only_rbac_for_sources_validation_and_csv
+FAILED tests/test_framework_generator.py::test_data_management_permissions_templates_excel_preview_confirm_and_rollback
+2 failed, 12 passed in 52.91s

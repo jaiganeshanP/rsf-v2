@@ -1,0 +1,2051 @@
+{
+  "version": 1,
+  "seniority_levels": [
+    {
+      "code": "FRESHER",
+      "name": "Fresher",
+      "rank": 1,
+      "pathway": "entry",
+      "aliases_json": [
+        "fresher",
+        "entry level",
+        "graduate"
+      ]
+    },
+    {
+      "code": "JUNIOR",
+      "name": "Junior",
+      "rank": 2,
+      "pathway": "individual_contributor",
+      "aliases_json": [
+        "jr",
+        "junior"
+      ]
+    },
+    {
+      "code": "MID",
+      "name": "Mid-level",
+      "rank": 3,
+      "pathway": "individual_contributor",
+      "aliases_json": [
+        "mid",
+        "mid level",
+        "mid-level",
+        "professional"
+      ]
+    },
+    {
+      "code": "SENIOR",
+      "name": "Senior",
+      "rank": 4,
+      "pathway": "individual_contributor",
+      "aliases_json": [
+        "sr",
+        "senior"
+      ]
+    },
+    {
+      "code": "LEAD",
+      "name": "Lead",
+      "rank": 5,
+      "pathway": "leadership",
+      "aliases_json": [
+        "lead",
+        "team lead"
+      ]
+    },
+    {
+      "code": "STAFF",
+      "name": "Staff",
+      "rank": 6,
+      "pathway": "leadership",
+      "aliases_json": [
+        "staff"
+      ]
+    },
+    {
+      "code": "PRINCIPAL",
+      "name": "Principal",
+      "rank": 7,
+      "pathway": "leadership",
+      "aliases_json": [
+        "principal"
+      ]
+    },
+    {
+      "code": "EXECUTIVE",
+      "name": "Executive",
+      "rank": 8,
+      "pathway": "executive",
+      "aliases_json": [
+        "executive",
+        "chief"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "abbreviation": "cfo",
+      "canonical_role_id": "CAN-FIN-CFO",
+      "canonical_title": "Chief Financial Officer",
+      "display_abbreviation": "CFO",
+      "domain": "Finance & Accounting",
+      "industry": "Banking & Financial Services",
+      "seniority": "Executive",
+      "pathway_type": "executive",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "c.f.o.",
+        "cf0",
+        "cfo",
+        "chief finacial officer",
+        "chief finance officer",
+        "chief financial officer"
+      ],
+      "disambiguation_hint": "Executive financial strategy, capital allocation, treasury & P&L governance",
+      "role_family": "Finance & Accounting"
+    },
+    {
+      "abbreviation": "ceo",
+      "canonical_role_id": "CAN-EXEC-CEO",
+      "canonical_title": "Chief Executive Officer",
+      "display_abbreviation": "CEO",
+      "domain": "Corporate Executive & Leadership",
+      "industry": "Executive Management",
+      "seniority": "Executive",
+      "pathway_type": "executive",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "c.e.o.",
+        "ceo",
+        "chief exec officer",
+        "chief executive officer"
+      ],
+      "disambiguation_hint": "Enterprise leadership, corporate strategy, stakeholder management & board governance",
+      "role_family": "Corporate Executive & Leadership"
+    },
+    {
+      "abbreviation": "cto",
+      "canonical_role_id": "CAN-ENG-CTO",
+      "canonical_title": "Chief Technology Officer",
+      "display_abbreviation": "CTO",
+      "domain": "Technology & Engineering Leadership",
+      "industry": "Information Technology & Services",
+      "seniority": "Executive",
+      "pathway_type": "executive",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "c.t.o.",
+        "chief tech officer",
+        "chief technology officer",
+        "cto"
+      ],
+      "disambiguation_hint": "Enterprise architecture, engineering roadmap, R&D strategy & technology vision",
+      "role_family": "Technology & Engineering Leadership"
+    },
+    {
+      "abbreviation": "coo",
+      "canonical_role_id": "CAN-OPS-COO",
+      "canonical_title": "Chief Operating Officer",
+      "display_abbreviation": "COO",
+      "domain": "Operations & Supply Chain",
+      "industry": "Corporate Operations & Management",
+      "seniority": "Executive",
+      "pathway_type": "executive",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "c.o.o.",
+        "chief operating officer",
+        "chief operations officer",
+        "coo"
+      ],
+      "disambiguation_hint": "Operational efficiency, global logistics, business continuity & organizational execution",
+      "role_family": "Operations & Supply Chain"
+    },
+    {
+      "abbreviation": "cmo",
+      "canonical_role_id": "CAN-MKT-CMO",
+      "canonical_title": "Chief Marketing Officer",
+      "display_abbreviation": "CMO",
+      "domain": "Marketing & Brand Strategy",
+      "industry": "Marketing, Advertising & Media",
+      "seniority": "Executive",
+      "pathway_type": "executive",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "cmo",
+        "c.m.o.",
+        "chief marketing officer"
+      ],
+      "disambiguation_hint": "Global brand strategy, customer acquisition, market positioning & revenue marketing",
+      "role_family": "Marketing & Brand Strategy"
+    },
+    {
+      "abbreviation": "cio",
+      "canonical_role_id": "CAN-IT-CIO",
+      "canonical_title": "Chief Information Officer",
+      "display_abbreviation": "CIO",
+      "domain": "Information Technology & Systems",
+      "industry": "Information Technology & Services",
+      "seniority": "Executive",
+      "pathway_type": "executive",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "cio",
+        "c.i.o.",
+        "chief information officer"
+      ],
+      "disambiguation_hint": "Enterprise IT infrastructure, digital transformation, business applications & IT operations",
+      "role_family": "Information Technology & Systems"
+    },
+    {
+      "abbreviation": "ciso",
+      "canonical_role_id": "CAN-SEC-CISO",
+      "canonical_title": "Chief Information Security Officer",
+      "display_abbreviation": "CISO",
+      "domain": "Cybersecurity & Risk Management",
+      "industry": "Information Security & Enterprise Risk",
+      "seniority": "Executive",
+      "pathway_type": "executive",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "ciso",
+        "c.i.s.o.",
+        "chief information security officer"
+      ],
+      "disambiguation_hint": "Information security posture, cyber defense, compliance frameworks & SOC operations",
+      "role_family": "Cybersecurity & Risk Management"
+    },
+    {
+      "abbreviation": "sde",
+      "canonical_role_id": "CAN-ENG-SDE",
+      "canonical_title": "Software Development Engineer",
+      "display_abbreviation": "SDE",
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "s.d.e.",
+        "sde",
+        "software dev",
+        "software dev engineer",
+        "software developer",
+        "software development engineer"
+      ],
+      "disambiguation_hint": "Software design, algorithms, distributed systems & full-lifecycle service engineering",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "hrbp",
+      "canonical_role_id": "CAN-HR-HRBP",
+      "canonical_title": "Human Resources Business Partner",
+      "display_abbreviation": "HRBP",
+      "domain": "Human Resources & People Operations",
+      "industry": "Corporate Services & Human Resources",
+      "seniority": "Senior",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "h.r.b.p.",
+        "hr business partner",
+        "hr partner",
+        "hrbp",
+        "human resources business partner"
+      ],
+      "disambiguation_hint": "Strategic people operations, talent management, organizational design & leadership coaching",
+      "role_family": "Human Resources & People Operations"
+    },
+    {
+      "abbreviation": "ml engineer",
+      "canonical_role_id": "CAN-DATA-MLE",
+      "canonical_title": "Machine Learning Engineer",
+      "display_abbreviation": "ML Engineer",
+      "domain": "Artificial Intelligence & Machine Learning",
+      "industry": "Information Technology & Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "machine learning engineer",
+        "machne learning engineer",
+        "ml developer",
+        "ml eng",
+        "ml engineer",
+        "mle",
+        "mlops engineer"
+      ],
+      "disambiguation_hint": "Machine learning pipelines, model training, deep neural networks & MLOps infrastructure",
+      "role_family": "Artificial Intelligence & Machine Learning"
+    },
+    {
+      "abbreviation": "sre",
+      "canonical_role_id": "CAN-OPS-SRE",
+      "canonical_title": "Site Reliability Engineer",
+      "display_abbreviation": "SRE",
+      "domain": "Infrastructure & Cloud Engineering",
+      "industry": "Information Technology & Cloud Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "sre",
+        "s.r.e.",
+        "site reliability engineer",
+        "site reliability"
+      ],
+      "disambiguation_hint": "System availability, SLI/SLO tracking, chaos engineering & incident management",
+      "role_family": "Infrastructure & Cloud Engineering"
+    },
+    {
+      "abbreviation": "qa",
+      "canonical_role_id": "CAN-QA-AUTO",
+      "canonical_title": "QA Automation Engineer",
+      "display_abbreviation": "QA",
+      "domain": "Software Quality & Testing",
+      "industry": "Information Technology & Software",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "qa",
+        "qa automation",
+        "qa automation eng",
+        "qa automation engineer",
+        "qa engineer",
+        "sdet",
+        "tester"
+      ],
+      "disambiguation_hint": "Automated regression suites, test frameworks, CI/CD validation & performance testing",
+      "role_family": "Software Quality & Testing"
+    },
+    {
+      "abbreviation": "ba",
+      "canonical_role_id": "CAN-BA-BIZ",
+      "canonical_title": "Business Analyst",
+      "display_abbreviation": "BA",
+      "domain": "Business Analysis & Strategy",
+      "industry": "Information Technology & Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "ba",
+        "b.a.",
+        "business analyst",
+        "biz analyst"
+      ],
+      "disambiguation_hint": "Requirements elicitation, process flow mapping, user stories & stakeholder alignment",
+      "role_family": "Business Analysis & Strategy"
+    },
+    {
+      "abbreviation": "pm",
+      "canonical_role_id": "CAN-PM-PROJ",
+      "canonical_title": "Project Manager",
+      "display_abbreviation": "PM",
+      "domain": "Project & Delivery Management",
+      "industry": "Information Technology & Enterprise Services",
+      "seniority": "Mid-level",
+      "pathway_type": "management",
+      "is_ambiguous": true,
+      "aliases_json": [
+        "it project manager",
+        "pm",
+        "pmp",
+        "proj manager",
+        "project manager",
+        "technical project manager"
+      ],
+      "disambiguation_hint": "Schedule, scope, resource planning, sprint cadence, budget & delivery risk mitigation",
+      "role_family": "Project & Delivery Management"
+    },
+    {
+      "abbreviation": "pm",
+      "canonical_role_id": "CAN-PM-PROD",
+      "canonical_title": "Product Manager",
+      "display_abbreviation": "PM",
+      "domain": "Product Management",
+      "industry": "Technology & Software Products",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": true,
+      "aliases_json": [
+        "associate product manager",
+        "pm",
+        "prod manager",
+        "product manager",
+        "senior product manager"
+      ],
+      "disambiguation_hint": "Product discovery, customer research, feature roadmapping, PRD authoring & metrics",
+      "role_family": "Product Management"
+    },
+    {
+      "abbreviation": "pm",
+      "canonical_role_id": "CAN-PM-PROG",
+      "canonical_title": "Program Manager",
+      "display_abbreviation": "PM",
+      "domain": "Program & Operations Management",
+      "industry": "Enterprise & Cross-Functional Operations",
+      "seniority": "Senior",
+      "pathway_type": "management",
+      "is_ambiguous": true,
+      "aliases_json": [
+        "enterprise program manager",
+        "pm",
+        "prog manager",
+        "program manager",
+        "technical program manager",
+        "tpm"
+      ],
+      "disambiguation_hint": "Multi-track project portfolios, cross-functional strategic initiatives & executive governance",
+      "role_family": "Program & Operations Management"
+    },
+    {
+      "abbreviation": "auditor",
+      "canonical_role_id": "CAN-AUD-INT",
+      "canonical_title": "Internal Auditor",
+      "display_abbreviation": "Auditor",
+      "domain": "Finance & Accounting",
+      "industry": "Banking, Financial Services & Corporate",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": true,
+      "aliases_json": [
+        "audit",
+        "auditor",
+        "audtor",
+        "internal audit analyst",
+        "internal auditor"
+      ],
+      "disambiguation_hint": "Internal controls assessment, operational audit, risk governance & corporate fraud reviews",
+      "role_family": "Finance & Accounting"
+    },
+    {
+      "abbreviation": "auditor",
+      "canonical_role_id": "CAN-AUD-EXT",
+      "canonical_title": "External Auditor",
+      "display_abbreviation": "Auditor",
+      "domain": "Finance & Accounting",
+      "industry": "Public Accounting & Professional Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": true,
+      "aliases_json": [
+        "audit associate",
+        "auditor",
+        "external auditor",
+        "public auditor",
+        "audtor"
+      ],
+      "disambiguation_hint": "Statutory financial audit, GAAP/IFRS attestation, external assurance & audit opinions",
+      "role_family": "Finance & Accounting"
+    },
+    {
+      "abbreviation": "auditor",
+      "canonical_role_id": "CAN-AUD-FIN",
+      "canonical_title": "Financial Auditor",
+      "display_abbreviation": "Auditor",
+      "domain": "Finance & Accounting",
+      "industry": "Banking & Financial Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": true,
+      "aliases_json": [
+        "auditor",
+        "financial audit specialist",
+        "financial auditor",
+        "audtor"
+      ],
+      "disambiguation_hint": "Balance sheet verification, general ledger integrity, SOX compliance & financial risk",
+      "role_family": "Finance & Accounting"
+    },
+    {
+      "abbreviation": "auditor",
+      "canonical_role_id": "CAN-AUD-IT",
+      "canonical_title": "IT Auditor",
+      "display_abbreviation": "Auditor",
+      "domain": "Information Security & Risk Management",
+      "industry": "Information Technology & Financial Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": true,
+      "aliases_json": [
+        "auditor",
+        "cisa auditor",
+        "information systems auditor",
+        "it audit specialist",
+        "it auditor",
+        "it audtor",
+        "audtor"
+      ],
+      "disambiguation_hint": "IT General Controls (ITGC), cybersecurity governance, SOC1/SOC2, ISO 27001 & CISA",
+      "role_family": "Information Security & Risk Management"
+    },
+    {
+      "abbreviation": "chro",
+      "canonical_role_id": "CAN-HR-CHRO",
+      "canonical_title": "Chief Human Resources Officer",
+      "display_abbreviation": "CHRO",
+      "domain": "Human Resources",
+      "industry": "Corporate Services",
+      "seniority": "Executive",
+      "pathway_type": "executive",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "chro",
+        "chief human resources officer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Human Resources"
+    },
+    {
+      "abbreviation": "ca",
+      "canonical_role_id": "CAN-FIN-CA",
+      "canonical_title": "Chartered Accountant",
+      "display_abbreviation": "CA",
+      "domain": "Finance & Accounting",
+      "industry": "Accounting & Professional Services",
+      "seniority": "Professional",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "ca",
+        "chartered accountant"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Finance & Accounting"
+    },
+    {
+      "abbreviation": "backend developer",
+      "canonical_role_id": "CAN-ENG-BACKEND",
+      "canonical_title": "Backend Developer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "backend developer",
+        "back-end developer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "electrical engineer",
+      "canonical_role_id": "CAN-ENG-ELECTRICAL",
+      "canonical_title": "Electrical Engineer",
+      "display_abbreviation": null,
+      "domain": "Electrical Engineering",
+      "industry": "Engineering",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "electrical engineer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Electrical Engineering"
+    },
+    {
+      "abbreviation": "enterprise architecture lead",
+      "canonical_role_id": "CAT-ENTERPRISE-ARCHITECTURE-LEAD",
+      "canonical_title": "Enterprise Architecture Lead",
+      "display_abbreviation": null,
+      "domain": "Information Technology",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "enterprise architecture lead"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Information Technology"
+    },
+    {
+      "abbreviation": "seo analyst",
+      "canonical_role_id": "CAT-SEO-ANALYST",
+      "canonical_title": "SEO Analyst",
+      "display_abbreviation": null,
+      "domain": "Digital Marketing & Growth",
+      "industry": "Digital Marketing & E-Commerce",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "search engine optimization",
+        "search engine optimization analyst",
+        "seo",
+        "seo analyst",
+        "seo executive",
+        "seo specialist"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Search Engine Optimization"
+    },
+    {
+      "abbreviation": "windows administrator",
+      "canonical_role_id": "CAT-WINDOWS-ADMINISTRATOR",
+      "canonical_title": "Windows Administrator",
+      "display_abbreviation": null,
+      "domain": "IT Infrastructure & Systems",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "windows admin",
+        "windows administrator",
+        "windows server administrator",
+        "windows system administrator"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "IT Infrastructure & Systems"
+    },
+    {
+      "abbreviation": "java developer",
+      "canonical_role_id": "CAT-JAVA-DEVELOPER",
+      "canonical_title": "Java Developer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "java backend developer",
+        "java developer",
+        "java software engineer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "linux administrator",
+      "canonical_role_id": "CAT-LINUX-ADMINISTRATOR",
+      "canonical_title": "Linux Administrator",
+      "display_abbreviation": null,
+      "domain": "Cloud & Infrastructure",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "linux admin",
+        "linux administrator",
+        "linux system administrator"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Cloud & Infrastructure"
+    },
+    {
+      "abbreviation": "data analyst",
+      "canonical_role_id": "CAT-DATA-ANALYST",
+      "canonical_title": "Data Analyst",
+      "display_abbreviation": null,
+      "domain": "Data & Analytics",
+      "industry": "Cross-Industry",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "business data analyst",
+        "data analyst",
+        "data analytics"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Business Intelligence & Analytics"
+    },
+    {
+      "abbreviation": "cybersecurity analyst",
+      "canonical_role_id": "CAT-CYBERSECURITY-ANALYST",
+      "canonical_title": "Cybersecurity Analyst",
+      "display_abbreviation": null,
+      "domain": "Security & Risk",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "cybersecurity analyst"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Security & Risk"
+    },
+    {
+      "abbreviation": "data scientist",
+      "canonical_role_id": "CAT-DATA-SCIENTIST",
+      "canonical_title": "Data Scientist",
+      "display_abbreviation": null,
+      "domain": "Data & AI",
+      "industry": "Cross-Industry",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "data scientist"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Data & AI"
+    },
+    {
+      "abbreviation": "junior java developer",
+      "canonical_role_id": "CAT-JUNIOR-JAVA-DEVELOPER",
+      "canonical_title": "Junior Java Developer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology",
+      "seniority": "Junior",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "Junior Java Dev",
+        "Junior Java Developer",
+        "jr Java Dev",
+        "jr Java Developer",
+        "junior java developer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "junior python developer",
+      "canonical_role_id": "CAT-JR-PYTHON-DEVELOPER",
+      "canonical_title": "Junior Python Developer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology",
+      "seniority": "Junior",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "Junior Python Dev",
+        "Junior Python Developer",
+        "jr Python Dev",
+        "jr Python Developer",
+        "jr python developer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "python developer",
+      "canonical_role_id": "CAT-PYTHON-DEVELOPER",
+      "canonical_title": "Python Developer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "python developer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "senior python developer",
+      "canonical_role_id": "CAT-SENIOR-PYTHON-DEVELOPER",
+      "canonical_title": "Senior Python Developer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology",
+      "seniority": "Senior",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "Senior Python Dev",
+        "Senior Python Developer",
+        "senior python developer",
+        "sr Python Dev",
+        "sr Python Developer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "junior software engineer",
+      "canonical_role_id": "CAT-JUNIOR-SOFTWARE-ENGINEER",
+      "canonical_title": "Junior Software Engineer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology",
+      "seniority": "Junior",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "Junior Software Engineer",
+        "jr Software Engineer",
+        "junior software engineer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "junior data analyst",
+      "canonical_role_id": "CAT-JUNIOR-DATA-ANALYST",
+      "canonical_title": "Junior Data Analyst",
+      "display_abbreviation": null,
+      "domain": "Data & Analytics",
+      "industry": "Cross-Industry",
+      "seniority": "Junior",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "junior data analyst"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Data & Analytics"
+    },
+    {
+      "abbreviation": "senior backend developer",
+      "canonical_role_id": "CAT-SENIOR-BACKEND-DEVELOPER",
+      "canonical_title": "Senior Backend Developer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology",
+      "seniority": "Senior",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "senior backend developer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "software engineering intern",
+      "canonical_role_id": "CAT-SOFTWARE-ENGINEERING-INTERN",
+      "canonical_title": "Software Engineering Intern",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "software engineering intern"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "video editor",
+      "canonical_role_id": "CAT-VIDEO-EDITOR",
+      "canonical_title": "Video Editor",
+      "display_abbreviation": null,
+      "domain": "Media & Creative Production",
+      "industry": "Media, Film & Digital Content",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "film editor",
+        "video editing",
+        "video editor",
+        "youtube video editor"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Media & Creative Production"
+    },
+    {
+      "abbreviation": "cnc machine operator",
+      "canonical_role_id": "CAT-CNC-MACHINE-OPERATOR",
+      "canonical_title": "CNC Machine Operator",
+      "display_abbreviation": null,
+      "domain": "Manufacturing & Precision Engineering",
+      "industry": "Industrial Manufacturing",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "cnc machine operator",
+        "cnc machinist",
+        "cnc operator",
+        "cnc setter"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Manufacturing & Precision Engineering"
+    },
+    {
+      "abbreviation": "wheel alignment technician",
+      "canonical_role_id": "CAT-WHEEL-ALIGNMENT-TECHNICIAN",
+      "canonical_title": "Wheel Alignment Technician",
+      "display_abbreviation": null,
+      "domain": "Automotive Service & Maintenance",
+      "industry": "Automotive Aftermarket & Service",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "tire alignment technician",
+        "tyre alignment technician",
+        "wheel alaignment",
+        "wheel alignment",
+        "wheel alignment specialist",
+        "wheel alignment technician"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Automotive Service & Maintenance"
+    },
+    {
+      "abbreviation": "managing director",
+      "canonical_role_id": "CAT-MANAGING-DIRECTOR",
+      "canonical_title": "Managing Director",
+      "display_abbreviation": null,
+      "domain": "Executive Leadership & General Management",
+      "industry": "Corporate Leadership",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "executive director",
+        "managing dir",
+        "managing dir.",
+        "managing director",
+        "md"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Executive Leadership & General Management"
+    },
+    {
+      "abbreviation": "electrician",
+      "canonical_role_id": "CAT-ELECTRICIAN",
+      "canonical_title": "Electrician",
+      "display_abbreviation": null,
+      "domain": "Skilled Trades & Facilities",
+      "industry": "Construction & Facilities",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "electrician"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Skilled Trades & Facilities"
+    },
+    {
+      "abbreviation": "hvac technician",
+      "canonical_role_id": "CAT-HVAC-TECHNICIAN",
+      "canonical_title": "HVAC Technician",
+      "display_abbreviation": null,
+      "domain": "Building Systems & Maintenance",
+      "industry": "Facilities & Construction",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "hvac engineer",
+        "hvac technician"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Building Systems & Maintenance"
+    },
+    {
+      "abbreviation": "graphic designer",
+      "canonical_role_id": "CAT-GRAPHIC-DESIGNER",
+      "canonical_title": "Graphic Designer",
+      "display_abbreviation": null,
+      "domain": "Design & Creative",
+      "industry": "Media, Film & Digital Content",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "graphic designer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Design & Creative"
+    },
+    {
+      "abbreviation": "supply chain coordinator",
+      "canonical_role_id": "CAT-SUPPLY-CHAIN-COORDINATOR",
+      "canonical_title": "Supply Chain Coordinator",
+      "display_abbreviation": null,
+      "domain": "Supply Chain & Operations",
+      "industry": "Logistics & Distribution",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "logistics coordinator",
+        "supply chain coordinator",
+        "supply chain specialist"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Supply Chain & Operations"
+    },
+    {
+      "abbreviation": "hr recruiter",
+      "canonical_role_id": "CAT-HR-RECRUITER",
+      "canonical_title": "HR Recruiter",
+      "display_abbreviation": null,
+      "domain": "Human Resources",
+      "industry": "Staffing & People Operations",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "hr recruiter",
+        "recruiter",
+        "talent acquisition specialist"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Human Resources"
+    },
+    {
+      "abbreviation": "accountant",
+      "canonical_role_id": "CAT-ACCOUNTANT",
+      "canonical_title": "Accountant",
+      "display_abbreviation": null,
+      "domain": "Finance & Accounting",
+      "industry": "Financial Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "accountant"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Finance & Accounting"
+    },
+    {
+      "abbreviation": "pharmacist",
+      "canonical_role_id": "CAT-PHARMACIST",
+      "canonical_title": "Pharmacist",
+      "display_abbreviation": null,
+      "domain": "Healthcare & Clinical Operations",
+      "industry": "Healthcare & Pharmaceuticals",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "pharmacist"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Healthcare & Clinical Operations"
+    },
+    {
+      "abbreviation": "civil site engineer",
+      "canonical_role_id": "CAT-CIVIL-SITE-ENGINEER",
+      "canonical_title": "Civil Site Engineer",
+      "display_abbreviation": null,
+      "domain": "Civil Engineering & Construction",
+      "industry": "Infrastructure & Real Estate",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "civil site engineer",
+        "site civil engineer",
+        "site engineer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Civil Engineering & Construction"
+    },
+    {
+      "abbreviation": "2d animator",
+      "canonical_role_id": "CAT-2D-ANIMATOR",
+      "canonical_title": "2D Animator",
+      "display_abbreviation": null,
+      "domain": "Creative & Multimedia",
+      "industry": "Media, Entertainment & Gaming",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "2d animation",
+        "2d animator",
+        "2d artist",
+        "flash animator",
+        "traditional animator"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Animation & Digital Arts"
+    },
+    {
+      "abbreviation": "3d animator",
+      "canonical_role_id": "CAT-3D-ANIMATOR",
+      "canonical_title": "3D Animator",
+      "display_abbreviation": null,
+      "domain": "Creative & Multimedia",
+      "industry": "Media, Entertainment & Gaming",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "3d animation",
+        "3d animator",
+        "3d character animator",
+        "cgi animator",
+        "character animator"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Animation & CGI"
+    },
+    {
+      "abbreviation": "ai engineer",
+      "canonical_role_id": "CAT-AI-ENGINEER",
+      "canonical_title": "AI Engineer",
+      "display_abbreviation": null,
+      "domain": "Artificial Intelligence & Data Science",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "ai engineer",
+        "artificial intelligence engineer",
+        "ai engneer"
+      ],
+      "disambiguation_hint": "Artificial intelligence systems, foundation models, and operational ML pipelines.",
+      "role_family": "AI Systems & LLM Engineering"
+    },
+    {
+      "abbreviation": "genai engineer",
+      "canonical_role_id": "CAT-GENAI-ENGINEER",
+      "canonical_title": "Generative AI Engineer",
+      "display_abbreviation": null,
+      "domain": "Artificial Intelligence & Data Science",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "genai engineer",
+        "generative ai engineer",
+        "llm engineer"
+      ],
+      "disambiguation_hint": "Specialized generative AI systems, RAG architectures, prompt engineering & foundation model evaluation.",
+      "role_family": "AI Systems & LLM Engineering"
+    },
+    {
+      "abbreviation": "medical coder",
+      "canonical_role_id": "CAT-MEDICAL-CODER",
+      "canonical_title": "Medical Coder",
+      "display_abbreviation": null,
+      "domain": "Healthcare & Clinical Informatics",
+      "industry": "Healthcare & Hospital Systems",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "certified medical coder",
+        "clinical coder",
+        "cpc coder",
+        "inpatient coder",
+        "medical coder",
+        "medical coding",
+        "outpatient coder"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Health Information Management"
+    },
+    {
+      "abbreviation": "production engineer",
+      "canonical_role_id": "CAT-PRODUCTION-ENGINEER",
+      "canonical_title": "Production Engineer",
+      "display_abbreviation": null,
+      "domain": "Manufacturing & Industrial Engineering",
+      "industry": "Automotive, Aerospace & Heavy Manufacturing",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "industrial engineer",
+        "manufacturing engineer",
+        "plant engineer",
+        "production engineer",
+        "production engineering"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Plant Operations & Industrial Engineering"
+    },
+    {
+      "abbreviation": "quality analyst",
+      "canonical_role_id": "CAT-QUALITY-ANALYST",
+      "canonical_title": "Quality Analyst",
+      "display_abbreviation": null,
+      "domain": "Quality Assurance & Testing",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "manual and automation tester",
+        "qa analyst",
+        "qa engineer",
+        "quality analyst",
+        "software test engineer",
+        "test engineer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Quality Engineering"
+    },
+    {
+      "abbreviation": "ui/ux designer",
+      "canonical_role_id": "CAT-UI/UX-DESIGNER",
+      "canonical_title": "UI/UX Designer",
+      "display_abbreviation": null,
+      "domain": "UI/UX & Product Design",
+      "industry": "Software & Digital Products",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "interaction designer",
+        "product designer",
+        "ui designer",
+        "ui ux designer",
+        "ui/ux",
+        "ui/ux designer",
+        "ux designer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "User Experience & Digital Product Design"
+    },
+    {
+      "abbreviation": "freelance video editor",
+      "canonical_role_id": "CAT-FREELANCE-VIDEO-EDITOR",
+      "canonical_title": "Freelance Video Editor",
+      "display_abbreviation": null,
+      "domain": "Media Production & Freelancing",
+      "industry": "Media, Entertainment & Freelancing",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "freelance editor",
+        "freelance video editor",
+        "video editor freelance"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Post-Production & Video Editing"
+    },
+    {
+      "abbreviation": "python full stack developer",
+      "canonical_role_id": "CAT-PYTHON-FULL-STACK-DEVELOPER",
+      "canonical_title": "Python Full Stack Developer",
+      "display_abbreviation": null,
+      "domain": "Software & Web Development",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "django react developer",
+        "fastapi react developer",
+        "python full stack",
+        "python full stack developer",
+        "python full stack engineer",
+        "python fullstack"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Full Stack Software Engineering"
+    },
+    {
+      "abbreviation": "java full stack developer",
+      "canonical_role_id": "CAT-JAVA-FULL-STACK-DEVELOPER",
+      "canonical_title": "Java Full Stack Developer",
+      "display_abbreviation": null,
+      "domain": "Software & Web Development",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "java full stack",
+        "java full stack developer",
+        "java full stack engineer",
+        "java fullstack",
+        "spring boot angular developer",
+        "spring boot react developer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Enterprise Software Engineering"
+    },
+    {
+      "abbreviation": "laravel full stack developer",
+      "canonical_role_id": "CAT-LARAVEL-FULL-STACK-DEVELOPER",
+      "canonical_title": "Laravel Full Stack Developer",
+      "display_abbreviation": null,
+      "domain": "Software & Web Development",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "laravel developer",
+        "laravel full stack",
+        "laravel full stack developer",
+        "laravel fullstack",
+        "php laravel developer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Web Application Engineering"
+    },
+    {
+      "abbreviation": "mern stack developer",
+      "canonical_role_id": "CAT-MERN-STACK-DEVELOPER",
+      "canonical_title": "MERN Stack Developer",
+      "display_abbreviation": null,
+      "domain": "Software & Web Development",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "mern",
+        "mern developer",
+        "mern full stack",
+        "mern stack",
+        "mern stack developer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Full Stack JavaScript Engineering"
+    },
+    {
+      "abbreviation": "full stack developer",
+      "canonical_role_id": "CAT-FULL-STACK-DEVELOPER",
+      "canonical_title": "Full Stack Developer",
+      "display_abbreviation": null,
+      "domain": "Software & Web Development",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "full stack",
+        "full stack dev",
+        "full stack developer",
+        "full stack engineer",
+        "full-stack developer",
+        "fullstack",
+        "fullstack dev",
+        "fullstack developer",
+        "fullstack engineer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "software engineer",
+      "canonical_role_id": "CAT-SOFTWARE-ENGINEER",
+      "canonical_title": "Software Engineer",
+      "display_abbreviation": "SWE",
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "software eng",
+        "swe"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "ai/ml engineer",
+      "canonical_role_id": "CAT-AI/ML-ENGINEER",
+      "canonical_title": "AI/ML Engineer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "ai / ml engineer",
+        "ai ml engineer",
+        "ai/ml engineer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "software development engineer i",
+      "canonical_role_id": "CAT-SOFTWARE-DEVELOPMENT-ENGINEER-I",
+      "canonical_title": "Software Development Engineer I",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Junior",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "sde 1",
+        "sde i",
+        "sde-1",
+        "sde1"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "software development engineer ii",
+      "canonical_role_id": "CAT-SOFTWARE-DEVELOPMENT-ENGINEER-II",
+      "canonical_title": "Software Development Engineer II",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "sde 2",
+        "sde ii",
+        "sde-2",
+        "sde2"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "software development engineer iii",
+      "canonical_role_id": "CAT-SOFTWARE-DEVELOPMENT-ENGINEER-III",
+      "canonical_title": "Software Development Engineer III",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Senior",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "sde 3",
+        "sde iii",
+        "sde-3",
+        "sde3"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "fresher python developer",
+      "canonical_role_id": "CAT-FRESHER-PYTHON-DEVELOPER",
+      "canonical_title": "Fresher Python Developer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Fresher",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "Fresher Python Dev",
+        "Fresher Python Developer",
+        "fresher Python Dev",
+        "fresher Python Developer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "senior java developer",
+      "canonical_role_id": "CAT-SENIOR-JAVA-DEVELOPER",
+      "canonical_title": "Senior Java Developer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Senior",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "Senior Java Dev",
+        "Senior Java Developer",
+        "sr Java Dev",
+        "sr Java Developer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "fresher java developer",
+      "canonical_role_id": "CAT-FRESHER-JAVA-DEVELOPER",
+      "canonical_title": "Fresher Java Developer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Fresher",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "Fresher Java Dev",
+        "Fresher Java Developer",
+        "fresher Java Dev",
+        "fresher Java Developer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "junior software development engineer",
+      "canonical_role_id": "CAT-JUNIOR-SOFTWARE-DEVELOPMENT-ENGINEER",
+      "canonical_title": "Junior Software Development Engineer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Junior",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "Junior SDE",
+        "Junior Software Development Engineer",
+        "jr SDE",
+        "jr Software Development Engineer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "senior software development engineer",
+      "canonical_role_id": "CAT-SENIOR-SOFTWARE-DEVELOPMENT-ENGINEER",
+      "canonical_title": "Senior Software Development Engineer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Senior",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "Senior SDE",
+        "Senior Software Development Engineer",
+        "sr SDE",
+        "sr Software Development Engineer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "fresher software development engineer",
+      "canonical_role_id": "CAT-FRESHER-SOFTWARE-DEVELOPMENT-ENGINEER",
+      "canonical_title": "Fresher Software Development Engineer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Fresher",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "Fresher SDE",
+        "Fresher Software Development Engineer",
+        "fresher SDE",
+        "fresher Software Development Engineer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "senior software engineer",
+      "canonical_role_id": "CAT-SENIOR-SOFTWARE-ENGINEER",
+      "canonical_title": "Senior Software Engineer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Senior",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "Senior Software Engineer",
+        "sr Software Engineer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "fresher software engineer",
+      "canonical_role_id": "CAT-FRESHER-SOFTWARE-ENGINEER",
+      "canonical_title": "Fresher Software Engineer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Fresher",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "Fresher Software Engineer",
+        "fresher Software Engineer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "junior full stack developer",
+      "canonical_role_id": "CAT-JUNIOR-FULL-STACK-DEVELOPER",
+      "canonical_title": "Junior Full Stack Developer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Junior",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "Junior Full Stack Dev",
+        "Junior Full Stack Developer",
+        "jr Full Stack Dev",
+        "jr Full Stack Developer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "senior full stack developer",
+      "canonical_role_id": "CAT-SENIOR-FULL-STACK-DEVELOPER",
+      "canonical_title": "Senior Full Stack Developer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Senior",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "Senior Full Stack Dev",
+        "Senior Full Stack Developer",
+        "sr Full Stack Dev",
+        "sr Full Stack Developer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "fresher full stack developer",
+      "canonical_role_id": "CAT-FRESHER-FULL-STACK-DEVELOPER",
+      "canonical_title": "Fresher Full Stack Developer",
+      "display_abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Fresher",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "Fresher Full Stack Dev",
+        "Fresher Full Stack Developer",
+        "fresher Full Stack Dev",
+        "fresher Full Stack Developer"
+      ],
+      "disambiguation_hint": "Configured identity; competency approval and market evidence are separate.",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": ".net developer",
+      "canonical_role_id": "CAN-ENG-DOTNET",
+      "canonical_title": ".NET Developer",
+      "display_abbreviation": ".NET",
+      "domain": "Software Development",
+      "industry": "Information Technology",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "role_family": "Engineering",
+      "disambiguation_hint": "Microsoft .NET framework, C#, ASP.NET Core Web API, cloud microservices and enterprise backend systems",
+      "is_ambiguous": false,
+      "aliases_json": [
+        ".net developer",
+        "dotnet developer",
+        ".net engineer",
+        "dot net developer",
+        "c#",
+        "c# developer",
+        "c# .net developer",
+        "c#/.net developer",
+        ".net",
+        "dotnet",
+        "dot net",
+        ".net fullstack",
+        ".net core developer"
+      ]
+    },
+    {
+      "abbreviation": "bi analyst",
+      "canonical_role_id": "CAN-BI-ANALYST",
+      "canonical_title": "Business Intelligence Analyst",
+      "display_abbreviation": "BI Analyst",
+      "domain": "Data & Analytics",
+      "industry": "Information Technology & Financial Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "bi analyst",
+        "bi",
+        "b.i.",
+        "business intelligence analyst",
+        "bi developer",
+        "business intelligence developer",
+        "power bi developer",
+        "power bi analyst",
+        "tableau analyst",
+        "bi engineer"
+      ],
+      "disambiguation_hint": "Enterprise data modeling, Power BI/Tableau reporting, DAX, SQL analytics & executive dashboards",
+      "role_family": "Data & Analytics"
+    },
+    {
+      "abbreviation": "credit risk analyst",
+      "canonical_role_id": "CAN-FIN-CREDIT-RISK",
+      "canonical_title": "Credit Risk Analyst",
+      "display_abbreviation": "Credit Risk Analyst",
+      "domain": "Financial Risk Analytics",
+      "industry": "Banking & Financial Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "credit risk analyst",
+        "credit analyst",
+        "retail credit risk analyst",
+        "commercial credit risk analyst"
+      ],
+      "disambiguation_hint": "Credit scoring models, PD/LGD/EAD risk analytics, portfolio stress testing & Basel regulatory reporting",
+      "role_family": "Risk Analytics"
+    },
+    {
+      "abbreviation": "aml analyst",
+      "canonical_role_id": "CAN-FIN-AML",
+      "canonical_title": "AML Analyst",
+      "display_abbreviation": "AML Analyst",
+      "domain": "Financial Risk & Compliance",
+      "industry": "Banking & Financial Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "aml analyst",
+        "aml",
+        "a.m.l.",
+        "anti-money laundering analyst",
+        "aml investigator",
+        "kyc analyst",
+        "kyc aml analyst",
+        "financial crime analyst",
+        "sanctions analyst"
+      ],
+      "disambiguation_hint": "Anti-Money Laundering transaction monitoring, suspicious activity reports (SAR), KYC & financial crime risk investigation",
+      "role_family": "Compliance & Risk"
+    },
+    {
+      "abbreviation": "fsd",
+      "canonical_role_id": "CAN-ENG-FSD",
+      "canonical_title": "Full Stack Developer",
+      "display_abbreviation": "FSD",
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "fsd",
+        "f.s.d.",
+        "full stack developer",
+        "fullstack developer",
+        "full-stack developer",
+        "full stack dev",
+        "full stack engineer"
+      ],
+      "disambiguation_hint": "Frontend and backend web application architecture, API integration & full-lifecycle software delivery",
+      "role_family": "Software Engineering"
+    },
+    {
+      "abbreviation": "office staff",
+      "canonical_role_id": "CAN-OPS-OFFICE",
+      "canonical_title": "Office Administrator",
+      "display_abbreviation": "Office Staff",
+      "domain": "Administrative & Office Operations",
+      "industry": "Corporate Operations & Administration",
+      "seniority": "Foundational",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "office staff",
+        "office-staff",
+        "office administrator",
+        "administrative staff",
+        "office assistant",
+        "office clerk",
+        "admin staff"
+      ],
+      "disambiguation_hint": "Office facility coordination, document administration, scheduling & organizational logistics",
+      "role_family": "Corporate Operations & Administration"
+    },
+    {
+      "abbreviation": "frontend developer",
+      "canonical_role_id": "CAN-ENG-FRONTEND",
+      "canonical_title": "Frontend Developer",
+      "display_abbreviation": "Frontend Developer",
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "is_ambiguous": false,
+      "aliases_json": [
+        "frontend developer",
+        "front-end developer",
+        "frontend dev",
+        "front-end dev",
+        "ui developer",
+        "frontend engineer",
+        "front end developer",
+        "javascript developer",
+        "javascript engineer",
+        "js developer",
+        "js engineer",
+        "javascript",
+        "js"
+      ],
+      "disambiguation_hint": "Web client interface engineering, modern JS/TS frameworks & responsive UI delivery",
+      "role_family": "Software Engineering"
+    },
+    {
+      "canonical_role_id": "CAN-AMB-FOREMAN-CONST",
+      "canonical_title": "Construction Foreman",
+      "domain": "Construction & Real Estate",
+      "industry": "Construction & Civil Engineering",
+      "seniority": "Supervisor",
+      "pathway_type": "management",
+      "disambiguation_hint": "Supervises on-site construction trades, job site safety, blueprints, and daily site operations.",
+      "abbreviation": "foreman",
+      "display_abbreviation": null,
+      "is_ambiguous": true,
+      "role_family": "Operations Supervision",
+      "aliases_json": [
+        "general foreman",
+        "work foreman",
+        "trade foreman",
+        "shop foreman",
+        "site foreman"
+      ]
+    },
+    {
+      "canonical_role_id": "CAN-AMB-FOREMAN-MFG",
+      "canonical_title": "Manufacturing Production Foreman",
+      "domain": "Manufacturing & Production",
+      "industry": "Industrial Manufacturing",
+      "seniority": "Supervisor",
+      "pathway_type": "management",
+      "disambiguation_hint": "Directs shop-floor manufacturing crews, machine throughput, shift scheduling, and quality standards.",
+      "abbreviation": "foreman",
+      "display_abbreviation": null,
+      "is_ambiguous": true,
+      "role_family": "Operations Supervision",
+      "aliases_json": [
+        "general foreman",
+        "work foreman",
+        "trade foreman",
+        "shop foreman",
+        "site foreman"
+      ]
+    },
+    {
+      "canonical_role_id": "CAN-AMB-FOREMAN-ELEC",
+      "canonical_title": "Electrical & Utilities Foreman",
+      "domain": "Electrical & Energy Systems",
+      "industry": "Energy & Utilities",
+      "seniority": "Supervisor",
+      "pathway_type": "management",
+      "disambiguation_hint": "Leads electrical line workers and substation technicians adhering to high-voltage safety standards.",
+      "abbreviation": "foreman",
+      "display_abbreviation": null,
+      "is_ambiguous": true,
+      "role_family": "Operations Supervision",
+      "aliases_json": [
+        "general foreman",
+        "work foreman",
+        "trade foreman",
+        "shop foreman",
+        "site foreman"
+      ]
+    },
+    {
+      "canonical_role_id": "CAN-AMB-FOREMAN-LOG",
+      "canonical_title": "Warehouse & Logistics Foreman",
+      "domain": "Supply Chain & Logistics",
+      "industry": "Logistics & Warehousing",
+      "seniority": "Supervisor",
+      "pathway_type": "management",
+      "disambiguation_hint": "Oversees dock and warehouse shifts, freight handling equipment, inventory staging, and loading operations.",
+      "abbreviation": "foreman",
+      "display_abbreviation": null,
+      "is_ambiguous": true,
+      "role_family": "Operations Supervision",
+      "aliases_json": [
+        "general foreman",
+        "work foreman",
+        "trade foreman",
+        "shop foreman",
+        "site foreman"
+      ]
+    }
+  ],
+  "generic_role_queries": [
+    "analyst",
+    "architect",
+    "consultant",
+    "developer",
+    "engineer",
+    "inspector",
+    "lead",
+    "manager",
+    "specialist",
+    "superintendent",
+    "supervisor"
+  ],
+  "contextual_title_profiles": {
+    "medical officer": {
+      "seniority": "Mid-level",
+      "management_level": "Individual Contributor",
+      "experience_min_years": 4,
+      "experience_max_years": 8
+    },
+    "chief medical officer": {
+      "seniority": "Executive",
+      "management_level": "Executive Management",
+      "experience_min_years": 15,
+      "experience_max_years": 25
+    },
+    "staff nurse": {
+      "seniority": "Mid-level",
+      "management_level": "Individual Contributor",
+      "experience_min_years": 2,
+      "experience_max_years": 5
+    },
+    "nursing officer": {
+      "seniority": "Mid-level",
+      "management_level": "Individual Contributor",
+      "experience_min_years": 3,
+      "experience_max_years": 7
+    },
+    "chief nursing officer": {
+      "seniority": "Executive",
+      "management_level": "Executive Management",
+      "experience_min_years": 12,
+      "experience_max_years": 20
+    },
+    "clinical consultant": {
+      "seniority": "Senior",
+      "management_level": "Individual Contributor",
+      "experience_min_years": 7,
+      "experience_max_years": 14
+    },
+    "bank officer": {
+      "seniority": "Mid-level",
+      "management_level": "Individual Contributor",
+      "experience_min_years": 2,
+      "experience_max_years": 5
+    },
+    "probationary officer": {
+      "seniority": "Entry",
+      "management_level": "Individual Contributor",
+      "experience_min_years": 0,
+      "experience_max_years": 2
+    },
+    "chartered accountant": {
+      "seniority": "Professional",
+      "management_level": "Individual Contributor",
+      "experience_min_years": 3,
+      "experience_max_years": 8
+    },
+    "credit analyst": {
+      "seniority": "Mid-level",
+      "management_level": "Individual Contributor",
+      "experience_min_years": 2,
+      "experience_max_years": 6
+    },
+    "controller": {
+      "seniority": "Senior Management",
+      "management_level": "Management",
+      "experience_min_years": 8,
+      "experience_max_years": 15
+    },
+    "production operator": {
+      "seniority": "Foundational",
+      "management_level": "Individual Contributor",
+      "experience_min_years": 0,
+      "experience_max_years": 3
+    },
+    "machine operator": {
+      "seniority": "Foundational",
+      "management_level": "Individual Contributor",
+      "experience_min_years": 0,
+      "experience_max_years": 3
+    },
+    "plant supervisor": {
+      "seniority": "Lead",
+      "management_level": "Supervisor",
+      "experience_min_years": 4,
+      "experience_max_years": 8
+    },
+    "plant manager": {
+      "seniority": "Senior Management",
+      "management_level": "Management",
+      "experience_min_years": 10,
+      "experience_max_years": 18
+    },
+    "sales associate": {
+      "seniority": "Entry",
+      "management_level": "Individual Contributor",
+      "experience_min_years": 0,
+      "experience_max_years": 2
+    },
+    "store manager": {
+      "seniority": "Lead",
+      "management_level": "Supervisor",
+      "experience_min_years": 3,
+      "experience_max_years": 7
+    },
+    "retail consultant": {
+      "seniority": "Entry",
+      "management_level": "Individual Contributor",
+      "experience_min_years": 0,
+      "experience_max_years": 3
+    },
+    "chief executive officer": {
+      "seniority": "Executive",
+      "management_level": "Executive Management",
+      "experience_min_years": 15,
+      "experience_max_years": 30
+    },
+    "chief financial officer": {
+      "seniority": "Executive",
+      "management_level": "Executive Management",
+      "experience_min_years": 15,
+      "experience_max_years": 30
+    },
+    "chief operating officer": {
+      "seniority": "Executive",
+      "management_level": "Executive Management",
+      "experience_min_years": 15,
+      "experience_max_years": 30
+    },
+    "chief technology officer": {
+      "seniority": "Executive",
+      "management_level": "Executive Management",
+      "experience_min_years": 15,
+      "experience_max_years": 30
+    },
+    "chief human resources officer": {
+      "seniority": "Executive",
+      "management_level": "Executive Management",
+      "experience_min_years": 15,
+      "experience_max_years": 30
+    },
+    "managing director": {
+      "seniority": "Executive",
+      "management_level": "Executive Management",
+      "experience_min_years": 15,
+      "experience_max_years": 30
+    }
+  },
+  "individual_contributor_manager_titles": [
+    "product manager",
+    "technical account manager",
+    "case manager"
+  ],
+  "supervisory_title_terms": [
+    "supervisor",
+    "team lead",
+    "coordinator",
+    "foreman"
+  ]
+}

@@ -1,0 +1,23 @@
+
+Running 13 tests using 1 worker
+
+(node:8954) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:8954) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/13] e2e/management-uat.spec.ts:12:1 › TC01/TC16: official seed reconciliation and actual active-only counts
+[2/13] e2e/management-uat.spec.ts:14:1 › TC02/TC03/TC04: FinEdge roles, departments, canonical search and cross-tenant denial
+[3/13] e2e/management-uat.spec.ts:17:1 › TC06: manual skill duplicate review and preview-confirm-rollback upload
+[4/13] e2e/management-uat.spec.ts:19:1 › TC07/TC12/TC17: R001 active framework, approved L1-L5 definitions and crosswalk
+[5/13] e2e/management-uat.spec.ts:21:1 › TC08: authorised CloudNova R031 archived panel and stable original records
+[6/13] e2e/management-uat.spec.ts:23:1 › TC09/TC10: archive with reason, restore, review flag and immutable Pixel ID after rename
+[7/13] e2e/management-uat.spec.ts:25:1 › TC13: manager proposal leaves Python L4 published until HR approves
+[8/13] e2e/management-uat.spec.ts:27:1 › Management regression: canonical CHRO, CA and unknown role browser search
+[9/13] e2e/management-uat.spec.ts:29:1 › Management regression: independent company signup and department hierarchy
+[10/13] e2e/management-uat.spec.ts:31:1 › TC11 partial: last active mapping requires explicit confirmation
+[11/13] e2e/management-uat.spec.ts:33:1 › TC14 partial / TC15: separate declarations and validated levels, SQL gap and archive exclusion
+[12/13] e2e/management-uat.spec.ts:35:1 › TC18: role comparator and honest unavailable planning/evolution modules
+[13/13] e2e/skill-library.spec.ts:3:1 › TC05: FinEdge HR opens M03 via navigation and verifies active/archive definition and history
+  13 passed (1.8m)

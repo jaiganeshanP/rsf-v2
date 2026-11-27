@@ -1,0 +1,34 @@
+[
+  {
+    "canonical_role": "Subsea Acoustic Calibration Specialist",
+    "domain": "Subsea Acoustics",
+    "industry": "Oil and Gas",
+    "skills": [
+      {
+        "skill_name": "Subsea Acoustic Calibration",
+        "definition": "The process of ensuring the accuracy and reliability of subsea acoustic instruments and systems.",
+        "required_proficiency": 4
+      },
+      {
+        "skill_name": "Calibration Equipment Operation",
+        "definition": "Operating and maintaining calibration equipment to ensure precise measurements and adjustments.",
+        "required_proficiency": 3
+      },
+      {
+        "skill_name": "Data Analysis",
+        "definition": "Analyzing data from subsea acoustic instruments to identify anomalies and ensure compliance with industry standards.",
+        "required_proficiency": 4
+      },
+      {
+        "skill_name": "Troubleshooting",
+        "definition": "Identifying and resolving issues with subsea acoustic instruments and systems.",
+        "required_proficiency": 3
+      },
+      {
+        "skill_name": "Regulatory Compliance",
+        "definition": "Adhering to and understanding regulatory requirements for subsea acoustic calibration.",
+        "required_proficiency": 3
+      }
+    ]
+  }
+]

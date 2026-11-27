@@ -1,0 +1,26 @@
+CHRO None 503 None No approved role template is available and the configured offline provider cannot generate evidence-supported competencies. Add an approved role framework or configure an authorised AI provider.
+[]
+CA None 503 None No approved role template is available and the configured offline provider cannot generate evidence-supported competencies. Add an approved role framework or configure an authorised AI provider.
+[]
+PM None 200 clarification_needed None
+[]
+xqzv739_unknown None 200 clarification_needed None
+[]
+Clinical Data Analyst None 200 ok None
+[('SQL', 4), ('Python', 4), ('Microsoft Excel', 3), ('Statistical Analysis', 3), ('Electronic Health Records (EHR)', 2), ('Clinical Data Standards', 3), ('Healthcare Data Privacy', 3), ('Clinical Data Quality', 2)]
+Electrical Engineer None 503 None No approved role template is available and the configured offline provider cannot generate evidence-supported competencies. Add an approved role framework or configure an authorised AI provider.
+[]
+Software Developer None 200 clarification_needed None
+[]
+Software Development Engineer None 200 ok None
+[('Data Structures & Algorithms', 4), ('Distributed Systems Architecture', 4), ('Clean Code & Software Design Patterns', 4), ('API Design & Microservices (REST/gRPC)', 4), ('CI/CD & Cloud Infrastructure Automation', 3)]
+Electrical Engineer Fresher 503 None No approved role template is available and the configured offline provider cannot generate evidence-supported competencies. Add an approved role framework or configure an authorised AI provider.
+[]
+Electrical Engineer Junior 503 None No approved role template is available and the configured offline provider cannot generate evidence-supported competencies. Add an approved role framework or configure an authorised AI provider.
+[]
+Electrical Engineer Mid-Level 503 None No approved role template is available and the configured offline provider cannot generate evidence-supported competencies. Add an approved role framework or configure an authorised AI provider.
+[]
+Electrical Engineer Senior 503 None No approved role template is available and the configured offline provider cannot generate evidence-supported competencies. Add an approved role framework or configure an authorised AI provider.
+[]
+Electrical Engineer Executive 503 None No approved role template is available and the configured offline provider cannot generate evidence-supported competencies. Add an approved role framework or configure an authorised AI provider.
+[]

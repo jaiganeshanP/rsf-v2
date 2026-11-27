@@ -1,0 +1,95 @@
+{
+  "status": "draft_synthetic_regression_fixture_not_SME_gold",
+  "catalog": [
+    {
+      "id": "fixture-0",
+      "name": "Capital Allocation"
+    },
+    {
+      "id": "fixture-1",
+      "name": "Python"
+    },
+    {
+      "id": "fixture-2",
+      "name": "Talent Acquisition"
+    },
+    {
+      "id": "fixture-3",
+      "name": "Patient Care"
+    },
+    {
+      "id": "fixture-4",
+      "name": "CAD"
+    },
+    {
+      "id": "fixture-5",
+      "name": "Inventory Management"
+    }
+  ],
+  "cases": [
+    {
+      "industry": "Finance",
+      "role": "CFO",
+      "suggestions": [
+        "Capital Allocation",
+        "Capital Allocation"
+      ],
+      "expected_skills": [
+        "Capital Allocation"
+      ]
+    },
+    {
+      "industry": "IT",
+      "role": "Software Engineer",
+      "suggestions": [
+        "Python 3",
+        "Python",
+        "Django"
+      ],
+      "expected_skills": [
+        "Python"
+      ]
+    },
+    {
+      "industry": "HR",
+      "role": "HR Specialist",
+      "suggestions": [
+        "Talent Acquisition"
+      ],
+      "expected_skills": [
+        "Talent Acquisition"
+      ]
+    },
+    {
+      "industry": "Healthcare",
+      "role": "Nurse",
+      "suggestions": [
+        "Patient Care"
+      ],
+      "expected_skills": [
+        "Patient Care"
+      ]
+    },
+    {
+      "industry": "Engineering",
+      "role": "Mechanical Engineer",
+      "suggestions": [
+        "CAD"
+      ],
+      "expected_skills": [
+        "CAD"
+      ]
+    },
+    {
+      "industry": "Retail",
+      "role": "Store Manager",
+      "suggestions": [
+        "Inventory Management",
+        "Unrecognised Skill"
+      ],
+      "expected_skills": [
+        "Inventory Management"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+OpenAI-compatible generation failed (ConnectError)
+OpenAI-compatible generation failed (HTTPStatusError)
+real_connection_refused PASS
+real_missing_model PASS
+real_minimal_without_credentials PASS

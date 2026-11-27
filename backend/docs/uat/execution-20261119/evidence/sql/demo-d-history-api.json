@@ -1,0 +1,25 @@
+{
+  "input": {
+    "dataset_type": "job_descriptions"
+  },
+  "output": {
+    "batches": [
+      {
+        "batch_uid": "IMP-285A72BE48",
+        "status": "PREVIEW",
+        "valid_rows": 0,
+        "error_rows": 2,
+        "duplicate_rows": 1,
+        "inserted_count": 0
+      },
+      {
+        "batch_uid": "IMP-A1309DE325",
+        "status": "COMMITTED",
+        "valid_rows": 1,
+        "error_rows": 2,
+        "duplicate_rows": 0,
+        "inserted_count": 1
+      }
+    ]
+  }
+}

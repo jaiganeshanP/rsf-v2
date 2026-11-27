@@ -1,0 +1,9 @@
+{
+  "database_name": "rsf_sql_demo_d12849bc_test",
+  "fixture_ids": [
+    "DEMO-JPY",
+    "DEMO-SPY",
+    "SQLDEMO-E001"
+  ],
+  "source_workbook_modified": false
+}

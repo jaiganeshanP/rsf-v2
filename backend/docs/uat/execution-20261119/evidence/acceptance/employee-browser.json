@@ -1,0 +1,176 @@
+{
+  "config": {
+    "argv": [
+      "/Users/JAI/.nvm/versions/node/v22.23.4/bin/node",
+      "/Users/JAI/rsf/frontend/node_modules/.bin/playwright",
+      "test",
+      "e2e/management-evidence.spec.ts",
+      "--grep",
+      "TC14:",
+      "--reporter=line,json",
+      "--output=/Users/JAI/rsf/docs/uat/execution-20261119/evidence/acceptance/employee-browser-artifacts"
+    ],
+    "configFile": "/Users/JAI/rsf/frontend/playwright.config.ts",
+    "rootDir": "/Users/JAI/rsf/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/acceptance/employee-browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/acceptance/employee-browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "snapshotDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:13096",
+          "channel": "chrome",
+          "headless": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "management-evidence.spec.ts",
+      "file": "management-evidence.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC14: add an R001 employee and preserve self and manager assessment history",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8827,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"assessed_level\": 3,\u001b[22m\n\u001b[32m-   \"assessor_id\": Any<String>,\u001b[39m\n\u001b[31m+   \"assessor_id\": null,\u001b[39m\n\u001b[2m    \"recorded_at\": Any<String>,\u001b[22m\n\u001b[2m  }\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"assessed_level\": 3,\u001b[22m\n\u001b[32m-   \"assessor_id\": Any<String>,\u001b[39m\n\u001b[31m+   \"assessor_id\": null,\u001b[39m\n\u001b[2m    \"recorded_at\": Any<String>,\u001b[22m\n\u001b[2m  }\u001b[22m\n    at /Users/JAI/rsf/frontend/e2e/management-evidence.spec.ts:66:16",
+                    "location": {
+                      "file": "/Users/JAI/rsf/frontend/e2e/management-evidence.spec.ts",
+                      "column": 16,
+                      "line": 66
+                    },
+                    "snippet": " \u001b[90m 64 |\u001b[39m   \u001b[36mconst\u001b[39m self \u001b[33m=\u001b[39m items\u001b[33m.\u001b[39mfind((item\u001b[33m:\u001b[39m { provenance\u001b[33m:\u001b[39m string }) \u001b[33m=>\u001b[39m item\u001b[33m.\u001b[39mprovenance \u001b[33m===\u001b[39m \u001b[32m\"Self-assessed\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 65 |\u001b[39m   \u001b[36mconst\u001b[39m validated \u001b[33m=\u001b[39m items\u001b[33m.\u001b[39mfind((item\u001b[33m:\u001b[39m { provenance\u001b[33m:\u001b[39m string }) \u001b[33m=>\u001b[39m item\u001b[33m.\u001b[39mprovenance \u001b[33m===\u001b[39m \u001b[32m\"Validated\"\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 66 |\u001b[39m   expect(self)\u001b[33m.\u001b[39mtoMatchObject({ assessed_level\u001b[33m:\u001b[39m \u001b[35m3\u001b[39m\u001b[33m,\u001b[39m assessor_id\u001b[33m:\u001b[39m expect\u001b[33m.\u001b[39many(\u001b[33mString\u001b[39m)\u001b[33m,\u001b[39m recorded_at\u001b[33m:\u001b[39m expect\u001b[33m.\u001b[39many(\u001b[33mString\u001b[39m) })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 67 |\u001b[39m   expect(validated)\u001b[33m.\u001b[39mtoMatchObject({ assessed_level\u001b[33m:\u001b[39m \u001b[35m4\u001b[39m\u001b[33m,\u001b[39m assessor_id\u001b[33m:\u001b[39m expect\u001b[33m.\u001b[39many(\u001b[33mString\u001b[39m)\u001b[33m,\u001b[39m recorded_at\u001b[33m:\u001b[39m expect\u001b[33m.\u001b[39many(\u001b[33mString\u001b[39m) })\u001b[33m;\u001b[39m\n \u001b[90m 68 |\u001b[39m   expect(self\u001b[33m.\u001b[39massessor_id)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoEqual(validated\u001b[33m.\u001b[39massessor_id)\u001b[33m;\u001b[39m\n \u001b[90m 69 |\u001b[39m   \u001b[36mawait\u001b[39m info\u001b[33m.\u001b[39mattach(\u001b[32m\"tc14-assessment-history\"\u001b[39m\u001b[33m,\u001b[39m { body\u001b[33m:\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(items\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m\"application/json\"\u001b[39m })\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/JAI/rsf/frontend/e2e/management-evidence.spec.ts",
+                        "column": 16,
+                        "line": 66
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"assessed_level\": 3,\u001b[22m\n\u001b[32m-   \"assessor_id\": Any<String>,\u001b[39m\n\u001b[31m+   \"assessor_id\": null,\u001b[39m\n\u001b[2m    \"recorded_at\": Any<String>,\u001b[22m\n\u001b[2m  }\u001b[22m\n\n  64 |   const self = items.find((item: { provenance: string }) => item.provenance === \"Self-assessed\");\n  65 |   const validated = items.find((item: { provenance: string }) => item.provenance === \"Validated\");\n> 66 |   expect(self).toMatchObject({ assessed_level: 3, assessor_id: expect.any(String), recorded_at: expect.any(String) });\n     |                ^\n  67 |   expect(validated).toMatchObject({ assessed_level: 4, assessor_id: expect.any(String), recorded_at: expect.any(String) });\n  68 |   expect(self.assessor_id).not.toEqual(validated.assessor_id);\n  69 |   await info.attach(\"tc14-assessment-history\", { body: JSON.stringify(items, null, 2), contentType: \"application/json\" });\n    at /Users/JAI/rsf/frontend/e2e/management-evidence.spec.ts:66:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:58:22.426Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/JAI/rsf/docs/uat/execution-20261119/evidence/acceptance/employee-browser-artifacts/management-evidence-TC14-a-aad80--manager-assessment-history/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/JAI/rsf/frontend/e2e/management-evidence.spec.ts",
+                    "column": 16,
+                    "line": 66
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1563c99df33abf2f7342-c6f1a2a0271b46c0d177",
+          "file": "management-evidence.spec.ts",
+          "line": 12,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-19T05:58:21.384Z",
+    "duration": 11726.572,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

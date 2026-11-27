@@ -1,0 +1,79 @@
+........................................................................ [ 65%]
+.F...F....................F.F.........                                   [100%]
+=================================== FAILURES ===================================
+__________ test_super_admin_only_rbac_for_sources_validation_and_csv ___________
+tests/test_framework_generator.py:646: in test_super_admin_only_rbac_for_sources_validation_and_csv
+    assert gen_client.get("/api/v1/collection/overview").status_code == 401
+E   AssertionError: assert 200 == 401
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = get('/api/v1/collection/overview')
+E    +      where get = <starlette.testclient.TestClient object at 0x10d9e1c40>.get
+_ test_data_management_permissions_templates_excel_preview_confirm_and_rollback _
+tests/test_framework_generator.py:868: in test_data_management_permissions_templates_excel_preview_confirm_and_rollback
+    assert gen_client.get("/api/v1/data-management/datasets").status_code == 401
+E   AssertionError: assert 200 == 401
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = get('/api/v1/data-management/datasets')
+E    +      where get = <starlette.testclient.TestClient object at 0x112385e80>.get
+____ test_unavailable_supported_evidence_does_not_become_related_occupation ____
+tests/test_management_role_regressions.py:74: in test_unavailable_supported_evidence_does_not_become_related_occupation
+    with pytest.raises(HTTPException) as e:
+E   Failed: DID NOT RAISE <class 'fastapi.exceptions.HTTPException'>
+___________________ test_concurrent_canonical_seed_is_atomic ___________________
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1964: in _exec_single_context
+    self.dialect.do_execute(
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:942: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlite3.OperationalError: database is locked
+
+The above exception was the direct cause of the following exception:
+tests/test_management_role_regressions.py:103: in test_concurrent_canonical_seed_is_atomic
+    with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(seed,range(8)))
+../../.pyenv/versions/3.12.9/lib/python3.12/concurrent/futures/_base.py:619: in result_iterator
+    yield _result_or_cancel(fs.pop())
+../../.pyenv/versions/3.12.9/lib/python3.12/concurrent/futures/_base.py:317: in _result_or_cancel
+    return fut.result(timeout)
+../../.pyenv/versions/3.12.9/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+../../.pyenv/versions/3.12.9/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+../../.pyenv/versions/3.12.9/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+tests/test_management_role_regressions.py:102: in seed
+    ensure_canonical_abbreviations_seeded(db);db.commit()
+app/services/canonical_role_engine.py:312: in ensure_canonical_abbreviations_seeded
+    return seed_role_taxonomy(db)
+app/services/role_taxonomy_store.py:27: in seed_role_taxonomy
+    db.execute(insert(SeniorityLevel).values(**level).on_conflict_do_nothing(index_elements=["code"]))
+../.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2365: in execute
+    return self._execute_internal(
+../.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2251: in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+../.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py:1294: in orm_execute_statement
+    result = conn.execute(
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1416: in execute
+    return meth(
+../.venv/lib/python3.12/site-packages/sqlalchemy/sql/elements.py:515: in _execute_on_connection
+    return connection._execute_clauseelement(
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1638: in _execute_clauseelement
+    ret = self._execute_context(
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1843: in _execute_context
+    return self._exec_single_context(
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1983: in _exec_single_context
+    self._handle_dbapi_exception(
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2352: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1964: in _exec_single_context
+    self.dialect.do_execute(
+../.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:942: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) database is locked
+E   [SQL: INSERT INTO seniority_levels (code, name, rank, pathway, aliases_json) VALUES (?, ?, ?, ?, ?) ON CONFLICT (code) DO NOTHING]
+E   [parameters: ('FRESHER', 'Fresher', 1, 'entry', '["fresher", "entry level", "graduate"]')]
+E   (Background on this error at: https://sqlalche.me/e/20/e3q8)
+=========================== short test summary info ============================
+FAILED tests/test_framework_generator.py::test_super_admin_only_rbac_for_sources_validation_and_csv
+FAILED tests/test_framework_generator.py::test_data_management_permissions_templates_excel_preview_confirm_and_rollback
+FAILED tests/test_management_role_regressions.py::test_unavailable_supported_evidence_does_not_become_related_occupation
+FAILED tests/test_management_role_regressions.py::test_concurrent_canonical_seed_is_atomic
+4 failed, 106 passed in 77.88s (0:01:17)

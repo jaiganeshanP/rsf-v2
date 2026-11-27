@@ -1,0 +1,15 @@
+....F.......                                                             [100%]
+=================================== FAILURES ===================================
+_________________________ test_expired_token_rejected __________________________
+tests/test_auth_signup.py:242: in test_expired_token_rejected
+    with auth_client.app.dependency_overrides[get_db]() as db:
+E   TypeError: 'generator' object does not support the context manager protocol
+=============================== warnings summary ===============================
+app/services/email/provider.py:226
+  /Users/JAI/rsf/backend/app/services/email/provider.py:226: PytestCollectionWarning: cannot collect test class 'TestEmailProvider' because it has a __init__ constructor (from: tests/test_auth_signup.py)
+    class TestEmailProvider(BaseEmailProvider):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_auth_signup.py::test_expired_token_rejected - TypeError: 'g...
+1 failed, 11 passed, 1 warning in 11.25s

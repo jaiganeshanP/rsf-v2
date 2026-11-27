@@ -1,0 +1,5598 @@
+{
+  "SK01": {
+    "steps": "List the default Skill Library as FinEdge HR",
+    "expected": "60 active rows without archived rows",
+    "api": [
+      {
+        "method": "GET",
+        "path": "",
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "S064",
+              "name": "AI Model Risk Management",
+              "definition": "Document, validate and monitor AI and analytical models under model-risk guidance.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S065",
+              "name": "AI-Assisted Clinical Documentation Review",
+              "definition": "Review and validate documentation or coding suggestions produced by AI tools.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S011",
+              "name": "AML Transaction Monitoring",
+              "definition": "Identify suspicious transaction patterns for anti-money-laundering controls.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 1,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S042",
+              "name": "API Integration",
+              "definition": "Integrate systems through APIs and data contracts.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S023",
+              "name": "AWS Cloud Services",
+              "definition": "Build and operate workloads using AWS services.",
+              "category": "Software & Platforms",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 5,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S040",
+              "name": "Agile Delivery",
+              "definition": "Plan and deliver work using agile practices.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 4,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S036",
+              "name": "Apache Spark",
+              "definition": "Process large-scale datasets using distributed computing.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S019",
+              "name": "Automated Testing",
+              "definition": "Create and maintain automated software tests.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "unit testing"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 7,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S024",
+              "name": "CI/CD",
+              "definition": "Automate build, test and deployment pipelines.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 5,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S031",
+              "name": "Clinical Data Quality",
+              "definition": "Validate completeness, accuracy and consistency of clinical data.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S029",
+              "name": "Clinical Data Standards",
+              "definition": "Apply healthcare data standards and terminology in clinical datasets.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 5,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S034",
+              "name": "Clinical Workflow Analysis",
+              "definition": "Analyse clinical processes and translate them into system requirements.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S062",
+              "name": "Cloud Cost Management (FinOps)",
+              "definition": "Measure, allocate and optimise cloud spend using FinOps practices.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S037",
+              "name": "Cloud Data Warehousing",
+              "definition": "Use cloud data warehouse platforms for analytical workloads.",
+              "category": "Software & Platforms",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S010",
+              "name": "Credit Risk Analysis",
+              "definition": "Analyse borrower and portfolio information to assess credit risk.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S048",
+              "name": "Crystal Reports",
+              "definition": "Design and maintain fixed-layout reports in SAP Crystal Reports.",
+              "category": "Software & Platforms",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S043",
+              "name": "Data Governance",
+              "definition": "Define ownership, quality, lineage and access controls for data.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 7,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S060",
+              "name": "Data Lakehouse Table Formats (Iceberg / Delta Lake)",
+              "definition": "Manage analytical tables using open lakehouse formats such as Apache Iceberg or Delta Lake.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S007",
+              "name": "Data Modelling",
+              "definition": "Design logical data structures, relationships and analytical models.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S021",
+              "name": "Docker",
+              "definition": "Package and run applications in containers.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "docker containers"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 7,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S008",
+              "name": "ETL Processes",
+              "definition": "Extract, transform and load data across systems.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 1,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S028",
+              "name": "Electronic Health Records (EHR)",
+              "definition": "Work with electronic health record systems and clinical workflows.",
+              "category": "Software & Platforms",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 7,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S046",
+              "name": "Excel VBA Macros",
+              "definition": "Automate spreadsheet tasks by writing VBA macros.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S009",
+              "name": "Generative AI for Data Analytics",
+              "definition": "Use generative AI to assist analysis, query drafting and reporting with validation.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 9,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S020",
+              "name": "Git",
+              "definition": "Manage source code using version control.",
+              "category": "Tools & Applications",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 9,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S027",
+              "name": "HL7 FHIR",
+              "definition": "Exchange healthcare information using HL7 FHIR standards.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S030",
+              "name": "Healthcare Data Privacy",
+              "definition": "Handle patient and health information in line with applicable privacy controls.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 9,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S032",
+              "name": "Healthcare Interoperability",
+              "definition": "Enable secure exchange of information across healthcare systems.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S063",
+              "name": "ISO 20022 Payment Data",
+              "definition": "Interpret and map structured payment messages under the ISO 20022 standard.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S052",
+              "name": "Informatica PowerCenter",
+              "definition": "Develop on-premises ETL mappings and workflows in Informatica PowerCenter.",
+              "category": "Software & Platforms",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S044",
+              "name": "Information Security Fundamentals",
+              "definition": "Apply security principles including access control and secure handling.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 10,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S013",
+              "name": "Java",
+              "definition": "Develop applications using the Java programming language.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 5,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S014",
+              "name": "JavaScript",
+              "definition": "Develop interactive web applications using JavaScript.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "javascript",
+                "js"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S022",
+              "name": "Kubernetes",
+              "definition": "Deploy and orchestrate containerised workloads.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "k8s"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S025",
+              "name": "Linux Administration",
+              "definition": "Administer Linux systems, users, services and processes.",
+              "category": "Tools & Applications",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "linux",
+                "linux admin"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 4,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S035",
+              "name": "Machine Learning",
+              "definition": "Develop and evaluate machine learning models.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 1,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S003",
+              "name": "Microsoft Excel",
+              "definition": "Use spreadsheets, formulas, pivot tables and analysis features.",
+              "category": "Tools & Applications",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "excel",
+                "ms excel"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 17,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S026",
+              "name": "Monitoring & Observability",
+              "definition": "Monitor service health, logs, metrics and traces.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S017",
+              "name": "Node.js",
+              "definition": "Build server-side applications using Node.js.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S061",
+              "name": "OpenTelemetry",
+              "definition": "Instrument services to emit traces, metrics and logs using OpenTelemetry.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S004",
+              "name": "Power BI",
+              "definition": "Build data models, reports and interactive dashboards.",
+              "category": "Software & Platforms",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "powerbi"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 4,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S038",
+              "name": "Product Analytics",
+              "definition": "Measure product usage, funnels, retention and feature outcomes.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 5,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S041",
+              "name": "Project Planning",
+              "definition": "Define scope, schedules, dependencies and delivery plans.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 5,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S051",
+              "name": "Puppet Configuration Management",
+              "definition": "Manage server configuration using Puppet manifests.",
+              "category": "Tools & Applications",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S002",
+              "name": "Python",
+              "definition": "Use Python for scripting, automation and data processing.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "py",
+                "python 3"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 7,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S047",
+              "name": "QlikView",
+              "definition": "Build associative dashboards in the legacy QlikView product.",
+              "category": "Software & Platforms",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S018",
+              "name": "REST API Design",
+              "definition": "Design and implement RESTful service interfaces.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "rest api",
+                "rest apis",
+                "restful api"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 8,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S016",
+              "name": "React",
+              "definition": "Build component-based user interfaces using React.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "react.js",
+                "reactjs"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S012",
+              "name": "Regulatory Reporting",
+              "definition": "Prepare and validate reports required by financial regulators.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 5,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S039",
+              "name": "Requirements Analysis",
+              "definition": "Elicit, document and validate business and system requirements.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 10,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S059",
+              "name": "Retrieval-Augmented Generation Applications",
+              "definition": "Build LLM applications that ground answers in retrieved enterprise documents.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S033",
+              "name": "Revenue Cycle Management",
+              "definition": "Understand patient billing, claims and reimbursement workflows.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S045",
+              "name": "SAS (Base / Enterprise Guide)",
+              "definition": "Prepare, analyse and report data using SAS programs and SAS Enterprise Guide.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S050",
+              "name": "SOAP Web Services",
+              "definition": "Build and consume SOAP/WSDL service interfaces.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S001",
+              "name": "SQL",
+              "definition": "Query and manipulate structured data in relational databases.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "database querying",
+                "sql querying",
+                "structured query language"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 14,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S006",
+              "name": "Statistical Analysis",
+              "definition": "Apply statistical techniques to analyse data and test hypotheses.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 12,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S005",
+              "name": "Tableau",
+              "definition": "Create analytical visualisations and dashboards.",
+              "category": "Software & Platforms",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 1,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S015",
+              "name": "TypeScript",
+              "definition": "Build typed JavaScript applications using TypeScript.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "ts",
+                "typescript"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S058",
+              "name": "dbt (data build tool)",
+              "definition": "Develop version-controlled, tested SQL transformations inside the data warehouse.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            },
+            {
+              "id": "S049",
+              "name": "jQuery",
+              "definition": "Manipulate the DOM and handle events using the jQuery library.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            }
+          ],
+          "total": 60,
+          "active_count": 60,
+          "archived_count": 5,
+          "categories": [
+            "Frameworks & Technologies",
+            "Industry Knowledge",
+            "Programming & Query Languages",
+            "Software & Platforms",
+            "Technical Methods",
+            "Tools & Applications"
+          ],
+          "types": [
+            "Technical / functional / industry"
+          ]
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT id FROM skills ORDER BY id",
+        "params": {},
+        "rows": [
+          {
+            "id": "S001"
+          },
+          {
+            "id": "S002"
+          },
+          {
+            "id": "S003"
+          },
+          {
+            "id": "S004"
+          },
+          {
+            "id": "S005"
+          },
+          {
+            "id": "S006"
+          },
+          {
+            "id": "S007"
+          },
+          {
+            "id": "S008"
+          },
+          {
+            "id": "S009"
+          },
+          {
+            "id": "S010"
+          },
+          {
+            "id": "S011"
+          },
+          {
+            "id": "S012"
+          },
+          {
+            "id": "S013"
+          },
+          {
+            "id": "S014"
+          },
+          {
+            "id": "S015"
+          },
+          {
+            "id": "S016"
+          },
+          {
+            "id": "S017"
+          },
+          {
+            "id": "S018"
+          },
+          {
+            "id": "S019"
+          },
+          {
+            "id": "S020"
+          },
+          {
+            "id": "S021"
+          },
+          {
+            "id": "S022"
+          },
+          {
+            "id": "S023"
+          },
+          {
+            "id": "S024"
+          },
+          {
+            "id": "S025"
+          },
+          {
+            "id": "S026"
+          },
+          {
+            "id": "S027"
+          },
+          {
+            "id": "S028"
+          },
+          {
+            "id": "S029"
+          },
+          {
+            "id": "S030"
+          },
+          {
+            "id": "S031"
+          },
+          {
+            "id": "S032"
+          },
+          {
+            "id": "S033"
+          },
+          {
+            "id": "S034"
+          },
+          {
+            "id": "S035"
+          },
+          {
+            "id": "S036"
+          },
+          {
+            "id": "S037"
+          },
+          {
+            "id": "S038"
+          },
+          {
+            "id": "S039"
+          },
+          {
+            "id": "S040"
+          },
+          {
+            "id": "S041"
+          },
+          {
+            "id": "S042"
+          },
+          {
+            "id": "S043"
+          },
+          {
+            "id": "S044"
+          },
+          {
+            "id": "S045"
+          },
+          {
+            "id": "S046"
+          },
+          {
+            "id": "S047"
+          },
+          {
+            "id": "S048"
+          },
+          {
+            "id": "S049"
+          },
+          {
+            "id": "S050"
+          },
+          {
+            "id": "S051"
+          },
+          {
+            "id": "S052"
+          },
+          {
+            "id": "S053"
+          },
+          {
+            "id": "S054"
+          },
+          {
+            "id": "S055"
+          },
+          {
+            "id": "S056"
+          },
+          {
+            "id": "S057"
+          },
+          {
+            "id": "S058"
+          },
+          {
+            "id": "S059"
+          },
+          {
+            "id": "S060"
+          },
+          {
+            "id": "S061"
+          },
+          {
+            "id": "S062"
+          },
+          {
+            "id": "S063"
+          },
+          {
+            "id": "S064"
+          },
+          {
+            "id": "S065"
+          }
+        ]
+      }
+    ],
+    "actual": "60 active skills and 65 seeded skill definitions.",
+    "status": "PASS"
+  },
+  "SK02": {
+    "steps": "Find Python 2 in Include Archived and open details",
+    "expected": "Definition and archive history retained; mapping details tenant-scoped",
+    "api": [
+      {
+        "method": "GET",
+        "path": "",
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "S053",
+              "name": "Python 2",
+              "definition": "Write and maintain code in Python 2, which reached end of life in January 2020.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Archived (all roles)",
+              "library_archived": false,
+              "roles_mapped": 0,
+              "archived_mappings": 2,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            }
+          ],
+          "total": 1,
+          "active_count": 60,
+          "archived_count": 5,
+          "categories": [
+            "Frameworks & Technologies",
+            "Industry Knowledge",
+            "Programming & Query Languages",
+            "Software & Platforms",
+            "Technical Methods",
+            "Tools & Applications"
+          ],
+          "types": [
+            "Technical / functional / industry"
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/S053",
+        "status": 200,
+        "body": {
+          "id": "S053",
+          "name": "Python 2",
+          "definition": "Write and maintain code in Python 2, which reached end of life in January 2020.",
+          "category": "Programming & Query Languages",
+          "skill_type": "Technical / functional / industry",
+          "aliases": [],
+          "status": "Archived (all roles)",
+          "library_archived": false,
+          "roles_mapped": 0,
+          "archived_mappings": 2,
+          "version": 1,
+          "scope": "Global",
+          "editable": false,
+          "history": [
+            {
+              "kind": "Skill created",
+              "date": "2026-11-18 16:46:06.039971+05:30",
+              "reason": "Original definition retained",
+              "definition": "Write and maintain code in Python 2, which reached end of life in January 2020."
+            },
+            {
+              "kind": "Archived (all roles)",
+              "date": "",
+              "reason": "Master skill retained; role-level lifecycle history is restricted to each organisation. No definition or historical mapping is deleted."
+            }
+          ],
+          "mappings": []
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT pixel_id,company_id,lifecycle_status FROM role_skill_mappings WHERE skill_id=:id",
+        "params": {
+          "id": "S053"
+        },
+        "rows": [
+          {
+            "pixel_id": "PX-R031-S053",
+            "company_id": "C003",
+            "lifecycle_status": "Archived"
+          },
+          {
+            "pixel_id": "PX-R033-S053",
+            "company_id": "C003",
+            "lifecycle_status": "Archived"
+          }
+        ]
+      }
+    ],
+    "actual": "S053 retains its definition and only FinEdge mapping details are returned.",
+    "status": "PASS"
+  },
+  "SK03": {
+    "steps": "POST Create Skill as platform admin; reread by ID",
+    "expected": "Global row with no company ID",
+    "api": [
+      {
+        "method": "POST",
+        "path": "",
+        "status": 200,
+        "body": {
+          "id": "CS75c0e0e707954d2ab7cc386505",
+          "name": "UAT global 706410ac",
+          "definition": "Disposable UAT definition",
+          "category": "Functional",
+          "skill_type": "Functional",
+          "related_skills": [],
+          "parent_skill_id": null,
+          "assessment_criteria": "",
+          "proficiency_definitions": "",
+          "source": "",
+          "review_date": null,
+          "external_id": null,
+          "aliases": [],
+          "status": "Archived (all roles)",
+          "library_archived": false,
+          "roles_mapped": 0,
+          "archived_mappings": 0,
+          "version": 1,
+          "scope": "Global",
+          "editable": true,
+          "history": [
+            {
+              "kind": "Skill created",
+              "date": "2026-11-18 16:48:41.475728+05:30",
+              "reason": "Original definition retained",
+              "definition": "Disposable UAT definition"
+            },
+            {
+              "kind": "create",
+              "date": "2026-11-18 16:48:41.475728+05:30",
+              "reason": "Skill library edit",
+              "before": null,
+              "after": {
+                "name": "UAT global 706410ac",
+                "source": "",
+                "aliases": [],
+                "category": "Functional",
+                "definition": "Disposable UAT definition",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": null,
+                "related_skills": [],
+                "distinct_reason": "",
+                "parent_skill_id": null,
+                "assessment_criteria": "",
+                "proficiency_definitions": ""
+              }
+            }
+          ],
+          "mappings": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/CS75c0e0e707954d2ab7cc386505",
+        "status": 200,
+        "body": {
+          "id": "CS75c0e0e707954d2ab7cc386505",
+          "name": "UAT global 706410ac",
+          "definition": "Disposable UAT definition",
+          "category": "Functional",
+          "skill_type": "Functional",
+          "source": "",
+          "external_id": null,
+          "review_date": null,
+          "related_skills": [],
+          "parent_skill_id": null,
+          "assessment_criteria": "",
+          "proficiency_definitions": "",
+          "aliases": [],
+          "status": "Archived (all roles)",
+          "library_archived": false,
+          "roles_mapped": 0,
+          "archived_mappings": 0,
+          "version": 1,
+          "scope": "Global",
+          "editable": true,
+          "history": [
+            {
+              "kind": "Skill created",
+              "date": "2026-11-18 16:48:41.475728+05:30",
+              "reason": "Original definition retained",
+              "definition": "Disposable UAT definition"
+            },
+            {
+              "kind": "create",
+              "date": "2026-11-18 16:48:41.475728+05:30",
+              "reason": "Skill library edit",
+              "before": null,
+              "after": {
+                "name": "UAT global 706410ac",
+                "source": "",
+                "aliases": [],
+                "category": "Functional",
+                "definition": "Disposable UAT definition",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": null,
+                "related_skills": [],
+                "distinct_reason": "",
+                "parent_skill_id": null,
+                "assessment_criteria": "",
+                "proficiency_definitions": ""
+              }
+            }
+          ],
+          "mappings": []
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS75c0e0e707954d2ab7cc386505"
+        },
+        "rows": [
+          {
+            "id": "CS75c0e0e707954d2ab7cc386505",
+            "name": "UAT global 706410ac",
+            "definition": "Disposable UAT definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": null,
+            "version": 1,
+            "details": {
+              "source": "",
+              "aliases": [],
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "normalized_name": "uat global 706410ac"
+          }
+        ]
+      }
+    ],
+    "actual": "Global skill CS75c0e0e707954d2ab7cc386505 persisted (version 1).",
+    "status": "PASS"
+  },
+  "SK04": {
+    "steps": "POST Create Company Skill as FinEdge HR; reread by ID",
+    "expected": "Company row scoped to C001",
+    "api": [
+      {
+        "method": "POST",
+        "path": "",
+        "status": 200,
+        "body": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe",
+          "name": "UAT company 706410ac",
+          "definition": "Disposable UAT definition",
+          "category": "Functional",
+          "skill_type": "Functional",
+          "related_skills": [],
+          "parent_skill_id": null,
+          "assessment_criteria": "",
+          "proficiency_definitions": "",
+          "source": "",
+          "review_date": null,
+          "external_id": null,
+          "aliases": [
+            "UAT lookup 706410ac"
+          ],
+          "status": "Archived (all roles)",
+          "library_archived": false,
+          "roles_mapped": 0,
+          "archived_mappings": 0,
+          "version": 1,
+          "scope": "Company",
+          "editable": true,
+          "history": [
+            {
+              "kind": "Skill created",
+              "date": "2026-11-18 16:48:42.375662+05:30",
+              "reason": "Original definition retained",
+              "definition": "Disposable UAT definition"
+            },
+            {
+              "kind": "Archived (all roles)",
+              "date": "",
+              "reason": "Master skill retained; role-level lifecycle history is restricted to each organisation. No definition or historical mapping is deleted."
+            },
+            {
+              "kind": "create",
+              "date": "2026-11-18 16:48:42.375662+05:30",
+              "reason": "Skill library edit",
+              "before": null,
+              "after": {
+                "name": "UAT company 706410ac",
+                "source": "",
+                "aliases": [
+                  "UAT lookup 706410ac"
+                ],
+                "category": "Functional",
+                "definition": "Disposable UAT definition",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": null,
+                "related_skills": [],
+                "distinct_reason": "",
+                "parent_skill_id": null,
+                "assessment_criteria": "",
+                "proficiency_definitions": ""
+              }
+            }
+          ],
+          "mappings": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/CS9fd2b09ffcf14786aea00cdfbe",
+        "status": 200,
+        "body": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe",
+          "name": "UAT company 706410ac",
+          "definition": "Disposable UAT definition",
+          "category": "Functional",
+          "skill_type": "Functional",
+          "source": "",
+          "external_id": null,
+          "review_date": null,
+          "related_skills": [],
+          "parent_skill_id": null,
+          "assessment_criteria": "",
+          "proficiency_definitions": "",
+          "aliases": [
+            "UAT lookup 706410ac"
+          ],
+          "status": "Archived (all roles)",
+          "library_archived": false,
+          "roles_mapped": 0,
+          "archived_mappings": 0,
+          "version": 1,
+          "scope": "Company",
+          "editable": true,
+          "history": [
+            {
+              "kind": "Skill created",
+              "date": "2026-11-18 16:48:42.375662+05:30",
+              "reason": "Original definition retained",
+              "definition": "Disposable UAT definition"
+            },
+            {
+              "kind": "Archived (all roles)",
+              "date": "",
+              "reason": "Master skill retained; role-level lifecycle history is restricted to each organisation. No definition or historical mapping is deleted."
+            },
+            {
+              "kind": "create",
+              "date": "2026-11-18 16:48:42.375662+05:30",
+              "reason": "Skill library edit",
+              "before": null,
+              "after": {
+                "name": "UAT company 706410ac",
+                "source": "",
+                "aliases": [
+                  "UAT lookup 706410ac"
+                ],
+                "category": "Functional",
+                "definition": "Disposable UAT definition",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": null,
+                "related_skills": [],
+                "distinct_reason": "",
+                "parent_skill_id": null,
+                "assessment_criteria": "",
+                "proficiency_definitions": ""
+              }
+            }
+          ],
+          "mappings": []
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe"
+        },
+        "rows": [
+          {
+            "id": "CS9fd2b09ffcf14786aea00cdfbe",
+            "name": "UAT company 706410ac",
+            "definition": "Disposable UAT definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 1,
+            "details": {
+              "source": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "normalized_name": "uat company 706410ac"
+          }
+        ]
+      }
+    ],
+    "actual": "Company skill CS9fd2b09ffcf14786aea00cdfbe persisted (version 1).",
+    "status": "PASS"
+  },
+  "SK05": {
+    "steps": "Validate and attempt to create 'Python'",
+    "expected": "Existing Python ID is suggested and unacknowledged duplicate is rejected",
+    "api": [
+      {
+        "method": "POST",
+        "path": "/validate-duplicate",
+        "status": 200,
+        "body": {
+          "matches": [
+            {
+              "id": "S002",
+              "name": "Python",
+              "definition": "Use Python for scripting, automation and data processing.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "py",
+                "python 3"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 7,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            }
+          ],
+          "actions": [
+            "Use existing",
+            "Add as alias",
+            "Create distinct skill with reason",
+            "Request library update"
+          ]
+        }
+      },
+      {
+        "method": "POST",
+        "path": "",
+        "status": 409,
+        "body": {
+          "detail": "Possible duplicate. Use the existing skill or provide a reason for a distinct skill."
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT id,name FROM skills WHERE lower(name)='python'",
+        "params": {},
+        "rows": [
+          {
+            "id": "S002",
+            "name": "Python"
+          }
+        ]
+      }
+    ],
+    "actual": "'Python' resolved to S002 and create returned 409.",
+    "status": "PASS"
+  },
+  "SK06": {
+    "steps": "Validate and attempt to create 'python'",
+    "expected": "Existing Python ID is suggested and unacknowledged duplicate is rejected",
+    "api": [
+      {
+        "method": "POST",
+        "path": "/validate-duplicate",
+        "status": 200,
+        "body": {
+          "matches": [
+            {
+              "id": "S002",
+              "name": "Python",
+              "definition": "Use Python for scripting, automation and data processing.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "py",
+                "python 3"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 7,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            }
+          ],
+          "actions": [
+            "Use existing",
+            "Add as alias",
+            "Create distinct skill with reason",
+            "Request library update"
+          ]
+        }
+      },
+      {
+        "method": "POST",
+        "path": "",
+        "status": 409,
+        "body": {
+          "detail": "Possible duplicate. Use the existing skill or provide a reason for a distinct skill."
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT id,name FROM skills WHERE lower(name)='python'",
+        "params": {},
+        "rows": [
+          {
+            "id": "S002",
+            "name": "Python"
+          }
+        ]
+      }
+    ],
+    "actual": "'python' resolved to S002 and create returned 409.",
+    "status": "PASS"
+  },
+  "SK07": {
+    "steps": "Validate and attempt to create '  PYTHON  '",
+    "expected": "Existing Python ID is suggested and unacknowledged duplicate is rejected",
+    "api": [
+      {
+        "method": "POST",
+        "path": "/validate-duplicate",
+        "status": 200,
+        "body": {
+          "matches": [
+            {
+              "id": "S002",
+              "name": "Python",
+              "definition": "Use Python for scripting, automation and data processing.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "py",
+                "python 3"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 7,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            }
+          ],
+          "actions": [
+            "Use existing",
+            "Add as alias",
+            "Create distinct skill with reason",
+            "Request library update"
+          ]
+        }
+      },
+      {
+        "method": "POST",
+        "path": "",
+        "status": 409,
+        "body": {
+          "detail": "Possible duplicate. Use the existing skill or provide a reason for a distinct skill."
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT id,name FROM skills WHERE lower(name)='python'",
+        "params": {},
+        "rows": [
+          {
+            "id": "S002",
+            "name": "Python"
+          }
+        ]
+      }
+    ],
+    "actual": "'  PYTHON  ' resolved to S002 and create returned 409.",
+    "status": "PASS"
+  },
+  "SK08": {
+    "steps": "Validate and attempt to create 'py'",
+    "expected": "Existing Python ID is suggested and unacknowledged duplicate is rejected",
+    "api": [
+      {
+        "method": "POST",
+        "path": "/validate-duplicate",
+        "status": 200,
+        "body": {
+          "matches": [
+            {
+              "id": "S002",
+              "name": "Python",
+              "definition": "Use Python for scripting, automation and data processing.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "py",
+                "python 3"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 7,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            }
+          ],
+          "actions": [
+            "Use existing",
+            "Add as alias",
+            "Create distinct skill with reason",
+            "Request library update"
+          ]
+        }
+      },
+      {
+        "method": "POST",
+        "path": "",
+        "status": 409,
+        "body": {
+          "detail": "Possible duplicate. Use the existing skill or provide a reason for a distinct skill."
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT id,name FROM skills WHERE lower(name)='python'",
+        "params": {},
+        "rows": [
+          {
+            "id": "S002",
+            "name": "Python"
+          }
+        ]
+      }
+    ],
+    "actual": "'py' resolved to S002 and create returned 409.",
+    "status": "PASS"
+  },
+  "SK09": {
+    "steps": "Validate and attempt to create 'Python Programming'",
+    "expected": "Existing Python ID is suggested and unacknowledged duplicate is rejected",
+    "api": [
+      {
+        "method": "POST",
+        "path": "/validate-duplicate",
+        "status": 200,
+        "body": {
+          "matches": [],
+          "actions": [
+            "Use existing",
+            "Add as alias",
+            "Create distinct skill with reason",
+            "Request library update"
+          ]
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT id,name FROM skills WHERE lower(name)='python'",
+        "params": {},
+        "rows": [
+          {
+            "id": "S002",
+            "name": "Python"
+          }
+        ]
+      }
+    ],
+    "actual": "Canonical Python absent from 'Python Programming' candidates.",
+    "status": "FAIL"
+  },
+  "SK10": {
+    "steps": "Edit the company skill and inspect its audit history",
+    "expected": "Same ID, version increment, original and revised values in audit",
+    "api": [
+      {
+        "method": "PUT",
+        "path": "/CS9fd2b09ffcf14786aea00cdfbe",
+        "status": 200,
+        "body": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe",
+          "name": "UAT company 706410ac",
+          "definition": "UAT revised definition",
+          "category": "Functional",
+          "skill_type": "Functional",
+          "related_skills": [],
+          "parent_skill_id": null,
+          "assessment_criteria": "",
+          "proficiency_definitions": "",
+          "source": "",
+          "review_date": null,
+          "external_id": null,
+          "aliases": [
+            "UAT lookup 706410ac"
+          ],
+          "status": "Archived (all roles)",
+          "library_archived": false,
+          "roles_mapped": 0,
+          "archived_mappings": 0,
+          "version": 2,
+          "scope": "Company",
+          "editable": true,
+          "history": [
+            {
+              "kind": "Skill created",
+              "date": "2026-11-18 16:48:42.375662+05:30",
+              "reason": "Original definition retained",
+              "definition": "UAT revised definition"
+            },
+            {
+              "kind": "Archived (all roles)",
+              "date": "",
+              "reason": "Master skill retained; role-level lifecycle history is restricted to each organisation. No definition or historical mapping is deleted."
+            },
+            {
+              "kind": "create",
+              "date": "2026-11-18 16:48:42.375662+05:30",
+              "reason": "Skill library edit",
+              "before": null,
+              "after": {
+                "name": "UAT company 706410ac",
+                "source": "",
+                "aliases": [
+                  "UAT lookup 706410ac"
+                ],
+                "category": "Functional",
+                "definition": "Disposable UAT definition",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": null,
+                "related_skills": [],
+                "distinct_reason": "",
+                "parent_skill_id": null,
+                "assessment_criteria": "",
+                "proficiency_definitions": ""
+              }
+            },
+            {
+              "kind": "update",
+              "date": "2026-11-18 16:48:43.760860+05:30",
+              "reason": "Skill library edit",
+              "before": {
+                "id": "CS9fd2b09ffcf14786aea00cdfbe",
+                "name": "UAT company 706410ac",
+                "scope": "Company",
+                "source": "",
+                "status": "Archived (all roles)",
+                "aliases": [
+                  "UAT lookup 706410ac"
+                ],
+                "version": 1,
+                "category": "Functional",
+                "editable": true,
+                "definition": "Disposable UAT definition",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": null,
+                "roles_mapped": 0,
+                "related_skills": [],
+                "parent_skill_id": null,
+                "library_archived": false,
+                "archived_mappings": 0,
+                "assessment_criteria": "",
+                "proficiency_definitions": ""
+              },
+              "after": {
+                "name": "UAT company 706410ac",
+                "source": "",
+                "aliases": [
+                  "UAT lookup 706410ac"
+                ],
+                "category": "Functional",
+                "definition": "UAT revised definition",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": null,
+                "related_skills": [],
+                "distinct_reason": "",
+                "parent_skill_id": null,
+                "assessment_criteria": "",
+                "proficiency_definitions": ""
+              }
+            }
+          ],
+          "mappings": []
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe"
+        },
+        "rows": [
+          {
+            "id": "CS9fd2b09ffcf14786aea00cdfbe",
+            "name": "UAT company 706410ac",
+            "definition": "UAT revised definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 2,
+            "details": {
+              "source": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "normalized_name": "uat company 706410ac"
+          }
+        ]
+      },
+      {
+        "query": "SELECT change_type,before_json,after_json FROM data_change_history WHERE entity_table='skills' AND entity_id=:id ORDER BY changed_at,id",
+        "params": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe"
+        },
+        "rows": [
+          {
+            "change_type": "create",
+            "before_json": null,
+            "after_json": {
+              "name": "UAT company 706410ac",
+              "source": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "category": "Functional",
+              "definition": "Disposable UAT definition",
+              "skill_type": "Functional",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "distinct_reason": "",
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            }
+          },
+          {
+            "change_type": "update",
+            "before_json": {
+              "id": "CS9fd2b09ffcf14786aea00cdfbe",
+              "name": "UAT company 706410ac",
+              "scope": "Company",
+              "source": "",
+              "status": "Archived (all roles)",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "version": 1,
+              "category": "Functional",
+              "editable": true,
+              "definition": "Disposable UAT definition",
+              "skill_type": "Functional",
+              "external_id": null,
+              "review_date": null,
+              "roles_mapped": 0,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "library_archived": false,
+              "archived_mappings": 0,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "after_json": {
+              "name": "UAT company 706410ac",
+              "source": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "category": "Functional",
+              "definition": "UAT revised definition",
+              "skill_type": "Functional",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "distinct_reason": "",
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            }
+          }
+        ]
+      }
+    ],
+    "actual": "Definition updated on CS9fd2b09ffcf14786aea00cdfbe; audit has create and update.",
+    "status": "PASS"
+  },
+  "SK11": {
+    "steps": "Archive the disposable company skill and reread",
+    "expected": "Soft archive persists, same ID remains visible under Include Archived",
+    "api": [
+      {
+        "method": "PATCH",
+        "path": "/CS9fd2b09ffcf14786aea00cdfbe/archive",
+        "status": 200,
+        "body": {
+          "library_archived": true
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/CS9fd2b09ffcf14786aea00cdfbe",
+        "status": 200,
+        "body": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe",
+          "name": "UAT company 706410ac",
+          "definition": "UAT revised definition",
+          "category": "Functional",
+          "skill_type": "Functional",
+          "source": "",
+          "external_id": null,
+          "review_date": null,
+          "related_skills": [],
+          "parent_skill_id": null,
+          "assessment_criteria": "",
+          "proficiency_definitions": "",
+          "aliases": [
+            "UAT lookup 706410ac"
+          ],
+          "status": "Archived",
+          "library_archived": true,
+          "roles_mapped": 0,
+          "archived_mappings": 0,
+          "version": 3,
+          "scope": "Company",
+          "editable": true,
+          "history": [
+            {
+              "kind": "Skill created",
+              "date": "2026-11-18 16:48:42.375662+05:30",
+              "reason": "Original definition retained",
+              "definition": "UAT revised definition"
+            },
+            {
+              "kind": "create",
+              "date": "2026-11-18 16:48:42.375662+05:30",
+              "reason": "Skill library edit",
+              "before": null,
+              "after": {
+                "name": "UAT company 706410ac",
+                "source": "",
+                "aliases": [
+                  "UAT lookup 706410ac"
+                ],
+                "category": "Functional",
+                "definition": "Disposable UAT definition",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": null,
+                "related_skills": [],
+                "distinct_reason": "",
+                "parent_skill_id": null,
+                "assessment_criteria": "",
+                "proficiency_definitions": ""
+              }
+            },
+            {
+              "kind": "update",
+              "date": "2026-11-18 16:48:43.760860+05:30",
+              "reason": "Skill library edit",
+              "before": {
+                "id": "CS9fd2b09ffcf14786aea00cdfbe",
+                "name": "UAT company 706410ac",
+                "scope": "Company",
+                "source": "",
+                "status": "Archived (all roles)",
+                "aliases": [
+                  "UAT lookup 706410ac"
+                ],
+                "version": 1,
+                "category": "Functional",
+                "editable": true,
+                "definition": "Disposable UAT definition",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": null,
+                "roles_mapped": 0,
+                "related_skills": [],
+                "parent_skill_id": null,
+                "library_archived": false,
+                "archived_mappings": 0,
+                "assessment_criteria": "",
+                "proficiency_definitions": ""
+              },
+              "after": {
+                "name": "UAT company 706410ac",
+                "source": "",
+                "aliases": [
+                  "UAT lookup 706410ac"
+                ],
+                "category": "Functional",
+                "definition": "UAT revised definition",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": null,
+                "related_skills": [],
+                "distinct_reason": "",
+                "parent_skill_id": null,
+                "assessment_criteria": "",
+                "proficiency_definitions": ""
+              }
+            },
+            {
+              "kind": "archive",
+              "date": "2026-11-18 16:48:44.381998+05:30",
+              "reason": "Skill Library archive",
+              "before": {
+                "library_archived": false
+              },
+              "after": {
+                "library_archived": true
+              }
+            }
+          ],
+          "mappings": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "",
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "CS9fd2b09ffcf14786aea00cdfbe",
+              "name": "UAT company 706410ac",
+              "definition": "UAT revised definition",
+              "category": "Functional",
+              "skill_type": "Functional",
+              "source": "",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "status": "Archived",
+              "library_archived": true,
+              "roles_mapped": 0,
+              "archived_mappings": 0,
+              "version": 3,
+              "scope": "Company",
+              "editable": true
+            }
+          ],
+          "total": 1,
+          "active_count": 60,
+          "archived_count": 7,
+          "categories": [
+            "Frameworks & Technologies",
+            "Functional",
+            "Industry Knowledge",
+            "Programming & Query Languages",
+            "Software & Platforms",
+            "Technical Methods",
+            "Tools & Applications"
+          ],
+          "types": [
+            "Functional",
+            "Technical / functional / industry"
+          ]
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe"
+        },
+        "rows": [
+          {
+            "id": "CS9fd2b09ffcf14786aea00cdfbe",
+            "name": "UAT company 706410ac",
+            "definition": "UAT revised definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 3,
+            "details": {
+              "source": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "library_archived": true,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "normalized_name": "uat company 706410ac"
+          }
+        ]
+      },
+      {
+        "query": "SELECT change_type,before_json,after_json FROM data_change_history WHERE entity_table='skills' AND entity_id=:id ORDER BY changed_at,id",
+        "params": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe"
+        },
+        "rows": [
+          {
+            "change_type": "create",
+            "before_json": null,
+            "after_json": {
+              "name": "UAT company 706410ac",
+              "source": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "category": "Functional",
+              "definition": "Disposable UAT definition",
+              "skill_type": "Functional",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "distinct_reason": "",
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            }
+          },
+          {
+            "change_type": "update",
+            "before_json": {
+              "id": "CS9fd2b09ffcf14786aea00cdfbe",
+              "name": "UAT company 706410ac",
+              "scope": "Company",
+              "source": "",
+              "status": "Archived (all roles)",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "version": 1,
+              "category": "Functional",
+              "editable": true,
+              "definition": "Disposable UAT definition",
+              "skill_type": "Functional",
+              "external_id": null,
+              "review_date": null,
+              "roles_mapped": 0,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "library_archived": false,
+              "archived_mappings": 0,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "after_json": {
+              "name": "UAT company 706410ac",
+              "source": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "category": "Functional",
+              "definition": "UAT revised definition",
+              "skill_type": "Functional",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "distinct_reason": "",
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            }
+          },
+          {
+            "change_type": "archive",
+            "before_json": {
+              "library_archived": false
+            },
+            "after_json": {
+              "library_archived": true
+            }
+          }
+        ]
+      }
+    ],
+    "actual": "CS9fd2b09ffcf14786aea00cdfbe: library_archived=True, status=Archived; audit retained.",
+    "status": "PASS"
+  },
+  "SK12": {
+    "steps": "Restore the same skill and reread",
+    "expected": "Archive flag clears, ID and audit remain",
+    "api": [
+      {
+        "method": "PATCH",
+        "path": "/CS9fd2b09ffcf14786aea00cdfbe/archive",
+        "status": 200,
+        "body": {
+          "library_archived": false
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/CS9fd2b09ffcf14786aea00cdfbe",
+        "status": 200,
+        "body": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe",
+          "name": "UAT company 706410ac",
+          "definition": "UAT revised definition",
+          "category": "Functional",
+          "skill_type": "Functional",
+          "source": "",
+          "external_id": null,
+          "review_date": null,
+          "related_skills": [],
+          "parent_skill_id": null,
+          "assessment_criteria": "",
+          "proficiency_definitions": "",
+          "aliases": [
+            "UAT lookup 706410ac"
+          ],
+          "status": "Archived (all roles)",
+          "library_archived": false,
+          "roles_mapped": 0,
+          "archived_mappings": 0,
+          "version": 4,
+          "scope": "Company",
+          "editable": true,
+          "history": [
+            {
+              "kind": "Skill created",
+              "date": "2026-11-18 16:48:42.375662+05:30",
+              "reason": "Original definition retained",
+              "definition": "UAT revised definition"
+            },
+            {
+              "kind": "Archived (all roles)",
+              "date": "",
+              "reason": "Master skill retained; role-level lifecycle history is restricted to each organisation. No definition or historical mapping is deleted."
+            },
+            {
+              "kind": "create",
+              "date": "2026-11-18 16:48:42.375662+05:30",
+              "reason": "Skill library edit",
+              "before": null,
+              "after": {
+                "name": "UAT company 706410ac",
+                "source": "",
+                "aliases": [
+                  "UAT lookup 706410ac"
+                ],
+                "category": "Functional",
+                "definition": "Disposable UAT definition",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": null,
+                "related_skills": [],
+                "distinct_reason": "",
+                "parent_skill_id": null,
+                "assessment_criteria": "",
+                "proficiency_definitions": ""
+              }
+            },
+            {
+              "kind": "update",
+              "date": "2026-11-18 16:48:43.760860+05:30",
+              "reason": "Skill library edit",
+              "before": {
+                "id": "CS9fd2b09ffcf14786aea00cdfbe",
+                "name": "UAT company 706410ac",
+                "scope": "Company",
+                "source": "",
+                "status": "Archived (all roles)",
+                "aliases": [
+                  "UAT lookup 706410ac"
+                ],
+                "version": 1,
+                "category": "Functional",
+                "editable": true,
+                "definition": "Disposable UAT definition",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": null,
+                "roles_mapped": 0,
+                "related_skills": [],
+                "parent_skill_id": null,
+                "library_archived": false,
+                "archived_mappings": 0,
+                "assessment_criteria": "",
+                "proficiency_definitions": ""
+              },
+              "after": {
+                "name": "UAT company 706410ac",
+                "source": "",
+                "aliases": [
+                  "UAT lookup 706410ac"
+                ],
+                "category": "Functional",
+                "definition": "UAT revised definition",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": null,
+                "related_skills": [],
+                "distinct_reason": "",
+                "parent_skill_id": null,
+                "assessment_criteria": "",
+                "proficiency_definitions": ""
+              }
+            },
+            {
+              "kind": "archive",
+              "date": "2026-11-18 16:48:44.381998+05:30",
+              "reason": "Skill Library archive",
+              "before": {
+                "library_archived": false
+              },
+              "after": {
+                "library_archived": true
+              }
+            },
+            {
+              "kind": "restore",
+              "date": "2026-11-18 16:48:44.662364+05:30",
+              "reason": "Skill Library restore",
+              "before": {
+                "library_archived": true
+              },
+              "after": {
+                "library_archived": false
+              }
+            }
+          ],
+          "mappings": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "",
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "CS9fd2b09ffcf14786aea00cdfbe",
+              "name": "UAT company 706410ac",
+              "definition": "UAT revised definition",
+              "category": "Functional",
+              "skill_type": "Functional",
+              "source": "",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "status": "Archived (all roles)",
+              "library_archived": false,
+              "roles_mapped": 0,
+              "archived_mappings": 0,
+              "version": 4,
+              "scope": "Company",
+              "editable": true
+            }
+          ],
+          "total": 1,
+          "active_count": 60,
+          "archived_count": 7,
+          "categories": [
+            "Frameworks & Technologies",
+            "Functional",
+            "Industry Knowledge",
+            "Programming & Query Languages",
+            "Software & Platforms",
+            "Technical Methods",
+            "Tools & Applications"
+          ],
+          "types": [
+            "Functional",
+            "Technical / functional / industry"
+          ]
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe"
+        },
+        "rows": [
+          {
+            "id": "CS9fd2b09ffcf14786aea00cdfbe",
+            "name": "UAT company 706410ac",
+            "definition": "UAT revised definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 4,
+            "details": {
+              "source": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "library_archived": false,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "normalized_name": "uat company 706410ac"
+          }
+        ]
+      },
+      {
+        "query": "SELECT change_type,before_json,after_json FROM data_change_history WHERE entity_table='skills' AND entity_id=:id ORDER BY changed_at,id",
+        "params": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe"
+        },
+        "rows": [
+          {
+            "change_type": "create",
+            "before_json": null,
+            "after_json": {
+              "name": "UAT company 706410ac",
+              "source": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "category": "Functional",
+              "definition": "Disposable UAT definition",
+              "skill_type": "Functional",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "distinct_reason": "",
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            }
+          },
+          {
+            "change_type": "update",
+            "before_json": {
+              "id": "CS9fd2b09ffcf14786aea00cdfbe",
+              "name": "UAT company 706410ac",
+              "scope": "Company",
+              "source": "",
+              "status": "Archived (all roles)",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "version": 1,
+              "category": "Functional",
+              "editable": true,
+              "definition": "Disposable UAT definition",
+              "skill_type": "Functional",
+              "external_id": null,
+              "review_date": null,
+              "roles_mapped": 0,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "library_archived": false,
+              "archived_mappings": 0,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "after_json": {
+              "name": "UAT company 706410ac",
+              "source": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "category": "Functional",
+              "definition": "UAT revised definition",
+              "skill_type": "Functional",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "distinct_reason": "",
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            }
+          },
+          {
+            "change_type": "archive",
+            "before_json": {
+              "library_archived": false
+            },
+            "after_json": {
+              "library_archived": true
+            }
+          },
+          {
+            "change_type": "restore",
+            "before_json": {
+              "library_archived": true
+            },
+            "after_json": {
+              "library_archived": false
+            }
+          }
+        ]
+      }
+    ],
+    "actual": "CS9fd2b09ffcf14786aea00cdfbe: library_archived=False, status=Archived (all roles); audit retained.",
+    "status": "PASS"
+  },
+  "SK13": {
+    "steps": "Attempt to archive a seeded skill with active mappings",
+    "expected": "409 with existing mappings preserved",
+    "api": [
+      {
+        "method": "GET",
+        "path": "",
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "S064",
+              "name": "AI Model Risk Management",
+              "definition": "Document, validate and monitor AI and analytical models under model-risk guidance.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S065",
+              "name": "AI-Assisted Clinical Documentation Review",
+              "definition": "Review and validate documentation or coding suggestions produced by AI tools.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S011",
+              "name": "AML Transaction Monitoring",
+              "definition": "Identify suspicious transaction patterns for anti-money-laundering controls.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 1,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S042",
+              "name": "API Integration",
+              "definition": "Integrate systems through APIs and data contracts.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S023",
+              "name": "AWS Cloud Services",
+              "definition": "Build and operate workloads using AWS services.",
+              "category": "Software & Platforms",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 5,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S040",
+              "name": "Agile Delivery",
+              "definition": "Plan and deliver work using agile practices.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 4,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S036",
+              "name": "Apache Spark",
+              "definition": "Process large-scale datasets using distributed computing.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S019",
+              "name": "Automated Testing",
+              "definition": "Create and maintain automated software tests.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "unit testing"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 7,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S024",
+              "name": "CI/CD",
+              "definition": "Automate build, test and deployment pipelines.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 5,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S031",
+              "name": "Clinical Data Quality",
+              "definition": "Validate completeness, accuracy and consistency of clinical data.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S029",
+              "name": "Clinical Data Standards",
+              "definition": "Apply healthcare data standards and terminology in clinical datasets.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 5,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S034",
+              "name": "Clinical Workflow Analysis",
+              "definition": "Analyse clinical processes and translate them into system requirements.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S062",
+              "name": "Cloud Cost Management (FinOps)",
+              "definition": "Measure, allocate and optimise cloud spend using FinOps practices.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S037",
+              "name": "Cloud Data Warehousing",
+              "definition": "Use cloud data warehouse platforms for analytical workloads.",
+              "category": "Software & Platforms",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S010",
+              "name": "Credit Risk Analysis",
+              "definition": "Analyse borrower and portfolio information to assess credit risk.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S048",
+              "name": "Crystal Reports",
+              "definition": "Design and maintain fixed-layout reports in SAP Crystal Reports.",
+              "category": "Software & Platforms",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S043",
+              "name": "Data Governance",
+              "definition": "Define ownership, quality, lineage and access controls for data.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 7,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S060",
+              "name": "Data Lakehouse Table Formats (Iceberg / Delta Lake)",
+              "definition": "Manage analytical tables using open lakehouse formats such as Apache Iceberg or Delta Lake.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S007",
+              "name": "Data Modelling",
+              "definition": "Design logical data structures, relationships and analytical models.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S021",
+              "name": "Docker",
+              "definition": "Package and run applications in containers.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "docker containers"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 7,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S008",
+              "name": "ETL Processes",
+              "definition": "Extract, transform and load data across systems.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 1,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S028",
+              "name": "Electronic Health Records (EHR)",
+              "definition": "Work with electronic health record systems and clinical workflows.",
+              "category": "Software & Platforms",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 7,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S046",
+              "name": "Excel VBA Macros",
+              "definition": "Automate spreadsheet tasks by writing VBA macros.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S009",
+              "name": "Generative AI for Data Analytics",
+              "definition": "Use generative AI to assist analysis, query drafting and reporting with validation.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 9,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S020",
+              "name": "Git",
+              "definition": "Manage source code using version control.",
+              "category": "Tools & Applications",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 9,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S027",
+              "name": "HL7 FHIR",
+              "definition": "Exchange healthcare information using HL7 FHIR standards.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S030",
+              "name": "Healthcare Data Privacy",
+              "definition": "Handle patient and health information in line with applicable privacy controls.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 9,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S032",
+              "name": "Healthcare Interoperability",
+              "definition": "Enable secure exchange of information across healthcare systems.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S063",
+              "name": "ISO 20022 Payment Data",
+              "definition": "Interpret and map structured payment messages under the ISO 20022 standard.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S052",
+              "name": "Informatica PowerCenter",
+              "definition": "Develop on-premises ETL mappings and workflows in Informatica PowerCenter.",
+              "category": "Software & Platforms",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S044",
+              "name": "Information Security Fundamentals",
+              "definition": "Apply security principles including access control and secure handling.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 10,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S013",
+              "name": "Java",
+              "definition": "Develop applications using the Java programming language.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 5,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S014",
+              "name": "JavaScript",
+              "definition": "Develop interactive web applications using JavaScript.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "javascript",
+                "js"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S022",
+              "name": "Kubernetes",
+              "definition": "Deploy and orchestrate containerised workloads.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "k8s"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S025",
+              "name": "Linux Administration",
+              "definition": "Administer Linux systems, users, services and processes.",
+              "category": "Tools & Applications",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "linux",
+                "linux admin"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 4,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S035",
+              "name": "Machine Learning",
+              "definition": "Develop and evaluate machine learning models.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 1,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S003",
+              "name": "Microsoft Excel",
+              "definition": "Use spreadsheets, formulas, pivot tables and analysis features.",
+              "category": "Tools & Applications",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "excel",
+                "ms excel"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 17,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S026",
+              "name": "Monitoring & Observability",
+              "definition": "Monitor service health, logs, metrics and traces.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S017",
+              "name": "Node.js",
+              "definition": "Build server-side applications using Node.js.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S061",
+              "name": "OpenTelemetry",
+              "definition": "Instrument services to emit traces, metrics and logs using OpenTelemetry.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S004",
+              "name": "Power BI",
+              "definition": "Build data models, reports and interactive dashboards.",
+              "category": "Software & Platforms",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "powerbi"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 4,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S038",
+              "name": "Product Analytics",
+              "definition": "Measure product usage, funnels, retention and feature outcomes.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 5,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S041",
+              "name": "Project Planning",
+              "definition": "Define scope, schedules, dependencies and delivery plans.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 5,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S051",
+              "name": "Puppet Configuration Management",
+              "definition": "Manage server configuration using Puppet manifests.",
+              "category": "Tools & Applications",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S002",
+              "name": "Python",
+              "definition": "Use Python for scripting, automation and data processing.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "py",
+                "python 3"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 7,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S047",
+              "name": "QlikView",
+              "definition": "Build associative dashboards in the legacy QlikView product.",
+              "category": "Software & Platforms",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S018",
+              "name": "REST API Design",
+              "definition": "Design and implement RESTful service interfaces.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "rest api",
+                "rest apis",
+                "restful api"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 8,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S016",
+              "name": "React",
+              "definition": "Build component-based user interfaces using React.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "react.js",
+                "reactjs"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S012",
+              "name": "Regulatory Reporting",
+              "definition": "Prepare and validate reports required by financial regulators.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 5,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S039",
+              "name": "Requirements Analysis",
+              "definition": "Elicit, document and validate business and system requirements.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 10,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S059",
+              "name": "Retrieval-Augmented Generation Applications",
+              "definition": "Build LLM applications that ground answers in retrieved enterprise documents.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S033",
+              "name": "Revenue Cycle Management",
+              "definition": "Understand patient billing, claims and reimbursement workflows.",
+              "category": "Industry Knowledge",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 2,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S045",
+              "name": "SAS (Base / Enterprise Guide)",
+              "definition": "Prepare, analyse and report data using SAS programs and SAS Enterprise Guide.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S050",
+              "name": "SOAP Web Services",
+              "definition": "Build and consume SOAP/WSDL service interfaces.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S001",
+              "name": "SQL",
+              "definition": "Query and manipulate structured data in relational databases.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "database querying",
+                "sql querying",
+                "structured query language"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 14,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S006",
+              "name": "Statistical Analysis",
+              "definition": "Apply statistical techniques to analyse data and test hypotheses.",
+              "category": "Technical Methods",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 12,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S005",
+              "name": "Tableau",
+              "definition": "Create analytical visualisations and dashboards.",
+              "category": "Software & Platforms",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 1,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S015",
+              "name": "TypeScript",
+              "definition": "Build typed JavaScript applications using TypeScript.",
+              "category": "Programming & Query Languages",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [
+                "ts",
+                "typescript"
+              ],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S058",
+              "name": "dbt (data build tool)",
+              "definition": "Develop version-controlled, tested SQL transformations inside the data warehouse.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            },
+            {
+              "id": "S049",
+              "name": "jQuery",
+              "definition": "Manipulate the DOM and handle events using the jQuery library.",
+              "category": "Frameworks & Technologies",
+              "skill_type": "Technical / functional / industry",
+              "aliases": [],
+              "status": "Active",
+              "library_archived": false,
+              "roles_mapped": 3,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": true
+            }
+          ],
+          "total": 60,
+          "active_count": 60,
+          "archived_count": 7,
+          "categories": [
+            "Frameworks & Technologies",
+            "Functional",
+            "Industry Knowledge",
+            "Programming & Query Languages",
+            "Software & Platforms",
+            "Technical Methods",
+            "Tools & Applications"
+          ],
+          "types": [
+            "Functional",
+            "Technical / functional / industry"
+          ]
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/S064/archive",
+        "status": 409,
+        "body": {
+          "detail": "Archive the active role mappings before archiving this skill"
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT pixel_id FROM role_skill_mappings WHERE skill_id=:id AND lifecycle_status='Active'",
+        "params": {
+          "id": "S064"
+        },
+        "rows": [
+          {
+            "pixel_id": "PX-R003-S064"
+          },
+          {
+            "pixel_id": "PX-R007-S064"
+          },
+          {
+            "pixel_id": "PX-R009-S064"
+          }
+        ]
+      }
+    ],
+    "actual": "Archive refused with 409 while active Pixel IDs reference the skill.",
+    "status": "PASS"
+  },
+  "SK14": {
+    "steps": "Search for the company skill by name",
+    "expected": "One matching company skill",
+    "api": [
+      {
+        "method": "GET",
+        "path": "",
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "CS9fd2b09ffcf14786aea00cdfbe",
+              "name": "UAT company 706410ac",
+              "definition": "UAT revised definition",
+              "category": "Functional",
+              "skill_type": "Functional",
+              "source": "",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "status": "Archived (all roles)",
+              "library_archived": false,
+              "roles_mapped": 0,
+              "archived_mappings": 0,
+              "version": 4,
+              "scope": "Company",
+              "editable": true
+            }
+          ],
+          "total": 1,
+          "active_count": 60,
+          "archived_count": 7,
+          "categories": [
+            "Frameworks & Technologies",
+            "Functional",
+            "Industry Knowledge",
+            "Programming & Query Languages",
+            "Software & Platforms",
+            "Technical Methods",
+            "Tools & Applications"
+          ],
+          "types": [
+            "Functional",
+            "Technical / functional / industry"
+          ]
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe"
+        },
+        "rows": [
+          {
+            "id": "CS9fd2b09ffcf14786aea00cdfbe",
+            "name": "UAT company 706410ac",
+            "definition": "UAT revised definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 4,
+            "details": {
+              "source": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "library_archived": false,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "normalized_name": "uat company 706410ac"
+          }
+        ]
+      }
+    ],
+    "actual": "Search returned CS9fd2b09ffcf14786aea00cdfbe.",
+    "status": "PASS"
+  },
+  "SK15": {
+    "steps": "Search by its custom alias",
+    "expected": "Same canonical skill ID",
+    "api": [
+      {
+        "method": "GET",
+        "path": "",
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "CS9fd2b09ffcf14786aea00cdfbe",
+              "name": "UAT company 706410ac",
+              "definition": "UAT revised definition",
+              "category": "Functional",
+              "skill_type": "Functional",
+              "source": "",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "status": "Archived (all roles)",
+              "library_archived": false,
+              "roles_mapped": 0,
+              "archived_mappings": 0,
+              "version": 4,
+              "scope": "Company",
+              "editable": true
+            }
+          ],
+          "total": 1,
+          "active_count": 60,
+          "archived_count": 7,
+          "categories": [
+            "Frameworks & Technologies",
+            "Functional",
+            "Industry Knowledge",
+            "Programming & Query Languages",
+            "Software & Platforms",
+            "Technical Methods",
+            "Tools & Applications"
+          ],
+          "types": [
+            "Functional",
+            "Technical / functional / industry"
+          ]
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe"
+        },
+        "rows": [
+          {
+            "id": "CS9fd2b09ffcf14786aea00cdfbe",
+            "name": "UAT company 706410ac",
+            "definition": "UAT revised definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 4,
+            "details": {
+              "source": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "library_archived": false,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "normalized_name": "uat company 706410ac"
+          }
+        ]
+      }
+    ],
+    "actual": "Search returned CS9fd2b09ffcf14786aea00cdfbe.",
+    "status": "PASS"
+  },
+  "SK16": {
+    "steps": "Apply combined category and type filters and a nonmatching filter",
+    "expected": "Only requested category/type; nonmatch is empty",
+    "api": [
+      {
+        "method": "GET",
+        "path": "",
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "CS9fd2b09ffcf14786aea00cdfbe",
+              "name": "UAT company 706410ac",
+              "definition": "UAT revised definition",
+              "category": "Functional",
+              "skill_type": "Functional",
+              "source": "",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "status": "Archived (all roles)",
+              "library_archived": false,
+              "roles_mapped": 0,
+              "archived_mappings": 0,
+              "version": 4,
+              "scope": "Company",
+              "editable": true
+            },
+            {
+              "id": "CS75c0e0e707954d2ab7cc386505",
+              "name": "UAT global 706410ac",
+              "definition": "Disposable UAT definition",
+              "category": "Functional",
+              "skill_type": "Functional",
+              "source": "",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": "",
+              "aliases": [],
+              "status": "Archived (all roles)",
+              "library_archived": false,
+              "roles_mapped": 0,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            }
+          ],
+          "total": 2,
+          "active_count": 60,
+          "archived_count": 7,
+          "categories": [
+            "Frameworks & Technologies",
+            "Functional",
+            "Industry Knowledge",
+            "Programming & Query Languages",
+            "Software & Platforms",
+            "Technical Methods",
+            "Tools & Applications"
+          ],
+          "types": [
+            "Functional",
+            "Technical / functional / industry"
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "",
+        "status": 200,
+        "body": {
+          "items": [],
+          "total": 0,
+          "active_count": 60,
+          "archived_count": 7,
+          "categories": [
+            "Frameworks & Technologies",
+            "Functional",
+            "Industry Knowledge",
+            "Programming & Query Languages",
+            "Software & Platforms",
+            "Technical Methods",
+            "Tools & Applications"
+          ],
+          "types": [
+            "Functional",
+            "Technical / functional / industry"
+          ]
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe"
+        },
+        "rows": [
+          {
+            "id": "CS9fd2b09ffcf14786aea00cdfbe",
+            "name": "UAT company 706410ac",
+            "definition": "UAT revised definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 4,
+            "details": {
+              "source": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "library_archived": false,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "normalized_name": "uat company 706410ac"
+          }
+        ]
+      }
+    ],
+    "actual": "Combined category/type filters returned matching rows only.",
+    "status": "PASS"
+  },
+  "SK17": {
+    "steps": "Compare platform, FinEdge and MediCore lists in both scopes",
+    "expected": "Global shared; company record visible only to owning tenant and platform",
+    "api": [
+      {
+        "method": "GET",
+        "path": "",
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "CS75c0e0e707954d2ab7cc386505",
+              "name": "UAT global 706410ac",
+              "definition": "Disposable UAT definition",
+              "category": "Functional",
+              "skill_type": "Functional",
+              "source": "",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": "",
+              "aliases": [],
+              "status": "Archived (all roles)",
+              "library_archived": false,
+              "roles_mapped": 0,
+              "archived_mappings": 0,
+              "version": 1,
+              "scope": "Global",
+              "editable": false
+            }
+          ],
+          "total": 1,
+          "active_count": 60,
+          "archived_count": 6,
+          "categories": [
+            "Frameworks & Technologies",
+            "Functional",
+            "Industry Knowledge",
+            "Programming & Query Languages",
+            "Software & Platforms",
+            "Technical Methods",
+            "Tools & Applications"
+          ],
+          "types": [
+            "Functional",
+            "Technical / functional / industry"
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "",
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "CS9fd2b09ffcf14786aea00cdfbe",
+              "name": "UAT company 706410ac",
+              "definition": "UAT revised definition",
+              "category": "Functional",
+              "skill_type": "Functional",
+              "source": "",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "status": "Archived (all roles)",
+              "library_archived": false,
+              "roles_mapped": 0,
+              "archived_mappings": 0,
+              "version": 4,
+              "scope": "Company",
+              "editable": true
+            }
+          ],
+          "total": 1,
+          "active_count": 36,
+          "archived_count": 31,
+          "categories": [
+            "Frameworks & Technologies",
+            "Functional",
+            "Industry Knowledge",
+            "Programming & Query Languages",
+            "Software & Platforms",
+            "Technical Methods",
+            "Tools & Applications"
+          ],
+          "types": [
+            "Functional",
+            "Technical / functional / industry"
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "",
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "CS9fd2b09ffcf14786aea00cdfbe",
+              "name": "UAT company 706410ac",
+              "definition": "UAT revised definition",
+              "category": "Functional",
+              "skill_type": "Functional",
+              "source": "",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "status": "Archived (all roles)",
+              "library_archived": false,
+              "roles_mapped": 0,
+              "archived_mappings": 0,
+              "version": 4,
+              "scope": "Company",
+              "editable": true
+            }
+          ],
+          "total": 1,
+          "active_count": 60,
+          "archived_count": 7,
+          "categories": [
+            "Frameworks & Technologies",
+            "Functional",
+            "Industry Knowledge",
+            "Programming & Query Languages",
+            "Software & Platforms",
+            "Technical Methods",
+            "Tools & Applications"
+          ],
+          "types": [
+            "Functional",
+            "Technical / functional / industry"
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "",
+        "status": 200,
+        "body": {
+          "items": [],
+          "total": 0,
+          "active_count": 60,
+          "archived_count": 6,
+          "categories": [
+            "Frameworks & Technologies",
+            "Functional",
+            "Industry Knowledge",
+            "Programming & Query Languages",
+            "Software & Platforms",
+            "Technical Methods",
+            "Tools & Applications"
+          ],
+          "types": [
+            "Functional",
+            "Technical / functional / industry"
+          ]
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe"
+        },
+        "rows": [
+          {
+            "id": "CS9fd2b09ffcf14786aea00cdfbe",
+            "name": "UAT company 706410ac",
+            "definition": "UAT revised definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 4,
+            "details": {
+              "source": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "library_archived": false,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "normalized_name": "uat company 706410ac"
+          }
+        ]
+      },
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS75c0e0e707954d2ab7cc386505"
+        },
+        "rows": [
+          {
+            "id": "CS75c0e0e707954d2ab7cc386505",
+            "name": "UAT global 706410ac",
+            "definition": "Disposable UAT definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": null,
+            "version": 1,
+            "details": {
+              "source": "",
+              "aliases": [],
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "normalized_name": "uat global 706410ac"
+          }
+        ]
+      }
+    ],
+    "actual": "Global visible across tenants; FinEdge company record hidden from MediCore.",
+    "status": "PASS"
+  },
+  "SK18": {
+    "steps": "Probe direct detail, update, archive and duplicate lookups from MediCore",
+    "expected": "404 on foreign IDs and zero duplicate candidates",
+    "api": [
+      {
+        "method": "GET",
+        "path": "/CS9fd2b09ffcf14786aea00cdfbe",
+        "status": 404,
+        "body": {
+          "detail": "Skill not found"
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/CS9fd2b09ffcf14786aea00cdfbe/archive",
+        "status": 404,
+        "body": {
+          "detail": "Skill not found"
+        }
+      },
+      {
+        "method": "PUT",
+        "path": "/CS9fd2b09ffcf14786aea00cdfbe",
+        "status": 403,
+        "body": {
+          "detail": "Global skills are managed by the platform; create a company-specific copy"
+        }
+      }
+    ],
+    "database": [],
+    "actual": "PUT /CS9fd2b09ffcf14786aea00cdfbe: 403, expected 404",
+    "status": "FAIL"
+  },
+  "SK19": {
+    "steps": "Test anonymous, employee and HR permissions",
+    "expected": "401 or 403 as appropriate",
+    "api": [
+      {
+        "method": "GET",
+        "path": "",
+        "status": 403,
+        "body": {
+          "detail": "Permission denied: requires 'data_mgmt:read'"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "",
+        "status": 403,
+        "body": {
+          "detail": "Permission denied: requires 'data_mgmt:write'"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "",
+        "status": 401,
+        "body": {
+          "detail": "Authentication required"
+        }
+      },
+      {
+        "method": "PUT",
+        "path": "/CS75c0e0e707954d2ab7cc386505",
+        "status": 403,
+        "body": {
+          "detail": "Global skills are managed by the platform; create a company-specific copy"
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT name FROM skills WHERE id=:id",
+        "params": {
+          "id": "CS75c0e0e707954d2ab7cc386505"
+        },
+        "rows": [
+          {
+            "name": "UAT global 706410ac"
+          }
+        ]
+      }
+    ],
+    "actual": "Employee denied read/write; anonymous denied; HR cannot modify global skill.",
+    "status": "PASS"
+  },
+  "SK20": {
+    "steps": "Submit blank category, blank/overlength type and invalid date",
+    "expected": "422 with no inserted skill",
+    "api": [
+      {
+        "method": "POST",
+        "path": "",
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "value_error",
+              "loc": [
+                "body",
+                "category"
+              ],
+              "msg": "Value error, Must not be blank",
+              "input": "  ",
+              "ctx": {
+                "error": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "method": "POST",
+        "path": "",
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_too_short",
+              "loc": [
+                "body",
+                "skill_type"
+              ],
+              "msg": "String should have at least 1 character",
+              "input": "",
+              "ctx": {
+                "min_length": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "method": "POST",
+        "path": "",
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_too_long",
+              "loc": [
+                "body",
+                "skill_type"
+              ],
+              "msg": "String should have at most 128 characters",
+              "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "ctx": {
+                "max_length": 128
+              }
+            }
+          ]
+        }
+      },
+      {
+        "method": "POST",
+        "path": "",
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "date_from_datetime_parsing",
+              "loc": [
+                "body",
+                "review_date"
+              ],
+              "msg": "Input should be a valid date or datetime, day value is outside expected range",
+              "input": "2026-02-30",
+              "ctx": {
+                "error": "day value is outside expected range"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT id FROM skills WHERE name=:name",
+        "params": {
+          "name": "UAT invalid 706410ac"
+        },
+        "rows": []
+      }
+    ],
+    "actual": "Blank/overlength classification and invalid calendar date rejected without writes.",
+    "status": "PASS"
+  },
+  "SK21": {
+    "steps": "Create and reread populated skill metadata",
+    "expected": "All supplied fields persisted and duplicate related IDs collapsed",
+    "api": [
+      {
+        "method": "POST",
+        "path": "",
+        "status": 200,
+        "body": {
+          "id": "CS76f3bda1c062407a96b86f038e",
+          "name": "UAT metadata 706410ac",
+          "definition": "Disposable UAT definition",
+          "category": "Functional",
+          "skill_type": "Functional",
+          "related_skills": [
+            "CS9fd2b09ffcf14786aea00cdfbe"
+          ],
+          "parent_skill_id": "CS75c0e0e707954d2ab7cc386505",
+          "assessment_criteria": "Demonstrate a repeatable check",
+          "proficiency_definitions": "L1 runs the check",
+          "source": "UAT fixture",
+          "review_date": "2027-02-20",
+          "external_id": null,
+          "aliases": [],
+          "status": "Archived (all roles)",
+          "library_archived": false,
+          "roles_mapped": 0,
+          "archived_mappings": 0,
+          "version": 1,
+          "scope": "Company",
+          "editable": true,
+          "history": [
+            {
+              "kind": "Skill created",
+              "date": "2026-11-18 16:48:46.186814+05:30",
+              "reason": "Original definition retained",
+              "definition": "Disposable UAT definition"
+            },
+            {
+              "kind": "Archived (all roles)",
+              "date": "",
+              "reason": "Master skill retained; role-level lifecycle history is restricted to each organisation. No definition or historical mapping is deleted."
+            },
+            {
+              "kind": "create",
+              "date": "2026-11-18 16:48:46.186814+05:30",
+              "reason": "Skill library edit",
+              "before": null,
+              "after": {
+                "name": "UAT metadata 706410ac",
+                "source": "UAT fixture",
+                "aliases": [],
+                "category": "Functional",
+                "definition": "Disposable UAT definition",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": "2027-02-20",
+                "related_skills": [
+                  "CS9fd2b09ffcf14786aea00cdfbe"
+                ],
+                "distinct_reason": "",
+                "parent_skill_id": "CS75c0e0e707954d2ab7cc386505",
+                "assessment_criteria": "Demonstrate a repeatable check",
+                "proficiency_definitions": "L1 runs the check"
+              }
+            }
+          ],
+          "mappings": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/CS76f3bda1c062407a96b86f038e",
+        "status": 200,
+        "body": {
+          "id": "CS76f3bda1c062407a96b86f038e",
+          "name": "UAT metadata 706410ac",
+          "definition": "Disposable UAT definition",
+          "category": "Functional",
+          "skill_type": "Functional",
+          "source": "UAT fixture",
+          "external_id": null,
+          "review_date": "2027-02-20",
+          "related_skills": [
+            "CS9fd2b09ffcf14786aea00cdfbe"
+          ],
+          "parent_skill_id": "CS75c0e0e707954d2ab7cc386505",
+          "assessment_criteria": "Demonstrate a repeatable check",
+          "proficiency_definitions": "L1 runs the check",
+          "aliases": [],
+          "status": "Archived (all roles)",
+          "library_archived": false,
+          "roles_mapped": 0,
+          "archived_mappings": 0,
+          "version": 1,
+          "scope": "Company",
+          "editable": true,
+          "history": [
+            {
+              "kind": "Skill created",
+              "date": "2026-11-18 16:48:46.186814+05:30",
+              "reason": "Original definition retained",
+              "definition": "Disposable UAT definition"
+            },
+            {
+              "kind": "Archived (all roles)",
+              "date": "",
+              "reason": "Master skill retained; role-level lifecycle history is restricted to each organisation. No definition or historical mapping is deleted."
+            },
+            {
+              "kind": "create",
+              "date": "2026-11-18 16:48:46.186814+05:30",
+              "reason": "Skill library edit",
+              "before": null,
+              "after": {
+                "name": "UAT metadata 706410ac",
+                "source": "UAT fixture",
+                "aliases": [],
+                "category": "Functional",
+                "definition": "Disposable UAT definition",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": "2027-02-20",
+                "related_skills": [
+                  "CS9fd2b09ffcf14786aea00cdfbe"
+                ],
+                "distinct_reason": "",
+                "parent_skill_id": "CS75c0e0e707954d2ab7cc386505",
+                "assessment_criteria": "Demonstrate a repeatable check",
+                "proficiency_definitions": "L1 runs the check"
+              }
+            }
+          ],
+          "mappings": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/CS76f3bda1c062407a96b86f038e",
+        "status": 200,
+        "body": {
+          "id": "CS76f3bda1c062407a96b86f038e",
+          "name": "UAT metadata 706410ac",
+          "definition": "Disposable UAT definition",
+          "category": "Functional",
+          "skill_type": "Functional",
+          "source": "UAT fixture",
+          "external_id": null,
+          "review_date": "2027-02-20",
+          "related_skills": [
+            "CS9fd2b09ffcf14786aea00cdfbe"
+          ],
+          "parent_skill_id": "CS75c0e0e707954d2ab7cc386505",
+          "assessment_criteria": "Demonstrate a repeatable check",
+          "proficiency_definitions": "L1 runs the check",
+          "aliases": [],
+          "status": "Archived (all roles)",
+          "library_archived": false,
+          "roles_mapped": 0,
+          "archived_mappings": 0,
+          "version": 1,
+          "scope": "Company",
+          "editable": true,
+          "history": [
+            {
+              "kind": "Skill created",
+              "date": "2026-11-18 16:48:46.186814+05:30",
+              "reason": "Original definition retained",
+              "definition": "Disposable UAT definition"
+            },
+            {
+              "kind": "Archived (all roles)",
+              "date": "",
+              "reason": "Master skill retained; role-level lifecycle history is restricted to each organisation. No definition or historical mapping is deleted."
+            },
+            {
+              "kind": "create",
+              "date": "2026-11-18 16:48:46.186814+05:30",
+              "reason": "Skill library edit",
+              "before": null,
+              "after": {
+                "name": "UAT metadata 706410ac",
+                "source": "UAT fixture",
+                "aliases": [],
+                "category": "Functional",
+                "definition": "Disposable UAT definition",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": "2027-02-20",
+                "related_skills": [
+                  "CS9fd2b09ffcf14786aea00cdfbe"
+                ],
+                "distinct_reason": "",
+                "parent_skill_id": "CS75c0e0e707954d2ab7cc386505",
+                "assessment_criteria": "Demonstrate a repeatable check",
+                "proficiency_definitions": "L1 runs the check"
+              }
+            }
+          ],
+          "mappings": []
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS76f3bda1c062407a96b86f038e"
+        },
+        "rows": [
+          {
+            "id": "CS76f3bda1c062407a96b86f038e",
+            "name": "UAT metadata 706410ac",
+            "definition": "Disposable UAT definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 1,
+            "details": {
+              "source": "UAT fixture",
+              "aliases": [],
+              "external_id": null,
+              "review_date": "2027-02-20",
+              "related_skills": [
+                "CS9fd2b09ffcf14786aea00cdfbe"
+              ],
+              "parent_skill_id": "CS75c0e0e707954d2ab7cc386505",
+              "assessment_criteria": "Demonstrate a repeatable check",
+              "proficiency_definitions": "L1 runs the check"
+            },
+            "normalized_name": "uat metadata 706410ac"
+          }
+        ]
+      },
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS76f3bda1c062407a96b86f038e"
+        },
+        "rows": [
+          {
+            "id": "CS76f3bda1c062407a96b86f038e",
+            "name": "UAT metadata 706410ac",
+            "definition": "Disposable UAT definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 1,
+            "details": {
+              "source": "UAT fixture",
+              "aliases": [],
+              "external_id": null,
+              "review_date": "2027-02-20",
+              "related_skills": [
+                "CS9fd2b09ffcf14786aea00cdfbe"
+              ],
+              "parent_skill_id": "CS75c0e0e707954d2ab7cc386505",
+              "assessment_criteria": "Demonstrate a repeatable check",
+              "proficiency_definitions": "L1 runs the check"
+            },
+            "normalized_name": "uat metadata 706410ac"
+          }
+        ]
+      },
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS76f3bda1c062407a96b86f038e"
+        },
+        "rows": [
+          {
+            "id": "CS76f3bda1c062407a96b86f038e",
+            "name": "UAT metadata 706410ac",
+            "definition": "Disposable UAT definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 1,
+            "details": {
+              "source": "UAT fixture",
+              "aliases": [],
+              "external_id": null,
+              "review_date": "2027-02-20",
+              "related_skills": [
+                "CS9fd2b09ffcf14786aea00cdfbe"
+              ],
+              "parent_skill_id": "CS75c0e0e707954d2ab7cc386505",
+              "assessment_criteria": "Demonstrate a repeatable check",
+              "proficiency_definitions": "L1 runs the check"
+            },
+            "normalized_name": "uat metadata 706410ac"
+          }
+        ]
+      },
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS76f3bda1c062407a96b86f038e"
+        },
+        "rows": [
+          {
+            "id": "CS76f3bda1c062407a96b86f038e",
+            "name": "UAT metadata 706410ac",
+            "definition": "Disposable UAT definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 1,
+            "details": {
+              "source": "UAT fixture",
+              "aliases": [],
+              "external_id": null,
+              "review_date": "2027-02-20",
+              "related_skills": [
+                "CS9fd2b09ffcf14786aea00cdfbe"
+              ],
+              "parent_skill_id": "CS75c0e0e707954d2ab7cc386505",
+              "assessment_criteria": "Demonstrate a repeatable check",
+              "proficiency_definitions": "L1 runs the check"
+            },
+            "normalized_name": "uat metadata 706410ac"
+          }
+        ]
+      },
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS76f3bda1c062407a96b86f038e"
+        },
+        "rows": [
+          {
+            "id": "CS76f3bda1c062407a96b86f038e",
+            "name": "UAT metadata 706410ac",
+            "definition": "Disposable UAT definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 1,
+            "details": {
+              "source": "UAT fixture",
+              "aliases": [],
+              "external_id": null,
+              "review_date": "2027-02-20",
+              "related_skills": [
+                "CS9fd2b09ffcf14786aea00cdfbe"
+              ],
+              "parent_skill_id": "CS75c0e0e707954d2ab7cc386505",
+              "assessment_criteria": "Demonstrate a repeatable check",
+              "proficiency_definitions": "L1 runs the check"
+            },
+            "normalized_name": "uat metadata 706410ac"
+          }
+        ]
+      },
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS76f3bda1c062407a96b86f038e"
+        },
+        "rows": [
+          {
+            "id": "CS76f3bda1c062407a96b86f038e",
+            "name": "UAT metadata 706410ac",
+            "definition": "Disposable UAT definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 1,
+            "details": {
+              "source": "UAT fixture",
+              "aliases": [],
+              "external_id": null,
+              "review_date": "2027-02-20",
+              "related_skills": [
+                "CS9fd2b09ffcf14786aea00cdfbe"
+              ],
+              "parent_skill_id": "CS75c0e0e707954d2ab7cc386505",
+              "assessment_criteria": "Demonstrate a repeatable check",
+              "proficiency_definitions": "L1 runs the check"
+            },
+            "normalized_name": "uat metadata 706410ac"
+          }
+        ]
+      },
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS76f3bda1c062407a96b86f038e"
+        },
+        "rows": [
+          {
+            "id": "CS76f3bda1c062407a96b86f038e",
+            "name": "UAT metadata 706410ac",
+            "definition": "Disposable UAT definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 1,
+            "details": {
+              "source": "UAT fixture",
+              "aliases": [],
+              "external_id": null,
+              "review_date": "2027-02-20",
+              "related_skills": [
+                "CS9fd2b09ffcf14786aea00cdfbe"
+              ],
+              "parent_skill_id": "CS75c0e0e707954d2ab7cc386505",
+              "assessment_criteria": "Demonstrate a repeatable check",
+              "proficiency_definitions": "L1 runs the check"
+            },
+            "normalized_name": "uat metadata 706410ac"
+          }
+        ]
+      }
+    ],
+    "actual": "Parent, deduplicated related IDs, assessment criteria, proficiency, source and date persisted.",
+    "status": "PASS"
+  },
+  "SK22": {
+    "steps": "Attempt unknown, self, cyclical and tenant-invisible skill relationships",
+    "expected": "400; original parent remains",
+    "api": [
+      {
+        "method": "PUT",
+        "path": "/CS76f3bda1c062407a96b86f038e",
+        "status": 400,
+        "body": {
+          "detail": "Invalid related or parent skill"
+        }
+      },
+      {
+        "method": "PUT",
+        "path": "/CS76f3bda1c062407a96b86f038e",
+        "status": 400,
+        "body": {
+          "detail": "Invalid related or parent skill"
+        }
+      },
+      {
+        "method": "PUT",
+        "path": "/CS76f3bda1c062407a96b86f038e",
+        "status": 400,
+        "body": {
+          "detail": "Invalid related or parent skill"
+        }
+      },
+      {
+        "method": "PUT",
+        "path": "/CS75c0e0e707954d2ab7cc386505",
+        "status": 400,
+        "body": {
+          "detail": "Parent hierarchy cannot contain cycles"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "",
+        "status": 400,
+        "body": {
+          "detail": "Invalid related or parent skill"
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS76f3bda1c062407a96b86f038e"
+        },
+        "rows": [
+          {
+            "id": "CS76f3bda1c062407a96b86f038e",
+            "name": "UAT metadata 706410ac",
+            "definition": "Disposable UAT definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 1,
+            "details": {
+              "source": "UAT fixture",
+              "aliases": [],
+              "external_id": null,
+              "review_date": "2027-02-20",
+              "related_skills": [
+                "CS9fd2b09ffcf14786aea00cdfbe"
+              ],
+              "parent_skill_id": "CS75c0e0e707954d2ab7cc386505",
+              "assessment_criteria": "Demonstrate a repeatable check",
+              "proficiency_definitions": "L1 runs the check"
+            },
+            "normalized_name": "uat metadata 706410ac"
+          }
+        ]
+      }
+    ],
+    "actual": "Unknown, self, cyclical and foreign-tenant references rejected.",
+    "status": "PASS"
+  },
+  "SK23": {
+    "steps": "Preview and confirm CSV with a new skill and Python duplicate",
+    "expected": "One insert, canonical reused; tenant and retry protected",
+    "api": [
+      {
+        "method": "POST",
+        "path": "/import",
+        "status": 200,
+        "body": {
+          "batch_uid": "SKIMP-6B4850DAD89749D9",
+          "dataset_type": "skill_library",
+          "filename": "uat.csv",
+          "file_format": "csv",
+          "overwrite_existing": false,
+          "status": "PREVIEW",
+          "total_rows": 2,
+          "valid_rows": 1,
+          "duplicate_rows": 1,
+          "error_rows": 0,
+          "inserts": 1,
+          "updates": 0,
+          "conflicts": 0,
+          "duplicates": [
+            {
+              "row_number": 3,
+              "name": "PYTHON",
+              "canonical_skill_id": "S002",
+              "action": "use_existing",
+              "status": "Active"
+            }
+          ],
+          "errors": [],
+          "preview_rows": [
+            {
+              "name": "UAT import csv 706410ac",
+              "definition": "Disposable import",
+              "category": "Functional",
+              "skill_type": "Functional",
+              "aliases": [],
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": "",
+              "source": "",
+              "review_date": null,
+              "distinct_reason": "",
+              "external_id": null
+            }
+          ],
+          "message": "No skills saved. Confirm to insert validated new skills; duplicates reuse existing records."
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/import/SKIMP-6B4850DAD89749D9/confirm",
+        "status": 404,
+        "body": {
+          "detail": "Skill import not found"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/import/SKIMP-6B4850DAD89749D9/confirm",
+        "status": 200,
+        "body": {
+          "status": "CONFIRMED",
+          "imported": 1,
+          "ids": [
+            "CSbbb6745a1eba47e89a234bd0d3"
+          ],
+          "duplicate_rows": 1
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/CSbbb6745a1eba47e89a234bd0d3",
+        "status": 200,
+        "body": {
+          "id": "CSbbb6745a1eba47e89a234bd0d3",
+          "name": "UAT import csv 706410ac",
+          "definition": "Disposable import",
+          "category": "Functional",
+          "skill_type": "Functional",
+          "source": "",
+          "external_id": null,
+          "review_date": null,
+          "related_skills": [],
+          "parent_skill_id": null,
+          "assessment_criteria": "",
+          "proficiency_definitions": "",
+          "aliases": [],
+          "status": "Archived (all roles)",
+          "library_archived": false,
+          "roles_mapped": 0,
+          "archived_mappings": 0,
+          "version": 1,
+          "scope": "Company",
+          "editable": true,
+          "history": [
+            {
+              "kind": "Skill created",
+              "date": "2026-11-18 16:48:47.508794+05:30",
+              "reason": "Original definition retained",
+              "definition": "Disposable import"
+            },
+            {
+              "kind": "Archived (all roles)",
+              "date": "",
+              "reason": "Master skill retained; role-level lifecycle history is restricted to each organisation. No definition or historical mapping is deleted."
+            },
+            {
+              "kind": "create",
+              "date": "2026-11-18 16:48:47.508794+05:30",
+              "reason": "Skill library edit",
+              "before": null,
+              "after": {
+                "name": "UAT import csv 706410ac",
+                "source": "",
+                "aliases": [],
+                "category": "Functional",
+                "definition": "Disposable import",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": null,
+                "related_skills": [],
+                "distinct_reason": "",
+                "parent_skill_id": null,
+                "assessment_criteria": "",
+                "proficiency_definitions": ""
+              }
+            }
+          ],
+          "mappings": []
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/import/SKIMP-6B4850DAD89749D9/confirm",
+        "status": 409,
+        "body": {
+          "detail": "This import is no longer awaiting confirmation"
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT id FROM skills WHERE name=:name",
+        "params": {
+          "name": "UAT import csv 706410ac"
+        },
+        "rows": []
+      },
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CSbbb6745a1eba47e89a234bd0d3"
+        },
+        "rows": [
+          {
+            "id": "CSbbb6745a1eba47e89a234bd0d3",
+            "name": "UAT import csv 706410ac",
+            "definition": "Disposable import",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 1,
+            "details": {
+              "source": "",
+              "aliases": [],
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "normalized_name": "uat import csv 706410ac"
+          }
+        ]
+      }
+    ],
+    "actual": "Preview made no skill writes, reused Python, and confirmation inserted CSbbb6745a1eba47e89a234bd0d3 once.",
+    "status": "PASS"
+  },
+  "SK24": {
+    "steps": "Preview and confirm XLSX with a new skill and Python duplicate",
+    "expected": "One insert, canonical reused; tenant and retry protected",
+    "api": [
+      {
+        "method": "POST",
+        "path": "/import",
+        "status": 200,
+        "body": {
+          "batch_uid": "SKIMP-D22B24BA931D4B55",
+          "dataset_type": "skill_library",
+          "filename": "uat.xlsx",
+          "file_format": "xlsx",
+          "overwrite_existing": false,
+          "status": "PREVIEW",
+          "total_rows": 2,
+          "valid_rows": 1,
+          "duplicate_rows": 1,
+          "error_rows": 0,
+          "inserts": 1,
+          "updates": 0,
+          "conflicts": 0,
+          "duplicates": [
+            {
+              "row_number": 3,
+              "name": "PYTHON",
+              "canonical_skill_id": "S002",
+              "action": "use_existing",
+              "status": "Active"
+            }
+          ],
+          "errors": [],
+          "preview_rows": [
+            {
+              "name": "UAT import xlsx 706410ac",
+              "definition": "Disposable import",
+              "category": "Functional",
+              "skill_type": "Functional",
+              "aliases": [],
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": "",
+              "source": "",
+              "review_date": null,
+              "distinct_reason": "",
+              "external_id": null
+            }
+          ],
+          "message": "No skills saved. Confirm to insert validated new skills; duplicates reuse existing records."
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/import/SKIMP-D22B24BA931D4B55/confirm",
+        "status": 404,
+        "body": {
+          "detail": "Skill import not found"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/import/SKIMP-D22B24BA931D4B55/confirm",
+        "status": 200,
+        "body": {
+          "status": "CONFIRMED",
+          "imported": 1,
+          "ids": [
+            "CS10d2ab86e625431d91c9b2bfe5"
+          ],
+          "duplicate_rows": 1
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/CS10d2ab86e625431d91c9b2bfe5",
+        "status": 200,
+        "body": {
+          "id": "CS10d2ab86e625431d91c9b2bfe5",
+          "name": "UAT import xlsx 706410ac",
+          "definition": "Disposable import",
+          "category": "Functional",
+          "skill_type": "Functional",
+          "source": "",
+          "external_id": null,
+          "review_date": null,
+          "related_skills": [],
+          "parent_skill_id": null,
+          "assessment_criteria": "",
+          "proficiency_definitions": "",
+          "aliases": [],
+          "status": "Archived (all roles)",
+          "library_archived": false,
+          "roles_mapped": 0,
+          "archived_mappings": 0,
+          "version": 1,
+          "scope": "Company",
+          "editable": true,
+          "history": [
+            {
+              "kind": "Skill created",
+              "date": "2026-11-18 16:48:48.574310+05:30",
+              "reason": "Original definition retained",
+              "definition": "Disposable import"
+            },
+            {
+              "kind": "Archived (all roles)",
+              "date": "",
+              "reason": "Master skill retained; role-level lifecycle history is restricted to each organisation. No definition or historical mapping is deleted."
+            },
+            {
+              "kind": "create",
+              "date": "2026-11-18 16:48:48.574310+05:30",
+              "reason": "Skill library edit",
+              "before": null,
+              "after": {
+                "name": "UAT import xlsx 706410ac",
+                "source": "",
+                "aliases": [],
+                "category": "Functional",
+                "definition": "Disposable import",
+                "skill_type": "Functional",
+                "external_id": null,
+                "review_date": null,
+                "related_skills": [],
+                "distinct_reason": "",
+                "parent_skill_id": null,
+                "assessment_criteria": "",
+                "proficiency_definitions": ""
+              }
+            }
+          ],
+          "mappings": []
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/import/SKIMP-D22B24BA931D4B55/confirm",
+        "status": 409,
+        "body": {
+          "detail": "This import is no longer awaiting confirmation"
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT id FROM skills WHERE name=:name",
+        "params": {
+          "name": "UAT import xlsx 706410ac"
+        },
+        "rows": []
+      },
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS10d2ab86e625431d91c9b2bfe5"
+        },
+        "rows": [
+          {
+            "id": "CS10d2ab86e625431d91c9b2bfe5",
+            "name": "UAT import xlsx 706410ac",
+            "definition": "Disposable import",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 1,
+            "details": {
+              "source": "",
+              "aliases": [],
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "normalized_name": "uat import xlsx 706410ac"
+          }
+        ]
+      }
+    ],
+    "actual": "Preview made no skill writes, reused Python, and confirmation inserted CS10d2ab86e625431d91c9b2bfe5 once.",
+    "status": "PASS"
+  },
+  "SK25": {
+    "steps": "Export filtered CSV and parse contents",
+    "expected": "One matching row with stable ID and revised definition",
+    "api": [
+      {
+        "method": "GET",
+        "path": "/export",
+        "status": 200,
+        "body": {
+          "content_type": "text/csv; charset=utf-8",
+          "bytes": 237
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe"
+        },
+        "rows": [
+          {
+            "id": "CS9fd2b09ffcf14786aea00cdfbe",
+            "name": "UAT company 706410ac",
+            "definition": "UAT revised definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 4,
+            "details": {
+              "source": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "library_archived": false,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "normalized_name": "uat company 706410ac"
+          }
+        ]
+      }
+    ],
+    "actual": "Parsed downloaded CSV and reconciled its row with PostgreSQL.",
+    "status": "PASS"
+  },
+  "SK26": {
+    "steps": "Export filtered Excel and parse workbook",
+    "expected": "One matching row with stable ID and revised definition",
+    "api": [
+      {
+        "method": "GET",
+        "path": "/export",
+        "status": 200,
+        "body": {
+          "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "bytes": 5050
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS9fd2b09ffcf14786aea00cdfbe"
+        },
+        "rows": [
+          {
+            "id": "CS9fd2b09ffcf14786aea00cdfbe",
+            "name": "UAT company 706410ac",
+            "definition": "UAT revised definition",
+            "category": "Functional",
+            "skill_type": "Functional",
+            "company_id": "C001",
+            "version": 4,
+            "details": {
+              "source": "",
+              "aliases": [
+                "UAT lookup 706410ac"
+              ],
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "parent_skill_id": null,
+              "library_archived": false,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            },
+            "normalized_name": "uat company 706410ac"
+          }
+        ]
+      }
+    ],
+    "actual": "Parsed downloaded XLSX and reconciled its row with PostgreSQL.",
+    "status": "PASS"
+  },
+  "SK27": {
+    "steps": "Roll back both imports and verify database and audit",
+    "expected": "Only disposable skills removed; rollback remains auditable",
+    "api": [
+      {
+        "method": "POST",
+        "path": "/import/SKIMP-6B4850DAD89749D9/rollback",
+        "status": 200,
+        "body": {
+          "batch_uid": "SKIMP-6B4850DAD89749D9",
+          "status": "ROLLED_BACK",
+          "removed": 1
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/CSbbb6745a1eba47e89a234bd0d3",
+        "status": 404,
+        "body": {
+          "detail": "Skill not found"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/import/SKIMP-D22B24BA931D4B55/rollback",
+        "status": 200,
+        "body": {
+          "batch_uid": "SKIMP-D22B24BA931D4B55",
+          "status": "ROLLED_BACK",
+          "removed": 1
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/CS10d2ab86e625431d91c9b2bfe5",
+        "status": 404,
+        "body": {
+          "detail": "Skill not found"
+        }
+      }
+    ],
+    "database": [
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CSbbb6745a1eba47e89a234bd0d3"
+        },
+        "rows": []
+      },
+      {
+        "query": "SELECT change_type,before_json,after_json FROM data_change_history WHERE entity_table='skills' AND entity_id=:id ORDER BY changed_at,id",
+        "params": {
+          "id": "CSbbb6745a1eba47e89a234bd0d3"
+        },
+        "rows": [
+          {
+            "change_type": "create",
+            "before_json": null,
+            "after_json": {
+              "name": "UAT import csv 706410ac",
+              "source": "",
+              "aliases": [],
+              "category": "Functional",
+              "definition": "Disposable import",
+              "skill_type": "Functional",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "distinct_reason": "",
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            }
+          },
+          {
+            "change_type": "import_rollback",
+            "before_json": null,
+            "after_json": null
+          }
+        ]
+      },
+      {
+        "query": "SELECT s.id,s.name,s.definition,s.category,s.skill_type,m.company_id,m.version,m.details,i.normalized_name FROM skills s LEFT JOIN skill_library_metadata m ON m.skill_id=s.id LEFT JOIN skill_canonical_identities i ON i.skill_id=s.id WHERE s.id=:id",
+        "params": {
+          "id": "CS10d2ab86e625431d91c9b2bfe5"
+        },
+        "rows": []
+      },
+      {
+        "query": "SELECT change_type,before_json,after_json FROM data_change_history WHERE entity_table='skills' AND entity_id=:id ORDER BY changed_at,id",
+        "params": {
+          "id": "CS10d2ab86e625431d91c9b2bfe5"
+        },
+        "rows": [
+          {
+            "change_type": "create",
+            "before_json": null,
+            "after_json": {
+              "name": "UAT import xlsx 706410ac",
+              "source": "",
+              "aliases": [],
+              "category": "Functional",
+              "definition": "Disposable import",
+              "skill_type": "Functional",
+              "external_id": null,
+              "review_date": null,
+              "related_skills": [],
+              "distinct_reason": "",
+              "parent_skill_id": null,
+              "assessment_criteria": "",
+              "proficiency_definitions": ""
+            }
+          },
+          {
+            "change_type": "import_rollback",
+            "before_json": null,
+            "after_json": null
+          }
+        ]
+      }
+    ],
+    "actual": "Both unreferenced imported records removed; rollback audit retained.",
+    "status": "PASS"
+  },
+  "SK28": {
+    "steps": "Compare protected PostgreSQL rows before and after mutations",
+    "expected": "Counts and row fingerprints identical",
+    "api": [],
+    "database": [
+      {
+        "protected_before": {
+          "skills": {
+            "rows": 65,
+            "sha256": "4c7f0dc6166cde93ef3d3057789dcb4a0988bb5ee32a2ae1f9cfce781d1d2ade"
+          },
+          "role_skill_mappings": {
+            "rows": 278,
+            "sha256": "1404969d58de69290edc24803b111ef409b008c588bfcab522eaa33c5952342e"
+          },
+          "mapping_lifecycle_events": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "employee_skill_assessments": {
+            "rows": 7,
+            "sha256": "60c10eac0a7ddc3e5f9e63a4d7a1cc2f84b1e75a678e29f817b7fd82e62d6571"
+          },
+          "master_term_mappings": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "protected_after": {
+          "skills": {
+            "rows": 65,
+            "sha256": "4c7f0dc6166cde93ef3d3057789dcb4a0988bb5ee32a2ae1f9cfce781d1d2ade"
+          },
+          "role_skill_mappings": {
+            "rows": 278,
+            "sha256": "1404969d58de69290edc24803b111ef409b008c588bfcab522eaa33c5952342e"
+          },
+          "mapping_lifecycle_events": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "employee_skill_assessments": {
+            "rows": 7,
+            "sha256": "60c10eac0a7ddc3e5f9e63a4d7a1cc2f84b1e75a678e29f817b7fd82e62d6571"
+          },
+          "master_term_mappings": {
+            "rows": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        }
+      }
+    ],
+    "actual": "Seed skill definitions/IDs, Pixel rows, mapping lifecycle events, assessment rows and master aliases matched SHA-256 before and after.",
+    "status": "PASS"
+  }
+}

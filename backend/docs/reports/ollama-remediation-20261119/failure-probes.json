@@ -1,0 +1,43 @@
+[
+  {
+    "name": "real_connection_refused",
+    "result": "PASS",
+    "http_status": 503,
+    "payload": {
+      "type": "urn:problem-type:ai_unavailable",
+      "title": "Service Unavailable",
+      "status": 503,
+      "detail": "AI provider unavailable: configured service is unreachable. For local Ollama, run 'ollama serve'. Retry or submit a framework for manual HR/Admin review.",
+      "instance": "/api/v1/frameworks/generate",
+      "trace_id": "trc_c5e50702e8f3419e",
+      "timestamp": "2026-11-19T16:59:32.990954+00:00",
+      "code": "ai_unavailable"
+    }
+  },
+  {
+    "name": "real_missing_model",
+    "result": "PASS",
+    "http_status": 503,
+    "payload": {
+      "type": "urn:problem-type:model_unavailable",
+      "title": "Service Unavailable",
+      "status": 503,
+      "detail": "Model unavailable: the configured model is not installed or accessible. For local Ollama, check 'ollama list' and pull the configured model. Submit this role for manual HR/Admin review if needed.",
+      "instance": "/api/v1/frameworks/generate",
+      "trace_id": "trc_17ca532cca134699",
+      "timestamp": "2026-11-19T16:59:33.047051+00:00",
+      "code": "model_unavailable"
+    }
+  },
+  {
+    "name": "real_minimal_without_credentials",
+    "result": "PASS",
+    "payload": {
+      "status": "authenticated",
+      "status_code": 200,
+      "model": "qwen2.5:1.5b",
+      "provider": "openai-compatible",
+      "response_sample": "OK"
+    }
+  }
+]

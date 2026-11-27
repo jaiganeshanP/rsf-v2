@@ -1,0 +1,35 @@
+{
+  "backend": {
+    "passed": 252,
+    "failed": 0,
+    "evidence": "backend-release.xml"
+  },
+  "standard_browser": {
+    "passed": 37,
+    "failed": 0,
+    "skipped": 2,
+    "evidence": "browser-clean.txt"
+  },
+  "opt_in_library_browser": {
+    "passed": 2,
+    "failed": 0,
+    "evidence": "skill-library-extra-verified.txt"
+  },
+  "sql_browser": {
+    "passed": 4,
+    "failed": 0,
+    "evidence": "sql-browser-release.txt"
+  },
+  "TC05": "PASS",
+  "original_uat_partial": [
+    "TC11",
+    "TC14",
+    "TC16"
+  ],
+  "typecheck": "PASS",
+  "lint": "PASS with warnings",
+  "production_build": "PASS",
+  "migration_upgrade": "PASS through 0022",
+  "migration_model_parity": "FAIL",
+  "overall_completion_percentage": "NOT VERIFIED"
+}

@@ -1,0 +1,9 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+_______ test_duplicates_include_archived_and_preserve_distinct_versions ________
+tests/test_management_skill_import.py:26: in test_duplicates_include_archived_and_preserve_distinct_versions
+    assert result['duplicate_rows']==4
+E   assert 5 == 4
+=========================== short test summary info ============================
+FAILED tests/test_management_skill_import.py::test_duplicates_include_archived_and_preserve_distinct_versions
+1 failed, 2 passed in 1.32s

@@ -1,0 +1,36 @@
+
+Running 2 tests using 1 worker
+
+(node:30503) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:30503) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/2] e2e/skill-library-uat.spec.ts:26:3 › Skill Library disposable PostgreSQL UAT › global and company create, edit, archive, restore and refresh
+[2/2] e2e/skill-library-uat.spec.ts:97:3 › Skill Library disposable PostgreSQL UAT › CSV and Excel import, refresh, download and CSV rollback
+  1) e2e/skill-library-uat.spec.ts:97:3 › Skill Library disposable PostgreSQL UAT › CSV and Excel import, refresh, download and CSV rollback 
+
+    Test timeout of 150000ms exceeded.
+
+    Error: locator.check: Test timeout of 150000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Include Archived')
+
+
+      13 |
+      14 | async function findSkill(page: Page, name: string) {
+    > 15 |   await page.getByLabel("Include Archived").check();
+         |                                             ^
+      16 |   await page.getByLabel("Search skills").fill(name);
+      17 |   const row = page.getByRole("row").filter({ hasText: name });
+      18 |   await expect(row).toHaveCount(1);
+        at findSkill (/Users/JAI/rsf/frontend/e2e/skill-library-uat.spec.ts:15:45)
+        at /Users/JAI/rsf/frontend/e2e/skill-library-uat.spec.ts:120:30
+
+    Error Context: test-results/skill-library-uat-Skill-Li-4c629-h-download-and-CSV-rollback/error-context.md
+
+
+  1 failed
+    e2e/skill-library-uat.spec.ts:97:3 › Skill Library disposable PostgreSQL UAT › CSV and Excel import, refresh, download and CSV rollback 
+  1 passed (2.7m)

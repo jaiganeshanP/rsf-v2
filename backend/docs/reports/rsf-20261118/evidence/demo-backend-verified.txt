@@ -1,0 +1,66 @@
+INFO:     Started server process [28031]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8024 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64492 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64500 - "GET /api/v1/org/employees HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64498 - "GET /api/v1/org/companies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64499 - "GET /api/v1/org/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64512 - "GET /api/v1/roles/resolve?q=SR%20Python%20Dev HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64522 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64519 - "GET /api/v1/roles/suggestions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64520 - "GET /api/v1/filters HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64521 - "GET /api/v1/taxonomy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64524 - "GET /api/v1/roles/search?q=SR%20Python%20Dev HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64523 - "GET /api/v1/roles/suggestions?q=SR%20Python%20Dev HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64542 - "GET /api/v1/roles/suggestions?q=Senior%20Python%20Developer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64543 - "GET /api/v1/roles/search?q=Senior%20Python%20Developer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64546 - "POST /api/v1/frameworks/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64549 - "GET /api/v1/frameworks/FW-DEMO-SPY-D3FD30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64553 - "GET /api/v1/frameworks/FW-DEMO-SPY-D3FD30/export?format=csv HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64568 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64583 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64585 - "GET /api/v1/learning/streaks?employee_id=SQLDEMO-E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64587 - "GET /api/v1/org/employees/SQLDEMO-E001/gaps/DEMO-SPY HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64588 - "GET /api/v1/org/employees/SQLDEMO-E001/career-readiness/DEMO-SPY HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64589 - "GET /api/v1/learning/roadmaps?employee_id=SQLDEMO-E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64595 - "GET /api/v1/org/employees/SQLDEMO-E001/gaps/DEMO-SPY HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64596 - "POST /api/v1/learning/roadmaps/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64597 - "GET /api/v1/learning/roadmaps?employee_id=SQLDEMO-E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64601 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64604 - "GET /api/v1/learning/streaks?employee_id=SQLDEMO-E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64608 - "GET /api/v1/learning/roadmaps?employee_id=SQLDEMO-E001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64606 - "GET /api/v1/org/employees/SQLDEMO-E001/gaps/DEMO-SPY HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64607 - "GET /api/v1/org/employees/SQLDEMO-E001/career-readiness/DEMO-SPY HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64611 - "GET /api/v1/learning/roadmaps/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64621 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64622 - "GET /api/v1/org/companies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64625 - "GET /api/v1/org/employees HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64623 - "GET /api/v1/org/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64630 - "GET /api/v1/org/roles/DEMO-SPY HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:64632 - "PUT /api/v1/org/roles/DEMO-SPY HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64634 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64633 - "GET /api/v1/org/roles/DEMO-SPY HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:64645 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64647 - "GET /api/v1/admin/frameworks HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64646 - "GET /api/v1/taxonomy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64652 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64654 - "GET /api/v1/data-management/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64653 - "GET /api/v1/data-management/datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64658 - "POST /api/v1/data-management/preview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64659 - "GET /api/v1/data-management/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64660 - "POST /api/v1/data-management/confirm/IMP-4E1166D532 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64662 - "GET /api/v1/data-management/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64661 - "GET /api/v1/data-management/datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64664 - "POST /api/v1/data-management/preview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64666 - "GET /api/v1/data-management/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64668 - "POST /api/v1/data-management/confirm/IMP-2104D61735 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64672 - "GET /api/v1/data-management/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64671 - "GET /api/v1/data-management/datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64674 - "POST /api/v1/data-management/preview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64676 - "GET /api/v1/data-management/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64678 - "GET /api/v1/data-management/history HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [28031]

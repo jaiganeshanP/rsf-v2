@@ -1,0 +1,59 @@
+
+> roleskillmap-web@0.1.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 21.8s
+   Skipping linting
+   Checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/24) ...
+   Generating static pages (6/24) 
+   Generating static pages (12/24) 
+   Generating static pages (18/24) 
+ ✓ Generating static pages (24/24)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    8.14 kB         180 kB
+├ ○ /_not-found                            998 B         104 kB
+├ ○ /admin                               3.31 kB         123 kB
+├ ○ /admin/health                         3.3 kB         123 kB
+├ ○ /assessments                         6.55 kB         128 kB
+├ ƒ /assessments/[attemptUid]            6.77 kB         126 kB
+├ ƒ /assessments/[attemptUid]/result     5.37 kB         123 kB
+├ ○ /data-management                     4.97 kB         124 kB
+├ ○ /evolution                           1.18 kB         107 kB
+├ ○ /forgot-password                     5.05 kB         114 kB
+├ ƒ /frameworks/[pixelId]                21.7 kB         148 kB
+├ ○ /intelligence                        8.28 kB         114 kB
+├ ○ /learning/streaks                     6.1 kB         124 kB
+├ ○ /learning/tasks                      5.87 kB         128 kB
+├ ○ /learning/validation                 12.8 kB         135 kB
+├ ○ /login                               5.92 kB         115 kB
+├ ○ /manager                             9.92 kB         129 kB
+├ ○ /market-data                         4.95 kB         134 kB
+├ ○ /mobility                            8.66 kB         117 kB
+├ ○ /org                                  2.9 kB         120 kB
+├ ƒ /org/gaps/[employeeId]/[roleId]      12.3 kB         132 kB
+├ ○ /org/manage                          3.24 kB         117 kB
+├ ƒ /org/preview/[employeeId]            7.03 kB         124 kB
+├ ƒ /org/roles/[roleId]                  4.65 kB         122 kB
+├ ○ /planning                            1.17 kB         107 kB
+├ ○ /signup                              5.96 kB         115 kB
+├ ○ /skills                              5.34 kB         119 kB
+├ ○ /sources                              9.4 kB         131 kB
+└ ƒ /sources/[sourceId]                  8.73 kB         131 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/1255-b84741b894bb9354.js      46.6 kB
+  ├ chunks/4bd1b696-f785427dddbba9fb.js  54.2 kB
+  └ other shared chunks (total)          1.93 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

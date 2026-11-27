@@ -1,0 +1,2204 @@
+Enterprise Role & Skill Intelligence Platform
+Product Requirements Document (consolidated) · Version 3.0 · Status: Proposed, for review · 6 November 2026
+Product type: Multi-tenant B2B SaaS platform ·
+ Primary users: HR leaders, HR administrators, department heads, managers, employees, expert reviewers and platform administrators · 
+Development approach: Modular, API-driven, full-stack web application 
+1. Executive Summary
+1.1 What are we building?
+A Role & Skill Intelligence Platform that helps organisations understand, structure, measure and develop the skills required across their workforce.
+The platform allows companies to:
+Build and manage their organisational job architecture.
+Create a structured library of skills and competencies.
+Map skills to specific job roles and career levels.
+Define the proficiency required for every role and skill.
+Assess employee skills and maintain employee skill profiles.
+Identify skill gaps at employee, team and organisation levels.
+Create personalised skill development plans.
+Define career paths and internal mobility opportunities, and compare readiness for target roles. [v1.1]
+Plan headcount and skill demand over a planning horizon. [v1.1]
+Identify which roles and skills are likely to evolve and suggest framework changes before the gap opens. [v1.2]
+Give every role-skill mapping one stable identifier (the Pixel ID) and retire outdated skills without losing their history, showing only active skills by default. [v3.0]
+Keep role and skill frameworks updated as business requirements change.
+The platform should work for different industries, company sizes and organisational structures.
+1.2 The problem we are solving
+Most organisations have job descriptions, employee records, training systems and performance reviews, but these are disconnected. HR has a job description for a Data Analyst, the manager knows the technical skills required, the employee has completed courses and the learning team holds training records. Management still cannot easily answer:
+What skills does each role actually require?
+What proficiency is expected from a Senior Data Analyst?
+Which employees currently have those skills, and which skills are missing?
+Which employees can move into another role?
+What training should the company invest in?
+What new skills will be needed in the future, and how will today’s roles change?
+The platform connects these elements through a common role-and-skill data structure.
+1.3 Product vision
+Make skills the common language connecting organisational roles, employees, learning, recruitment and career growth. Hire for future when the skill is emerging before it gets crowded.
+1.4 Product positioning
+An data backed AI Augmented Role Architecture and Skills Intelligence Platform for building, managing and analysing skills-based organisations.
+It is not intended to replace a company’s complete HRMS, payroll system, ATS or LMS. It should integrate with those systems where appropriate.
+2. Product Design Principles
+The following principles guide all product and engineering decisions.
+2.1 Core principles (v1.0)
+Define the work before defining the skills. Understand what a job does, which outcomes it owns and what responsibilities it carries before assigning skills. A Data Analyst does not simply require SQL because SQL is popular. The employee must retrieve, clean and analyse data and produce reports, and SQL is mapped to those responsibilities.
+Maintain one reusable master skill library. SQL can be associated with Data Analyst, Business Analyst, Data Engineer and Database Administrator without four separate SQL records.
+Separate role requirements from employee proficiency. A Senior Data Analyst role may require Python at level 4 while the employee currently has level 2. The system preserves both values.
+AI assists; humans approve. AI may suggest roles, skills, mappings, proficiency definitions and development plans. The relevant administrator or subject-matter expert approves important framework changes.
+Every proficiency level must have an explanation. A number without a definition is not a meaningful assessment. Every level needs understandable descriptions and measurable indicators.
+The framework must evolve. Skills, requirements and technologies change. The platform supports versions, review dates, approval workflows and history.
+Make it organisation-specific. Provide reusable industry and role templates, but let each company customise its own architecture and requirements.
+2.2 Principles added for career mobility and planning [v1.1]
+Indicators, not decisions. Readiness and difficulty are guidance for conversations. They never trigger a move, promotion or hiring action on their own.
+Every number is explainable. Any score is traceable to role requirements, the employee’s recorded proficiency and the formula and thresholds in force. No opaque scores.
+Assumptions are data, not code. Thresholds, attrition rates, planned headcount and growth adjustments are stored, versioned and editable by authorised administrators.
+Works without AI. Everything must function with manual data entry. AI may suggest, but a person approves.
+Plans are reproducible. A readiness result or workforce plan can be re-created later from the stored inputs and the assumption version used.
+Protect individuals. Employee-level career data is sensitive. Aggregated reports must not allow individuals to be identified.
+2.3 Principles added for evolution intelligence [v1.2]
+Advisory only. Evolution output proposes changes. People decide, and nothing changes without the normal approval flow.
+Evidence before direction. Every skill direction and role change must trace to cited evidence used within its licence.
+Roles and skills, never individuals. The module never predicts any individual’s job loss, departure or displacement.
+Careful framing. Wording is “evolving” and “future-ready”, never “at risk” or “replaced”.
+2.4 Principles added for the role skill framework [v3.0]
+One ID per mapping. Each role-skill mapping has exactly one identifier, the Pixel ID. Two identifiers for one thing cause joins, confusion and errors.
+Active by default, history on request. Every view, count, search, export and recommendation shows active mappings. Archived mappings are shown only when a permitted user asks.
+Retire, never delete. Archiving hides a mapping from the framework but keeps it, with its reason and history, so audits and migrations still work.
+Labels describe skills, not people. Trend labels such as Declining and Archived describe a skill’s requirement in a role and industry. They never describe an employee.
+3. Target Users and User Roles
+3.1 Platform Administrator
+Internal administrator of the SaaS product. Manages registered organisations, the global skill taxonomy, industry templates, platform configuration, usage monitoring, subscriptions and access, master taxonomy versions, and AI configuration and usage limits. For shared evidence sources, also manages those sources. [v1.2]
+3.2 Company Administrator / HR Administrator
+Sets up company information, departments, job families and roles. Creates or imports job descriptions, manages the skill library, role-skill mappings and proficiency levels. Invites employees and managers, assigns assessment campaigns, reviews and approves framework changes and accesses company-wide reports. Also manages career paths, workforce plans and assumption sets [v1.1], evidence sources, expert panels and evolution suggestion decisions [v1.2].
+Framework curator [v3.0]. The HR administrator acts as framework curator: reviews skill trends, archives and restores role-skill mappings (subject to the approval policy in Section 10.6) and may open the archived view. Employees and managers see active mappings only.
+3.3 Department Head
+Reviews department job architecture, defines department-specific skill requirements, validates role profiles, reviews department gaps, identifies future capability requirements and approves development priorities. Views department mobility, proposes planned headcount for the department [v1.1] and may act as an expert reviewer of evolution suggestions [v1.2].
+3.4 Manager
+Views assigned team members and their profiles, conducts or validates assessments, identifies gaps, recommends development activities and reviews progress. Recommends employees for internal roles and sees employee aspirations and readiness only after the employee shares them. [v1.1]
+3.5 Employee
+Views current role and level, required skills and gaps. Completes self-assessments, submits evidence, explores career paths and creates and tracks development plans. Records up to two career aspirations and controls who sees them [v1.1], and views future-ready skills for their role [v1.2].
+3.6 External Assessor / Subject Matter Expert (optional)
+Assesses assigned competencies, reviews practical evidence, validates proficiency and gives feedback. Access is restricted to assigned assessments and records. Experts assigned by job family also review evolution suggestions and see only the roles and evidence they are assigned. [v1.2]
+4. Core Product Modules
+#
+Module
+Purpose
+Priority
+1
+Organisation Management
+Manage company structure and access
+P0
+2
+Job Architecture
+Create and manage job structures
+P0
+2a
+Job Description Management
+Import and create role descriptions
+P0
+3
+Master Skill Library (with Skill Taxonomy)
+Maintain reusable skills and categories
+P0
+4
+Role-Skill Mapping (Pixel ID, lifecycle) [v3.0]
+Connect skills to job roles
+P0
+5
+Proficiency Framework
+Define skill proficiency levels
+P0
+6
+Framework Governance
+Review and approve changes
+P0
+7
+Employee Management
+Manage employees and assignments
+P1
+8
+Employee Skill Profiles
+Maintain employee capabilities
+P1
+9
+Skill Assessment
+Evaluate employee proficiency
+P1
+10
+Skill Gap Analysis
+Compare required and actual proficiency
+P1
+11
+Skill Development Planning
+Turn gaps into development plans
+P2
+12
+Career Mobility (refined from Career Pathing) [v1.1]
+Paths, comparison, aspirations, readiness
+P2
+13
+Workforce Intelligence Dashboard
+Company skill intelligence, with mobility and planning views
+P1
+14
+Industry and External Skills Intelligence
+External reference data, extended with trend evidence [v1.2]
+P2
+15
+AI Intelligence Layer
+Suggest skills, mappings and actions
+P2
+16
+Search and Discovery
+Common search experience
+P2
+17
+Workforce Planning [v1.1]
+Headcount planning and skill demand outlook
+P2 (WP-07, WP-08 at P3)
+18
+Role and Skill Evolution [v1.2]
+Skill trends, projected roles, suggestions
+P3
+n/a
+HRMS/LMS Integrations
+Synchronise external data
+P3
+P0 is essential for the initial working product. P1, P2 and P3 are subsequent delivery stages.
+Figure 1 shows where the v3.0 changes land across the 18 modules. Module 4 is the source of truth for role-skill mappings. The modules in blue change or read it.
+Figure 1. Module map: what v3.0 changes (blue) across the platform
+5. Module 1: Organisation Management
+5.1 Purpose
+Allow each company to create and manage its organisational structure. The platform supports multiple companies independently.
+5.2 Organisation hierarchy (example)
+Company: ABC Technologies, with departments Technology (Software Engineering: Backend, Frontend, Quality Assurance), Data & Analytics (Data Engineering, Business Intelligence), Human Resources (Talent Acquisition, Learning & Development), Sales (Business Development, Account Management) and Finance (Accounting, Financial Planning).
+5.3 Required features
+Create and edit an organisation; add departments and sub-departments.
+Assign department heads and manage the hierarchy.
+Assign employees to departments.
+Support multiple geographical locations and business units.
+Import departments from CSV/Excel.
+Archive departments without deleting historical information.
+5.4 Acceptance criteria
+A company administrator can create an organisation and multiple departments with parent-child relationships.
+An employee can be associated with a department.
+One company’s users cannot access another company’s organisational data.
+Department changes are recorded in the audit log.
+6. Module 2: Job Architecture
+6.1 Purpose
+Define how work is organised inside a company: a standard structure for identifying jobs, grouping related roles and defining career progression.
+6.2 Core terminology
+Industry: Broad business sector, for example Information Technology.
+Job Family: A group of related roles, for example Software Engineering.
+Job Role: A specific type of job, for example Backend Developer.
+Career Track: The direction of growth: Individual Contributor, Management, Technical Leadership.
+Career Level: Expected responsibility and impact. Sample defaults: L1 Junior, L2 Associate, L3 Mid-Level, L4 Senior, L5 Lead, L6 Head / Director. Companies can customise them.
+6.3 Example architecture
+Industry: Information Technology. Job Family: Software Engineering.
+Role
+Career levels
+Backend Developer
+Junior, Mid-Level, Senior, Lead
+Frontend Developer
+Junior, Mid-Level, Senior
+QA Engineer
+Mid-Level, Senior
+A role at a particular level has its own profile and skill expectations.
+6.4 Role profile
+Field
+Description
+Role ID
+Unique system identifier
+Role Name
+Official role name
+Alternative Titles
+Other names for the same role
+Job Family
+Parent job family
+Department
+Relevant department
+Career Track
+Technical, management, etc.
+Career Level
+Level of the position
+Role Summary
+Short description
+Responsibilities
+Main duties
+Expected Outcomes
+What the employee must deliver
+Required Experience
+Optional experience range
+Education
+Optional qualification
+Status
+Draft, Published, Archived
+Version
+Role profile version
+Review Date
+Next review date
+6.5 Role creation methods
+Method A: Manual creation. The HR administrator fills in the role information.
+Method B: Import an existing job description (PDF, DOCX, TXT, CSV). The system extracts job title, responsibilities, required experience, technical and functional skills, qualifications and expected outcomes, and presents them for review.
+Method C: AI-assisted creation. The administrator enters, for example, “Create a Senior Data Analyst role for a retail company. The employee will manage sales data, build dashboards, perform business analysis and support management decisions.” AI suggests role summary, responsibilities, outcomes, required skills, career level and profile structure. The administrator can edit and approve everything.
+6.6 Role consolidation
+Companies may have multiple titles for similar work (Data Analyst, Business Data Analyst, Reporting Analyst, BI Analyst). The platform identifies potentially similar roles and suggests consolidation. It never merges automatically. HR reviews responsibilities, skills, level and outcomes before approving.
+6.7 Acceptance criteria
+Create, edit, duplicate and archive job roles; associate roles with job families and departments.
+Support multiple levels within a job family.
+Upload and parse job descriptions; generate AI-assisted role drafts; allow manual correction.
+Support approval before publishing; maintain role history and versions.
+Prevent accidental deletion of roles referenced by employees or historical assessments.
+7. Module 3: Master Skill Library
+7.1 Purpose
+One of the most important modules. The Master Skill Library is the central dictionary of professional skills usable across organisations and roles.
+7.2 Skill categories
+Defaults: Technical, Functional, Behavioural, Leadership, Digital, Domain Knowledge, Regulatory and Compliance, Emerging Skills. Companies can create additional categories.
+Category
+Example skills
+Technical
+Python, SQL, API Development, Cloud Computing
+Functional
+Financial Analysis, Recruitment, Sales Management
+Behavioural
+Communication, Problem Solving, Adaptability
+Leadership
+Strategic Thinking, Team Management
+Digital
+AI Literacy, Data Literacy
+Domain
+Banking Regulations
+7.3 Skill record structure
+Unique skill ID; name; description; category; type; related skills; synonyms and alternative names; parent and child skills; assessment criteria; proficiency definitions; source of information; version; status; review date.
+Example: SQL. Ability to retrieve, manipulate and analyse structured data using SQL queries. Alternative terms: Structured Query Language, Database Querying, SQL Querying. Related skills: Database Management, Data Modelling, Data Analysis, Data Engineering.
+7.4 Skill hierarchy
+Broad skills can contain smaller ones. Parent: Data Analytics. Children: Data Cleaning, Data Transformation, Statistical Analysis, Data Visualisation, Data Interpretation. Parent-child relationships are supported but not forced.
+7.5 Duplicate skill detection
+If a company creates “SQL Querying” while “SQL” exists, the system suggests the existing skill. The administrator can use the existing skill, create a genuinely different skill, add the new name as an alias or request a master library update. Never silently create duplicates.
+7.6 Global and company-specific skills
+Global skills are managed by the platform.
+Organisation-specific skills are created or customised by a company, for example “Internal Python Data Processing Standard”.
+Company-specific records never modify the global record.
+7.7 Acceptance criteria
+Search by name and synonym; filter by category and type.
+Create and edit company-specific skills; view global skill information.
+Detect possible duplicates; map related skills; support parent-child relationships.
+Maintain version history; support CSV/Excel import and export.
+Prevent unauthorised changes to global skills.
+Candidate new skills proposed by Module 18 enter through this module’s review flow and are never added directly. [v1.2]
+7.8 Skill status derived from mappings [v3.0]
+A skill is not archived on its own in this release. Its status for an organisation is derived from its mappings: Active when it has at least one active mapping, and Archived (all roles) when every mapping is archived. In the sample workbook 60 of the 65 skills are Active. Five are archived in every role: Python 2, AngularJS 1.x, Hadoop MapReduce, ICD-9-CM Coding and LIBOR Rate Reporting.
+A skill that is Archived (all roles) stays in the library with its definition, aliases and history. It is hidden from skill pickers and mapping suggestions by default.
+Mapping such a skill to a role again restores the existing archived mapping for that role and skill (same Pixel ID). It never creates a duplicate.
+The library shows Roles mapped as the active count and Archived mappings as a separate figure, as in the Skills_Library sheet of the sample.
+Acceptance criteria [v3.0].
+The library displays Active or Archived (all roles) for each skill, derived from mappings.
+Skill pickers and AI mapping suggestions exclude Archived (all roles) skills unless the user chooses to include them.
+Search by name finds an archived-everywhere skill only when archived items are included.
+8. Module 4: Role-Skill Mapping
+8.1 Purpose
+Connect job roles with the skills required to perform them. For every role and career level, the company defines which skills are required and how proficient an employee must be.
+8.2 Requirement types
+Mandatory: essential for performing the role.
+Preferred: valuable but not essential.
+Optional: additional capability.
+Developmental: a skill expected at a future career level.
+8.3 Example: Senior Data Analyst
+Skill
+Requirement
+Required level
+Importance
+SQL
+Mandatory
+4
+Critical
+Python
+Mandatory
+3
+High
+Power BI
+Mandatory
+4
+High
+Statistics
+Mandatory
+3
+High
+Excel
+Mandatory
+4
+High
+Cloud Computing
+Preferred
+2
+Medium
+Communication
+Mandatory
+3
+High
+Leadership
+Preferred
+2
+Medium
+Required level and importance are separate fields. A skill can be critical even if its expected level is 3.
+8.4 Mapping interface
+The HR administrator opens a role, selects its career level, searches the master library, adds skills, selects the requirement type, sets required proficiency and importance, adds an explanation, saves as draft and submits for approval.
+8.5 AI-assisted skill mapping
+AI suggests skills using role title, description, responsibilities, outcomes, existing organisational skills, industry templates and licensed external occupational data. Example for Senior Backend Developer: Java / Python / Node.js (select applicable), REST API Development, Database Design, System Design, Cloud Computing, Security Best Practices, Debugging, Code Review, Problem Solving. The system explains why each skill was suggested. HR or the relevant department expert approves the mapping.
+8.6 Acceptance criteria
+Add multiple skills to a role; set required proficiency, importance and requirement type per skill.
+Add role-specific explanations; remove or replace mappings; duplicate a role profile as a template.
+Generate AI suggestions; review and approve mappings; maintain version history.
+8.7 Pixel ID [v3.0]
+In the previous sample every mapping had a Role Skill ID (for example RS0001) and belonged to a Framework ID (for example FWR001). Framework ID was one-to-one with Role ID (36 values for 36 roles), so it carried no extra information. v3.0 replaces both with one Pixel ID per role-skill mapping, for example PX-R001-S001. A role’s framework is simply all mappings that share its Role ID.
+Figure 2. Pixel ID: two old identifiers merge into one
+ID
+Requirement
+Priority
+PX-01
+Every role-skill mapping has exactly one Pixel ID. It replaces the separate mapping and framework identifiers in screens, APIs, exports, approvals and logs.
+P0
+PX-02
+Format PX-<role_id>-<skill_id>, for example PX-R001-S001. The system generates it. A role can map to a skill only once, so the pair, and therefore the Pixel ID, is unique within an organisation.
+P0
+PX-03
+A Pixel ID never changes: not on archive, not on restore, not when a role or skill is renamed, not when a new version of the mapping is approved.
+P0
+PX-04
+A role’s framework is the set of Pixel IDs with the same role_id. No separate framework identifier exists. Code groups by the role_id column and does not parse the ID text.
+P0
+PX-05
+Search and filters accept a Pixel ID. Exports place the Pixel ID in the first column.
+P1
+PX-06
+A read-only crosswalk keeps retired identifiers (the sample uses RS and FWR) so that imported files and saved references still resolve to a Pixel ID for one release cycle.
+P1
+PX-07
+Approval records, audit events, AI suggestions and evolution suggestions refer to mappings by Pixel ID.
+P0
+Scope. In a multi-tenant platform the storage key is the pair (organisation_id, Pixel ID). The Open Decisions (Section 37) ask whether role identifiers should be unique across the whole platform so that Pixel IDs are globally unique. Example crosswalk rows from the sample:
+Old Role Skill ID
+Old Framework ID
+Pixel ID
+Lifecycle
+RS0001
+FWR001
+PX-R001-S001
+Active
+RS0002
+FWR001
+PX-R001-S002
+Active
+RS0257
+FWR001
+PX-R001-S057
+Archived (LIBOR Rate Reporting)
+8.8 Mapping lifecycle: Active and Archived [v3.0]
+A mapping has two separate statuses. The approval status (Draft, In Review, Changes Requested, Approved, Published, Section 10.3) says whether a change has been approved. The lifecycle status (Active or Archived) says whether a published mapping is currently in force. Only a Published mapping can be archived. A Draft that is no longer wanted is withdrawn, not archived.
+Figure 3. Approval status of a change (top) and lifecycle of a published mapping (bottom)
+Trend or status
+Meaning
+Shown in framework
+Emerging
+Demand is rising. The skill is new or newly required for the role.
+Yes
+Current
+Required at today’s demand. In the sample 217 of 268 active mappings.
+Yes
+Declining
+Still required but demand is falling. Usually Optional. In the sample 19 mappings.
+Yes
+Archived
+No longer required. Stored for history. Requirement type is Legacy only. In the sample 10 mappings.
+No. On request only
+Legacy only is a requirement type used only on archived mappings. Active mappings use the types in Section 8.2. The sample uses Mandatory (178 active mappings) and Optional (90). All 10 archived mappings are Legacy only at level 1 (Awareness), their last recorded requirement.
+8.9 Archive and restore rules [v3.0]
+ID
+Requirement
+Priority
+AR-01
+Each mapping has a lifecycle status, Active or Archived, separate from its approval status.
+P0
+AR-02
+A mapping is Archived exactly when its skill trend is Archived. The system enforces this rule.
+P0
+AR-03
+Default views exclude archived mappings: role framework, skill pickers, search, counts, dashboards, standard exports, gap analysis, development suggestions, career mobility, workforce planning and AI suggestions.
+P0
+AR-04
+Archived mappings are available only when a permitted user explicitly asks (Show archived skills, or include_archived=true in the API). They are returned separately from active mappings and are read-only.
+P1
+AR-05
+Archiving requires a reason category (End of life, Replaced by successor, Regulation change, No demand) and a free-text reason. The system records the date and the user.
+P1
+AR-06
+Only Published mappings can be archived. Draft mappings are withdrawn.
+P1
+AR-07
+If a role would have no active mappings left, the system warns the curator and asks for confirmation. The warning is a soft block.
+P1
+AR-08
+Archiving sets the requirement type to Legacy only and keeps the last required level and importance as history.
+P1
+AR-09
+A curator can restore an archived mapping. It returns as Active with the same Pixel ID, trend Declining, requirement type Optional and a review flag. These defaults are proposed.
+P1
+AR-10
+Every archive and restore writes an append-only event: Pixel ID, action, user, time, reason, previous trend and previous values.
+P0
+AR-11
+A skill with no active mappings is shown as Archived (all roles) in the library and hidden from pickers by default (Section 7.8).
+P1
+AR-12
+Archive and restore follow the approval policy in Section 10.6.
+P1
+AR-13
+An archive export produces a separate file on request, for permitted users only. The request is logged.
+P2
+AR-14
+Counts show active mappings. A dashboard or role page may show an optional +N archived indicator.
+P1
+AR-15
+Archiving applies the downstream effects in Section 8.11.
+P1
+AR-16
+Evolution suggestions may propose archiving a mapping. They create a Draft only and never archive automatically (Section 22.9).
+P3
+Reason category
+Use when
+Sample example
+End of life
+Vendor or community support has ended
+Python 2, AngularJS 1.x
+Replaced by successor
+A newer skill does the same job
+Hadoop MapReduce
+Regulation change
+A rule or standard was withdrawn
+LIBOR Rate Reporting, ICD-9-CM Coding
+No demand
+No evidence of use in the industry
+None in the sample
+8.10 Viewing archived skills on request [v3.0]
+The default experience never shows archived mappings. Figure 4 shows the on-request path.
+Figure 4. Default read path and on-request path to archived mappings
+How to ask. A role page shows a quiet link such as “2 archived skills: view” when archived mappings exist and the user has the archive:read permission. The API uses include_archived=true.
+What the panel shows. Pixel ID, role, skill, industry, last required level, reason category and text, archive date and confidence score. The panel is read-only and labelled Archived.
+Kept separate. Archived items are returned in their own list. They never appear inside the active list, even with a flag on each item.
+Closing. Closing the panel returns the user to the active-only view. Nothing in the framework changes.
+8.11 Effects of archiving on other modules [v3.0]
+Figure 5. What happens across the platform when a mapping is archived
+Module
+Effect when a mapping is archived
+8 Employee skill profiles
+The recorded level and evidence stay as history, labelled retired. They are not deleted.
+9 Skill assessment
+Open assessment campaigns for the skill are closed with a notice. Completed assessments are kept.
+10 Skill gap analysis
+The mapping is excluded from required levels, gaps and priorities.
+11 Development planning
+Open activities for the skill are flagged for review. New plans do not suggest it.
+12 Career mobility
+Excluded from path comparison, readiness and difficulty.
+13 Dashboard, 16 Search
+Excluded from counts, filters and results unless archived items are requested.
+17 Workforce planning
+Excluded from the skill demand outlook.
+15 AI layer, 18 Evolution
+Not suggested for mapping. May propose archive or restore as Draft items.
+8.12 Acceptance criteria [v3.0]
+Each mapping shows one Pixel ID in the format PX-<role_id>-<skill_id>, and no Role Skill ID or Framework ID appears in the interface.
+Opening a role shows active mappings only, with the number of archived mappings available as a link for permitted users.
+Archiving requires a reason and is blocked for Draft mappings. The last-active-mapping warning appears when relevant.
+An archived mapping disappears from every default view at once and appears in the archived panel with its reason and date.
+Restoring returns the mapping with the same Pixel ID and a review flag.
+Counts reconcile: active plus archived equals total stored, with no duplicate Pixel IDs.
+9. Module 5: Proficiency Framework
+9.1 Purpose
+Define what each proficiency level means for every skill. The system provides a default five-level model. Companies can customise terminology and descriptions.
+9.2 Default levels
+Level
+Name
+Meaning
+L1
+Awareness
+Understands basic concepts
+L2
+Foundational
+Performs simple tasks with guidance
+L3
+Competent
+Works independently on regular tasks
+L4
+Advanced
+Handles complex tasks and improves processes
+L5
+Expert
+Establishes standards and guides others
+9.3 Skill-specific definitions
+The same level must not mean the same activity for every skill. Example, SQL:
+L1: understands tables, rows and columns, and what SQL is used for.
+L2: writes basic SELECT queries; uses WHERE and ORDER BY; simple filtering.
+L3: writes JOIN queries; uses GROUP BY and aggregates; handles subqueries; independently performs routine extraction.
+L4: optimises complex queries; understands execution plans; designs efficient retrieval logic; handles large datasets.
+L5: defines query design standards; solves complex performance issues; guides other developers; designs organisation-wide best practice.
+9.4 Behavioural anchors
+Observable examples that help a manager judge whether a level is achieved. Example, Communication: L1 understands basic workplace communication; L2 communicates routine information clearly; L3 explains complex information to colleagues and stakeholders; L4 handles difficult conversations and adapts to audiences; L5 establishes communication practices and coaches others.
+9.5 Configuration
+Administrators can create and rename levels, add descriptions and assessment criteria, configure a company-wide framework, create job-family-specific variations and set different requirements for different roles.
+9.6 Acceptance criteria
+Create and edit levels; add skill-specific descriptions and behavioural anchors.
+Display level definitions while assessing; support configurable scales.
+Preserve historical assessment definitions when a framework changes.
+10. Module 6: Framework Governance and Approval
+10.1 Purpose
+A company may have hundreds of roles and thousands of skills. Changes must be controlled to prevent inconsistent or unauthorised modifications.
+10.2 Approval workflow (example)
+A department manager creates a role profile (Draft) and submits it for review. HR is notified and reviews responsibilities and skills. A subject-matter expert validates technical requirements. HR approves and the role becomes Published.
+10.3 Statuses
+Draft, In Review, Changes Requested, Approved, Published, Archived.
+10.4 Change history
+Every important change records what changed, previous value, new value, who made it, who approved it, date and time, and reason. Example: Python requirement for Senior Data Analyst changed from L3 to L4. The previous version is preserved.
+10.5 Acceptance criteria
+Configurable approval workflows; assign reviewers; submit, reject and request revisions.
+Record approval decisions; maintain complete audit history; publish approved versions.
+Prevent unapproved changes from affecting active employee assessments.
+Suggestions from career mobility (CM-04) and evolution (RE-14) create Draft items only and pass through this workflow. [v1.1, v1.2]
+10.6 Archive and restore governance [v3.0]
+Archiving and restoring are framework changes. They use the same approval flow as other changes (UC-11) and are fully logged. Figure 6 shows the flow.
+Figure 6. Governance flow for adding, editing, archiving or restoring a mapping
+Policy. Each company sets who may archive directly and when approval is needed. Proposed default: approval is required for Mandatory mappings and for any mapping with open assessments. Optional and Declining mappings may be archived by the HR administrator with a reason.
+Suggestions are drafts. Suggestions from AI (Module 15), career mobility (CM-04) and evolution (RE-14, AR-16) create Draft items only.
+Evidence status. Trends in the sample are knowledge-based and not verified. The review screen shows the evidence status and confidence next to the proposal.
+History. The audit event records the Pixel ID, action, reason, user, time and the previous trend and values. Restoring writes a second event. Nothing is overwritten.
+11. Module 7: Employee Management
+11.1 Purpose
+Maintain employee records and connect each employee with the appropriate role, career level and department.
+11.2 Employee profile fields
+Employee ID, full name, email, department, business unit, reporting manager, current job role, career level, location, joining date, employment status and assigned skill profile. Sensitive employee information is limited to what the platform needs.
+11.3 Employee import
+CSV/Excel import. Example columns: Employee ID, Name, Email, Department, Role (E001 Rahul, IT, Backend Developer; E002 Priya, Analytics, Data Analyst; E003 Aman, HR, HR Executive). The import validates required columns, duplicate employee IDs, invalid emails, unknown departments and unknown job roles, and shows errors before importing records.
+11.4 Acceptance criteria
+Create, edit, import and deactivate employees; maintain employee history.
+Assign job role, career level and reporting manager.
+Restrict access based on organisation and permissions.
+12. Module 8: Employee Skill Profiles
+12.1 Purpose
+Every employee has a personal skill profile combining skills required by their role, skills declared by the employee, skills assessed by managers, skills validated through assessments and skills supported by project or certification evidence.
+12.2 Example
+Employee: Rahul Sharma, Backend Developer, Mid-Level.
+Skill
+Required
+Current
+Gap
+Python
+4
+3
+1
+SQL
+3
+3
+0
+API Development
+4
+2
+2
+Cloud Computing
+3
+2
+1
+Problem Solving
+4
+4
+0
+12.3 Evidence portfolio
+Employees attach evidence to skills: completed project, GitHub repository, certification, assessment result, work sample, manager feedback, training completion. Evidence has a source, date and validation status.
+12.4 Provenance rule
+The system distinguishes self-reported, manager-assessed and validated skills, and expired or outdated evidence. A self-reported level is never automatically presented as verified proficiency.
+12.5 Acceptance criteria
+Generate a profile from the employee’s current role; allow additional skills.
+Support self-assessment and evidence attachment.
+Display skill status and provenance; maintain assessment history.
+Compare current and required proficiency.
+13. Module 9: Skill Assessment
+13.1 Purpose
+Measure actual proficiency using methods suited to each skill, since not every skill can be assessed with a multiple-choice questionnaire.
+13.2 Assessment methods
+Self-assessment, manager assessment, technical quiz, practical assignment, project evaluation, peer assessment, external certification evidence, structured interview and work sample evaluation.
+13.3 Example: Python
+An employee claims Python L3. The system provides conceptual questions, coding exercises, debugging tasks and a practical assignment. The assessor reviews the work. The system records score, evaluated proficiency, assessor, evidence, date, feedback and confidence or validation status.
+13.4 Workflow
+Manager or HR selects an employee, the skills and the method, and assigns the assessment. The employee completes it. The assessor reviews results. Proficiency is updated after validation. The employee receives feedback.
+13.5 Configuration
+Create assessments, add questions and practical tasks, assign, set deadlines, evaluate responses, add feedback, approve results and retain previous results.
+13.6 Acceptance criteria
+Support multiple methods; allow assignment; record results and evidence; support manual evaluation and assessor comments.
+Maintain assessment history; prevent unauthorised result modification.
+Never convert course completion directly into validated proficiency.
+14. Module 10: Skill Gap Analysis
+14.1 Purpose
+Identify the difference between required and current proficiency. This is one of the platform’s primary analytical capabilities.
+14.2 Calculation
+Skill Gap = Required Proficiency − Current Proficiency. Required Python 4 and current Python 2 gives a gap of 2. If the employee meets or exceeds the requirement, the gap is zero.
+14.3 Priority
+The system considers gap size, skill importance, whether the skill is mandatory, whether it is needed immediately and whether the evidence is reliable. Priority is configurable, not hard-coded.
+Skill
+Gap
+Importance
+Priority
+Python
+2
+Critical
+High
+Cloud
+1
+Medium
+Medium
+Excel
+0
+High
+None
+Communication
+2
+High
+High
+14.4 Views
+Employee: my skill gaps. Manager: team skill gaps.
+Department: department competency gaps. Company: organisation-wide capability gaps.
+14.5 Acceptance criteria
+Compare required and current proficiency; identify missing skills and insufficient proficiency.
+Support importance-based prioritisation; filter by employee, role and department.
+Display gaps visually; export results.
+Distinguish missing assessment data from confirmed low proficiency.
+15. Module 11: Skill Development Planning
+15.1 Purpose
+Convert gaps into actionable plans. The platform recommends practical development activities, not just online courses.
+15.2 Activity types
+Training course, practical project, workplace assignment, mentoring, job shadowing, certification, workshop, reading material, peer learning.
+15.3 Example
+Employee Rahul Sharma, API Development, current L2, target L4.
+Activity
+Target
+Learn REST API concepts
+Knowledge
+Build a CRUD API
+Practical application
+Implement authentication
+Intermediate application
+Build an integrated backend project
+Advanced application
+Complete practical assessment
+Validation
+15.4 Development card
+Activity title, related skill, current and target proficiency, description, learning resource, assigned mentor, due date, status, evidence and reviewer feedback.
+15.5 Acceptance criteria
+Generate plans from gaps; create activities manually; assign mentors; add learning resources.
+Track progress; submit and review evidence; reassess skills; compare proficiency before and after.
+Accept gap lists from readiness results (CM-15) and future-ready skills from evolution suggestions (RE-18) as proposed activities. [v1.1, v1.2]
+16. Module 12: Career Mobility [v1.1]
+This module refines and replaces the v1.0 “Career Pathing” module. v1.0 defined career pathing at a high level. It had no requirements for how moves are compared, how readiness is calculated or how future workforce needs are estimated.
+16.1 Purpose
+Help employees, managers and HR see which moves are possible from a role, how far apart two roles are in skill terms and how ready a given employee is for a target role, using the skills framework as the common language.
+16.2 Movement types
+Every defined career path has exactly one movement type.
+Movement type
+Definition
+Example
+Vertical
+Move to a higher career level in the same job family and track
+Data Analyst to Senior Data Analyst
+Vertical (track change)
+Higher level, different career track
+Senior Data Analyst (technical) to Analytics Lead (management)
+Vertical (skip-level)
+Rise of two or more levels. An exception needing extra approval
+Backend Software Engineer to Technical Lead
+Lateral
+Same career level, different role, often a different job family
+Data Analyst to Data Engineer
+Cross-functional
+Different job family and department, at the same or an adjacent level
+Backend Software Engineer to Product Manager
+The system calculates a level change (target level rank minus source level rank) for every path and warns the administrator if the movement type contradicts it, for example a path marked Lateral whose level change is not zero.
+16.3 Career path record
+A career path is a defined, approved, directional move from one role to another. Data Analyst to Data Engineer and Data Engineer to Data Analyst are separate paths.
+Field
+Description
+Path ID
+Unique identifier
+From role, To role
+Both must be published roles in the same organisation
+Movement type
+One of the five types above
+Level change
+Calculated from career level ranks
+Typical months in role
+Indicative time before the move is usually considered
+Extra requirements
+Evidence or experience beyond skills, such as a rotation or leadership trial
+Approval required
+Yes by default for every official move
+Status and version
+Draft, Published, Archived, with version history
+Requirements
+CM-01: Administrators can create, edit, publish and archive career paths, subject to the governance workflow in Module 6.
+CM-02: A path may only connect published roles. Archiving a role flags all paths that use it for review.
+CM-03: Paths are directional and are not created automatically as reverse pairs.
+CM-04: The system suggests candidate paths from skill overlap and level change. Suggestions are reviewable and never become paths until approved. Path suggestions can also target projected future roles (RE-11). [v1.2]
+16.4 Path comparison metrics
+For any two roles the system calculates the following from required levels in the role-skill mapping. They are computed on demand and need not be stored as the source of truth.
+Metric
+Definition
+Skills in target role
+Number of skills mapped to the target role
+Shared skills
+Target-role skills also mapped to the source role
+New skills
+Target-role skills not mapped to the source role
+Skills needing a higher level
+Shared skills where the target’s required level exceeds the source’s
+Level points to close
+Sum over target-role skills of the positive difference between target and source required levels. A new skill counts at its full required level
+Skill overlap %
+Shared skills divided by skills in target role
+Move difficulty
+Low, Medium or High, from the thresholds below
+Default difficulty thresholds (configurable per company)
+Difficulty
+New skills
+Level points to close
+Low
+2 or fewer
+14 or fewer
+Medium
+5 or fewer
+22 or fewer
+High
+Anything above Medium
+Anything above Medium
+A move is Low only if both Low conditions hold, and Medium only if both Medium conditions hold. Version 1 counts every mapped skill regardless of requirement type. A company option to count Mandatory skills only is an open decision (Section 37).
+Requirements
+CM-05: Any user may compare any two published roles they have permission to view, whether or not a defined path exists.
+CM-06: The comparison view lists each skill with source level, target level, difference and whether the skill is shared or new.
+CM-07: Thresholds are stored as versioned company settings.
+16.5 Employee career aspirations
+Employees may record up to two target roles, labelled Primary and Secondary. Aspirations are the employee’s own statement of interest, not a recommendation or a company commitment.
+CM-08: Employees can add, change and remove aspirations at any time.
+CM-09: Employees see the comparison and gaps for their own aspirations without manager involvement.
+CM-10: Managers see an employee’s aspirations only after the employee chooses to share them (Section 27).
+CM-11: If no defined path exists between the current role and an aspiration, the system still shows the skill comparison, labels the move “No defined path” and prompts the employee to discuss it with their manager.
+16.6 Readiness
+Readiness describes how many of a target role’s skills an employee already meets at the required level.
+A skill is met when the employee’s latest validated or manager-assessed level is at least the target role’s required level. A skill with no recorded level counts as not met.
+Share met = skills met divided by skills in the target role.
+Gap points = sum of the positive differences between required and actual levels across the target role’s skills.
+Default readiness bands (configurable per company)
+Band
+Share met at least
+Ready now
+90%
+Ready in 6-12 months
+70%
+Ready in 12-24 months
+50%
+Long-term / stretch
+Below 50%
+Band names are indicative labels, not promises about timing. The system shows the skills behind every band and never presents a band without them.
+Requirements
+CM-12: Readiness is calculated for each employee and aspiration and recalculated when assessments or role requirements change.
+CM-13: Self-assessed levels are shown but clearly marked. A company setting decides whether they count toward readiness. The default is that they do not count until validated.
+CM-14: The detail view shows, per target skill, the required level, the employee’s level, the gap and the assessment type and date.
+CM-15: The gap list can be sent to Development Planning (Module 11) as proposed activities.
+CM-16: Any change of role, level or track is recorded as an approved decision by an authorised person. Readiness never changes a person’s role.
+16.7 Governance and approval
+Official moves follow a workflow: employee or manager proposal, manager recommendation, HR review, approval by the authorised decision maker.
+Skip-level and track-change moves require an additional approver defined by company policy.
+Every step is recorded in the audit log with the readiness result and assumption version in force.
+16.8 Views
+User
+View
+Employee
+My career options: available paths from my role, comparison to each, my aspirations and readiness, suggested development
+Manager
+Team mobility: shared aspirations of my reports, readiness and gaps, development recommendations
+Department head
+Mobility within and out of the department, roles with no outgoing or incoming paths
+HR administrator
+Path library, path coverage by role, approval queue, readiness distribution (aggregated)
+16.9 Acceptance criteria
+A company can define vertical, lateral and cross-functional paths and publish them through approval.
+The system compares any two published roles and returns the Section 16.4 metrics.
+An employee can record aspirations and see a readiness result with the full gap list.
+A missing path between two roles is clearly labelled and not silently ignored.
+No move, promotion or assignment change can happen without a recorded human approval.
+Results match the worked examples in Section 33.
+17. Module 13: Workforce Intelligence Dashboard
+17.1 Purpose
+Give management an overview of organisational skills and capabilities by turning individual employee data into workforce-level insight.
+17.2 Company dashboard metrics
+Total employees, total job roles, total mapped skills, roles with complete skill profiles, employees with completed assessments, skill gap distribution, critical skill shortages, departments with major gaps, emerging skill requirements and employees with potential internal mobility.
+Demonstration values (not calculated data) for ABC Technologies: 500 employees, 42 job roles, 185 skills in the framework, 360 assessed employees, 74 critical skill gaps, 38 published role profiles, 210 employees with development plans.
+17.3 Filters and visualisations
+Filters: department, job family, job role, career level, location, skill category, skill, assessment status, time period.
+Visualisations: skill coverage heatmap, department-wise skill gaps, role proficiency matrix, skill distribution charts, career progression maps, emerging skill trends, development progress.
+17.4 Extensions from the addendums
+Mobility and planning views [v1.1]: role plan table, skill outlook table with risk colouring, career mobility pipeline, roles with no internal pipeline, and plan export (details in Section 21.8).
+Evolution views [v1.2]: skill trends by horizon with confidence, company exposure by skill, open evolution suggestions and the aggregated impact analysis (Module 18).
+17.5 Acceptance criteria
+Display metrics from actual database records; support interactive filtering.
+Allow drill-down from company to department to employee, subject to permission.
+Export permitted reports; respect data access restrictions.
+Display the reporting period and last data refresh time.
+Aggregated views suppress groups smaller than five (configurable). [v1.1, v1.2]
+17.6 Active-only metrics [v3.0]
+All dashboard counts, trend tallies and coverage metrics use active mappings. A role card may show +N archived.
+The industry trend view shows Current, Emerging and Declining. Archived counts appear only in an archived lens for permitted users.
+Skill library and role views show Skills Mapped as the active count, as in the Job_Roles and Skills_Library sheets of the sample.
+18. Module 14: Industry and External Skills Intelligence
+18.1 Purpose
+Provide a reference layer beyond a company’s internal data: industry requirements, occupational structures and emerging skills. Extended in v1.2 from “market information” to evidence-backed trend scoring and role evolution suggestions, delivered through Module 18. [v1.2]
+18.2 External reference sources
+Potential datasets: Singapore Skills Frameworks and sector information, O*NET, ESCO, national occupational standards, government labour-market dashboards, industry reports and licensed job-market data providers. These are potential sources, not assumed free or unrestricted APIs. Before importing data we validate usage rights, commercial redistribution permissions, attribution requirements, update frequency, API availability, geographic coverage and data quality.
+Web scraping is out of scope for v1. Evolution evidence comes from licensed, public-framework, company and expert sources (Section 22.5). [v1.2]
+18.3 Sector framework library
+Eventually, searchable industry frameworks. Example sector: Information and Communications. Users explore occupations, job roles, job descriptions, technical skills, generic competencies, career progression, training recommendations and industry information.
+18.4 Industry dashboards
+Sector-level occupation information, in-demand skills, emerging skills, related occupations, skill relationships and potential role transitions. External data is always labelled as external reference information, not an individual company’s verified requirements.
+18.5 Acceptance criteria
+Maintain external source metadata; record source and retrieval date; support import and update workflows.
+Support mapping external skills to internal skills; identify possible duplicate skills.
+Respect licensing restrictions; display data freshness.
+Store evidence items with licence and summarise rather than copy external content (RE-01). [v1.2]
+19. Module 15: AI Intelligence Layer
+19.1 Purpose
+Reduce the manual work of creating and maintaining role and skill frameworks. AI does not replace company decision-making.
+19.2 AI use cases
+ID
+Use case
+Input
+Output
+A
+Job description extraction
+Uploaded job description
+Title, responsibilities, outcomes, required and preferred skills, experience, qualifications
+B
+Role creation
+Natural-language role description
+Suggested structured role profile
+C
+Skill extraction
+Role responsibilities
+Relevant skills from the master library
+D
+Skill matching
+Skill name from an uploaded document
+Closest existing skill, confidence, reason, duplicate warning
+E
+Proficiency recommendation
+Role, level, skill, responsibilities
+Suggested level and explanation
+F
+Skill gap explanation
+Required level, current level, evidence
+Explanation of the gap and recommended actions
+G
+Development plan generation
+Employee skill gaps
+Suggested learning, projects, mentors, assessments
+H
+Emerging skills intelligence
+Permitted external data and internal role changes
+Potential new skill requirements, and growth adjustments for planning [v1.1]
+I
+Evolution signal extraction [v1.2]
+Evidence documents and datasets
+Structured signals (skill or role, direction, source, date) with the term mapped to the library
+J
+Projected profile drafting [v1.2]
+Skill trends and current role profile
+Draft projected role profile and candidate future roles
+K
+Suggestion explanation [v1.2]
+Evidence, scores, assumptions
+Plain-language explanation of a suggestion and what would change it
+All suggested changes must be reviewable.
+19.3 AI implementation rules
+Use structured outputs; return references to existing skill IDs where possible.
+Do not create duplicate skills silently.
+Distinguish extracted information from inferred information.
+Explain suggestions and provide confidence or uncertainty indicators.
+Do not publish role or skill changes automatically.
+Do not invent certifications, industry standards or external evidence.
+Do not determine promotion, employment or displacement decisions independently.
+Log all AI operations, including the model and version used (RE-21). [v1.2]
+Every capability in Modules 12, 17 and 18 must work without AI. [v1.1, v1.2]
+19.4 Example AI output
+Input: “Create a Data Analyst role responsible for SQL reporting, Power BI dashboards and business analysis.” Expected structured result: role title Data Analyst; job family Data & Analytics; suggested skills SQL, Data Analysis, Power BI, Data Visualisation, Business Communication; suggested responsibilities extract data, prepare reports, build dashboards, identify business trends. Each suggestion is editable and linked to its source or reasoning.
+20. Module 16: Search and Discovery
+The platform has a common search experience across job roles, job families, skills, skill categories, employees (subject to permissions), career pathways and external industry frameworks. Search supports synonyms and alternative terms.
+Searching “Python” returns the Python skill, roles requiring Python, employees with Python skills, departments with Python gaps and related learning resources.
+Searching “Data Analyst” returns the role profile, required skills, career levels, related roles and available career pathways.
+Archived skills in search [v3.0]. Search indexes active mappings only. Archived mappings are indexed separately and returned only inside the archived view for users with the archive:read permission. A search by Pixel ID returns the mapping together with its status.
+21. Module 17: Workforce Planning [v1.1]
+21.1 Purpose
+Give department heads and HR a transparent view of whether the organisation will have the people and skills it needs over a planning horizon, using headcount plans and skill requirements already maintained in the platform. This is a planning aid based on stated assumptions, not a prediction engine.
+21.2 Inputs
+Input
+Level
+Source
+Current headcount
+Role
+Calculated from employee role assignments
+Annual attrition rate
+Role
+Entered by HR administrator
+Planned headcount at horizon
+Role
+Entered by department head or HR
+Competent level threshold
+Company
+Setting. Default L3 (Competent)
+Skill demand growth adjustment
+Skill
+Entered. For example emerging skills expected to grow. May be proposed from skill trends (RE-17) [v1.2]
+Planning horizon
+Plan
+Default 12 months
+Readiness bands
+Company
+Section 16.6 settings
+All inputs belong to a workforce plan with a name, horizon, status (Draft, Approved, Archived), owner and version.
+21.3 Role-level supply and demand
+For each role in a plan:
+Expected exits = current headcount × annual attrition rate (pro rata for horizons other than 12 months).
+Net positions to fill = planned headcount − (current headcount − expected exits), rounded to whole positions. A surplus is shown as zero and surpluses are reported separately.
+Internal pipeline (ready now) = employees whose readiness for that role is Ready now.
+Internal pipeline (ready in 6-12 months) = employees whose readiness is in that band.
+Filled from internal = the smaller of net positions and the Ready-now pipeline.
+External hires needed = net positions − filled from internal, never below zero.
+Known simplification: an internal move leaves a vacancy in the person’s previous role. Version 1 does not model backfill chains and states this on screen.
+21.4 Skill demand outlook
+For each skill in the plan:
+Demand today = sum of current headcount over roles that require the skill at or above the competent threshold.
+Demand planned = the same sum using planned headcount.
+Adjusted planned demand = planned demand × (1 + growth adjustment), rounded up.
+Supply = employees whose recorded level for the skill is at or above the competent threshold.
+Shortfall = adjusted planned demand − supply, never below zero.
+Coverage = supply ÷ adjusted planned demand.
+Trend = Growing, Stable or Declining from the sign of the growth adjustment.
+Risk (default, configurable)
+Coverage
+High
+Below 60%
+Medium
+60% to below 85%
+Low
+85% or higher
+Not applicable
+No planned demand
+Supply counts people at the competent level regardless of their current role, because the aim is to show available capability. The screen says so.
+21.5 Data quality safeguards
+The plan shows the share of employees with a validated assessment for each skill. Coverage built on mostly self-assessed or missing data displays a low-confidence indicator.
+A skill with no recorded assessments shows “No assessment data”, not zero supply.
+Planned headcount for a role without a published profile is rejected.
+21.6 Scenarios
+Version 1 supports one active plan per horizon with duplicate-and-edit for comparisons. Dedicated scenario modelling (for example “hire 20% faster” or “attrition rises 5 points”) is a Phase 4B enhancement.
+21.7 Role of AI (optional)
+AI may propose skill growth adjustments from permitted internal and external data (use case H) and explain a shortfall in plain language. Suggestions are labelled, reviewable and never change a plan until a person accepts them. Planning works fully without AI.
+21.8 Outputs and dashboard additions
+Role plan table: current, planned, exits, net positions, internal pipeline, external hires.
+Skill outlook table with risk colouring and filters by category and risk.
+Career mobility pipeline: people in each readiness band for each target role.
+Roles with no internal pipeline (no incoming defined paths or no ready candidates).
+Export of a plan as a report with the assumption version and date.
+21.9 Acceptance criteria
+An administrator can create a plan, enter assumptions and see supply, demand and risk without any AI features.
+Changing an input recalculates dependent figures and records the change in the audit log.
+An approved plan is stored as a snapshot and can be re-opened with its original results.
+Results match the worked examples in Section 33.
+Aggregated views respect the minimum group size rule in Section 27.
+22. Module 18: Role and Skill Evolution [v1.2]
+22.1 The change in one paragraph
+The platform must not only describe today’s roles and skills. It must also identify which roles and skills are likely to evolve and suggest what the company should change. For a Reporting Analyst, for example, the system shows what the role is likely to become and how its technical skills are likely to shift, so HR and managers can update the framework before the gap opens.
+Module 18 is advisory: it proposes changes, people decide, and nothing in the framework changes without the normal approval flow (UC-11). It extends Module 14 (external skill intelligence), the AI use cases (Section 19), the career mobility paths (Section 16) and the skill demand outlook (Section 21.4).
+22.2 Key terms
+Term
+Meaning
+Evolution signal
+One piece of evidence that a skill or role is changing, with source, date and direction
+Skill trend
+Emerging, Growing, Stable or Declining, for a stated horizon
+Horizon
+The look-ahead period. Defaults: near (1 to 2 years) and medium (3 to 5 years)
+Projected role profile
+A proposed future version of a role: skills added, removed and levels changed
+Evolution type
+How a role is expected to change: Evolving, Split, Merge, Rename, Emerging, Declining
+Evolution suggestion
+A recorded, reviewable proposal to change a role, skill or career path
+Confidence
+High, Medium or Low, from the number and agreement of independent sources
+“Declining” describes the expected share of work or required level of a skill. It does not mean the skill is worthless, and it never refers to a person.
+22.3 Worked example: Reporting Analyst
+The skill directions below are illustrative hypotheses. In the product every direction must come from evidence (Section 22.5). In the ABC Technologies sample data, “Reporting Analyst” is an alternative title of the Data Analyst role (R001).
+Role view
+Item
+Output
+Role today
+Data Analyst (alternative title: Reporting Analyst), Mid-Level
+Horizon
+Medium, 3 to 5 years
+Evolution type
+Split into two candidate roles
+Candidate future role A
+Analytics Engineer: builds governed data models and automated pipelines that replace hand-built reports
+Candidate future role B
+Insights Analyst: answers business questions, runs analysis and communicates decisions
+Reason
+Routine report production is increasingly self-service and automated, so work moves toward building trusted data foundations or toward interpretation and decisions
+Confidence
+Shown with the evidence list. Low if fewer than two independent sources agree
+Skill evolution for the role
+Skill
+Required today
+Direction
+Suggested change
+Excel
+3
+Declining
+Lower to 2 and make Preferred. Manual spreadsheet reporting is being automated
+Power BI
+3
+Stable
+Keep, and map through the parent skill Data Visualisation so the requirement is tool-neutral
+SQL
+4
+Stable
+Keep at 4
+Python
+2
+Growing
+Raise to 3 for automation and data preparation
+Statistics
+3
+Growing
+Keep at 3 for A, raise to 4 for B
+Data Modelling
+not mapped
+Growing
+Add as Preferred at 2 for the current role, 3 for A
+Data Visualisation
+not mapped
+Growing
+Add as Preferred at 3, with data storytelling in the descriptors
+Data Privacy and Governance
+2
+Growing
+Raise to 3 as self-service access spreads
+Generative AI Literacy
+not mapped
+Emerging
+Add as Preferred at 2, rising to 3
+Machine Learning Fundamentals
+2, Developmental
+Growing
+Keep Developmental. Raise to 3 for B
+What the company does next
+The reviewer opens the suggestion, reads the evidence for each skill, and edits or rejects any line.
+If accepted, the system creates Draft items only: a new version of the Data Analyst role and Draft profiles for the two candidate roles, using the projected skills.
+The impact analysis shows, in aggregate, how many current Data Analysts would have gaps against each projected profile and how many level points they would need to close.
+The system proposes new career paths from Data Analyst to the two candidate roles, and growth adjustments for Python and Generative AI Literacy in the workforce plan.
+Everything goes through the normal approval flow before any employee sees it.
+22.4 Requirements
+All Module 18 requirements are Phase 4C. Priority is P3 unless stated.
+Evidence and signals
+ID
+Requirement
+RE-01
+Store each evidence item with its source, date, link, licence, a short summary written in the platform’s own words, and the skill or role it relates to
+RE-02
+Accept evidence from company data, licensed datasets, public skill frameworks, published outlook reports and expert input. Web scraping is out of scope for v1
+RE-03
+Map evidence terms to the skill library using synonyms. Unmapped terms are flagged as candidate new skills
+RE-04
+Show the age of each evidence item and flag items older than the freshness window (default 12 months)
+Skill trends
+ID
+Requirement
+RE-05
+Classify each library skill as Emerging, Growing, Stable or Declining for each horizon, with score, confidence and evidence
+RE-06
+Propose candidate new skills to the skill library flow (UC-08), never adding them directly
+RE-07
+Show company exposure for each skill: roles, employees and planned headcount that depend on it
+Role evolution
+ID
+Requirement
+RE-08
+For each Published role, produce a projected role profile per horizon: skills to add or remove, level changes, requirement-type changes
+RE-09
+Assign an evolution type (Evolving, Split, Merge, Rename, Emerging, Declining) with the reasons
+RE-10
+Suggest candidate future roles, each with a projected skill profile, and compare each to today’s role using the Section 16.4 metrics
+RE-11
+Suggest career paths from today’s role to the candidate future roles
+Suggestion workflow
+ID
+Requirement
+RE-12
+Every suggestion is a record with a status: Suggested, In expert review, Accepted, Edited and accepted, Deferred, Rejected, plus reviewer and reason
+RE-13
+Expert review step: assign reviewers by job family and record agreement or dissent
+RE-14
+Accepting a suggestion creates Draft items only (role version, new role, skill change, career path). Nothing is published automatically
+RE-15
+Every suggestion is explainable: evidence, scores, assumptions and what would change it
+Impact and downstream use
+ID
+Requirement
+RE-16
+Impact analysis: employees whose gaps would increase against a projected profile, level points to close, most affected skills, indicative development demand. Aggregated by default, groups under five suppressed
+RE-17
+Propose skill growth adjustments for workforce planning from skill trends, subject to approval
+RE-18
+Employees see future-ready skills for their role and suggested development actions. Private to the employee by default
+Operations and governance
+ID
+Requirement
+RE-19
+Scheduled refresh (default quarterly) re-scores trends and flags suggestions whose evidence has changed
+RE-20
+Works without AI. Manual evidence entry and expert ratings alone must produce trends. AI only helps extract signals and draft explanations
+RE-21
+Audit log for every suggestion and decision. Record the AI model and version where AI is used
+RE-22
+Wording uses “evolving” and “future-ready”, never “at risk” or “replaced”. No individual-level prediction of job loss
+22.5 Evidence sources and the Skilled Sapiens reference
+Source types
+Source type
+Examples
+Used for
+Company data
+Published roles, assessments, workforce plans, hiring plans, strategy inputs such as planned automation or AI projects
+Internal demand and supply, exposure
+Public occupation and skill frameworks
+O*NET, ESCO, national skills frameworks such as Singapore’s Skills Frameworks
+Baseline taxonomy and role comparisons
+Workforce outlook reports
+Published reports such as the World Economic Forum Future of Jobs reports
+Directional evidence on growing and declining skills
+Job-posting datasets
+Licensed or customer-provided datasets
+Demand trend by skill and role title
+Technology signals
+Tool release notes, standards, adoption surveys
+Substitution and new-tool signals
+Expert review
+Internal subject-matter experts and external domain experts
+Judgement, validation, dissent
+Every external source must be used within its licence terms, cited in the product and summarised rather than copied.
+What the product takes from Skilled Sapiens
+The website skilledsapiens.com was reviewed. It is a career mentorship and placement community with mentors drawn from IIM and IIT alumni and industry professionals, domain tracks (consulting, finance, sales and marketing, product management, HR), live projects, workshops and a resource library. It does not publish role or skill trend data, so it is not an evidence source for this module, and its marketing figures are not used.
+The product takes three ideas from its model:
+Expert panels by domain. Reviewers are assigned per job family, as its mentors are per domain (RE-13).
+Development formats. Mentoring, live projects and workshops become activity types in development plans for future-ready skills (RE-18).
+Guided path. Choose a track, get matched to a mentor, practise, stay connected. This maps to: pick a future role, see skill gaps, get a plan, reassess.
+Any partnership or content use with that organisation needs a separate agreement and is out of scope.
+22.6 How evolution is calculated
+The method is transparent and configurable. All weights and thresholds are proposed defaults, stored as a versioned assumption set.
+Pipeline: (1) Collect evidence items from allowed sources. (2) Normalise terms to the company’s skill library, flagging unmapped terms. (3) Score each skill’s trend per horizon. (4) Project role profiles from the trends. (5) Classify each role’s evolution type. (6) Review by experts, then by the HR owner. (7) Apply accepted changes as Draft items through UC-11. (8) Refresh on the schedule and re-check open suggestions.
+Skill trend score. Each signal is scored from −1 (strongly falling) to +1 (strongly rising). The trend score is the weighted sum T = Σ (wᵢ × sᵢ), where the weights sum to 1.
+Signal
+Default weight
+External demand change (licensed data, reports)
+40%
+Expert rating
+30%
+Internal planned demand change
+20%
+Automation or substitution exposure
+10%
+Trend
+Rule (default)
+Emerging
+Score at or above +0.5 and the skill is new or mapped to few roles
+Growing
+Score at or above +0.25
+Stable
+Score between −0.25 and +0.25
+Declining
+Score at or below −0.25
+Confidence: High when three or more independent sources agree and one is an expert review. Medium with two sources. Low with one.
+Projected role profile. Start from the role’s current skill requirements and apply the trends. Suggestions are proposals for the reviewer to edit.
+Declining skill: lower the required level by one (minimum 1) or change it to Preferred.
+Growing skill: raise the required level by one (maximum 5), or add it as Preferred if not mapped.
+Emerging skill: add as Preferred or Developmental at level 2.
+Stable skill: no change.
+Candidate new skills go to UC-08 first.
+Role evolution type. Compare current and projected profiles using the Section 16.4 metrics (shared skills, new skills, level points, overlap).
+Type
+Default rule
+Evolving
+Projected overlap at least 70% and level points to close at most 14
+Split
+The projected skills form two clusters, each overlapping a different candidate role by at least 60%
+Merge
+Two roles’ projected profiles overlap by at least 80%
+Rename
+Market title differs but the profile overlap is at least 90%
+Emerging
+A role in an external framework has no company equivalent, and at least half its skills are already in the library
+Declining
+At least half the role’s Mandatory skills are Declining and planned headcount is falling
+22.7 Use cases UC-36 to UC-42
+These extend the Developer Guide (UC-01 to UC-35).
+UC-36 Review skill trends. Actors: HR Admin, Department Head, expert reviewer.
+Open Skill evolution and pick a horizon. The table lists each skill with trend, score, confidence and company exposure.
+Open a skill to see the evidence items, signal scores and which roles depend on it.
+Add manual evidence or an expert rating. Scores recalculate and the change is logged.
+Rules: show evidence age. Flag low-confidence skills. A skill with no evidence shows “No evidence”, not Stable.
+UC-37 Review role evolution. Actors: HR Admin, Department Head, expert reviewer.
+Open a Published role (for example Data Analyst) and choose Future view.
+The page shows the evolution type, candidate future roles, the projected skill table and the comparison metrics.
+Experts review each line and record agree, change or disagree with a comment. The HR owner chooses Accept, Edit and accept, Defer or Reject.
+Rules: a rejection needs a reason. A deferred suggestion is re-checked at the next refresh.
+UC-38 Apply an accepted suggestion. Actor: HR Admin.
+From an accepted suggestion choose Create drafts. The system creates a new Draft version of the role, Draft profiles for new candidate roles, Draft skill changes and Draft career paths. Each follows UC-11.
+Rules: nothing is published from this step. Each draft links back to the suggestion and its evidence.
+UC-39 Impact analysis. Actors: HR Admin, Department Head.
+Open Impact on a suggestion. The page shows, in aggregate, employees with gaps against the projected profile, level points to close, most affected skills and indicative development demand.
+The user can send growth adjustments to the workforce plan (UC-29) and skills to development planning.
+Rules: aggregated by default. Suppress groups under five.
+UC-40 Future-ready view for employees. Actors: Employee, manager if shared.
+The employee opens My future skills: skills expected to grow or emerge for their role, their current level and suggested development actions including mentoring and projects.
+They can add actions to a development plan (UC-21) or compare a candidate future role (UC-23).
+Rules: show published and approved projections only. Wording follows RE-22.
+UC-41 Manage evidence sources and expert panel. Actors: HR Admin, Platform Admin for shared sources.
+Add a source with type, licence, reliability rating and refresh frequency. Upload or enter evidence items, or connect a licensed dataset. Assign expert reviewers to job families and set review deadlines.
+Rules: a source without a licence note cannot be used. Expert reviewers see only the roles and evidence they are assigned.
+UC-42 Scheduled refresh. Actors: System, HR Admin.
+On the schedule, the system re-scores trends and re-checks open suggestions. Suggestions whose evidence changed are marked Needs review and the owner is notified. The HR Admin updates or closes them.
+Rules: a refresh never changes a Published role. It only creates or updates suggestions.
+22.8 Governance, privacy and quality
+Human decision. Evolution output is guidance. No role, skill or career path changes without UC-11 approval.
+No individual prediction. The module works on roles and skills. It never scores a person’s likelihood of leaving or being displaced.
+Evidence and licences. Every suggestion is traceable to cited sources used within their terms.
+Bias and balance. Show dissent from experts. Do not present Low-confidence trends as findings.
+Careful framing. Neutral wording. Employee-facing views focus on opportunity and development.
+Employee impact. Impact analysis is aggregated. Legal and works-council review is needed before using it for restructuring in any jurisdiction.
+Freshness. Evidence older than the freshness window is flagged, and old trend scores show their calculation date.
+22.9 Alignment with the sample framework and the Archived state [v3.0]
+The sample framework labels each mapping Current, Emerging, Declining or Archived and gives a numeric confidence score. Module 18 uses Emerging, Growing, Stable and Declining and a High, Medium or Low confidence. The two are aligned as follows.
+Sample trend
+Module 18 trend
+Note
+Current
+Stable or Growing
+Required at present demand. A configurable table maps scores to labels (SA-05).
+Emerging
+Emerging
+Same meaning.
+Declining
+Declining
+Same meaning. Describes a skill’s requirement, never a person.
+Archived
+No trend. A lifecycle state
+The outcome after a skill is no longer required. It is decided through governance and is not a score.
+Figure 7 shows how evidence can lead to an archive suggestion. The proposed default test is: Declining at two consecutive reviews, no Mandatory mappings left for the role and industry, confidence Medium or higher, and expert confirmation. The suggestion is a Draft. People decide.
+Figure 7. From evidence to an archive decision
+Confidence score. The sample stores a number from 0.50 to 0.76. The platform shows the number and a band label. The calculation and bands are defined in the separate confidence score document. Until that is approved, imported scores are shown as recorded.
+23. Main Application Navigation
+Navigation is role-based. Users never see modules they are not authorised to access. Items added by the addendums are marked.
+Company / HR Portal: Dashboard, Organisation, Job Architecture, Job Descriptions, Skill Library, Role-Skill Mapping, Proficiency Framework, Employees, Assessments, Skill Intelligence, Development Plans, Career Mobility [v1.1], Workforce Planning [v1.1], Skill Evolution (trends, role future view, suggestions, evidence sources, expert panel) [v1.2], Industry Intelligence, Reports, Approvals, Settings.
+Manager Portal: My Dashboard, My Team, Team Skill Matrix, Assessments, Skill Gaps, Development Plans, Career Readiness and Team Mobility [v1.1], Reports.
+Employee Portal: My Dashboard, My Profile, My Skills, Assessments, My Skill Gaps, Development Plan, Career Explorer and My Career Options [v1.1], My Future Skills [v1.2], My Evidence Portfolio.
+24. Complete Example: From Company Setup to Employee Development
+This example shows how the modules work together.
+Company registration. ABC Technologies registers. HR creates the Technology, Data & Analytics and Software Engineering departments.
+Job architecture. HR creates the Software Engineering job family and under it Backend Developer, Frontend Developer, QA Engineer and Technical Lead, each with multiple career levels.
+Role creation. HR creates Senior Backend Developer with responsibilities, expected outcomes, experience requirements and career level.
+Skill mapping. The system suggests Python, SQL, API Development, System Design, Cloud Computing, Problem Solving and Communication. The department head reviews and approves.
+Proficiency definition. The company sets expected levels: Python L4, SQL L3, API Development L4, System Design L4, Communication L3.
+Employee onboarding. HR imports 50 employees and assigns roles.
+Skill assessment. Employees complete self-assessments. Managers review profiles and assign technical assessments.
+Skill gap analysis. The system compares employee proficiency with the requirements of their roles.
+Development planning. Employees receive recommended activities. Managers assign practical projects and mentors.
+Progress and reassessment. Employees complete activities and submit evidence. Assessors validate progress.
+Workforce intelligence. Management sees which teams are strongest, which skills are missing, where training investment is required and which employees could move into other roles.
+Extended lifecycle [v1.1, v1.2]
+Career mobility. Employees record aspirations, compare roles and see readiness with full skill detail. Official moves follow the approval workflow.
+Workforce planning. HR and department heads create a plan with attrition and planned headcount, and review supply, demand and skill risk.
+Evolution. The platform scores skill trends from evidence, suggests how roles such as Data Analyst may evolve, and experts review the suggestion. Accepted suggestions create Drafts only, which then follow the normal approval flow. Impact feeds the workforce plan and development planning.
+This is the complete product lifecycle.
+25. Functional Requirements Summary
+25.1 Core requirements (v1.0)
+ID
+Requirement
+Priority
+FR-001
+Organisation registration and management
+P0
+FR-002
+Department and hierarchy management
+P0
+FR-003
+Job family management
+P0
+FR-004
+Job role creation and editing
+P0
+FR-005
+Job description upload and extraction
+P0
+FR-006
+Master skill library
+P0
+FR-007
+Skill categories and relationships
+P0
+FR-008
+Role-skill mapping
+P0
+FR-009
+Proficiency level management
+P0
+FR-010
+Role and skill approval workflow
+P0
+FR-011
+Version history and audit logs
+P0
+FR-012
+Employee import and management
+P1
+FR-013
+Employee skill profiles
+P1
+FR-014
+Skill self-assessment
+P1
+FR-015
+Manager assessment
+P1
+FR-016
+Skill gap calculation
+P1
+FR-017
+Team and company skill matrix
+P1
+FR-018
+Workforce dashboard
+P1
+FR-019
+Development plans
+P2
+FR-020
+Career pathways (refined and expanded by CM-01 to CM-16)
+P2
+FR-021
+External industry frameworks
+P2
+FR-022
+AI-assisted role and skill suggestions
+P2
+FR-023
+Advanced AI recommendations
+P2
+FR-024
+HRMS and LMS integrations
+P3
+25.2 Career mobility and workforce planning (v1.1)
+ID
+Requirement
+Priority
+CM-01 to CM-04
+Career path library with governance and suggestions
+P2
+CM-05 to CM-07
+Role comparison and configurable thresholds
+P2
+CM-08 to CM-11
+Employee aspirations and privacy
+P2
+CM-12 to CM-16
+Readiness calculation, evidence display and human-only decisions
+P2
+WP-01
+Versioned planning assumption sets
+P2
+WP-02
+Workforce plans with role-level inputs
+P2
+WP-03
+Role-level supply and demand calculation (Section 21.3)
+P2
+WP-04
+Skill demand outlook and risk rating (Section 21.4)
+P2
+WP-05
+Data quality safeguards and low-confidence flags
+P2
+WP-06
+Plan snapshots, approval and export
+P2
+WP-07
+Scenario modelling
+P3
+WP-08
+AI-suggested growth adjustments and explanations
+P3
+25.3 Role and skill evolution (v1.2)
+RE-01 to RE-22 (Section 22.4), all Phase 4C, priority P3: evidence and signals (RE-01 to RE-04), skill trends (RE-05 to RE-07), role evolution (RE-08 to RE-11), suggestion workflow (RE-12 to RE-15), impact and downstream use (RE-16 to RE-18) and operations and governance (RE-19 to RE-22).
+25.4 Role skill framework (v3.0)
+PX-01 to PX-07 (Section 8.7): Pixel ID. P0 except PX-05 and PX-06 (P1). Built in Phase 1.
+AR-01 to AR-16 (Section 8.9): archived-skill lifecycle. AR-01 to AR-03 and AR-10 are P0 (Phases 0 and 1). AR-04 to AR-09, AR-11, AR-12, AR-14 and AR-15 are P1, AR-13 is P2 and AR-16 is P3.
+SA-01 to SA-05 (Appendix C): sample framework import and alignment. P1 except SA-05 (P3).
+26. Non-Functional Requirements
+26.1 Performance
+Standard pages load within 3 seconds under normal conditions. Search returns within 2 seconds for typical datasets. Large imports run asynchronously. Dashboard calculations are optimised and paginated where necessary. Long-running AI operations show processing status. These are initial targets and must be validated under load testing. Performance and behaviour at several thousand employees must be tested during Phases 3A and 4A. [v1.1]
+26.2 Scalability
+Multiple organisations, thousands of job roles, large reusable skill libraries, large employee datasets, concurrent users and future API integrations.
+26.3 Security
+Multi-tenant data isolation, role-based access control, secure authentication, password hashing, encrypted network communication, secure file storage, audit logging, session management, rate limiting, input validation and protection against common web application vulnerabilities.
+26.4 Privacy
+Employee skill information is accessible only to authorised users. The system supports data access restrictions, data export, retention policies, employee data correction, consent or lawful processing requirements where applicable, secure deletion workflows and privacy-aware reporting. Employee-level mobility and evolution data follow the additional rules in Section 27.
+26.5 Reliability
+Regular backups, error logging, recovery mechanisms, database migration tracking, monitoring and graceful handling of AI and external API failures.
+26.6 Accessibility
+Responsive interface, keyboard navigation, clear form validation, accessible charts and tables, readable typography and consistent navigation.
+27. Permissions and Privacy for Career, Planning and Evolution Data [v1.1, v1.2]
+Employee aspirations and readiness are among the most sensitive data in the platform.
+Data
+Employee
+Manager
+Department head
+HR administrator
+Own aspirations and readiness
+View and edit
+n/a
+n/a
+n/a
+Direct report’s aspirations
+n/a
+After employee shares
+No
+With a recorded reason
+Direct report’s readiness details
+n/a
+After employee shares
+Aggregated only
+With a recorded reason
+Career path library
+View published
+View published
+View and propose
+Full
+Workforce plans
+No
+View their team’s role rows
+View and propose for their department
+Full
+Evolution suggestions and impact
+Approved projections only (My future skills)
+Only if shared
+View and review for their department
+Full
+Rules
+Aspirations are private to the employee until the employee chooses to share them. Employees are told clearly who can see them.
+Aggregated reports (for example readiness by role, or evolution impact) suppress any group smaller than five people. The threshold is configurable.
+Readiness and aspiration data must not be used as an input to performance ratings or compensation decisions.
+HR access to individual readiness records is logged with a reason.
+Retention and employee rights (access, correction, deletion) follow the company’s privacy configuration.
+Legal review of employee-level readiness data is required before launch in each jurisdiction. Legal and works-council review is needed before using evolution impact analysis for restructuring.
+Expert reviewers see only the roles and evidence they are assigned. Employee-facing evolution views are private to the employee by default and use opportunity wording (RE-22).
+Role-skill mappings and archived data [v3.0]. The archived view uses two permissions, archive:read and archive:write. Proposed defaults are shown and are configurable per company.
+Data
+Employee
+Manager
+Department head
+HR administrator
+Active, published mappings
+View for own role
+View for their team’s roles
+View
+Full
+Archived mappings (on request)
+No
+No
+View for own department
+View
+Archive and restore actions
+No
+No
+Propose
+Full, within the approval policy
+Archive export
+No
+No
+No
+With permission, logged
+Lifecycle audit events
+No
+No
+View for own department
+Full
+28. Recommended Technical Architecture
+The application should be modular, maintainable and easy for a small team to extend. Since we start from scratch, avoid unnecessary microservices. A modular monolith is recommended for version 1: multiple well-separated functional modules running as one deployable backend application.
+28.1 Suggested technology stack
+Layer
+Recommended technology
+Frontend
+Next.js + TypeScript
+UI
+Tailwind CSS + reusable component library
+Backend
+Next.js server modules or NestJS
+API
+REST API
+Database
+PostgreSQL
+ORM
+Prisma
+Authentication
+Auth.js or managed authentication
+File storage
+S3-compatible object storage
+AI integration
+Provider-independent AI service layer
+Background jobs
+Redis + BullMQ
+Charts
+Recharts
+Validation
+Zod
+Deployment
+Docker-based deployment
+Monitoring
+Structured logs and error monitoring
+The final stack is confirmed by the developer before implementation.
+28.2 High-level architecture
+Frontend: HR, manager, employee and platform administrator interfaces.
+Backend modules: Authentication, Organisation, Job Architecture, Skill Library, Role-Skill Mapping, Proficiency, Employee Management, Assessments, Skill Gap Engine, Development Planning, Career Mobility [v1.1], Workforce Planning [v1.1], Evolution and Evidence [v1.2], Analytics, AI Services, Notifications, Governance.
+Database: PostgreSQL.
+External services: AI provider, file storage, email service, external occupational datasets, licensed evidence datasets [v1.2], future HRMS/LMS integrations.
+Background jobs: imports, AI operations, readiness recalculation and the scheduled evolution refresh (default quarterly) [v1.2].
+28.3 Architectural rule
+Do not put business logic in frontend components. Skill gap calculation, readiness, path comparison, plan calculation and trend scoring are reusable backend services used by employee dashboards, manager dashboards, company reports and career comparisons. Thresholds, weights and assumptions are read from versioned assumption sets, never hard-coded.
+29. Data Model (Conceptual)
+This is a conceptual model, not the final SQL schema.
+29.1 Core tables (v1.0)
+Area
+Tables
+Platform and organisation
+organisations, users, organisation_users, departments, business_units, locations, roles_permissions, audit_logs
+Job architecture
+industries, job_families, job_roles, career_tracks, career_levels, role_versions, role_responsibilities, role_outcomes
+Skill architecture
+skills, skill_categories, skill_aliases, skill_relationships, skill_versions, proficiency_frameworks, proficiency_levels, proficiency_descriptors, behavioural_anchors
+Role-skill relationships
+role_skill_mappings, role_skill_requirements, role_mapping_versions, approval_workflows, approval_records
+Employee data
+employees, employee_role_assignments, employee_skill_profiles, employee_skill_evidence, employee_assessments, assessment_results, assessment_reviews
+Development and career
+skill_gaps, development_plans, development_activities, learning_resources, mentors, career_paths, career_transitions
+External intelligence
+external_data_sources, external_occupations, external_skills, external_role_skill_mappings, data_import_jobs
+AI
+ai_jobs, ai_suggestions, ai_review_records, ai_usage_logs
+29.2 Career mobility and planning additions [v1.1]
+All tables carry an organisation ID and the standard audit fields.
+Table
+Purpose
+Key fields
+career_paths
+Defined moves between roles
+from_role_id, to_role_id, movement_type, typical_months, extra_requirements, approval_required, status, version
+career_path_versions
+History of path changes
+path_id, version, changed_by, change_note
+employee_aspirations
+Employee target roles
+employee_id, target_role_id, priority, shared_with_manager, created_at
+readiness_snapshots
+Stored readiness results
+aspiration_id, calculated_at, skills_required, skills_met, share_met, gap_points, band, assumption_version_id
+readiness_skill_details
+Skill-level basis for a snapshot
+snapshot_id, skill_id, required_level, actual_level, assessment_type, assessed_on
+planning_assumption_sets
+Versioned company thresholds
+thresholds for difficulty, readiness, risk and competent level; version; status
+workforce_plans
+A plan
+name, horizon_months, status, owner_id, assumption_set_id, version
+workforce_plan_roles
+Role inputs and results
+plan_id, role_id, current_headcount, attrition_rate, planned_headcount, results fields
+workforce_plan_skills
+Skill inputs and results
+plan_id, skill_id, growth_adjustment, demand and supply result fields
+29.3 Evolution additions [v1.2]
+Table
+Purpose
+Key fields
+evidence_sources
+Where evidence comes from
+name, type, licence, url, reliability, refresh_frequency
+evidence_items
+One piece of evidence
+source_id, skill_id or role_id, direction, summary, date, link
+skill_trends
+Trend per skill and horizon
+skill_id, horizon, score, class, confidence, assumption_set_id, calculated_at
+skill_trend_signals
+Signals behind a trend
+trend_id, signal_type, value, weight, evidence_id
+role_evolution_profiles
+Projected profile summary
+role_id, horizon, evolution_type, overlap, level_points, confidence
+projected_role_skills
+Projected skill lines
+profile_id, skill_id, current_level, projected_level, change_type, requirement_type
+evolution_suggestions
+Reviewable proposals
+subject_type, subject_id, suggestion_type, status, rationale, origin (user, system, AI)
+expert_reviews
+Reviewer verdicts
+suggestion_id, reviewer_id, verdict, comment
+evolution_assumption_sets
+Weights, thresholds, horizons
+version, status
+29.4 Database design rules
+Every organisation-owned record carries an organisation ID.
+Global master skills are separate from company-specific skills.
+Role-to-skill mappings are stored separately from role records.
+Employee proficiency is stored separately from role-required proficiency. Plan assumptions are also separate. [v1.1]
+Historical assessment records are never overwritten. Readiness snapshots are append-only: corrections create a new snapshot. [v1.1]
+Published framework versions remain reproducible. Path and plan versions are retained for audit and cannot be hard-deleted once referenced. [v1.1]
+Comparison metrics (Section 16.4) are calculated on demand and may be cached, but the role-skill mapping remains the source of truth. [v1.1]
+Projections never overwrite the Published role-skill mapping. [v1.2]
+Use database transactions for multi-record updates, foreign keys and unique constraints for integrity, and avoid permanent deletion of records with historical references.
+All important modifications have audit history.
+29.5 Pixel ID and lifecycle additions [v3.0]
+Figure 8. Conceptual data model for mappings, crosswalk, audit and approvals
+Item
+Change
+role_skill_mappings
+Add pixel_id (key per organisation), lifecycle_status, archive_reason_category, archive_reason, archived_on, review_flag. Unique pair (organisation_id, role_id, skill_id). The mapping also carries the current skill_trend, demand_direction, observation_period, trend_rationale, confidence_score and evidence_status (history is held with the trend records in Section 29.3).
+pixel_id_crosswalk
+New, read-only. Old mapping identifier, old framework identifier and the Pixel ID.
+mapping_lifecycle_events
+New, append-only. Pixel ID, action (archive or restore), user, time, reason, previous trend and previous values.
+Active view
+A database view of Active mappings that every read path uses. No query repeats the filter by hand.
+Skill status
+Derived from the count of active mappings, not stored.
+evolution_suggestions
+Add suggestion type archive. The suggestion refers to a Pixel ID.
+Rules
+Archived if and only if skill_trend is Archived. Archived rows need a reason and date and requirement type Legacy only. Pixel ID equals PX- plus role_id plus - plus skill_id.
+30. API Design Requirements
+Use versioned REST endpoints (/api/v1/...). All endpoints are organisation-scoped, permission-checked and paginated. These are illustrative contracts. The developer finalises request and response schemas, authentication, validation and error formats before implementation.
+Area
+Endpoints (indicative)
+Authentication
+POST /auth/login, POST /auth/logout, GET /auth/me
+Organisation
+GET/POST /organisations, GET/POST /organisations/{id}/departments
+Job architecture
+GET/POST /job-families, GET/POST /job-roles, GET/PUT /job-roles/{id}
+Skills
+GET/POST /skills, GET /skills/{id}, GET /skills/search?q=python
+Role-skill mapping
+GET/POST /job-roles/{id}/skills, PUT/DELETE /role-skill-mappings/{id}
+Employee skills
+GET/POST /employees/{id}/skills, GET /employees/{id}/skill-gaps
+Assessments
+POST /assessments, GET /assessments/{id}, POST /assessments/{id}/submit, POST /assessments/{id}/review
+Dashboard
+GET /analytics/organisation, /analytics/departments, /analytics/skill-gaps
+Career paths [v1.1]
+GET/POST /career-paths, GET/PATCH /career-paths/{id}, POST /career-paths/{id}/publish
+Role comparison [v1.1]
+GET /roles/{from}/compare/{to}
+Aspirations [v1.1]
+GET/POST /employees/{id}/aspirations, DELETE /employees/{id}/aspirations/{aid}
+Readiness [v1.1]
+GET /employees/{id}/readiness, GET /employees/{id}/readiness/{aid}/details
+Assumption sets [v1.1]
+GET/POST /planning/assumption-sets, POST /planning/assumption-sets/{id}/publish
+Workforce plans [v1.1]
+GET/POST /planning/plans, GET /planning/plans/{id}/roles, GET /planning/plans/{id}/skills, POST /planning/plans/{id}/approve
+Planning aggregates [v1.1]
+GET /analytics/mobility-pipeline, GET /analytics/skill-outlook
+Skill trends [v1.2]
+GET /evolution/skills, GET /evolution/skills/{id}
+Role evolution [v1.2]
+GET /evolution/roles/{id}, GET /evolution/roles/{id}/impact
+Suggestions [v1.2]
+GET /evolution/suggestions, POST /evolution/suggestions/{id}/review, POST /evolution/suggestions/{id}/accept, POST /evolution/suggestions/{id}/create-drafts
+Evidence [v1.2]
+GET/POST /evolution/evidence, GET/POST /evolution/sources
+Evolution assumptions [v1.2]
+GET/POST /evolution/assumption-sets
+Role-skill mapping endpoints [v3.0]. DELETE on a Published mapping is replaced by the archive action. DELETE remains for Draft mappings only.
+Purpose
+Endpoint (indicative)
+Notes
+Framework for a role
+GET /job-roles/{id}/skills
+Active mappings only, plus archived_count
+On request
+GET /job-roles/{id}/skills?include_archived=true
+Two separate lists: skills and archived. Needs archive:read
+One mapping
+GET /role-skill-mappings/{pixel_id}
+Any lifecycle status, shown in the response
+Resolve an old ID
+GET /role-skill-mappings/legacy/{old_id}
+Returns the Pixel ID during the transition
+Archive
+POST /role-skill-mappings/{pixel_id}/archive
+Reason required. 409 if the last active mapping and not confirmed
+Restore
+POST /role-skill-mappings/{pixel_id}/restore
+Returns the mapping with a review flag
+Archive export
+GET /job-roles/{id}/skills/archived/export
+Separate file. Needs archive:read. Logged
+31. Development Roadmap
+Do not build every module simultaneously. Every phase produces a working and testable application. v1.1 split v1.0 Phase 3 into 3A and 3B and added 4A and 4B to Phase 4. v1.2 added Phase 4C.
+Phase
+Deliverables
+Depends on
+Exit criteria
+0 Foundation
+Project setup, authentication, organisation management, database, role-based access, navigation, basic design system, audit logging foundation
+n/a
+Users can log in and create an organisation with correct access boundaries
+1 Core Framework Builder
+Job architecture, job families, career levels, job roles, job description upload, master skill library, skill categories, proficiency framework, role-skill mapping, approval workflow, version history
+Phase 0
+A company can create a complete role profile and publish its skill requirements without employee assessments
+2 Employee Skill Intelligence
+Employee import and profiles, self-assessment, manager assessment, evidence records, skill gap engine, employee skill matrix, manager dashboard
+Phase 1
+A company can assess employees and identify skill gaps against published role requirements
+3A Career Mobility [v1.1]
+Career path library, role comparison, aspirations, readiness, approval workflow, employee and manager views
+Phase 2
+An employee sees options from their role, compares to a target and views a readiness result with full skill detail. An approved move is recorded with audit history
+3B Development linkage [v1.1]
+Development plans, learning resources, mentoring, gap list to development plans (Module 11), employee career dashboard
+Phase 3A
+Employees can identify and work towards their next career role
+4 Intelligence and AI
+AI role creation, skill extraction, skill matching, proficiency suggestions, development recommendations, external industry datasets, workforce intelligence dashboard
+Phase 3
+AI suggestions can be generated, reviewed, approved and traced to their inputs
+4A Workforce Planning [v1.1]
+Assumption sets, workforce plans, skill demand outlook, planning dashboards
+Phase 3A for the internal pipeline
+HR can create and approve a 12-month plan and reproduce its results from the stored snapshot
+4B Scenarios and AI assistance [v1.1]
+Scenario modelling, AI-suggested growth adjustments and explanations
+Phase 4A
+Scenarios can be compared. AI suggestions are reviewable
+4C Role and Skill Evolution [v1.2]
+Evidence library, skill trends, projected roles, expert review, suggestion workflow, impact analysis
+Published roles, assessments, Phase 4A
+A company can load evidence, see skill trends with confidence, review an evolution suggestion for a role, accept it into Draft items and see the impact, all without AI
+5 Enterprise Expansion
+HRMS integrations, LMS integrations, advanced analytics, multi-geography configuration, advanced governance, enhanced reporting, enterprise security improvements
+Phase 4
+n/a
+The MVP (Section 32) gains only the Pixel ID, the lifecycle status field and the active-only default (v3.0). Everything else in the addendums stays outside it.
+Where the v3.0 items are built [v3.0].
+Phase
+v3.0 deliverables
+Requirements
+0 Foundation
+Append-only lifecycle event log
+AR-10
+1 Core Framework Builder
+Pixel ID generation and uniqueness. Lifecycle status field. Active-only default in all views
+PX-01 to PX-04, PX-07, AR-01 to AR-03
+2 Employee Skill Intelligence
+Archive and restore actions, reason categories, archived view, effects on profiles, assessments and gaps, derived skill status, sample import
+AR-04 to AR-09, AR-11, AR-12, AR-15, SA-01 to SA-04
+3A, 3B, 4A
+Archived mappings excluded from mobility, development and planning
+AR-03, AR-15
+4 Intelligence and AI
+Pixel ID search, legacy ID resolution, archive export, dashboard +N archived
+PX-05, PX-06, AR-13, AR-14
+4C Evolution
+Archive suggestions and configurable trend label mapping
+AR-16, SA-05
+32. MVP Definition
+The MVP must be useful to an actual company, not just a collection of screens. The first release allows this complete workflow:
+Register a company, create departments, job families, job roles and career levels.
+Upload job descriptions and build a skill library.
+Map skills to job roles and define proficiency requirements.
+Submit and approve role frameworks.
+Import employees and assign them to roles.
+Collect self-assessments and validate skill proficiency.
+Calculate skill gaps and display a company skill matrix.
+Give every role-skill mapping a Pixel ID and a lifecycle status, and read active mappings only in every MVP view. [v3.0]
+The MVP does not need a full learning management system, an advanced career recommendation engine, workforce planning, evolution intelligence or extensive external market intelligence. It must, however, have the right data foundation to support them later.
+33. Acceptance Tests and Worked Examples
+33.1 Initial end-to-end scenario (MVP)
+The development team uses this scenario as an end-to-end test. Company: ABC Technologies. Department and job family: Data & Analytics. Role: Data Analyst, Mid-Level.
+Skill
+Required
+Actual (employee Rahul, Data Analyst Mid-Level)
+Gap
+SQL
+4
+3
+1
+Excel
+3
+3
+0
+Power BI
+3
+2
+1
+Python
+2
+2
+0
+Statistics
+3
+2
+1
+The system must identify three skill gaps, show required and actual proficiency, display the role-level skill matrix, allow the manager to create development activities, preserve assessment results and update the employee profile after a validated reassessment. This scenario must work end to end before the MVP is complete.
+33.2 Career mobility and planning worked examples [v1.1]
+These come from the ABC Technologies sample dataset (ABC_Technologies_Sample_Framework_Data_v2.xlsx) and must be reproduced using default thresholds.
+Path comparison
+From to To
+Target skills
+Shared
+New
+Higher level
+Level points
+Overlap
+Difficulty
+Junior Data Analyst to Data Analyst
+11
+10
+1
+9
+11
+91%
+Low
+Data Analyst to Data Engineer (lateral)
+13
+5
+8
+2
+27
+38%
+High
+Readiness
+Ananya Reddy (Backend Software Engineer) considering Senior Backend Engineer, which requires 16 skills. She meets 15, so share met is 94% (above the 90% default for Ready now), with one gap of one level point. Band: Ready now. The detail view shows the single missing skill and its levels.
+Rahul (Data Analyst) considering Senior Data Analyst meets none of the 13 target skills at the required level. Share met is 0%, band Long-term / stretch, with 22 gap points. This confirms readiness reads the employee’s actual levels, not the current role’s requirement.
+Role plan (12-month horizon). Data Analyst: 3 people today, 12% annual attrition, so expected exits are 0.36. Planned headcount is 4. Net positions are 4 − (3 − 0.36), which rounds to 1. With no one Ready now, external hires needed are 1.
+Skill outlook. Cloud Computing: demand today is 8 people at L3 or above, planned demand is 12, growth adjustment is 10%, so adjusted planned demand is 14 (12 × 1.10 rounded up). Supply is 8, shortfall is 6 and coverage is 57%. That is below 60%, so risk is High and trend is Growing.
+33.3 Evolution acceptance scenarios [v1.2]
+#
+Scenario
+Expected result
+S15
+Reporting Analyst. Data Analyst is Published. Load evidence for the ten skills in Section 22.3 and run the review
+A Split suggestion with two candidate roles, a projected skill table, evidence per line and a confidence level
+S16
+Accept the suggestion
+Draft items are created and linked to it. Nothing is Published. Approval follows UC-11
+S17
+Impact
+Aggregated counts and level points appear. Groups under five are suppressed
+S18
+No AI
+With AI disabled, manual evidence and expert ratings still produce trends and a suggestion
+S19
+Stale evidence
+Evidence older than the freshness window is flagged and lowers confidence
+S20
+Refresh
+New evidence changes a trend. The open suggestion is marked Needs review. No Published role changes
+S21
+Employee view
+An employee sees only approved projections, in opportunity wording, and can add actions to a plan
+Scenario numbering continues from earlier scenarios (S1 to S14) maintained in the Developer Guide.
+33.4 Role skill framework acceptance scenarios [v3.0]
+#
+Scenario
+Expected result
+V3-01
+Given role R001 and skill S001 are mapped and approved
+The mapping is Published and Active with Pixel ID PX-R001-S001. No other mapping has that ID
+V3-02
+Given the sample data (278 stored mappings, 10 archived) is imported. An HR administrator opens the framework
+268 mappings are shown. None is archived. Role R031 shows a link for 2 archived mappings
+V3-03
+Given a Declining Mandatory mapping and the approval policy is on. A curator archives it with reason End of life
+The change goes to review. After approval the mapping is hidden from default views and an audit event is written
+V3-04
+Given a permitted user opens the archived panel for R031. A user without archive:read tries the same
+The permitted user sees Python 2 (PX-R031-S053) and Hadoop MapReduce (PX-R031-S055) with reason, date, level and confidence. The other user gets access denied
+V3-05
+Given a role has one active mapping and a curator archives it
+A warning asks for confirmation. Without confirmation nothing changes
+V3-06
+Given PX-R031-S053 is restored
+It is Active with the same Pixel ID, trend Declining, requirement type Optional and a review flag. The role now shows one more active mapping
+V3-07
+Given AngularJS 1.x (S054) is archived in roles R005 and R026
+Employee profiles keep the recorded level as history. Gap analysis for R005 excludes it. Open development activities for it are flagged
+V3-08
+Given the sample data is loaded, run the reconciliation
+268 active plus 10 archived equals 278. 0 duplicate Pixel IDs. 0 archived mappings in the framework view. 60 active skills and 5 archived in every role
+34. Important Product Decisions and Restrictions
+These are baseline product rules.
+The platform is multi-tenant from the beginning.
+Global skills and organisation-specific skills are separated.
+Roles and skills have unique IDs, and the same skill is reusable across roles.
+Skill requirements are defined per role and career level.
+Required proficiency is separate from employee proficiency. Assessment evidence is retained.
+AI-generated suggestions are reviewable. Published frameworks are versioned. Changes have approval and audit history.
+External datasets have source and licensing metadata.
+Employee assessment data is permission-controlled.
+No automatic promotion or hiring decisions based solely on AI scores. Readiness and evolution output never change a role, level, track or career path without recorded human approval. [v1.1, v1.2]
+No destructive changes to historical assessment data.
+Avoid hard-coded industry, role and skill assumptions in application logic.
+Web scraping stays out of v1. Evolution evidence comes from licensed, public-framework, company and expert sources. [v1.2]
+No individual-level prediction of job loss, departure or displacement. [v1.2]
+A role-skill mapping has one identifier, the Pixel ID. It never changes. [v3.0]
+Archiving never deletes. Archived mappings are excluded from every default view and returned only on explicit, permitted request. [v3.0]
+Archive suggestions from AI or evolution are Drafts. The platform never archives automatically. [v3.0]
+The word Archived describes a skill’s requirement in a role and industry. It never describes a person. [v3.0]
+35. What Is Not Included in the Initial Product
+To avoid scope expansion, the first release does not include: payroll, attendance management, employee leave management, complete HRMS functionality, full recruitment and applicant tracking, a full learning content authoring platform, salary processing, automated promotion decisions, AI-only employee performance ratings, a large-scale job-market scraping engine, complex compensation benchmarking and native mobile applications.
+Additionally out of scope for the career mobility and planning modules [v1.1]: automated transfer decisions, succession slates and talent ratings (for example nine-box grids), financial workforce budgeting, statistical or machine-learning forecasting of attrition or demand (version 1 uses transparent, user-supplied assumptions) and labour-market forecasting from external data (covered by Modules 14 and 18). Partnerships or content use with mentoring organisations such as Skilled Sapiens are out of scope. [v1.2]
+36. Product Success Metrics
+All metrics must have defined calculation methods and reporting periods.
+Adoption: registered companies, active company administrators, roles created, employees onboarded, active managers.
+Framework quality: percentage of roles with approved skill profiles, percentage of skills with complete proficiency definitions, duplicate skills identified, percentage of role profiles reviewed within the review cycle.
+Employee intelligence: percentage of employees assessed, percentage of skill profiles with validated evidence, skill gaps identified, percentage of employees with development plans.
+Business value: reduction in manual role-framework maintenance, reduction in time to create or update role profiles, internal role mobility, improvement in validated proficiency, reduction in critical workforce skill gaps.
+Framework hygiene [v3.0]: archived mappings found in default views or exports (target 0), percentage of archive actions with a complete reason, time from a Declining flag to an archive decision, archived-view requests per month, duplicate Pixel IDs (target 0).
+37. Open Decisions for the Product Owner
+Career mobility and planning [v1.1]
+Which requirement types count? The sample counts every mapped skill. Should readiness and difficulty count Mandatory skills only, or weight types differently?
+Self-assessments. Should self-assessed levels ever count toward readiness? The proposed default is no until validated.
+Source of headcount and attrition. Manual entry, an HRMS integration, or both? An integration changes Phase 4A scope.
+Backfill chains. Is ignoring them acceptable for version 1, or must internal moves reduce supply in the source role?
+Band labels. Are timing labels such as “Ready in 6-12 months” appropriate, or should bands be named by share met only to avoid implied promises?
+Aspiration limit. Is two aspirations per employee right, and should aspirations expire for review?
+Minimum group size. Is five the right suppression threshold for the first customers?
+Legal review. Which jurisdictions need review before storing employee-level aspirations and readiness, and are works-council or consent steps required?
+Planning horizons. Is a fixed 12-month default sufficient, or are multi-year plans needed at launch?
+Role and skill evolution [v1.2]
+Evidence sources. Which licensed job-posting datasets and outlook reports will the first customers use, and who pays for them?
+Expert panel. Who are the experts for each job family: internal staff, external partners, or both? Is a partnership with a mentor network desirable, and on what terms?
+Horizons and weights. Are the default horizons, signal weights and thresholds right for the first industries?
+Employee visibility. Should employees see projections before the company has approved any framework change?
+Legal review. Which jurisdictions need review of impact analysis, and is employee consultation required?
+Naming. Is Split the right label, or should the product say “Branching roles”?
+Sample data. Should the sample workbook be extended with evidence and projected profiles so developers can test S15 to S21?
+Role skill framework [v3.0]
+Pixel ID format. Keep the readable composite PX-R001-S001, or use a shorter opaque ID? Should role identifiers be unique across the platform so the ID is globally unique?
+Archived-view access. Which roles may open the archived view? The proposed default is HR administrators and department heads for their own department.
+Approval policy. Is approval required for every archive, or only for Mandatory mappings and mappings with open assessments?
+Restore defaults. Are trend Declining and requirement type Optional the right values for a restored mapping?
+Trend labels. Should the platform adopt the sample labels (Current, Emerging, Declining) or the Module 18 labels (Emerging, Growing, Stable, Declining)? Section 22.9 proposes a mapping table.
+Confidence score. Numeric (as in the sample), High, Medium and Low (as in Module 18), or both? The calculation is defined in the separate confidence score document.
+Skill scope. The sample holds technical, tool and industry skills only. Do company frameworks also include behavioural and leadership skills (Section 7.2)?
+Sample placeholders. The archive date (2026-10-31), reason categories and reason text in the sample are placeholders. Who provides the real values?
+38. Basis and Limitations
+Calculations in Section 33.2 were checked against ABC_Technologies_Sample_Framework_Data_v2.xlsx. Only the Data Analyst role profile and Rahul’s five core skills come from the v1.0 acceptance scenario. Other levels, paths, headcounts and rates in the sample are illustrative.
+Employee skill levels in the sample are synthetic. Results show how the formulas behave, not how a real workforce would score.
+Thresholds, attrition rates, growth adjustments, trend weights and evolution rules are starting points and must be set by each company.
+The sample is at a scale of 20 people. Behaviour at several thousand employees must be tested during Phases 3A and 4A.
+The Reporting Analyst skill directions are illustrative hypotheses. In the product every direction must come from cited evidence.
+External sources (O*NET, ESCO, national frameworks, outlook reports, job-posting datasets) are potential sources whose licence and availability must be validated before use.
+Addendum v3.0 [v3.0]. It is based on the sample workbook Role_Skill_Framework_3_Companies_3_Domains_Readable_v3.xlsx: 3 companies, 36 roles, 65 skills, 278 stored mappings (268 active, 10 archived). Trends and confidence scores in the sample are knowledge-based. They are not verified against job-posting or other evidence.
+39. Final Product Vision
+The final product connects the following lifecycle:
+Organisation → Job Architecture → Job Roles → Skills → Proficiency → Employee Assessment → Skill Gaps → Development → Career Mobility → Workforce Planning → Role and Skill Evolution → Workforce Intelligence.
+Every module contributes to this connected system. The platform should be simple enough for an HR administrator to create a role without technical expertise, while keeping enough depth for large organisations to manage thousands of roles, skills and employees.
+The most important development priority is not a visually impressive dashboard. It is a correct, reusable and governed data foundation. Once that foundation works, the employee portals, dashboards, career mobility, workforce planning, evolution intelligence, AI recommendations and industry intelligence all use the same underlying information.
+Appendix A. User journeys [v3.0]
+Each journey follows one person through a task. The columns show what the person does, what the platform does and the data or rule that applies. Every journey uses the sample data and refers to the requirements it exercises.
+A.1 HR administrator builds and publishes a role framework
+Requirements exercised: PX-01, PX-02, PX-04, AR-01. Pixel IDs are created at submission and mappings become Active only when published.
+Figure 9. HR administrator builds and publishes a role framework
+A.2 Hiring manager builds a job profile
+Requirements exercised: AR-03, PX-05. The manager never sees a legacy skill in a profile or export.
+Figure 10. Hiring manager builds a job profile
+A.3 Employee understands role requirements and closes a gap
+Requirements exercised: AR-03, AR-15. Gaps and plans use active skills only.
+Figure 11. Employee understands role requirements and closes a gap
+A.4 Curator reviews trends and archives a retired skill
+Requirements exercised: AR-05 to AR-10, AR-12. Archiving needs a reason, may need approval, and leaves an audit trail.
+Figure 12. Curator reviews trends and archives a retired skill
+A.5 Auditor or planner requests archived skills
+Requirements exercised: AR-04, AR-13. Archived data is on request, read-only and separate.
+Figure 13. Auditor or planner requests archived skills
+A.6 Learning lead prioritises training
+Requirements exercised: AR-03, AR-15. Training priorities ignore retired skills and react to trend changes.
+Figure 14. Learning lead prioritises training
+Appendix B. Diagram index [v3.0]
+Figure
+Diagram
+Where
+Figure 1
+Module map: what v3.0 changes
+Section 4
+Figure 2
+Pixel ID: two identifiers merge into one
+Section 8.7
+Figure 3
+Approval status and lifecycle of a mapping
+Section 8.8
+Figure 4
+Default read path and on-request path
+Section 8.10
+Figure 5
+Effects of archiving across modules
+Section 8.11
+Figure 6
+Governance flow for archive and restore
+Section 10.6
+Figure 7
+From evidence to an archive decision
+Section 22.9
+Figure 8
+Conceptual data model additions
+Section 29.5
+Figure 9
+Journey: HR administrator builds a role framework
+Appendix A.1
+Figure 10
+Journey: hiring manager builds a job profile
+Appendix A.2
+Figure 11
+Journey: employee closes a gap
+Appendix A.3
+Figure 12
+Journey: curator archives a retired skill
+Appendix A.4
+Figure 13
+Journey: auditor requests archived skills
+Appendix A.5
+Figure 14
+Journey: learning lead prioritises training
+Appendix A.6
+Figure 15
+Sample workbook: v2 to v3 data flow
+Appendix C.4
+Appendix C. Sample framework alignment [v3.0]
+C.1 What the sample contains
+Item
+Count
+Companies, departments, roles
+3, 12, 36
+Skills in the library
+65 (60 Active, 5 Archived in every role)
+Stored role-skill mappings
+278
+Shown in the framework (Active)
+268: Current 217, Emerging 32, Declining 19
+Archived (on request)
+10
+Requirement types (active)
+Mandatory 178, Optional 90
+Observation period
+2025-11 to 2026-10
+Confidence score
+0.50 to 0.76, knowledge-based, not verified
+C.2 Sample columns and platform fields
+Sample column
+Platform field
+Note
+Pixel ID
+role_skill_mappings.pixel_id
+New. Replaces Role Skill ID and Framework ID
+Company, Department
+organisations, departments
+Organisation structure (Module 1)
+Role ID, Role Name
+job_roles
+Job architecture (Module 2)
+Skill ID, Name, Category, Definition
+skills
+Master skill library (Module 3)
+Industry
+industries
+The sample repeats the company’s industry on each mapping
+Required Level (1-5), Required Proficiency
+required_level, level name
+The name is derived from the level
+Requirement Type, Importance
+requirement_type, importance
+See C.3 for differences
+Skill Trend, Demand Direction
+skill_trend, demand_direction
+Labels aligned in Section 22.9
+Observation Period, Trend Rationale
+observation_period, trend_rationale
+Evidence status is set to Unverified on import
+Confidence Score
+confidence_score
+Logic in the separate document
+Archived_Skills sheet
+Mappings with lifecycle_status Archived
+Reason, category and date are required
+C.3 Differences between the sample and this PRD
+Topic
+Sample
+This PRD
+Proposed resolution
+Requirement types
+Mandatory, Optional, Legacy only (archived)
+Mandatory, Preferred, Optional, Developmental
+Keep the four types. Add Legacy only for archived mappings. Import as recorded
+Importance
+High, Medium, Low
+Critical, High, Medium in the Section 8.3 example
+Allow Critical. Import sample values unchanged
+Skill categories
+Six technical categories, for example Technical Methods and Tools & Applications
+Technical, Functional, Behavioural, Leadership, Digital and others
+Companies map sample categories to their own on import. Open decision on scope
+Trend labels
+Current, Emerging, Declining, Archived
+Emerging, Growing, Stable, Declining
+Mapping table in Section 22.9
+Confidence
+Number 0.50 to 0.76
+High, Medium, Low
+Show number and band. Logic in a separate document
+Evidence
+Knowledge-based, unverified
+Evidence before direction (Principle 15)
+Imported trends carry Evidence status Unverified and are labelled
+Import and alignment requirements:
+ID
+Requirement
+Priority
+SA-01
+The mapping import accepts the sample columns and validates them (levels 1 to 5, known trend, required fields).
+P1
+SA-02
+Imported trends are stored with Evidence status Unverified until reviewed.
+P1
+SA-03
+Imported rows with trend Archived load as Archived. A row without a reason is rejected or flagged.
+P1
+SA-04
+An import reconciliation report shows active, archived and total counts, duplicate Pixel IDs and unmapped skills, matching the Summary sheet of the sample.
+P1
+SA-05
+A configurable table maps sample trend labels to Module 18 labels.
+P3
+C.4 How the sample workbook changed from v2 to v3
+Figure 15. Sample workbook data flow, v2 to v3

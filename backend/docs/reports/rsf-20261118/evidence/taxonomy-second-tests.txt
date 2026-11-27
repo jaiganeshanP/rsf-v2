@@ -1,0 +1,60 @@
+......................F...FFF.FF..............                           [100%]
+=================================== FAILURES ===================================
+___________________ test_concurrent_canonical_seed_is_atomic ___________________
+tests/test_management_role_regressions.py:104: in test_concurrent_canonical_seed_is_atomic
+    with Session(engine) as db:assert db.scalar(select(func.count()).select_from(RoleAbbreviationMapping))==len(STANDARD_ABBREVIATION_SEEDS)
+E   AssertionError: assert 82 == 25
+E    +  where 82 = scalar(<sqlalchemy.sql.selectable.Select object at 0x11420af90>)
+E    +    where scalar = <sqlalchemy.orm.session.Session object at 0x1142293a0>.scalar
+E    +    and   <sqlalchemy.sql.selectable.Select object at 0x11420af90> = select_from(<class 'app.models.RoleAbbreviationMapping'>)
+E    +      where select_from = <sqlalchemy.sql.selectable.Select object at 0x11420acc0>.select_from
+E    +        where <sqlalchemy.sql.selectable.Select object at 0x11420acc0> = <function select at 0x111657060>(<sqlalchemy.sql.functions.count at 0x1149244a0; count>)
+E    +          where <sqlalchemy.sql.functions.count at 0x1149244a0; count> = <sqlalchemy.sql.functions._FunctionGenerator object at 0x114229460>()
+E    +            where <sqlalchemy.sql.functions._FunctionGenerator object at 0x114229460> = <sqlalchemy.sql.functions._FunctionGenerator object at 0x1115ea7e0>.count
+E    +  and   25 = len([{'abbreviation': 'cfo', 'aliases_json': ['cfo', 'c.f.o.', 'chief financial officer', 'chief finance officer', 'cf0', ...ef information officer'], 'canonical_role_id': 'CAN-IT-CIO', 'canonical_title': 'Chief Information Officer', ...}, ...])
+___ test_sprint_role_short_forms[SDE I-Software Development Engineer-Junior] ___
+tests/test_management_role_regressions.py:119: in test_sprint_role_short_forms
+    assert resolved["canonical_title"] == title
+E   AssertionError: assert 'Software Dev...nt Engineer I' == 'Software Dev...ment Engineer'
+E     
+E     - Software Development Engineer
+E     + Software Development Engineer I
+E     ?                              ++
+_ test_sprint_role_short_forms[SDE II-Software Development Engineer-Mid-level] _
+tests/test_management_role_regressions.py:119: in test_sprint_role_short_forms
+    assert resolved["canonical_title"] == title
+E   AssertionError: assert 'Software Dev...t Engineer II' == 'Software Dev...ment Engineer'
+E     
+E     - Software Development Engineer
+E     + Software Development Engineer II
+E     ?                              +++
+__ test_sprint_role_short_forms[SWE-Software Development Engineer-Mid-level] ___
+tests/test_management_role_regressions.py:119: in test_sprint_role_short_forms
+    assert resolved["canonical_title"] == title
+E   AssertionError: assert 'Software Engineer' == 'Software Dev...ment Engineer'
+E     
+E     - Software Development Engineer
+E     + Software Engineer
+___________ test_ai_ml_title_requests_choice_between_existing_roles ____________
+tests/test_management_role_regressions.py:126: in test_ai_ml_title_requests_choice_between_existing_roles
+    assert result["status"] == "ambiguous"
+E   AssertionError: assert 'exact' == 'ambiguous'
+E     
+E     - ambiguous
+E     + exact
+_________________ test_confirmed_sde_grade_survives_generation _________________
+tests/test_management_role_regressions.py:136: in test_confirmed_sde_grade_survives_generation
+    result = generate_role_framework(
+app/services/framework_generator.py:337: in generate_role_framework
+    llm_out = provider.generate_role_framework(
+app/ai/provider.py:923: in generate_role_framework
+    raise HTTPException(503, "No approved role template is available and the configured offline provider cannot generate evidence-supported competencies. Add an approved role framework or configure an authorised AI provider.")
+E   fastapi.exceptions.HTTPException: 503: No approved role template is available and the configured offline provider cannot generate evidence-supported competencies. Add an approved role framework or configure an authorised AI provider.
+=========================== short test summary info ============================
+FAILED tests/test_management_role_regressions.py::test_concurrent_canonical_seed_is_atomic
+FAILED tests/test_management_role_regressions.py::test_sprint_role_short_forms[SDE I-Software Development Engineer-Junior]
+FAILED tests/test_management_role_regressions.py::test_sprint_role_short_forms[SDE II-Software Development Engineer-Mid-level]
+FAILED tests/test_management_role_regressions.py::test_sprint_role_short_forms[SWE-Software Development Engineer-Mid-level]
+FAILED tests/test_management_role_regressions.py::test_ai_ml_title_requests_choice_between_existing_roles
+FAILED tests/test_management_role_regressions.py::test_confirmed_sde_grade_survives_generation
+6 failed, 40 passed in 24.92s

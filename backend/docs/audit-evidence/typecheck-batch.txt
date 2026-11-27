@@ -1,0 +1,5 @@
+
+> roleskillmap-web@0.1.0 typecheck
+> tsc --noEmit
+
+src/app/org/preview/[employeeId]/page.tsx(357,64): error TS2367: This comparison appears to be unintentional because the types '"below_requirement" | "not_assessed"' and '"exceeds_requirement"' have no overlap.

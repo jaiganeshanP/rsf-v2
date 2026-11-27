@@ -1,0 +1,52 @@
+
+Running 5 tests using 1 worker
+
+(node:7784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:7784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/5] e2e/management-uat.spec.ts:20:1 › TC08: authorised CloudNova R031 archived panel and stable original records
+[2/5] e2e/management-uat.spec.ts:26:1 › Management regression: canonical CHRO, CA and unknown role browser search
+[3/5] e2e/management-uat.spec.ts:30:1 › TC11 partial: last active mapping requires explicit confirmation
+[4/5] e2e/management-uat.spec.ts:32:1 › TC14 partial / TC15: separate declarations and validated levels, SQL gap and archive exclusion
+e2e/management-uat.spec.ts:32:1 › TC14 partial / TC15: separate declarations and validated levels, SQL gap and archive exclusion
+BROWSER ERROR Invalid or unexpected token
+
+  1) e2e/management-uat.spec.ts:32:1 › TC14 partial / TC15: separate declarations and validated levels, SQL gap and archive exclusion 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Not assessed (—)').first()
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Not assessed (—)').first() with timeout 15000ms
+      - waiting for getByText('Not assessed (—)').first()
+
+
+      30 |
+      31 | test("TC11 partial: last active mapping requires explicit confirmation",async({page})=>{await login(page,"hr.medicore@rsf.local");const role:Role=await (await get(page,"/org/roles/R020")).json();const pixels=mappings(role).map(s=>s.pixel_id);expect(pixels).toHaveLength(4);for(const pixel of pixels.slice(0,-1)){expect((await post(page,`/org/role-skill-mappings/${pixel}/archive`,{reason_category:"No demand",reason:"Isolated UAT last-active guard check"})).ok()).toBeTruthy();}const blocked=await post(page,`/org/role-skill-mappings/${pixels.at(-1)}/archive`,{reason_category:"No demand",reason:"Verify confirmation required"});expect(blocked.status()).toBe(409);await page.goto(`/org/manage?pixel_id=${pixels.at(-1)}`);await expect(page.getByLabel(/Confirm.*last active/i)).not.toBeChecked();for(const pixel of pixels.slice(0,-1))expect((await post(page,`/org/role-skill-mappings/${pixel}/restore`,{reason:"Restore isolated UAT records"})).ok()).toBeTruthy();});
+    > 32 |
+         | ^
+      33 | test("TC14 partial / TC15: separate declarations and validated levels, SQL gap and archive exclusion",async({page})=>{await login(page,"emp.finedge@rsf.local");const self=await post(page,"/org/assessments",{employee_id:"E001",skill_id:"S001",assessed_level:3,provenance:"Self-assessed",evidence:"UAT self-declaration"});expect(self.status()).toBe(201);expect((await post(page,"/org/assessments",{employee_id:"E001",skill_id:"S001",assessed_level:5,provenance:"Validated"})).status()).toBe(403);await page.getByRole("button",{name:"Sign out"}).click();await login(page,"mgr.finedge@rsf.local");expect((await post(page,"/org/assessments",{employee_id:"E001",skill_id:"S001",assessed_level:4,provenance:"Validated",evidence:"UAT manager verified practical SQL"})).status()).toBe(201);const history=await (await get(page,"/org/employees/E001/skills/S001/assessments")).json();expect(history.items.some((x:{provenance:string;assessed_level:number})=>x.provenance==="Self-assessed"&&x.assessed_level===3)).toBeTruthy();expect(history.items.some((x:{provenance:string;assessed_level:number;assessor_id:string})=>x.provenance==="Validated"&&x.assessed_level===4&&x.assessor_id)).toBeTruthy();expect((await post(page,"/org/assessments",{employee_id:"E001",skill_id:"S001",assessed_level:2,provenance:"Validated",evidence:"UAT gap calculation input"})).status()).toBe(201);const gaps=await (await get(page,"/org/employees/E001/gaps/R001")).json();await test.info().attach("gap-result",{body:JSON.stringify(gaps,null,2),contentType:"application/json"});const items=gaps.skills??gaps.items;expect(items.find((x:{skill_id:string})=>x.skill_id==="S001").gap_levels).toBe(2);expect(items.some((x:{status:string;actual_level:number|null})=>x.status==="not_assessed"&&x.actual_level===null)).toBeTruthy();expect(items.some((x:{pixel_id:string})=>x.pixel_id==="PX-R001-S057")).toBeFalsy();await page.goto("/org/gaps/E001/R001");await expect(page.getByText("Not assessed (—)").first()).toBeVisible();});
+      34 |
+      35 | test("TC18: role comparator and honest unavailable planning/evolution modules",async({page})=>{await login(page);await page.goto("/mobility");await page.getByRole("button",{name:/Path Comparator/}).click();const selects=page.locator("main select");await selects.nth(0).selectOption("R001");await selects.nth(1).selectOption("R002");await expect(page.getByText("SQL",{exact:true}).first()).toBeVisible();await page.goto("/planning");await expect(page.getByText(/Not built for end-user use/)).toBeVisible();await page.goto("/evolution");await expect(page.getByText(/^Not built\./)).toBeVisible();});
+        at /Users/JAI/rsf/frontend/e2e/management-uat.spec.ts:32:1968
+
+    Error Context: ../docs/audit-evidence/uat-followup-artifacts/management-uat-TC14-partia-0832b-L-gap-and-archive-exclusion/error-context.md
+
+
+(node:8345) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:8345) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[5/5] e2e/management-uat.spec.ts:34:1 › TC18: role comparator and honest unavailable planning/evolution modules
+  1 failed
+    e2e/management-uat.spec.ts:32:1 › TC14 partial / TC15: separate declarations and validated levels, SQL gap and archive exclusion 
+  4 passed (5.0m)

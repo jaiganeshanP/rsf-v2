@@ -1,0 +1,316 @@
+
+Running 20 tests using 1 worker
+
+(node:6643) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:6643) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/20] e2e/assessment-workflow.spec.ts:4:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › Employee signs in, views assessments portal, tasks queue, and streaks heatmap
+[2/20] e2e/assessment-workflow.spec.ts:44:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › Manager signs in, views direct reports, career readiness and pending evaluations
+[3/20] e2e/assessment-workflow.spec.ts:65:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › End-to-end Assessment Attempt, auto-grading and results verification
+  1) e2e/assessment-workflow.spec.ts:65:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › End-to-end Assessment Attempt, auto-grading and results verification 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/assessments\/[A-Z0-9_-]+/i
+    Received string:  "http://127.0.0.1:3005/assessments"
+    Timeout: 15000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 15000ms
+        33 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:3005/assessments"
+
+
+      84 |
+      85 |     // Verify navigating to exam session
+    > 86 |     await expect(page).toHaveURL(/\/assessments\/[A-Z0-9_-]+/i);
+         |                        ^
+      87 |     await expect(page.getByText(/Question \d+ of \d+/i)).toBeVisible();
+      88 |     await expect(page.getByText(/Worth:/i)).toBeVisible();
+      89 |
+        at /Users/JAI/rsf/frontend/e2e/assessment-workflow.spec.ts:86:24
+
+    Error Context: ../docs/audit-evidence/full-browser-artifacts/assessment-workflow-RoleSk-de403-ng-and-results-verification/error-context.md
+
+
+(node:6756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:6756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[4/20] e2e/career-mobility.spec.ts:4:3 › Career Mobility Hub (CM-01 through CM-16) Verification › User visits /mobility and verifies navigation, tabs, comparator, and governance queue
+[5/20] e2e/competency-validation.spec.ts:4:3 › RoleSkillMap v0.6.0 Prior Skill Recognition & Competency Validation › Employee submits evidence, views normalized claims, launches diagnostic, and inspects experience gaps
+[6/20] e2e/employee-development-workflow.spec.ts:4:3 › Role Skill Framework End-to-End Employee Development Workflow › Platform Admin logs in, redirects to /admin, accesses org portal, and previews employee view
+[7/20] e2e/employee-development-workflow.spec.ts:45:3 › Role Skill Framework End-to-End Employee Development Workflow › Employee signs in, views assessments, and verifies single-choice and multiple-choice question UI
+[8/20] e2e/framework-generator.spec.ts:3:1 › signup, generate unmapped LLM role, resolve ambiguous KB role
+  2) e2e/framework-generator.spec.ts:3:1 › signup, generate unmapped LLM role, resolve ambiguous KB role 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/16 Common Foundational/)
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/16 Common Foundational/) with timeout 15000ms
+      - waiting for getByText(/16 Common Foundational/)
+
+
+      92 |   await expect(page).toHaveURL(/\/frameworks\/TEMP-FW-/);
+      93 |   await expect(page.getByRole("heading", { name: "SEO Analyst" })).toBeVisible();
+    > 94 |   await expect(page.getByText(/16 Common Foundational/)).toBeVisible();
+         |                                                          ^
+      95 |
+      96 |   // Verify Career Planning & Seniority Progression Roadmap on the framework
+      97 |   const careerSection = page.getByRole("region", { name: "Career Planning & Seniority Progression Roadmap" });
+        at /Users/JAI/rsf/frontend/e2e/framework-generator.spec.ts:94:58
+
+    Error Context: ../docs/audit-evidence/full-browser-artifacts/framework-generator-signup-9f2f8-e-resolve-ambiguous-KB-role/error-context.md
+
+
+(node:7277) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:7277) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[9/20] e2e/framework-generator.spec.ts:207:1 › organization portal: skill trend filter, archived-on-request, and gap analysis
+  3) e2e/framework-generator.spec.ts:207:1 › organization portal: skill trend filter, archived-on-request, and gap analysis 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected: "http://127.0.0.1:3005/"
+    Received: "http://127.0.0.1:3005/org"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 15000ms
+        5 × locator resolved to <html lang="en">…</html>
+          - unexpected value "http://127.0.0.1:3005/login"
+        28 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:3005/org"
+
+
+      212 |   await page.getByLabel("Password").fill("demo-password-123");
+      213 |   await page.getByRole("button", { name: "Sign in" }).click();
+    > 214 |   await expect(page).toHaveURL("/");
+          |                      ^
+      215 |
+      216 |   await page.getByRole("link", { name: "Organization Portal", exact: true }).click();
+      217 |   await expect(page).toHaveURL("/org");
+        at /Users/JAI/rsf/frontend/e2e/framework-generator.spec.ts:214:22
+
+    Error Context: ../docs/audit-evidence/full-browser-artifacts/framework-generator-organi-2a7d2-on-request-and-gap-analysis/error-context.md
+
+
+(node:7331) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:7331) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[10/20] e2e/framework-generator.spec.ts:240:1 › forgot password flow updates user password and signs in cleanly
+  4) e2e/framework-generator.spec.ts:240:1 › forgot password flow updates user password and signs in cleanly 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected: "http://127.0.0.1:3005/"
+    Received: "http://127.0.0.1:3005/signup"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 15000ms
+        33 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:3005/signup"
+
+
+      246 |   await page.getByLabel("Confirm password").fill("initialpass123");
+      247 |   await page.getByRole("button", { name: "Create account" }).click();
+    > 248 |   await expect(page).toHaveURL("/");
+          |                      ^
+      249 |
+      250 |   await page.getByRole("button", { name: "Sign out" }).click();
+      251 |   await page.goto("/login");
+        at /Users/JAI/rsf/frontend/e2e/framework-generator.spec.ts:248:22
+
+    Error Context: ../docs/audit-evidence/full-browser-artifacts/framework-generator-forgot-79d8b-ssword-and-signs-in-cleanly/error-context.md
+
+
+(node:7631) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:7631) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[11/20] e2e/framework-generator.spec.ts:273:1 › interactive tutorial tour guides user through key functionalities with skip option
+[12/20] e2e/header-streak.spec.ts:16:3 › Header Learning Streak Widget Verification Across Routes › Streak pill renders consistently across employee core routes
+[13/20] e2e/header-streak.spec.ts:42:3 › Header Learning Streak Widget Verification Across Routes › Hovering reveals popover card with streak stats and deep link
+[14/20] e2e/header-streak.spec.ts:69:3 › Header Learning Streak Widget Verification Across Routes › Mobile viewport responsive streak icon
+[15/20] e2e/market-demand-map.spec.ts:4:3 › Market Demand & Role Intelligence Map Verification › User visits /market-data and interacts with simplified, intuitive market map
+  5) e2e/market-demand-map.spec.ts:4:3 › Market Demand & Role Intelligence Map Verification › User visits /market-data and interacts with simplified, intuitive market map 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Market Demand & Role Intelligence Map' })
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Market Demand & Role Intelligence Map' }) with timeout 15000ms
+      - waiting for getByRole('heading', { name: 'Market Demand & Role Intelligence Map' })
+
+
+      18 |     // 3. Verify Market Demand & Role Intelligence Map is visible
+      19 |     const mapHeading = page.getByRole("heading", { name: "Market Demand & Role Intelligence Map" });
+    > 20 |     await expect(mapHeading).toBeVisible();
+         |                              ^
+      21 |
+      22 |     // Verify Live Market Map badge and KPI summary chips
+      23 |     await expect(page.getByText(/Live Market Map/i)).toBeVisible();
+        at /Users/JAI/rsf/frontend/e2e/market-demand-map.spec.ts:20:30
+
+    Error Context: ../docs/audit-evidence/full-browser-artifacts/market-demand-map-Market-D-7652c-lified-intuitive-market-map/error-context.md
+
+
+(node:8075) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:8075) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[16/20] e2e/role-abbreviation-canonical.spec.ts:4:3 › RoleSkillMap Smart Role Abbreviation & Canonical Title Resolution › CFO expansion, PM ambiguity clarification, and Auditor specialization workflows
+e2e/role-abbreviation-canonical.spec.ts:4:3 › RoleSkillMap Smart Role Abbreviation & Canonical Title Resolution › CFO expansion, PM ambiguity clarification, and Auditor specialization workflows
+BROWSER CONSOLE ERROR: Failed to load resource: the server responded with a status of 404 (Not Found)
+
+  6) e2e/role-abbreviation-canonical.spec.ts:4:3 › RoleSkillMap Smart Role Abbreviation & Canonical Title Resolution › CFO expansion, PM ambiguity clarification, and Auditor specialization workflows 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/Recognized Abbreviation:.*CFO.*Chief Financial Officer/i)
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/Recognized Abbreviation:.*CFO.*Chief Financial Officer/i) with timeout 10000ms
+      - waiting for getByText(/Recognized Abbreviation:.*CFO.*Chief Financial Officer/i)
+
+
+      36 |
+      37 |     // Confirmation card should appear for unambiguous abbreviation
+    > 38 |     await expect(page.getByText(/Recognized Abbreviation:.*CFO.*Chief Financial Officer/i)).toBeVisible({
+         |                                                                                             ^
+      39 |       timeout: 10000,
+      40 |     });
+      41 |     await expect(page.getByText(/Classified under.*Finance & Accounting.*Executive/i)).toBeVisible();
+        at /Users/JAI/rsf/frontend/e2e/role-abbreviation-canonical.spec.ts:38:93
+
+    Error Context: ../docs/audit-evidence/full-browser-artifacts/role-abbreviation-canonica-3684d-or-specialization-workflows/error-context.md
+
+
+(node:8258) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:8258) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[17/20] e2e/skill-intelligence.spec.ts:12:1 › CV upload requires consent and exposes claims for review
+[18/20] e2e/skill-intelligence.spec.ts:32:1 › mobile sidebar and current streak remain accessible
+  7) e2e/skill-intelligence.spec.ts:32:1 › mobile sidebar and current streak remain accessible ─────
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Browser logs:
+
+    <launching> /Applications/Google Chrome.app/Contents/MacOS/Google Chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/88/947f8kz56fddjg2gn538y_mm0000gn/T/playwright_chromiumdev_profile-SbDIsr --remote-debugging-pipe --no-startup-window
+    <launched> pid=8286
+    [pid=8286][err] [8291:78323:1118/105627.050713:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglQueryDeviceAttribEXT: Bad attribute.
+    [pid=8286][err] [8291:78323:1118/105627.055911:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=8286][err] [8291:78393:1118/105627.056327:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=8286][err] [8291:78323:1118/105627.058016:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglQueryDeviceAttribEXT: Bad attribute.
+    [pid=8286][err] [8291:78323:1118/105627.058325:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=8286][err] [8291:78393:1118/105627.058653:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=8286][err] [8291:78323:1118/105627.059732:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglQueryDeviceAttribEXT: Bad attribute.
+    [pid=8286][err] [8291:78323:1118/105627.059873:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=8286][err] [8291:78393:1118/105627.060035:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=8286][err] [8291:78323:1118/105715.265300:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglQueryDeviceAttribEXT: Bad attribute.
+    [pid=8286][err] [8291:78323:1118/105715.265565:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=8286][err] [8291:78393:1118/105715.265763:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=8286][err] [8291:78323:1118/105715.266346:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglQueryDeviceAttribEXT: Bad attribute.
+    [pid=8286][err] [8291:78323:1118/105715.266459:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=8286][err] [8291:78393:1118/105715.266624:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=8286][err] [8291:78323:1118/105715.267130:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Error) eglQueryDeviceAttribEXT: Bad attribute.
+    [pid=8286][err] [8291:78323:1118/105715.267238:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=8286][err] [8291:78393:1118/105715.267396:ERROR:ui/display/mac/cv_display_link_mac.mm:194] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+    [pid=8286][err] [8286:78303:1118/105749.653256:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+    [pid=8286][err] [8286:78303:1118/105749.656153:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+    [pid=8286][err] [8286:78303:1118/105749.668850:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+    [pid=8286][err] [8286:78303:1118/105749.795627:ERROR:google_apis/gcm/engine/mcs_client.cc:702]   Error code: 401  Error message: Authentication Failed: wrong_secret
+    [pid=8286][err] [8286:78303:1118/105749.795656:ERROR:google_apis/gcm/engine/mcs_client.cc:704] Failed to log in to GCM, resetting connection.
+    [pid=8286][err] Trying to load the allocator multiple times. This is *not* supported.
+    [pid=8286][err] [8286:78303:1118/105812.071570:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+    [pid=8286] <gracefully close start>
+    Call log:
+      - waiting for getByRole('button', { name: 'Open sidebar', exact: true })
+        - locator resolved to <button type="button" aria-expanded="false" aria-label="Open sidebar" aria-controls="application-sidebar" class="fixed bottom-4 left-4 z-40 rounded-lg bg-slate-900 p-3 text-white md:hidden">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <nextjs-portal></nextjs-portal> from <script data-nextjs-dev-overlay="true">…</script> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <nextjs-portal></nextjs-portal> from <script data-nextjs-dev-overlay="true">…</script> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        99 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <nextjs-portal></nextjs-portal> from <script data-nextjs-dev-overlay="true">…</script> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      34 |   await login(page);
+      35 |   await expect(page.locator("#tour-header-streak")).toBeVisible();
+    > 36 |   await page.getByRole("button", {name: "Open sidebar", exact: true}).click();
+         |                                                                       ^
+      37 |   await expect(page.getByRole("navigation", {name: "Role navigation"})).toBeVisible();
+      38 |   await page.getByRole("button", {name: "Close sidebar", exact: true}).click();
+      39 |   await expect(page.getByRole("navigation", {name: "Role navigation"})).toBeHidden();
+        at /Users/JAI/rsf/frontend/e2e/skill-intelligence.spec.ts:36:71
+
+    Error Context: ../docs/audit-evidence/full-browser-artifacts/skill-intelligence-mobile--7109d-nt-streak-remain-accessible/error-context.md
+
+
+(node:8551) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:8551) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[19/20] e2e/tooltip-verification.spec.ts:3:1 › verify proficiency hover tooltip has dev card and no black native tooltip
+[20/20] e2e/workforce-intelligence.spec.ts:4:3 › Workforce Intelligence Dashboard (Module 13) Verification › User visits /intelligence and verifies KPI cards, privacy suppression, heatmap, and pipeline
+  7 failed
+    e2e/assessment-workflow.spec.ts:65:3 › RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows › End-to-end Assessment Attempt, auto-grading and results verification 
+    e2e/framework-generator.spec.ts:3:1 › signup, generate unmapped LLM role, resolve ambiguous KB role 
+    e2e/framework-generator.spec.ts:207:1 › organization portal: skill trend filter, archived-on-request, and gap analysis 
+    e2e/framework-generator.spec.ts:240:1 › forgot password flow updates user password and signs in cleanly 
+    e2e/market-demand-map.spec.ts:4:3 › Market Demand & Role Intelligence Map Verification › User visits /market-data and interacts with simplified, intuitive market map 
+    e2e/role-abbreviation-canonical.spec.ts:4:3 › RoleSkillMap Smart Role Abbreviation & Canonical Title Resolution › CFO expansion, PM ambiguity clarification, and Auditor specialization workflows 
+    e2e/skill-intelligence.spec.ts:32:1 › mobile sidebar and current streak remain accessible ──────
+  13 passed (10.8m)

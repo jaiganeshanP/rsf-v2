@@ -1,0 +1,74 @@
+
+> roleskillmap-web@0.1.0 start
+> next start --hostname 127.0.0.1 --port 3024
+
+   ▲ Next.js 15.5.29
+   - Local:        http://127.0.0.1:3024
+   - Network:      http://127.0.0.1:3024
+
+ ✓ Starting...
+ ✓ Ready in 911ms
+Failed to proxy http://127.0.0.1:8024/api/v1/roles/suggestions Error: connect ECONNREFUSED 127.0.0.1:8024
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8024) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8024
+}
+Error: connect ECONNREFUSED 127.0.0.1:8024
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8024) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8024
+}
+Failed to proxy http://127.0.0.1:8024/api/v1/filters Error: connect ECONNREFUSED 127.0.0.1:8024
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8024) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8024
+}
+Error: connect ECONNREFUSED 127.0.0.1:8024
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8024) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8024
+}
+Failed to proxy http://127.0.0.1:8024/api/v1/taxonomy Error: connect ECONNREFUSED 127.0.0.1:8024
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8024) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8024
+}
+Error: connect ECONNREFUSED 127.0.0.1:8024
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8024) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8024
+}
+Failed to proxy http://127.0.0.1:8024/api/v1/auth/login Error: connect ECONNREFUSED 127.0.0.1:8024
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8024) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8024
+}
+Error: connect ECONNREFUSED 127.0.0.1:8024
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8024) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8024
+}

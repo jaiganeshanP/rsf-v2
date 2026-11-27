@@ -1,0 +1,382 @@
+{
+  "database_name": "rsf_sql_demo_906f5117_test",
+  "fixture_only": true,
+  "queries": {
+    "database": {
+      "sql": "SELECT current_database() AS database, version() AS version",
+      "row_count": 1,
+      "rows": [
+        {
+          "database": "rsf_sql_demo_906f5117_test",
+          "version": "PostgreSQL 14.17 (Homebrew) on x86_64-apple-darwin21.6.0, compiled by Apple clang version 14.0.0 (clang-1400.0.29.202), 64-bit"
+        }
+      ]
+    },
+    "canonical_role_lookup": {
+      "sql": "SELECT c.canonical_role_id,c.job_role_id,r.job_title,r.company_id,r.career_level FROM canonical_role_references c JOIN job_roles r ON r.id=c.job_role_id WHERE r.id IN ('DEMO-JPY','DEMO-SPY') ORDER BY r.id",
+      "row_count": 2,
+      "rows": [
+        {
+          "canonical_role_id": "OFFICIAL-DEMO-JPY",
+          "job_role_id": "DEMO-JPY",
+          "job_title": "Junior Python Developer",
+          "company_id": "C001",
+          "career_level": "Junior"
+        },
+        {
+          "canonical_role_id": "OFFICIAL-DEMO-SPY",
+          "job_role_id": "DEMO-SPY",
+          "job_title": "Senior Python Developer",
+          "company_id": "C001",
+          "career_level": "Senior"
+        }
+      ]
+    },
+    "approved_alias_lookup": {
+      "sql": "SELECT a.id AS alias_id,a.normalized_alias,a.canonical_role_id,r.canonical_title FROM role_aliases a JOIN role_abbreviation_mappings r USING(canonical_role_id) WHERE a.normalized_alias IN ('sr python dev','sde i','sde ii','swe') ORDER BY a.normalized_alias",
+      "row_count": 4,
+      "rows": [
+        {
+          "alias_id": 325,
+          "normalized_alias": "sde i",
+          "canonical_role_id": "CAT-SOFTWARE-DEVELOPMENT-ENGINEER-I",
+          "canonical_title": "Software Development Engineer I"
+        },
+        {
+          "alias_id": 332,
+          "normalized_alias": "sde ii",
+          "canonical_role_id": "CAT-SOFTWARE-DEVELOPMENT-ENGINEER-II",
+          "canonical_title": "Software Development Engineer II"
+        },
+        {
+          "alias_id": 172,
+          "normalized_alias": "sr python dev",
+          "canonical_role_id": "CAT-SENIOR-PYTHON-DEVELOPER",
+          "canonical_title": "Senior Python Developer"
+        },
+        {
+          "alias_id": 317,
+          "normalized_alias": "swe",
+          "canonical_role_id": "CAT-SOFTWARE-ENGINEER",
+          "canonical_title": "Software Engineer"
+        }
+      ]
+    },
+    "seniority_lookup": {
+      "sql": "SELECT s.code,s.name,s.rank,s.pathway,a.canonical_role_id FROM seniority_levels s LEFT JOIN role_seniority a ON a.seniority_code=s.code WHERE a.canonical_role_id IN (SELECT canonical_role_id FROM role_aliases WHERE normalized_alias='sr python dev') ORDER BY s.rank",
+      "row_count": 1,
+      "rows": [
+        {
+          "code": "SENIOR",
+          "name": "Senior",
+          "rank": 4,
+          "pathway": "individual_contributor",
+          "canonical_role_id": "CAT-SENIOR-PYTHON-DEVELOPER"
+        }
+      ]
+    },
+    "role_skill_requirements": {
+      "sql": "SELECT m.pixel_id,m.company_id,m.role_id,m.skill_id,s.name,m.required_level,p.name AS proficiency_name,p.descriptor,m.lifecycle_status,m.evidence_status FROM role_skill_mappings m JOIN skills s ON s.id=m.skill_id JOIN proficiency_levels p ON p.level=m.required_level WHERE m.role_id IN ('DEMO-JPY','DEMO-SPY') ORDER BY m.role_id,m.skill_id",
+      "row_count": 4,
+      "rows": [
+        {
+          "pixel_id": "PX-DEMO-JPY-S001",
+          "company_id": "C001",
+          "role_id": "DEMO-JPY",
+          "skill_id": "S001",
+          "name": "SQL",
+          "required_level": 2,
+          "proficiency_name": "Foundational",
+          "descriptor": "Performs routine tasks with guidance and established procedures.",
+          "lifecycle_status": "Active",
+          "evidence_status": "Unverified"
+        },
+        {
+          "pixel_id": "PX-DEMO-JPY-S002",
+          "company_id": "C001",
+          "role_id": "DEMO-JPY",
+          "skill_id": "S002",
+          "name": "Python",
+          "required_level": 2,
+          "proficiency_name": "Foundational",
+          "descriptor": "Performs routine tasks with guidance and established procedures.",
+          "lifecycle_status": "Active",
+          "evidence_status": "Unverified"
+        },
+        {
+          "pixel_id": "PX-DEMO-SPY-S001",
+          "company_id": "C001",
+          "role_id": "DEMO-SPY",
+          "skill_id": "S001",
+          "name": "SQL",
+          "required_level": 3,
+          "proficiency_name": "Competent",
+          "descriptor": "Performs routine and varied tasks independently; selects suitable methods.",
+          "lifecycle_status": "Active",
+          "evidence_status": "Unverified"
+        },
+        {
+          "pixel_id": "PX-DEMO-SPY-S002",
+          "company_id": "C001",
+          "role_id": "DEMO-SPY",
+          "skill_id": "S002",
+          "name": "Python",
+          "required_level": 4,
+          "proficiency_name": "Advanced",
+          "descriptor": "Handles complex tasks, optimises methods and guides others.",
+          "lifecycle_status": "Active",
+          "evidence_status": "Unverified"
+        }
+      ]
+    },
+    "employee_skill_records": {
+      "sql": "SELECT assessment_uid,employee_id,skill_id,assessed_level,provenance,assessed_on,source_system,is_synthetic_demo FROM employee_skill_assessments WHERE employee_id='SQLDEMO-E001' ORDER BY recorded_at,id LIMIT 100",
+      "row_count": 1,
+      "rows": [
+        {
+          "assessment_uid": "ASM-SQLDEMO-PYTHON-L2",
+          "employee_id": "SQLDEMO-E001",
+          "skill_id": "S002",
+          "assessed_level": 2,
+          "provenance": "Validated",
+          "assessed_on": "2026-11-18",
+          "source_system": "sql_demo_fixture",
+          "is_synthetic_demo": true
+        }
+      ]
+    },
+    "target_skill_gap": {
+      "sql": "SELECT m.pixel_id,m.skill_id,m.required_level,a.assessed_level AS validated_level,CASE WHEN a.assessed_level IS NULL THEN NULL ELSE GREATEST(m.required_level-a.assessed_level,0) END AS gap FROM role_skill_mappings m LEFT JOIN LATERAL (SELECT assessed_level FROM employee_skill_assessments e WHERE e.employee_id='SQLDEMO-E001' AND e.skill_id=m.skill_id AND e.provenance IN ('Validated','Manager assessed') ORDER BY assessed_on DESC,recorded_at DESC,id DESC LIMIT 1) a ON true WHERE m.role_id='DEMO-SPY' AND m.lifecycle_status='Active' ORDER BY m.skill_id",
+      "row_count": 2,
+      "rows": [
+        {
+          "pixel_id": "PX-DEMO-SPY-S001",
+          "skill_id": "S001",
+          "required_level": 3,
+          "validated_level": null,
+          "gap": null
+        },
+        {
+          "pixel_id": "PX-DEMO-SPY-S002",
+          "skill_id": "S002",
+          "required_level": 4,
+          "validated_level": 2,
+          "gap": 2
+        }
+      ]
+    },
+    "company_ownership": {
+      "sql": "SELECT r.id AS role_id,r.company_id,d.id AS department_id FROM job_roles r JOIN departments d ON d.id=r.department_id WHERE r.id IN ('DEMO-JPY','DEMO-SPY') UNION ALL SELECT u.role,u.company_id,NULL FROM users u WHERE u.email LIKE '%@sql-demo.invalid' ORDER BY 1",
+      "row_count": 6,
+      "rows": [
+        {
+          "role_id": "DEMO-JPY",
+          "company_id": "C001",
+          "department_id": "D001"
+        },
+        {
+          "role_id": "DEMO-SPY",
+          "company_id": "C001",
+          "department_id": "D001"
+        },
+        {
+          "role_id": "employee",
+          "company_id": "C001",
+          "department_id": null
+        },
+        {
+          "role_id": "hr_admin",
+          "company_id": "C001",
+          "department_id": null
+        },
+        {
+          "role_id": "hr_admin",
+          "company_id": "C002",
+          "department_id": null
+        },
+        {
+          "role_id": "platform_admin",
+          "company_id": null,
+          "department_id": null
+        }
+      ]
+    },
+    "saved_progression": {
+      "sql": "SELECT p.id AS plan_id,p.employee_id,p.target_role_id,i.skill_id,i.current_level,i.target_level,i.gap,i.status FROM learning_plans p JOIN learning_plan_items i ON i.plan_id=p.id WHERE p.employee_id='SQLDEMO-E001' ORDER BY p.created_at DESC,i.id LIMIT 100",
+      "row_count": 4,
+      "rows": [
+        {
+          "plan_id": 2,
+          "employee_id": "SQLDEMO-E001",
+          "target_role_id": "DEMO-SPY",
+          "skill_id": "S001",
+          "current_level": 0,
+          "target_level": 3,
+          "gap": 3,
+          "status": "not_started"
+        },
+        {
+          "plan_id": 2,
+          "employee_id": "SQLDEMO-E001",
+          "target_role_id": "DEMO-SPY",
+          "skill_id": "S002",
+          "current_level": 2,
+          "target_level": 4,
+          "gap": 2,
+          "status": "not_started"
+        },
+        {
+          "plan_id": 1,
+          "employee_id": "SQLDEMO-E001",
+          "target_role_id": "DEMO-SPY",
+          "skill_id": "S001",
+          "current_level": 0,
+          "target_level": 3,
+          "gap": 3,
+          "status": "not_started"
+        },
+        {
+          "plan_id": 1,
+          "employee_id": "SQLDEMO-E001",
+          "target_role_id": "DEMO-SPY",
+          "skill_id": "S002",
+          "current_level": 2,
+          "target_level": 4,
+          "gap": 2,
+          "status": "not_started"
+        }
+      ]
+    },
+    "import_history": {
+      "sql": "SELECT batch_uid,dataset_type,filename,status,total_rows,valid_rows,error_rows,duplicate_rows,inserted_count,updated_count,committed_at FROM data_import_batches WHERE filename LIKE 'rsf-sql-demo%' ORDER BY id LIMIT 100",
+      "row_count": 6,
+      "rows": [
+        {
+          "batch_uid": "IMP-4E1166D532",
+          "dataset_type": "job_descriptions",
+          "filename": "rsf-sql-demo-valid.xlsx",
+          "status": "ROLLED_BACK",
+          "total_rows": 1,
+          "valid_rows": 1,
+          "error_rows": 0,
+          "duplicate_rows": 0,
+          "inserted_count": 1,
+          "updated_count": 0,
+          "committed_at": "2026-11-18 16:56:18.073804+05:30"
+        },
+        {
+          "batch_uid": "IMP-2104D61735",
+          "dataset_type": "job_descriptions",
+          "filename": "rsf-sql-demo-partial.xlsx",
+          "status": "ROLLED_BACK",
+          "total_rows": 3,
+          "valid_rows": 1,
+          "error_rows": 2,
+          "duplicate_rows": 0,
+          "inserted_count": 1,
+          "updated_count": 0,
+          "committed_at": "2026-11-18 16:56:18.779192+05:30"
+        },
+        {
+          "batch_uid": "IMP-D39B71D336",
+          "dataset_type": "job_descriptions",
+          "filename": "rsf-sql-demo-partial.xlsx",
+          "status": "PREVIEW",
+          "total_rows": 3,
+          "valid_rows": 0,
+          "error_rows": 2,
+          "duplicate_rows": 1,
+          "inserted_count": 0,
+          "updated_count": 0,
+          "committed_at": null
+        },
+        {
+          "batch_uid": "IMP-69ADA3D904",
+          "dataset_type": "job_descriptions",
+          "filename": "rsf-sql-demo-valid.xlsx",
+          "status": "COMMITTED",
+          "total_rows": 1,
+          "valid_rows": 1,
+          "error_rows": 0,
+          "duplicate_rows": 0,
+          "inserted_count": 1,
+          "updated_count": 0,
+          "committed_at": "2026-11-18 17:23:47.735564+05:30"
+        },
+        {
+          "batch_uid": "IMP-1299E01A23",
+          "dataset_type": "job_descriptions",
+          "filename": "rsf-sql-demo-partial.xlsx",
+          "status": "COMMITTED",
+          "total_rows": 3,
+          "valid_rows": 1,
+          "error_rows": 2,
+          "duplicate_rows": 0,
+          "inserted_count": 1,
+          "updated_count": 0,
+          "committed_at": "2026-11-18 17:23:48.297932+05:30"
+        },
+        {
+          "batch_uid": "IMP-8F168576A8",
+          "dataset_type": "job_descriptions",
+          "filename": "rsf-sql-demo-partial.xlsx",
+          "status": "PREVIEW",
+          "total_rows": 3,
+          "valid_rows": 0,
+          "error_rows": 2,
+          "duplicate_rows": 1,
+          "inserted_count": 0,
+          "updated_count": 0,
+          "committed_at": null
+        }
+      ]
+    },
+    "resolution_audit": {
+      "sql": "SELECT id,query,status,canonical_role_id,resolution_json->>'canonical_role_id' AS response_canonical_role_id FROM role_resolution_audit WHERE query IN ('SR Python Dev','SDE I','SDE II') ORDER BY id DESC LIMIT 10",
+      "row_count": 2,
+      "rows": [
+        {
+          "id": 2,
+          "query": "SR Python Dev",
+          "status": "unambiguous",
+          "canonical_role_id": null,
+          "response_canonical_role_id": "OFFICIAL-DEMO-SPY"
+        },
+        {
+          "id": 1,
+          "query": "SR Python Dev",
+          "status": "unambiguous",
+          "canonical_role_id": null,
+          "response_canonical_role_id": "OFFICIAL-DEMO-SPY"
+        }
+      ]
+    },
+    "saved_frameworks": {
+      "sql": "SELECT pixel_id,canonical_role_id,role_name,source_mode FROM generated_frameworks WHERE canonical_role_id='OFFICIAL-DEMO-SPY' ORDER BY id DESC LIMIT 10",
+      "row_count": 2,
+      "rows": [
+        {
+          "pixel_id": "FW-DEMO-SPY-7B6055",
+          "canonical_role_id": "OFFICIAL-DEMO-SPY",
+          "role_name": "Senior Python Developer",
+          "source_mode": "kb_only"
+        },
+        {
+          "pixel_id": "FW-DEMO-SPY-D3FD30",
+          "canonical_role_id": "OFFICIAL-DEMO-SPY",
+          "role_name": "Senior Python Developer",
+          "source_mode": "kb_only"
+        }
+      ]
+    },
+    "migration_head": {
+      "sql": "SELECT version_num FROM alembic_version",
+      "row_count": 1,
+      "rows": [
+        {
+          "version_num": "0022_industry_taxonomy"
+        }
+      ]
+    }
+  }
+}

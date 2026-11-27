@@ -1,0 +1,52 @@
+.....s..........F........................FFF...............              [100%]
+=================================== FAILURES ===================================
+_____________ test_unknown_role_without_evidence_never_invokes_ai ______________
+backend/tests/test_provider_generation_safety.py:85: in test_unknown_role_without_evidence_never_invokes_ai
+    assert response.status_code == 422, response.text
+E   AssertionError: {"type":"urn:problem-type:internal-server-error","title":"Internal Server Error","status":500,"detail":"Framework generation failed. Retry or contact an administrator.","instance":"/api/v1/frameworks/generate","trace_id":"trc_6e974da5e4634dee","timestamp":"2026-11-19T16:49:47.625262+00:00"}
+E   assert 500 == 422
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 909, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 528, in generate_role_framework
+    llm_out = provider.generate_role_framework(replace(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/.pyenv/versions/3.12.9/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/.pyenv/versions/3.12.9/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/.pyenv/versions/3.12.9/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+AssertionError: No evidence must not invoke AI
+_ test_unlisted_roles_use_provider_without_context[plumber-Pipe Pressure Testing] _
+backend/tests/test_management_role_regressions.py:57: in test_unlisted_roles_use_provider_without_context
+    with pytest.raises(HTTPException, match="evidence unavailable") as error:
+E   Failed: DID NOT RAISE <class 'fastapi.exceptions.HTTPException'>
+_ test_unlisted_roles_use_provider_without_context[Elevator Mechanic-Elevator Brake Inspection] _
+backend/tests/test_management_role_regressions.py:57: in test_unlisted_roles_use_provider_without_context
+    with pytest.raises(HTTPException, match="evidence unavailable") as error:
+E   Failed: DID NOT RAISE <class 'fastapi.exceptions.HTTPException'>
+____ test_unlisted_roles_use_provider_without_context[xqzv739_unknown-None] ____
+backend/tests/test_management_role_regressions.py:58: in test_unlisted_roles_use_provider_without_context
+    generate_role_framework(catalog, job_role=title, llm_provider=provider)
+backend/app/services/framework_generator.py:533: in generate_role_framework
+    raise GenerationError("unknown_role", "No usable competencies could be generated for this role. Enter a specific occupational title or submit a framework for manual HR/Admin review.", 422)
+E   app.ai.errors.GenerationError: 422: No usable competencies could be generated for this role. Enter a specific occupational title or submit a framework for manual HR/Admin review.
+
+During handling of the above exception, another exception occurred:
+backend/tests/test_management_role_regressions.py:57: in test_unlisted_roles_use_provider_without_context
+    with pytest.raises(HTTPException, match="evidence unavailable") as error:
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'evidence unavailable'
+E    Input: '422: No usable competencies could be generated for this role. Enter a specific occupational title or submit a framework for manual HR/Admin review.'
+=========================== short test summary info ============================
+FAILED backend/tests/test_provider_generation_safety.py::test_unknown_role_without_evidence_never_invokes_ai
+FAILED backend/tests/test_management_role_regressions.py::test_unlisted_roles_use_provider_without_context[plumber-Pipe Pressure Testing]
+FAILED backend/tests/test_management_role_regressions.py::test_unlisted_roles_use_provider_without_context[Elevator Mechanic-Elevator Brake Inspection]
+FAILED backend/tests/test_management_role_regressions.py::test_unlisted_roles_use_provider_without_context[xqzv739_unknown-None]
+4 failed, 54 passed, 1 skipped in 18.20s

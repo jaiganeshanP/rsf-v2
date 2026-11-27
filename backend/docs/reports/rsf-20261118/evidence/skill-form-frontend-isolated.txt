@@ -1,0 +1,169 @@
+
+> roleskillmap-web@0.1.0 dev
+> next dev --hostname 127.0.0.1 --port 3027
+
+   ▲ Next.js 15.5.29
+   - Local:        http://127.0.0.1:3027
+   - Network:      http://127.0.0.1:3027
+   - Environments: .env.local
+
+ ✓ Starting...
+
+   We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+   The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+   	- include was updated to add '.next-skill-form/types/**/*.ts'
+
+ ✓ Ready in 5.4s
+ ○ Compiling /login ...
+ ✓ Compiled /login in 10.2s (1674 modules)
+ ✓ Compiled in 1353ms (768 modules)
+ GET /login 200 in 12144ms
+Failed to proxy http://127.0.0.1:8027/api/v1/auth/login Error: connect ECONNREFUSED 127.0.0.1:8027
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8027) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8027
+}
+Error: connect ECONNREFUSED 127.0.0.1:8027
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8027) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8027
+}
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 3.7s (2023 modules)
+ GET /login 200 in 1291ms
+ GET /login 200 in 35ms
+ ⚠ Found a change in next.config.ts. Restarting the server to apply the changes...
+   ▲ Next.js 15.5.29
+   - Local:        http://127.0.0.1:3027
+   - Network:      http://127.0.0.1:3027
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 8.2s
+ ○ Compiling /login ...
+ ✓ Compiled /login in 5.2s (1674 modules)
+ GET /login 200 in 7173ms
+ ✓ Compiled in 1947ms (768 modules)
+ GET /login? 200 in 203ms
+ GET /login 200 in 95ms
+ ✓ Compiled in 847ms (1672 modules)
+Failed to proxy http://127.0.0.1:8027/api/v1/auth/login Error: connect ECONNREFUSED 127.0.0.1:8027
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8027) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8027
+}
+Error: connect ECONNREFUSED 127.0.0.1:8027
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8027) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8027
+}
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 3.5s (2021 modules)
+ GET /login 200 in 1823ms
+ GET /login 200 in 30ms
+ GET /login 200 in 350ms
+Failed to proxy http://127.0.0.1:8027/api/v1/auth/login Error: connect ECONNREFUSED 127.0.0.1:8027
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8027) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8027
+}
+Error: connect ECONNREFUSED 127.0.0.1:8027
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8027) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8027
+}
+ ✓ Compiled in 696ms (2035 modules)
+ ○ Compiling /forgot-password ...
+ ✓ Compiled /forgot-password in 1103ms (1927 modules)
+ HEAD /forgot-password 200 in 1569ms
+ ✓ Compiled in 595ms (1941 modules)
+ ○ Compiling /skills ...
+ ✓ Compiled /skills in 552ms (1934 modules)
+ HEAD /skills 200 in 940ms
+ ✓ Compiled /evolution in 348ms (1941 modules)
+ HEAD /evolution 200 in 527ms
+ HEAD /login 200 in 74ms
+ ✓ Compiled in 922ms (1950 modules)
+ ⚠ Found a change in next.config.ts. Restarting the server to apply the changes...
+   ▲ Next.js 15.5.29
+   - Local:        http://127.0.0.1:3027
+   - Network:      http://127.0.0.1:3027
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 3.8s
+ ○ Compiling /forgot-password ...
+ ✓ Compiled /forgot-password in 5.2s (1672 modules)
+ GET /forgot-password 200 in 6535ms
+ ✓ Compiled in 1331ms (767 modules)
+ GET /forgot-password? 200 in 134ms
+ GET /forgot-password?token=S0PWXG5chCDU7v9r3oC6FNOBvEPjMN3980u2LQgQQcs 200 in 113ms
+Failed to proxy http://127.0.0.1:8027/api/v1/auth/reset-password Error: connect ECONNREFUSED 127.0.0.1:8027
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8027) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8027
+}
+Error: connect ECONNREFUSED 127.0.0.1:8027
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8027) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8027
+}
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 2.3s (2021 modules)
+ GET /forgot-password?token=S0PWXG5chCDU7v9r3oC6FNOBvEPjMN3980u2LQgQQcs 200 in 934ms
+ GET /forgot-password?token=S0PWXG5chCDU7v9r3oC6FNOBvEPjMN3980u2LQgQQcs 200 in 31ms
+ GET /forgot-password?token=invalid_bogus_token_12345 200 in 390ms
+Failed to proxy http://127.0.0.1:8027/api/v1/auth/reset-password Error: connect ECONNREFUSED 127.0.0.1:8027
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8027) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8027
+}
+Error: connect ECONNREFUSED 127.0.0.1:8027
+    at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:8027) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8027
+}
+ ✓ Compiled in 926ms (926 modules)
+ ✓ Compiled in 806ms (925 modules)
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 895ms (1925 modules)
+ GET /forgot-password 404 in 1352ms
+ ⚠ Found a change in next.config.ts. Restarting the server to apply the changes...
+   ▲ Next.js 15.5.29
+   - Local:        http://127.0.0.1:3027
+   - Network:      http://127.0.0.1:3027
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 8.7s

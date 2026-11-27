@@ -1,0 +1,14 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0021_canonical_role_references -> 0022_industry_taxonomy, Add industry competency variations and taxonomy role requests tables.
+INFO  [alembic.runtime.migration] Running upgrade 0021_canonical_role_references -> 0022_industry_taxonomy, Add industry competency variations and taxonomy role requests tables.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0021_canonical_role_references -> 0022_industry_taxonomy, Add industry competency variations and taxonomy role requests tables.
+INFO  [alembic.runtime.migration] Running upgrade 0021_canonical_role_references -> 0022_industry_taxonomy, Add industry competency variations and taxonomy role requests tables.
+Upgraded isolated database rsf_sql_demo_906f5117_test
+Upgraded isolated database rsf_sql_demo_a5520836_test

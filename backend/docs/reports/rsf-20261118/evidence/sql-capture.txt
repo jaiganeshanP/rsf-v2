@@ -1,0 +1,1 @@
+Captured 13 read-only PostgreSQL queries; no credentials or personal names included

@@ -1,0 +1,5 @@
+# Demo readiness
+
+The recorded browser checks support showing the official sample inventory, tenant-scoped role detail, the R031 archive panel, skill import preview and rollback, and manager-to-HR mapping review on the synthetic fixture. The [UAT report](UAT_EXECUTION_REPORT.md) governs which specific scenarios can be demonstrated as verified. Use the three-company synthetic fixture and show the distinction between claimed, unassessed and validated skills when demonstrating employee intelligence.
+
+The complete product flow is pending. Show CHRO and CA resolution through the search interaction. The configured offline provider has no approved generation template for those titles or Electrical Engineer. Assessment submission requires a passing end-to-end rerun before it can be included in the verified demo flow. The planning and evolution screens currently display availability notices, so present those areas as future workflow scope. The absent recordings and proposed status of the PRD prevent stakeholder acceptance sign-off.

@@ -1,0 +1,53 @@
+import { test, expect } from "@playwright/test";
+
+test("TC05: FinEdge HR opens M03 via navigation and verifies active/archive definition and history", async ({ page }) => {
+  await page.goto("/login", {waitUntil:"networkidle"});
+  await page.getByLabel("Email address").fill("hr.finedge@rsf.local");
+  await page.getByLabel("Password", {exact:true}).fill("demo-password-123");
+  await page.getByRole("button", {name:"Sign in",exact:true}).click();
+  const sidebar=page.getByRole("navigation",{name:"Role navigation"});
+  await expect(sidebar.getByRole("link",{name:"Skill Library",exact:true})).toBeVisible();
+  await sidebar.getByRole("link",{name:"Skill Library",exact:true}).click();
+  await expect(page).toHaveURL(/\/skills$/);
+  await expect(page.getByRole("heading",{name:"Skill Library",exact:true})).toBeVisible();
+  await expect(page.getByTestId("active-skill-count")).toHaveText("60 active skills");
+  await expect(page.locator("tbody tr")).toHaveCount(60);
+  await expect(page.getByLabel("Include Archived")).not.toBeChecked();
+  for (const name of ["Python 2","AngularJS (1.x)","Hadoop MapReduce","ICD-9-CM Coding","LIBOR Rate Reporting"]) await expect(page.locator("tbody").getByRole("button",{name,exact:true})).toHaveCount(0);
+  await page.screenshot({path:"test-results/tc05-active-library.png",fullPage:true});
+  await page.getByLabel("Search skills").fill("Python 2");
+  await expect(page.getByText("No skills found.", {exact:true})).toBeVisible();
+  await page.getByLabel("Include Archived").check();
+  await expect(page.locator("tbody tr")).toHaveCount(1);
+  await expect(page.locator("tbody tr")).toContainText("Archived (all roles)");
+  await page.getByRole("button",{name:"Python 2",exact:true}).click();
+  const panel=page.getByRole("region",{name:"Skill details"});
+  await expect(panel.getByTestId("skill-definition")).not.toBeEmpty();
+  await expect(panel.getByTestId("skill-history")).toContainText("Archived");
+  // Master history is visible; other tenants’ role-level Pixel IDs are protected.
+  await expect(panel.getByTestId("skill-history")).not.toContainText("PX-R031");
+  const before=await panel.getByTestId("skill-definition").innerText();
+  const historyBefore=await panel.getByTestId("skill-history").innerText();
+  await page.screenshot({path:"test-results/tc05-python2-history.png",fullPage:true});
+  await page.reload();
+  await page.getByLabel("Search skills").fill("Python 2");
+  await expect(page.getByText("No skills found.",{exact:true})).toBeVisible();
+  await page.getByLabel("Include Archived").check();
+  await page.getByRole("button",{name:"Python 2",exact:true}).click();
+  await expect(panel.getByTestId("skill-definition")).toHaveText(before);
+  await expect(panel.getByTestId("skill-history")).toHaveText(historyBefore, {useInnerText:true});
+  await page.getByLabel("Search skills").clear();
+  const seededRows = page.locator("tbody tr").filter({ has: page.getByText(/^S\d{3} ·/) });
+  await expect(seededRows).toHaveCount(65);
+  await expect(seededRows.filter({hasText:"Archived (all roles)"})).toHaveCount(5);
+  for (const name of ["Python 2","AngularJS (1.x)","Hadoop MapReduce","ICD-9-CM Coding","LIBOR Rate Reporting"]) await expect(page.locator("tbody").getByRole("button",{name,exact:true})).toBeVisible();
+  await page.getByLabel("Library view").selectOption("organisation");
+  await expect(page.getByTestId("active-skill-count")).toHaveText("36 active skills");
+  await page.getByRole("button",{name:"Close details"}).click();
+  // Module navigation lives in the shared sidebar.
+  await sidebar.getByRole("link", {name:"Skill Library", exact:true}).click();
+  await expect(page).toHaveURL(/\/skills$/);
+  await page.getByRole("button", {name:"More", exact:true}).click();
+  await page.getByRole("menuitem", {name:"Skill Library", exact:true}).click();
+  await expect(page).toHaveURL(/\/skills$/);
+});

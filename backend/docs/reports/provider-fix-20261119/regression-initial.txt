@@ -1,0 +1,578 @@
+Isolated regression database: roleskillmap_audit_bf2b7937_test
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial_schema, Initial RoleSkillMap schema.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial_schema, Initial RoleSkillMap schema.
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial_schema -> 0002_framework_generator_v1, Add market postings and generated frameworks tables for v1.0 generator.
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial_schema -> 0002_framework_generator_v1, Add market postings and generated frameworks tables for v1.0 generator.
+INFO  [alembic.runtime.migration] Running upgrade 0002_framework_generator_v1 -> 0003_org_and_admin_workflows, Add framework_approvals table for Admin Portal approval workflow.
+INFO  [alembic.runtime.migration] Running upgrade 0002_framework_generator_v1 -> 0003_org_and_admin_workflows, Add framework_approvals table for Admin Portal approval workflow.
+INFO  [alembic.runtime.migration] Running upgrade 0003_org_and_admin_workflows -> 0004_validated_role_skills, Add validated_role_skills table and job-description fields on market_job_postings.
+INFO  [alembic.runtime.migration] Running upgrade 0003_org_and_admin_workflows -> 0004_validated_role_skills, Add validated_role_skills table and job-description fields on market_job_postings.
+INFO  [alembic.runtime.migration] Running upgrade 0004_validated_role_skills -> 0005_global_collection_engine, Add Global Intelligence & Automated Web Data Collection Engine tables (17 models).
+INFO  [alembic.runtime.migration] Running upgrade 0004_validated_role_skills -> 0005_global_collection_engine, Add Global Intelligence & Automated Web Data Collection Engine tables (17 models).
+INFO  [alembic.runtime.migration] Running upgrade 0005_global_collection_engine -> 0006_universal_taxonomy, universal_career_and_taxonomy
+INFO  [alembic.runtime.migration] Running upgrade 0005_global_collection_engine -> 0006_universal_taxonomy, universal_career_and_taxonomy
+INFO  [alembic.runtime.migration] Running upgrade 0006_universal_taxonomy -> 0007_learning_module, learning_module_and_streaks
+INFO  [alembic.runtime.migration] Running upgrade 0006_universal_taxonomy -> 0007_learning_module, learning_module_and_streaks
+INFO  [alembic.runtime.migration] Running upgrade 0007_learning_module -> 0008_database_hardening, database_hardening_foreign_keys_and_responsibilities
+INFO  [alembic.runtime.migration] Running upgrade 0007_learning_module -> 0008_database_hardening, database_hardening_foreign_keys_and_responsibilities
+INFO  [alembic.runtime.migration] Running upgrade 0008_database_hardening -> 0009_assessment_management, assessment_management_models_and_tables
+INFO  [alembic.runtime.migration] Running upgrade 0008_database_hardening -> 0009_assessment_management, assessment_management_models_and_tables
+INFO  [alembic.runtime.migration] Running upgrade 0009_assessment_management -> 0010_adaptive_skill_mapping, adaptive_skill_mapping_and_competencies
+INFO  [alembic.runtime.migration] Running upgrade 0009_assessment_management -> 0010_adaptive_skill_mapping, adaptive_skill_mapping_and_competencies
+INFO  [alembic.runtime.migration] Running upgrade 0010_adaptive_skill_mapping -> 0011_prior_skill_recognition, prior_skill_recognition_and_competency_validation_engine
+INFO  [alembic.runtime.migration] Running upgrade 0010_adaptive_skill_mapping -> 0011_prior_skill_recognition, prior_skill_recognition_and_competency_validation_engine
+INFO  [alembic.runtime.migration] Running upgrade 0011_prior_skill_recognition -> 0012_role_abbreviations, smart_role_abbreviation_and_canonical_title_resolution
+INFO  [alembic.runtime.migration] Running upgrade 0011_prior_skill_recognition -> 0012_role_abbreviations, smart_role_abbreviation_and_canonical_title_resolution
+INFO  [alembic.runtime.migration] Running upgrade 0012_role_abbreviations -> 0013_career_mobility_hub, career_mobility_hub_cm01_to_cm16
+INFO  [alembic.runtime.migration] Running upgrade 0012_role_abbreviations -> 0013_career_mobility_hub, career_mobility_hub_cm01_to_cm16
+INFO  [alembic.runtime.migration] Running upgrade 0013_career_mobility_hub -> 0014_workforce_planning, workforce_planning_module_17
+INFO  [alembic.runtime.migration] Running upgrade 0013_career_mobility_hub -> 0014_workforce_planning, workforce_planning_module_17
+INFO  [alembic.runtime.migration] Running upgrade 0014_workforce_planning -> 0015_skill_library, Skill library ownership and versioned metadata.
+INFO  [alembic.runtime.migration] Running upgrade 0014_workforce_planning -> 0015_skill_library, Skill library ownership and versioned metadata.
+INFO  [alembic.runtime.migration] Running upgrade 0015_skill_library -> 0016_organisation_governance, Add department hierarchy and reviewed mapping change proposals.
+INFO  [alembic.runtime.migration] Running upgrade 0015_skill_library -> 0016_organisation_governance, Add department hierarchy and reviewed mapping change proposals.
+INFO  [alembic.runtime.migration] Running upgrade 0016_organisation_governance -> 0017_skill_identity_uniqueness, Backfill immutable skill identities and prevent concurrent name duplicates.
+INFO  [alembic.runtime.migration] Running upgrade 0016_organisation_governance -> 0017_skill_identity_uniqueness, Backfill immutable skill identities and prevent concurrent name duplicates.
+INFO  [alembic.runtime.migration] Running upgrade 0017_skill_identity_uniqueness -> 0018_role_identity_taxonomy, Persist configured role identities, approved aliases and separate seniority.
+INFO  [alembic.runtime.migration] Running upgrade 0017_skill_identity_uniqueness -> 0018_role_identity_taxonomy, Persist configured role identities, approved aliases and separate seniority.
+INFO  [alembic.runtime.migration] Running upgrade 0018_role_identity_taxonomy -> 0019_update_ck_users_role, Update ck_users_role to include org_admin and super_admin.
+INFO  [alembic.runtime.migration] Running upgrade 0018_role_identity_taxonomy -> 0019_update_ck_users_role, Update ck_users_role to include org_admin and super_admin.
+INFO  [alembic.runtime.migration] Running upgrade 0019_update_ck_users_role -> 0020_auth_email_tokens, Auth email delivery, security tokens, and rate limits.
+INFO  [alembic.runtime.migration] Running upgrade 0019_update_ck_users_role -> 0020_auth_email_tokens, Auth email delivery, security tokens, and rate limits.
+INFO  [alembic.runtime.migration] Running upgrade 0020_auth_email_tokens -> 0021_canonical_role_references, Persist source-backed canonical IDs without changing existing exports.
+INFO  [alembic.runtime.migration] Running upgrade 0020_auth_email_tokens -> 0021_canonical_role_references, Persist source-backed canonical IDs without changing existing exports.
+INFO  [alembic.runtime.migration] Running upgrade 0021_canonical_role_references -> 0022_industry_taxonomy, Add industry competency variations and taxonomy role requests tables.
+INFO  [alembic.runtime.migration] Running upgrade 0021_canonical_role_references -> 0022_industry_taxonomy, Add industry competency variations and taxonomy role requests tables.
+INFO  [alembic.runtime.migration] Running upgrade 0022_industry_taxonomy -> 0023_skill_identity_terms, Reserve normalized names and approved aliases without changing skill identifiers.
+INFO  [alembic.runtime.migration] Running upgrade 0022_industry_taxonomy -> 0023_skill_identity_terms, Reserve normalized names and approved aliases without changing skill identifiers.
+INFO  [alembic.runtime.migration] Running upgrade 0023_skill_identity_terms -> 0024_reconcile_schema_drift, Reconcile redundant non-unique indexes with unique constraints and add missing relational indexes.
+INFO  [alembic.runtime.migration] Running upgrade 0023_skill_identity_terms -> 0024_reconcile_schema_drift, Reconcile redundant non-unique indexes with unique constraints and add missing relational indexes.
+INFO  [alembic.runtime.migration] Running upgrade 0024_reconcile_schema_drift -> d57be6e10fc3, 0025_enterprise_database_reliability
+INFO  [alembic.runtime.migration] Running upgrade 0024_reconcile_schema_drift -> d57be6e10fc3, 0025_enterprise_database_reliability
+INFO  [alembic.runtime.migration] Running upgrade d57be6e10fc3 -> 724201152fe9, 0026_framework_lifecycle_and_intelligent_workflows
+INFO  [alembic.runtime.migration] Running upgrade d57be6e10fc3 -> 724201152fe9, 0026_framework_lifecycle_and_intelligent_workflows
+INFO  [alembic.runtime.migration] Running upgrade 724201152fe9 -> 0027_mapping_drafts, Add unpublished role-skill mapping drafts.
+INFO  [alembic.runtime.migration] Running upgrade 724201152fe9 -> 0027_mapping_drafts, Add unpublished role-skill mapping drafts.
+INFO  [alembic.runtime.migration] Running upgrade 0027_mapping_drafts -> 0028_universal_occ_intel, Add Universal Occupation and Designation Intelligence architecture.
+INFO  [alembic.runtime.migration] Running upgrade 0027_mapping_drafts -> 0028_universal_occ_intel, Add Universal Occupation and Designation Intelligence architecture.
+...............F..F................................................FF..F [ 20%]
+.....F.FFFFF.FF..F..F...............................................F..F [ 41%]
+..............FFF.FF...........F.....FFFFFFFFF.F....FF.......FFF........ [ 62%]
+......................................................................FF [ 82%]
+...........................................................              [100%]
+=================================== FAILURES ===================================
+________________ test_actual_provider_auth_and_minimal_response ________________
+tests/test_ai_provider_config.py:118: in test_actual_provider_auth_and_minimal_response
+    result = provider.test_auth_and_minimal_response()
+app/ai/provider.py:1456: in test_auth_and_minimal_response
+    resp.raise_for_status()
+../.venv/lib/python3.12/site-packages/httpx/_models.py:829: in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+E   httpx.HTTPStatusError: Client error '402 Payment Required' for url 'https://openrouter.ai/api/v1/chat/completions'
+E   For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402
+______________ test_ai_provider_abstraction_and_graceful_fallback ______________
+../.venv/lib/python3.12/site-packages/httpx/_transports/default.py:101: in map_httpcore_exceptions
+    yield
+../.venv/lib/python3.12/site-packages/httpx/_transports/default.py:250: in handle_request
+    resp = self._pool.handle_request(req)
+../.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py:256: in handle_request
+    raise exc from None
+../.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py:236: in handle_request
+    response = connection.handle_request(
+../.venv/lib/python3.12/site-packages/httpcore/_sync/connection.py:101: in handle_request
+    raise exc
+../.venv/lib/python3.12/site-packages/httpcore/_sync/connection.py:78: in handle_request
+    stream = self._connect(request)
+../.venv/lib/python3.12/site-packages/httpcore/_sync/connection.py:124: in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+../.venv/lib/python3.12/site-packages/httpcore/_backends/sync.py:207: in connect_tcp
+    with map_exceptions(exc_map):
+../../.pyenv/versions/3.12.9/lib/python3.12/contextlib.py:158: in __exit__
+    self.gen.throw(value)
+../.venv/lib/python3.12/site-packages/httpcore/_exceptions.py:14: in map_exceptions
+    raise to_exc(exc) from exc
+E   httpcore.ConnectError: [Errno 61] Connection refused
+
+The above exception was the direct cause of the following exception:
+app/ai/provider.py:1497: in generate_role_framework
+    raw_parsed = self._call_chat_completions(system_prompt, user_prompt)
+app/ai/provider.py:1439: in _call_chat_completions
+    raise last_exc or RuntimeError("LLM request failed after retries")
+app/ai/provider.py:1429: in _call_chat_completions
+    resp = httpx.post(url, headers=headers, json=payload, timeout=self.timeout)
+../.venv/lib/python3.12/site-packages/httpx/_api.py:304: in post
+    return request(
+../.venv/lib/python3.12/site-packages/httpx/_api.py:109: in request
+    return client.request(
+../.venv/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+../.venv/lib/python3.12/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+../.venv/lib/python3.12/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+../.venv/lib/python3.12/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+../.venv/lib/python3.12/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+../.venv/lib/python3.12/site-packages/httpx/_transports/default.py:249: in handle_request
+    with map_httpcore_exceptions():
+../../.pyenv/versions/3.12.9/lib/python3.12/contextlib.py:158: in __exit__
+    self.gen.throw(value)
+../.venv/lib/python3.12/site-packages/httpx/_transports/default.py:118: in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+E   httpx.ConnectError: [Errno 61] Connection refused
+
+During handling of the above exception, another exception occurred:
+tests/test_assessments_and_ai.py:206: in test_ai_provider_abstraction_and_graceful_fallback
+    fallback_framework = resilient_provider.generate_role_framework(
+app/ai/provider.py:1553: in generate_role_framework
+    raise HTTPException(
+E   fastapi.exceptions.HTTPException: 503: AI provider unavailable: Connection to AI service failed (http://127.0.0.1:59999/v1). Ensure Ollama or the configured AI provider is running.
+----------------------------- Captured stderr call -----------------------------
+WARNI [app.ai.provider] OpenAI-compatible generation failed (ConnectError)
+------------------------------ Captured log call -------------------------------
+WARNING  app.ai.provider:provider.py:1521 OpenAI-compatible generation failed (ConnectError)
+_________________ test_idempotent_post_replays_cached_response _________________
+tests/test_enterprise_idempotency.py:71: in test_idempotent_post_replays_cached_response
+    assert res1.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+___________________ test_idempotent_mismatched_payload_fails ___________________
+tests/test_enterprise_idempotency.py:97: in test_idempotent_mismatched_payload_fails
+    assert res1.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+________ test_tc31_ai_provider_resilience_circuit_breaker_and_fallback _________
+tests/test_enterprise_resilience.py:77: in test_tc31_ai_provider_resilience_circuit_breaker_and_fallback
+    res = generate_role_framework(
+app/services/framework_generator.py:374: in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+E   UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+______ test_unlisted_framework_api_returns_draft_or_provider_unavailable _______
+tests/test_framework_generator.py:91: in test_unlisted_framework_api_returns_draft_or_provider_unavailable
+    assert response.status_code == 200, response.text
+E   AssertionError: {"type":"urn:problem-type:unprocessable-entity","title":"Unprocessable Entity","status":422,"detail":"Competency evidence unavailable: no approved template or reliable role-specific skill evidence was found. Submit a framework with supporting evidence for manual HR/Admin review.","instance":"/api/v1/frameworks/generate","trace_id":"trc_d11dcdd511174cbc","timestamp":"2026-11-19T16:33:00.003252+00:00"}
+E   assert 422 == 200
+E    +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+_ test_kb_retrieval_no_company_required_and_insufficient_data_without_market_dataset _
+tests/test_framework_generator.py:175: in test_kb_retrieval_no_company_required_and_insufficient_data_without_market_dataset
+    assert resp.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+______________________ test_ambiguity_clarification_flow _______________________
+tests/test_framework_generator.py:216: in test_ambiguity_clarification_flow
+    assert resolved.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+__________ test_llm_fallback_for_non_spreadsheet_roles_and_csv_export __________
+tests/test_framework_generator.py:227: in test_llm_fallback_for_non_spreadsheet_roles_and_csv_export
+    assert resp.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+____ test_market_posting_trend_ratio_and_period_over_period_classification _____
+tests/test_framework_generator.py:364: in test_market_posting_trend_ratio_and_period_over_period_classification
+    assert gen.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+__________ test_fresher_two_layer_framework_and_experienced_seniority __________
+tests/test_framework_generator.py:420: in test_fresher_two_layer_framework_and_experienced_seniority
+    assert fresher_resp.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+_____ test_demo_jds_are_excluded_from_five_role_generation_and_persistence _____
+tests/test_framework_generator.py:528: in test_demo_jds_are_excluded_from_five_role_generation_and_persistence
+    assert response.status_code==200,response.text
+E   AssertionError: {"type":"urn:problem-type:internal-server-error","title":"Internal Server Error","status":500,"detail":"Framework generation failed. Retry or contact an administrator.","instance":"/api/v1/frameworks/generate","trace_id":"trc_f602c7d998cf4011","timestamp":"2026-11-19T16:33:09.417741+00:00"}
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+_______________ test_skill_trend_formula_dedup_explicit_jd_no_ai _______________
+tests/test_framework_generator.py:642: in test_skill_trend_formula_dedup_explicit_jd_no_ai
+    assert gen.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+___ test_fresher_preserves_official_role_requirements_without_lsrw_injection ___
+tests/test_framework_generator.py:793: in test_fresher_preserves_official_role_requirements_without_lsrw_injection
+    assert fresher_resp.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+___________________ test_p0_2_chro_ca_ee_generation_coverage ___________________
+tests/test_framework_generator.py:991: in test_p0_2_chro_ca_ee_generation_coverage
+    assert chro_res.status_code == 200, f"CHRO generation failed: {chro_res.text}"
+E   AssertionError: CHRO generation failed: {"type":"urn:problem-type:internal-server-error","title":"Internal Server Error","status":500,"detail":"Framework generation failed. Retry or contact an administrator.","instance":"/api/v1/frameworks/generate","trace_id":"trc_fa06151c66e740a6","timestamp":"2026-11-19T16:33:22.826981+00:00"}
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+_______ test_generated_framework_detail_and_export_are_tenant_protected ________
+tests/test_management_governance_rbac.py:123: in test_generated_framework_detail_and_export_are_tenant_protected
+    assert response.status_code==200,response.text
+E   AssertionError: {"type":"urn:problem-type:internal-server-error","title":"Internal Server Error","status":500,"detail":"Framework generation failed. Retry or contact an administrator.","instance":"/api/v1/frameworks/generate","trace_id":"trc_a6d36dee708345f9","timestamp":"2026-11-19T16:33:34.990626+00:00"}
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+__________ test_public_search_and_generation_cannot_read_tenant_roles __________
+tests/test_management_governance_rbac.py:163: in test_public_search_and_generation_cannot_read_tenant_roles
+    assert denied.status_code==404
+E   assert 500 == 404
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+_ test_unlisted_roles_use_provider_without_context[plumber-Pipe Pressure Testing] _
+tests/test_management_role_regressions.py:64: in test_unlisted_roles_use_provider_without_context
+    result = generate_role_framework(catalog, job_role=title, llm_provider=provider)
+app/services/framework_generator.py:494: in generate_role_framework
+    raise HTTPException(422, "Competency evidence unavailable: no approved template or reliable role-specific skill evidence was found. Submit a framework with supporting evidence for manual HR/Admin review.")
+E   fastapi.exceptions.HTTPException: 422: Competency evidence unavailable: no approved template or reliable role-specific skill evidence was found. Submit a framework with supporting evidence for manual HR/Admin review.
+_ test_unlisted_roles_use_provider_without_context[Elevator Mechanic-Elevator Brake Inspection] _
+tests/test_management_role_regressions.py:64: in test_unlisted_roles_use_provider_without_context
+    result = generate_role_framework(catalog, job_role=title, llm_provider=provider)
+app/services/framework_generator.py:494: in generate_role_framework
+    raise HTTPException(422, "Competency evidence unavailable: no approved template or reliable role-specific skill evidence was found. Submit a framework with supporting evidence for manual HR/Admin review.")
+E   fastapi.exceptions.HTTPException: 422: Competency evidence unavailable: no approved template or reliable role-specific skill evidence was found. Submit a framework with supporting evidence for manual HR/Admin review.
+____ test_unlisted_roles_use_provider_without_context[xqzv739_unknown-None] ____
+tests/test_management_role_regressions.py:59: in test_unlisted_roles_use_provider_without_context
+    generate_role_framework(catalog, job_role=title, llm_provider=provider)
+app/services/framework_generator.py:494: in generate_role_framework
+    raise HTTPException(422, "Competency evidence unavailable: no approved template or reliable role-specific skill evidence was found. Submit a framework with supporting evidence for manual HR/Admin review.")
+E   fastapi.exceptions.HTTPException: 422: Competency evidence unavailable: no approved template or reliable role-specific skill evidence was found. Submit a framework with supporting evidence for manual HR/Admin review.
+
+During handling of the above exception, another exception occurred:
+tests/test_management_role_regressions.py:58: in test_unlisted_roles_use_provider_without_context
+    with pytest.raises(HTTPException, match="No usable competencies") as error:
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'No usable competencies'
+E    Input: '422: Competency evidence unavailable: no approved template or reliable role-specific skill evidence was found. Submit a framework with supporting evidence for manual HR/Admin review.'
+______ test_official_framework_keeps_levels_ids_and_has_no_injected_lsrw _______
+tests/test_management_role_regressions.py:90: in test_official_framework_keeps_levels_ids_and_has_no_injected_lsrw
+    result=generate_role_framework(catalog,job_role='Financial Data Analyst',experience_level='Fresher')
+app/services/framework_generator.py:374: in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+E   UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+___________ test_selected_official_id_disambiguates_and_is_preserved ___________
+tests/test_management_role_regressions.py:99: in test_selected_official_id_disambiguates_and_is_preserved
+    res=generate_role_framework(catalog,job_role='Backend Developer',canonical_role_id='OFFICIAL-R004')
+app/services/framework_generator.py:374: in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+E   UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+_________________ test_confirmed_sde_grade_survives_generation _________________
+tests/test_management_role_regressions.py:169: in test_confirmed_sde_grade_survives_generation
+    result = generate_role_framework(
+app/services/framework_generator.py:374: in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+E   UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+______________ test_ai_provider_precedence_and_minimal_invocation ______________
+tests/test_offline_provider_and_framework_generation.py:40: in test_ai_provider_precedence_and_minimal_invocation
+    result = provider.test_auth_and_minimal_response()
+app/ai/provider.py:1456: in test_auth_and_minimal_response
+    resp.raise_for_status()
+../.venv/lib/python3.12/site-packages/httpx/_models.py:829: in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+E   httpx.HTTPStatusError: Client error '402 Payment Required' for url 'https://openrouter.ai/api/v1/chat/completions'
+E   For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402
+______________ test_generation_order_existing_approved_framework _______________
+tests/test_offline_provider_and_framework_generation.py:48: in test_generation_order_existing_approved_framework
+    res = generate_role_framework(db_session, job_role="Financial Data Analyst")
+app/services/framework_generator.py:374: in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+E   UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+_____________ test_generation_order_verified_occupational_template _____________
+tests/test_offline_provider_and_framework_generation.py:61: in test_generation_order_verified_occupational_template
+    res = generate_role_framework(db_session, job_role="Food Quality Control Officer")
+app/services/framework_generator.py:374: in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+E   UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+___________________ test_software_engineer_alias_resolution ____________________
+tests/test_offline_provider_and_framework_generation.py:71: in test_software_engineer_alias_resolution
+    res = generate_role_framework(db_session, job_role="Software Engineer")
+app/services/framework_generator.py:374: in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+E   UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+_________________ test_canonical_role_id_consistency_official __________________
+tests/test_offline_provider_and_framework_generation.py:79: in test_canonical_role_id_consistency_official
+    res = generate_role_framework(
+app/services/framework_generator.py:374: in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+E   UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+__________________ test_canonical_role_id_consistency_mapping __________________
+tests/test_offline_provider_and_framework_generation.py:91: in test_canonical_role_id_consistency_mapping
+    res = generate_role_framework(
+app/services/framework_generator.py:374: in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+E   UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+_______________ test_tenant_isolation_and_public_catalog_access ________________
+tests/test_offline_provider_and_framework_generation.py:104: in test_tenant_isolation_and_public_catalog_access
+    assert resp.status_code == 200, resp.text
+E   AssertionError: {"type":"urn:problem-type:internal-server-error","title":"Internal Server Error","status":500,"detail":"Framework generation failed. Retry or contact an administrator.","instance":"/api/v1/frameworks/generate","trace_id":"trc_8045841c2f094303","timestamp":"2026-11-19T16:33:48.349685+00:00"}
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+_________________________ test_industry_disambiguation _________________________
+tests/test_offline_provider_and_framework_generation.py:112: in test_industry_disambiguation
+    res = generate_role_framework(
+app/services/framework_generator.py:374: in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+E   UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+___________ test_insufficient_evidence_never_fabricates_market_stats ___________
+tests/test_offline_provider_and_framework_generation.py:124: in test_insufficient_evidence_never_fabricates_market_stats
+    res = generate_role_framework(db_session, job_role="Food Safety Officer")
+app/services/framework_generator.py:374: in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+E   UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+_______________________ test_approval_workflow_lifecycle _______________________
+tests/test_offline_provider_and_framework_generation.py:148: in test_approval_workflow_lifecycle
+    res = generate_role_framework(db_session, job_role="Food Safety Officer")
+app/services/framework_generator.py:374: in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+E   UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+___________ test_admin_portal_framework_approval_and_reconciliation ____________
+tests/test_org_and_admin_portals.py:263: in test_admin_portal_framework_approval_and_reconciliation
+    fw_pixel_id = gen["framework_pixel_id"]
+E   KeyError: 'framework_pixel_id'
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+__________ test_postgres_end_to_end_signup_generate_and_market_trends __________
+tests/test_postgres_integration.py:139: in test_postgres_end_to_end_signup_generate_and_market_trends
+    assert kb_gen.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+______________________ test_correct_domain_and_seniority _______________________
+tests/test_role_abbreviation_canonical.py:143: in test_correct_domain_and_seniority
+    fw = generate_role_framework(db_session, job_role="CFO")
+app/services/framework_generator.py:374: in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+E   UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+______________ test_canonical_title_consistency_in_ui_and_exports ______________
+tests/test_role_abbreviation_canonical.py:161: in test_canonical_title_consistency_in_ui_and_exports
+    fw = generate_role_framework(db_session, job_role="CFO")
+app/services/framework_generator.py:374: in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+E   UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+____________ test_no_generic_temporary_framework_before_resolution _____________
+tests/test_role_abbreviation_canonical.py:205: in test_no_generic_temporary_framework_before_resolution
+    fw_resolved_proj = generate_role_framework(
+app/services/framework_generator.py:374: in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+E   UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+__________ test_non_it_roles_search_suggestions_typos_and_generation ___________
+tests/test_search_synonyms.py:165: in test_non_it_roles_search_suggestions_typos_and_generation
+    assert gen.status_code == 200, gen.text
+E   AssertionError: {"type":"urn:problem-type:internal-server-error","title":"Internal Server Error","status":500,"detail":"Framework generation failed. Retry or contact an administrator.","instance":"/api/v1/frameworks/generate","trace_id":"trc_dd2affff3d4544ca","timestamp":"2026-11-19T16:34:18.864117+00:00"}
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+____________ test_clean_and_correct_role_title_and_typo_resolution _____________
+tests/test_search_synonyms.py:195: in test_clean_and_correct_role_title_and_typo_resolution
+    assert resp.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/JAI/rsf/backend/app/main.py", line 908, in api_generate_framework
+    return generate_role_framework(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/JAI/rsf/backend/app/services/framework_generator.py", line 374, in generate_role_framework
+    or_(GeneratedFramework.canonical_role_id == resolved_canonical_id,
+    ^^^
+UnboundLocalError: cannot access local variable 'or_' where it is not associated with a value
+=============================== warnings summary ===============================
+../.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1277
+  /Users/JAI/rsf/.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1277: PytestAssertRewriteWarning: Module already imported so cannot be rewritten: anyio
+    self._mark_plugins_for_rewrite(hook)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--- generated xml file: /Users/JAI/rsf/docs/audit-evidence/pytest-final.xml ----
+=========================== short test summary info ============================
+FAILED tests/test_ai_provider_config.py::test_actual_provider_auth_and_minimal_response
+FAILED tests/test_assessments_and_ai.py::test_ai_provider_abstraction_and_graceful_fallback
+FAILED tests/test_enterprise_idempotency.py::test_idempotent_post_replays_cached_response
+FAILED tests/test_enterprise_idempotency.py::test_idempotent_mismatched_payload_fails
+FAILED tests/test_enterprise_resilience.py::test_tc31_ai_provider_resilience_circuit_breaker_and_fallback
+FAILED tests/test_framework_generator.py::test_unlisted_framework_api_returns_draft_or_provider_unavailable
+FAILED tests/test_framework_generator.py::test_kb_retrieval_no_company_required_and_insufficient_data_without_market_dataset
+FAILED tests/test_framework_generator.py::test_ambiguity_clarification_flow
+FAILED tests/test_framework_generator.py::test_llm_fallback_for_non_spreadsheet_roles_and_csv_export
+FAILED tests/test_framework_generator.py::test_market_posting_trend_ratio_and_period_over_period_classification
+FAILED tests/test_framework_generator.py::test_fresher_two_layer_framework_and_experienced_seniority
+FAILED tests/test_framework_generator.py::test_demo_jds_are_excluded_from_five_role_generation_and_persistence
+FAILED tests/test_framework_generator.py::test_skill_trend_formula_dedup_explicit_jd_no_ai
+FAILED tests/test_framework_generator.py::test_fresher_preserves_official_role_requirements_without_lsrw_injection
+FAILED tests/test_framework_generator.py::test_p0_2_chro_ca_ee_generation_coverage
+FAILED tests/test_management_governance_rbac.py::test_generated_framework_detail_and_export_are_tenant_protected
+FAILED tests/test_management_governance_rbac.py::test_public_search_and_generation_cannot_read_tenant_roles
+FAILED tests/test_management_role_regressions.py::test_unlisted_roles_use_provider_without_context[plumber-Pipe Pressure Testing]
+FAILED tests/test_management_role_regressions.py::test_unlisted_roles_use_provider_without_context[Elevator Mechanic-Elevator Brake Inspection]
+FAILED tests/test_management_role_regressions.py::test_unlisted_roles_use_provider_without_context[xqzv739_unknown-None]
+FAILED tests/test_management_role_regressions.py::test_official_framework_keeps_levels_ids_and_has_no_injected_lsrw
+FAILED tests/test_management_role_regressions.py::test_selected_official_id_disambiguates_and_is_preserved
+FAILED tests/test_management_role_regressions.py::test_confirmed_sde_grade_survives_generation
+FAILED tests/test_offline_provider_and_framework_generation.py::test_ai_provider_precedence_and_minimal_invocation
+FAILED tests/test_offline_provider_and_framework_generation.py::test_generation_order_existing_approved_framework
+FAILED tests/test_offline_provider_and_framework_generation.py::test_generation_order_verified_occupational_template
+FAILED tests/test_offline_provider_and_framework_generation.py::test_software_engineer_alias_resolution
+FAILED tests/test_offline_provider_and_framework_generation.py::test_canonical_role_id_consistency_official
+FAILED tests/test_offline_provider_and_framework_generation.py::test_canonical_role_id_consistency_mapping
+FAILED tests/test_offline_provider_and_framework_generation.py::test_tenant_isolation_and_public_catalog_access
+FAILED tests/test_offline_provider_and_framework_generation.py::test_industry_disambiguation
+FAILED tests/test_offline_provider_and_framework_generation.py::test_insufficient_evidence_never_fabricates_market_stats
+FAILED tests/test_offline_provider_and_framework_generation.py::test_approval_workflow_lifecycle
+FAILED tests/test_org_and_admin_portals.py::test_admin_portal_framework_approval_and_reconciliation
+FAILED tests/test_postgres_integration.py::test_postgres_end_to_end_signup_generate_and_market_trends
+FAILED tests/test_role_abbreviation_canonical.py::test_correct_domain_and_seniority
+FAILED tests/test_role_abbreviation_canonical.py::test_canonical_title_consistency_in_ui_and_exports
+FAILED tests/test_role_abbreviation_canonical.py::test_no_generic_temporary_framework_before_resolution
+FAILED tests/test_search_synonyms.py::test_non_it_roles_search_suggestions_typos_and_generation
+FAILED tests/test_search_synonyms.py::test_clean_and_correct_role_title_and_typo_resolution
+40 failed, 307 passed, 1 warning in 219.78s (0:03:39)

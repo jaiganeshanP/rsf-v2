@@ -1,0 +1,74 @@
+
+Running 2 tests using 1 worker
+
+(node:3043) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:3043) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/2] e2e/skill-id-resolution.spec.ts:16:3 › Skill ID resolution and duplicate prevention › normalised and alias duplicates offer existing record; a similar name requires review
+  1) e2e/skill-id-resolution.spec.ts:16:3 › Skill ID resolution and duplicate prevention › normalised and alias duplicates offer existing record; a similar name requires review 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Sign out', exact: true })
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Sign out', exact: true }) with timeout 15000ms
+      - waiting for getByRole('button', { name: 'Sign out', exact: true })
+
+
+       8 |   await page.getByLabel("Password", { exact: true }).fill("demo-password-123");
+       9 |   await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    > 10 |   await expect(page.getByRole("button", { name: "Sign out", exact: true })).toBeVisible();
+         |                                                                             ^
+      11 | }
+      12 |
+      13 | test.describe("Skill ID resolution and duplicate prevention", () => {
+        at loginAsHr (/Users/JAI/rsf/frontend/e2e/skill-id-resolution.spec.ts:10:77)
+        at /Users/JAI/rsf/frontend/e2e/skill-id-resolution.spec.ts:17:5
+
+    Error Context: test-results/skill-id-resolution-Skill--238af-imilar-name-requires-review/error-context.md
+
+
+(node:3102) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:3102) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[2/2] e2e/skill-id-resolution.spec.ts:44:3 › Skill ID resolution and duplicate prevention › structured controls create a tenant skill without manual IDs and retain relationships
+  2) e2e/skill-id-resolution.spec.ts:44:3 › Skill ID resolution and duplicate prevention › structured controls create a tenant skill without manual IDs and retain relationships 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Sign out', exact: true })
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Sign out', exact: true }) with timeout 15000ms
+      - waiting for getByRole('button', { name: 'Sign out', exact: true })
+
+
+       8 |   await page.getByLabel("Password", { exact: true }).fill("demo-password-123");
+       9 |   await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    > 10 |   await expect(page.getByRole("button", { name: "Sign out", exact: true })).toBeVisible();
+         |                                                                             ^
+      11 | }
+      12 |
+      13 | test.describe("Skill ID resolution and duplicate prevention", () => {
+        at loginAsHr (/Users/JAI/rsf/frontend/e2e/skill-id-resolution.spec.ts:10:77)
+        at /Users/JAI/rsf/frontend/e2e/skill-id-resolution.spec.ts:46:5
+
+    Error Context: test-results/skill-id-resolution-Skill--cf36a-Ds-and-retain-relationships/error-context.md
+
+
+  2 failed
+    e2e/skill-id-resolution.spec.ts:16:3 › Skill ID resolution and duplicate prevention › normalised and alias duplicates offer existing record; a similar name requires review 
+    e2e/skill-id-resolution.spec.ts:44:3 › Skill ID resolution and duplicate prevention › structured controls create a tenant skill without manual IDs and retain relationships 

@@ -1,0 +1,385 @@
+{
+  "config": {
+    "argv": [
+      "/usr/local/bin/node",
+      "/Users/JAI/rsf/frontend/node_modules/.bin/playwright",
+      "test",
+      "e2e/manual-framework-review.spec.ts",
+      "e2e/framework-generator.spec.ts",
+      "e2e/role-abbreviation-canonical.spec.ts",
+      "--reporter=json"
+    ],
+    "configFile": "/Users/JAI/rsf/frontend/playwright.config.ts",
+    "rootDir": "/Users/JAI/rsf/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/JAI/rsf/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/JAI/rsf/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/JAI/rsf/frontend/e2e",
+        "snapshotDir": "/Users/JAI/rsf/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "channel": "chrome",
+          "headless": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "framework-generator.spec.ts",
+      "file": "framework-generator.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "signup, supported template, approved role framework and authenticated export",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6266,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'Expanded keyword search matches' }).getByText('CNC Machine Operator', { exact: true })\nExpected: visible\nError: strict mode violation: getByRole('region', { name: 'Expanded keyword search matches' }).getByText('CNC Machine Operator', { exact: true }) resolved to 2 elements:\n    1) <p class=\"font-semibold text-slate-900 dark:text-white\">CNC Machine Operator</p> aka getByRole('button', { name: 'CNC Machine Operator Related role Plant Machinery & Equipment Operations ·' })\n    2) <p class=\"font-semibold text-slate-900 dark:text-white\">CNC Machine Operator</p> aka getByRole('button', { name: 'CNC Machine Operator Related role Manufacturing & Precision Engineering ·' })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: 'Expanded keyword search matches' }).getByText('CNC Machine Operator', { exact: true }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'Expanded keyword search matches' }).getByText('CNC Machine Operator', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'Expanded keyword search matches' }).getByText('CNC Machine Operator', { exact: true })\nExpected: visible\nError: strict mode violation: getByRole('region', { name: 'Expanded keyword search matches' }).getByText('CNC Machine Operator', { exact: true }) resolved to 2 elements:\n    1) <p class=\"font-semibold text-slate-900 dark:text-white\">CNC Machine Operator</p> aka getByRole('button', { name: 'CNC Machine Operator Related role Plant Machinery & Equipment Operations ·' })\n    2) <p class=\"font-semibold text-slate-900 dark:text-white\">CNC Machine Operator</p> aka getByRole('button', { name: 'CNC Machine Operator Related role Manufacturing & Precision Engineering ·' })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: 'Expanded keyword search matches' }).getByText('CNC Machine Operator', { exact: true }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'Expanded keyword search matches' }).getByText('CNC Machine Operator', { exact: true })\u001b[22m\n\n    at /Users/JAI/rsf/frontend/e2e/framework-generator.spec.ts:83:80",
+                    "location": {
+                      "file": "/Users/JAI/rsf/frontend/e2e/framework-generator.spec.ts",
+                      "column": 80,
+                      "line": 83
+                    },
+                    "snippet": " \u001b[90m 81 |\u001b[39m   \u001b[36mawait\u001b[39m expect(matchRegion\u001b[33m.\u001b[39mgetByText(\u001b[32m\"Managing Director\"\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 82 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"Job Role\"\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mfill(\u001b[32m\"cnc\"\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 83 |\u001b[39m   \u001b[36mawait\u001b[39m expect(matchRegion\u001b[33m.\u001b[39mgetByText(\u001b[32m\"CNC Machine Operator\"\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 84 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"Job Role\"\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mfill(\u001b[32m\"video editor\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 85 |\u001b[39m   \u001b[36mawait\u001b[39m expect(matchRegion\u001b[33m.\u001b[39mgetByText(\u001b[32m\"Video Editor\"\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/JAI/rsf/frontend/e2e/framework-generator.spec.ts",
+                        "column": 80,
+                        "line": 83
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'Expanded keyword search matches' }).getByText('CNC Machine Operator', { exact: true })\nExpected: visible\nError: strict mode violation: getByRole('region', { name: 'Expanded keyword search matches' }).getByText('CNC Machine Operator', { exact: true }) resolved to 2 elements:\n    1) <p class=\"font-semibold text-slate-900 dark:text-white\">CNC Machine Operator</p> aka getByRole('button', { name: 'CNC Machine Operator Related role Plant Machinery & Equipment Operations ·' })\n    2) <p class=\"font-semibold text-slate-900 dark:text-white\">CNC Machine Operator</p> aka getByRole('button', { name: 'CNC Machine Operator Related role Manufacturing & Precision Engineering ·' })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: 'Expanded keyword search matches' }).getByText('CNC Machine Operator', { exact: true }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'Expanded keyword search matches' }).getByText('CNC Machine Operator', { exact: true })\u001b[22m\n\n\n  81 |   await expect(matchRegion.getByText(\"Managing Director\", { exact: true })).toBeVisible();\n  82 |   await page.getByLabel(\"Job Role\", { exact: true }).fill(\"cnc\");\n> 83 |   await expect(matchRegion.getByText(\"CNC Machine Operator\", { exact: true })).toBeVisible();\n     |                                                                                ^\n  84 |   await page.getByLabel(\"Job Role\", { exact: true }).fill(\"video editor\");\n  85 |   await expect(matchRegion.getByText(\"Video Editor\", { exact: true })).toBeVisible();\n  86 |\n    at /Users/JAI/rsf/frontend/e2e/framework-generator.spec.ts:83:80"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T16:40:29.081Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/JAI/rsf/frontend/test-results/framework-generator-signup-d4267-rk-and-authenticated-export/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/JAI/rsf/frontend/e2e/framework-generator.spec.ts",
+                    "column": 80,
+                    "line": 83
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "48406f04334381cb7b38-adc7692d3b984c2ba149",
+          "file": "framework-generator.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "organization portal: skill trend filter, archived-on-request, and gap analysis",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7135,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T16:40:37.174Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48406f04334381cb7b38-59fe9c667c3cde16e94f",
+          "file": "framework-generator.spec.ts",
+          "line": 112,
+          "column": 1
+        },
+        {
+          "title": "forgot password flow updates user password and signs in cleanly",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8083,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T16:40:44.886Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48406f04334381cb7b38-3f2a5afff4a28603657e",
+          "file": "framework-generator.spec.ts",
+          "line": 142,
+          "column": 1
+        },
+        {
+          "title": "interactive tutorial tour guides user through key functionalities with skip option",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2242,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T16:40:52.992Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48406f04334381cb7b38-a33078b4c149e47c5996",
+          "file": "framework-generator.spec.ts",
+          "line": 180,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "manual-framework-review.spec.ts",
+      "file": "manual-framework-review.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "unavailable generation offers a manual framework with supporting references",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2088,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T16:40:55.259Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "34394825ccb09798c402-6b33c1cafdd4ac924765",
+          "file": "manual-framework-review.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "role-abbreviation-canonical.spec.ts",
+      "file": "role-abbreviation-canonical.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "RoleSkillMap Smart Role Abbreviation & Canonical Title Resolution",
+          "file": "role-abbreviation-canonical.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CFO expansion, PM ambiguity clarification, and Auditor specialization workflows",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/JAI/rsf/frontend/e2e/role-abbreviation-canonical.spec.ts",
+                        "line": 7,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12755,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-19T16:40:57.476Z",
+                      "annotations": [
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "/Users/JAI/rsf/frontend/e2e/role-abbreviation-canonical.spec.ts",
+                            "line": 7,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e1927a3696c6ab9c8ed0-952e64102badf68092e6",
+              "file": "role-abbreviation-canonical.spec.ts",
+              "line": 4,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-19T16:40:28.199Z",
+    "duration": 42633.33700000001,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

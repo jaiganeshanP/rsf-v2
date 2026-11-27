@@ -1,0 +1,29 @@
+{
+  "input": {
+    "query": "SR Python Dev"
+  },
+  "output": {
+    "canonical_role_id": "OFFICIAL-DEMO-SPY",
+    "canonical_title": "Senior Python Developer",
+    "display_title": "Senior Python Developer",
+    "domain": "Data & Analytics",
+    "industry": "Banking & Financial Services",
+    "seniority": "Senior",
+    "pathway_type": "individual_contributor",
+    "role_family": "SQL demo fixture / Software Engineering",
+    "disambiguation_hint": "Organisation role in Banking & Financial Services",
+    "evidence": {
+      "source": "job_roles",
+      "record_id": "DEMO-SPY",
+      "company_id": "C001",
+      "identity_registry": "canonical_role_references"
+    },
+    "normalized_role": "Python Developer",
+    "normalized_seniority": "Senior",
+    "match_type": "approved_alias",
+    "status": "unambiguous",
+    "query": "SR Python Dev",
+    "is_ambiguous": false,
+    "requires_confirmation": true
+  }
+}

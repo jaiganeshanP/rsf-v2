@@ -1,0 +1,13 @@
+{
+  "total_tasks": 40,
+  "critical_tasks": 38,
+  "critical_passed": 38,
+  "critical_accuracy_pct": 100.0,
+  "precision_pct": 97.5,
+  "recall_pct": 100.0,
+  "f1_score_pct": 98.73,
+  "top1_accuracy_pct": 97.5,
+  "top3_accuracy_pct": 97.5,
+  "skill_mapping_accuracy_pct": 100.0,
+  "target_met": true
+}

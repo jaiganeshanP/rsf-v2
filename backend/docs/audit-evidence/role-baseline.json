@@ -1,0 +1,1364 @@
+{
+  "CHRO": {
+    "resolution": {
+      "status": "unknown",
+      "is_ambiguous": false,
+      "query": "CHRO",
+      "clarification": {
+        "question": "Role 'CHRO' is unlisted in the canonical taxonomy. Please select a specialized domain or provide context before generating.",
+        "suggested_contexts": [
+          {
+            "domain": "Finance & Accounting",
+            "industry": "Banking & Financial Services"
+          },
+          {
+            "domain": "Software Engineering",
+            "industry": "Information Technology & Services"
+          },
+          {
+            "domain": "Corporate Executive & Leadership",
+            "industry": "Executive Management"
+          },
+          {
+            "domain": "Healthcare & Clinical Services",
+            "industry": "Hospital & Health Care"
+          }
+        ]
+      }
+    },
+    "search": {
+      "query": "CHRO",
+      "expanded_terms": [
+        "chro"
+      ],
+      "specializations": null,
+      "clarification": null,
+      "resolution": null,
+      "results": [
+        {
+          "role_name": "Video Editor",
+          "domain": "Media & Creative Production",
+          "industry": "Media, Film & Digital Content",
+          "job_family": "Media & Creative Production",
+          "career_level": "Mid-level",
+          "source": "ai_catalog",
+          "matched_skills": [
+            "Adobe Premiere Pro",
+            "DaVinci Resolve",
+            "After Effects Motion Graphics",
+            "Color Grading & Correction",
+            "Audio Mixing & Synchronization",
+            "Storytelling & Narrative Pacing"
+          ]
+        }
+      ]
+    }
+  },
+  "CFO": {
+    "resolution": {
+      "status": "unambiguous",
+      "is_ambiguous": false,
+      "query": "CFO",
+      "canonical_role_id": "CAN-FIN-CFO",
+      "canonical_title": "Chief Financial Officer",
+      "display_title": "Chief Financial Officer (CFO)",
+      "abbreviation": "CFO",
+      "domain": "Finance & Accounting",
+      "industry": "Banking & Financial Services",
+      "seniority": "Executive",
+      "pathway_type": "executive",
+      "disambiguation_hint": "Executive financial strategy, capital allocation, treasury & P&L governance",
+      "requires_confirmation": true
+    },
+    "search": {
+      "query": "CFO",
+      "expanded_terms": [
+        "cfo"
+      ],
+      "specializations": null,
+      "clarification": null,
+      "resolution": {
+        "status": "unambiguous",
+        "is_ambiguous": false,
+        "query": "CFO",
+        "canonical_role_id": "CAN-FIN-CFO",
+        "canonical_title": "Chief Financial Officer",
+        "display_title": "Chief Financial Officer (CFO)",
+        "abbreviation": "CFO",
+        "domain": "Finance & Accounting",
+        "industry": "Banking & Financial Services",
+        "seniority": "Executive",
+        "pathway_type": "executive",
+        "disambiguation_hint": "Executive financial strategy, capital allocation, treasury & P&L governance",
+        "requires_confirmation": true
+      },
+      "results": [
+        {
+          "role_name": "Chief Financial Officer",
+          "display_title": "Chief Financial Officer (CFO)",
+          "canonical_role_id": "CAN-FIN-CFO",
+          "domain": "Finance & Accounting",
+          "industry": "Banking & Financial Services",
+          "job_family": "executive",
+          "career_level": "Executive",
+          "source": "canonical_taxonomy",
+          "matched_skills": [
+            "Executive financial strategy, capital allocation, treasury & P&L governance"
+          ],
+          "badge": "Canonical Resolution"
+        }
+      ]
+    }
+  },
+  "CEO": {
+    "resolution": {
+      "status": "unambiguous",
+      "is_ambiguous": false,
+      "query": "CEO",
+      "canonical_role_id": "CAN-EXEC-CEO",
+      "canonical_title": "Chief Executive Officer",
+      "display_title": "Chief Executive Officer (CEO)",
+      "abbreviation": "CEO",
+      "domain": "Corporate Executive & Leadership",
+      "industry": "Executive Management",
+      "seniority": "Executive",
+      "pathway_type": "executive",
+      "disambiguation_hint": "Enterprise leadership, corporate strategy, stakeholder management & board governance",
+      "requires_confirmation": true
+    },
+    "search": {
+      "query": "CEO",
+      "expanded_terms": [
+        "ceo"
+      ],
+      "specializations": null,
+      "clarification": null,
+      "resolution": {
+        "status": "unambiguous",
+        "is_ambiguous": false,
+        "query": "CEO",
+        "canonical_role_id": "CAN-EXEC-CEO",
+        "canonical_title": "Chief Executive Officer",
+        "display_title": "Chief Executive Officer (CEO)",
+        "abbreviation": "CEO",
+        "domain": "Corporate Executive & Leadership",
+        "industry": "Executive Management",
+        "seniority": "Executive",
+        "pathway_type": "executive",
+        "disambiguation_hint": "Enterprise leadership, corporate strategy, stakeholder management & board governance",
+        "requires_confirmation": true
+      },
+      "results": [
+        {
+          "role_name": "Chief Executive Officer",
+          "display_title": "Chief Executive Officer (CEO)",
+          "canonical_role_id": "CAN-EXEC-CEO",
+          "domain": "Corporate Executive & Leadership",
+          "industry": "Executive Management",
+          "job_family": "executive",
+          "career_level": "Executive",
+          "source": "canonical_taxonomy",
+          "matched_skills": [
+            "Enterprise leadership, corporate strategy, stakeholder management & board governance"
+          ],
+          "badge": "Canonical Resolution"
+        }
+      ]
+    }
+  },
+  "CTO": {
+    "resolution": {
+      "status": "unambiguous",
+      "is_ambiguous": false,
+      "query": "CTO",
+      "canonical_role_id": "CAN-ENG-CTO",
+      "canonical_title": "Chief Technology Officer",
+      "display_title": "Chief Technology Officer (CTO)",
+      "abbreviation": "CTO",
+      "domain": "Technology & Engineering Leadership",
+      "industry": "Information Technology & Services",
+      "seniority": "Executive",
+      "pathway_type": "executive",
+      "disambiguation_hint": "Enterprise architecture, engineering roadmap, R&D strategy & technology vision",
+      "requires_confirmation": true
+    },
+    "search": {
+      "query": "CTO",
+      "expanded_terms": [
+        "cto"
+      ],
+      "specializations": null,
+      "clarification": null,
+      "resolution": {
+        "status": "unambiguous",
+        "is_ambiguous": false,
+        "query": "CTO",
+        "canonical_role_id": "CAN-ENG-CTO",
+        "canonical_title": "Chief Technology Officer",
+        "display_title": "Chief Technology Officer (CTO)",
+        "abbreviation": "CTO",
+        "domain": "Technology & Engineering Leadership",
+        "industry": "Information Technology & Services",
+        "seniority": "Executive",
+        "pathway_type": "executive",
+        "disambiguation_hint": "Enterprise architecture, engineering roadmap, R&D strategy & technology vision",
+        "requires_confirmation": true
+      },
+      "results": [
+        {
+          "role_name": "Chief Technology Officer",
+          "display_title": "Chief Technology Officer (CTO)",
+          "canonical_role_id": "CAN-ENG-CTO",
+          "domain": "Technology & Engineering Leadership",
+          "industry": "Information Technology & Services",
+          "job_family": "executive",
+          "career_level": "Executive",
+          "source": "canonical_taxonomy",
+          "matched_skills": [
+            "Enterprise architecture, engineering roadmap, R&D strategy & technology vision"
+          ],
+          "badge": "Canonical Resolution"
+        }
+      ]
+    }
+  },
+  "CA": {
+    "resolution": {
+      "status": "unknown",
+      "is_ambiguous": false,
+      "query": "CA",
+      "clarification": {
+        "question": "Role 'CA' is unlisted in the canonical taxonomy. Please select a specialized domain or provide context before generating.",
+        "suggested_contexts": [
+          {
+            "domain": "Finance & Accounting",
+            "industry": "Banking & Financial Services"
+          },
+          {
+            "domain": "Software Engineering",
+            "industry": "Information Technology & Services"
+          },
+          {
+            "domain": "Corporate Executive & Leadership",
+            "industry": "Executive Management"
+          },
+          {
+            "domain": "Healthcare & Clinical Services",
+            "industry": "Hospital & Health Care"
+          }
+        ]
+      }
+    },
+    "search": {
+      "query": "CA",
+      "expanded_terms": [
+        "ca"
+      ],
+      "specializations": null,
+      "clarification": null,
+      "resolution": null,
+      "results": []
+    }
+  },
+  "Chartered Accountant": {
+    "resolution": {
+      "status": "exact",
+      "is_ambiguous": false,
+      "query": "Chartered Accountant",
+      "canonical_role_id": "CAT-ACCOUNTANT",
+      "canonical_title": "Accountant",
+      "display_title": "Accountant",
+      "abbreviation": null,
+      "domain": "Finance & Accounting",
+      "industry": "Financial Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "disambiguation_hint": "Standard Financial Services role in Finance & Accounting",
+      "requires_confirmation": false
+    },
+    "search": {
+      "query": "Chartered Accountant",
+      "expanded_terms": [
+        "chartered",
+        "accountant",
+        "financial accountant",
+        "staff accountant",
+        "cpa",
+        "bookkeeper"
+      ],
+      "specializations": null,
+      "clarification": null,
+      "resolution": {
+        "status": "exact",
+        "is_ambiguous": false,
+        "query": "Chartered Accountant",
+        "canonical_role_id": "CAT-ACCOUNTANT",
+        "canonical_title": "Accountant",
+        "display_title": "Accountant",
+        "abbreviation": null,
+        "domain": "Finance & Accounting",
+        "industry": "Financial Services",
+        "seniority": "Mid-level",
+        "pathway_type": "individual_contributor",
+        "disambiguation_hint": "Standard Financial Services role in Finance & Accounting",
+        "requires_confirmation": false
+      },
+      "results": [
+        {
+          "role_name": "Accountant",
+          "display_title": "Accountant",
+          "canonical_role_id": "CAT-ACCOUNTANT",
+          "domain": "Finance & Accounting",
+          "industry": "Financial Services",
+          "job_family": "individual_contributor",
+          "career_level": "Mid-level",
+          "source": "canonical_taxonomy",
+          "matched_skills": [
+            "Standard Financial Services role in Finance & Accounting"
+          ],
+          "badge": "Canonical Resolution"
+        }
+      ]
+    }
+  },
+  "Accountant": {
+    "resolution": {
+      "status": "exact",
+      "is_ambiguous": false,
+      "query": "Accountant",
+      "canonical_role_id": "CAT-ACCOUNTANT",
+      "canonical_title": "Accountant",
+      "display_title": "Accountant",
+      "abbreviation": null,
+      "domain": "Finance & Accounting",
+      "industry": "Financial Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "disambiguation_hint": "Standard Financial Services role in Finance & Accounting",
+      "requires_confirmation": false
+    },
+    "search": {
+      "query": "Accountant",
+      "expanded_terms": [
+        "accountant",
+        "financial accountant",
+        "staff accountant",
+        "cpa",
+        "bookkeeper"
+      ],
+      "specializations": null,
+      "clarification": null,
+      "resolution": {
+        "status": "exact",
+        "is_ambiguous": false,
+        "query": "Accountant",
+        "canonical_role_id": "CAT-ACCOUNTANT",
+        "canonical_title": "Accountant",
+        "display_title": "Accountant",
+        "abbreviation": null,
+        "domain": "Finance & Accounting",
+        "industry": "Financial Services",
+        "seniority": "Mid-level",
+        "pathway_type": "individual_contributor",
+        "disambiguation_hint": "Standard Financial Services role in Finance & Accounting",
+        "requires_confirmation": false
+      },
+      "results": [
+        {
+          "role_name": "Accountant",
+          "display_title": "Accountant",
+          "canonical_role_id": "CAT-ACCOUNTANT",
+          "domain": "Finance & Accounting",
+          "industry": "Financial Services",
+          "job_family": "individual_contributor",
+          "career_level": "Mid-level",
+          "source": "canonical_taxonomy",
+          "matched_skills": [
+            "Standard Financial Services role in Finance & Accounting"
+          ],
+          "badge": "Canonical Resolution"
+        }
+      ]
+    }
+  },
+  "HRBP": {
+    "resolution": {
+      "status": "unambiguous",
+      "is_ambiguous": false,
+      "query": "HRBP",
+      "canonical_role_id": "CAN-HR-HRBP",
+      "canonical_title": "Human Resources Business Partner",
+      "display_title": "Human Resources Business Partner (HRBP)",
+      "abbreviation": "HRBP",
+      "domain": "Human Resources & People Operations",
+      "industry": "Corporate Services & Human Resources",
+      "seniority": "Senior",
+      "pathway_type": "individual_contributor",
+      "disambiguation_hint": "Strategic people operations, talent management, organizational design & leadership coaching",
+      "requires_confirmation": true
+    },
+    "search": {
+      "query": "HRBP",
+      "expanded_terms": [
+        "hrbp"
+      ],
+      "specializations": null,
+      "clarification": null,
+      "resolution": {
+        "status": "unambiguous",
+        "is_ambiguous": false,
+        "query": "HRBP",
+        "canonical_role_id": "CAN-HR-HRBP",
+        "canonical_title": "Human Resources Business Partner",
+        "display_title": "Human Resources Business Partner (HRBP)",
+        "abbreviation": "HRBP",
+        "domain": "Human Resources & People Operations",
+        "industry": "Corporate Services & Human Resources",
+        "seniority": "Senior",
+        "pathway_type": "individual_contributor",
+        "disambiguation_hint": "Strategic people operations, talent management, organizational design & leadership coaching",
+        "requires_confirmation": true
+      },
+      "results": [
+        {
+          "role_name": "Human Resources Business Partner",
+          "display_title": "Human Resources Business Partner (HRBP)",
+          "canonical_role_id": "CAN-HR-HRBP",
+          "domain": "Human Resources & People Operations",
+          "industry": "Corporate Services & Human Resources",
+          "job_family": "individual_contributor",
+          "career_level": "Senior",
+          "source": "canonical_taxonomy",
+          "matched_skills": [
+            "Strategic people operations, talent management, organizational design & leadership coaching"
+          ],
+          "badge": "Canonical Resolution"
+        }
+      ]
+    }
+  },
+  "SDE": {
+    "resolution": {
+      "status": "unambiguous",
+      "is_ambiguous": false,
+      "query": "SDE",
+      "canonical_role_id": "CAN-ENG-SDE",
+      "canonical_title": "Software Development Engineer",
+      "display_title": "Software Development Engineer (SDE)",
+      "abbreviation": "SDE",
+      "domain": "Software Engineering",
+      "industry": "Information Technology & Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "disambiguation_hint": "Software design, algorithms, distributed systems & full-lifecycle service engineering",
+      "requires_confirmation": true
+    },
+    "search": {
+      "query": "SDE",
+      "expanded_terms": [
+        "sde"
+      ],
+      "specializations": null,
+      "clarification": null,
+      "resolution": {
+        "status": "unambiguous",
+        "is_ambiguous": false,
+        "query": "SDE",
+        "canonical_role_id": "CAN-ENG-SDE",
+        "canonical_title": "Software Development Engineer",
+        "display_title": "Software Development Engineer (SDE)",
+        "abbreviation": "SDE",
+        "domain": "Software Engineering",
+        "industry": "Information Technology & Services",
+        "seniority": "Mid-level",
+        "pathway_type": "individual_contributor",
+        "disambiguation_hint": "Software design, algorithms, distributed systems & full-lifecycle service engineering",
+        "requires_confirmation": true
+      },
+      "results": [
+        {
+          "role_name": "Software Development Engineer",
+          "display_title": "Software Development Engineer (SDE)",
+          "canonical_role_id": "CAN-ENG-SDE",
+          "domain": "Software Engineering",
+          "industry": "Information Technology & Services",
+          "job_family": "individual_contributor",
+          "career_level": "Mid-level",
+          "source": "canonical_taxonomy",
+          "matched_skills": [
+            "Software design, algorithms, distributed systems & full-lifecycle service engineering"
+          ],
+          "badge": "Canonical Resolution"
+        }
+      ]
+    }
+  },
+  "PM": {
+    "resolution": {
+      "status": "ambiguous",
+      "is_ambiguous": true,
+      "query": "PM",
+      "question": "Which role did you mean?",
+      "candidates": [
+        {
+          "canonical_role_id": "CAN-PM-PROJ",
+          "canonical_title": "Project Manager",
+          "display_title": "Project Manager (PM)",
+          "domain": "Project & Delivery Management",
+          "industry": "Information Technology & Enterprise Services",
+          "seniority": "Mid-level",
+          "pathway_type": "management",
+          "disambiguation_hint": "Schedule, scope, resource planning, sprint cadence, budget & delivery risk mitigation"
+        },
+        {
+          "canonical_role_id": "CAN-PM-PROD",
+          "canonical_title": "Product Manager",
+          "display_title": "Product Manager (PM)",
+          "domain": "Product Management",
+          "industry": "Technology & Software Products",
+          "seniority": "Mid-level",
+          "pathway_type": "individual_contributor",
+          "disambiguation_hint": "Product discovery, customer research, feature roadmapping, PRD authoring & metrics"
+        },
+        {
+          "canonical_role_id": "CAN-PM-PROG",
+          "canonical_title": "Program Manager",
+          "display_title": "Program Manager (PM)",
+          "domain": "Program & Operations Management",
+          "industry": "Enterprise & Cross-Functional Operations",
+          "seniority": "Senior",
+          "pathway_type": "management",
+          "disambiguation_hint": "Multi-track project portfolios, cross-functional strategic initiatives & executive governance"
+        }
+      ],
+      "total_candidates": 3
+    },
+    "search": {
+      "query": "PM",
+      "expanded_terms": [
+        "pm",
+        "project manager",
+        "product manager"
+      ],
+      "specializations": null,
+      "clarification": {
+        "type": "ambiguous_role",
+        "query": "PM",
+        "question": "Which role did you mean?",
+        "candidates": [
+          {
+            "canonical_role_id": "CAN-PM-PROJ",
+            "canonical_title": "Project Manager",
+            "display_title": "Project Manager (PM)",
+            "domain": "Project & Delivery Management",
+            "industry": "Information Technology & Enterprise Services",
+            "seniority": "Mid-level",
+            "pathway_type": "management",
+            "disambiguation_hint": "Schedule, scope, resource planning, sprint cadence, budget & delivery risk mitigation"
+          },
+          {
+            "canonical_role_id": "CAN-PM-PROD",
+            "canonical_title": "Product Manager",
+            "display_title": "Product Manager (PM)",
+            "domain": "Product Management",
+            "industry": "Technology & Software Products",
+            "seniority": "Mid-level",
+            "pathway_type": "individual_contributor",
+            "disambiguation_hint": "Product discovery, customer research, feature roadmapping, PRD authoring & metrics"
+          },
+          {
+            "canonical_role_id": "CAN-PM-PROG",
+            "canonical_title": "Program Manager",
+            "display_title": "Program Manager (PM)",
+            "domain": "Program & Operations Management",
+            "industry": "Enterprise & Cross-Functional Operations",
+            "seniority": "Senior",
+            "pathway_type": "management",
+            "disambiguation_hint": "Multi-track project portfolios, cross-functional strategic initiatives & executive governance"
+          }
+        ]
+      },
+      "resolution": null,
+      "results": [
+        {
+          "role_name": "Program Manager",
+          "display_title": "Program Manager (PM)",
+          "canonical_role_id": "CAN-PM-PROG",
+          "domain": "Program & Operations Management",
+          "industry": "Enterprise & Cross-Functional Operations",
+          "job_family": "management",
+          "career_level": "Senior",
+          "source": "canonical_taxonomy",
+          "matched_skills": [
+            "Multi-track project portfolios, cross-functional strategic initiatives & executive governance"
+          ],
+          "badge": "Ambiguity Clarification"
+        },
+        {
+          "role_name": "Product Manager",
+          "display_title": "Product Manager (PM)",
+          "canonical_role_id": "CAN-PM-PROD",
+          "domain": "Product Management",
+          "industry": "Technology & Software Products",
+          "job_family": "individual_contributor",
+          "career_level": "Mid-level",
+          "source": "canonical_taxonomy",
+          "matched_skills": [
+            "Product discovery, customer research, feature roadmapping, PRD authoring & metrics"
+          ],
+          "badge": "Ambiguity Clarification"
+        },
+        {
+          "role_name": "Project Manager",
+          "display_title": "Project Manager (PM)",
+          "canonical_role_id": "CAN-PM-PROJ",
+          "domain": "Project & Delivery Management",
+          "industry": "Information Technology & Enterprise Services",
+          "job_family": "management",
+          "career_level": "Mid-level",
+          "source": "canonical_taxonomy",
+          "matched_skills": [
+            "Schedule, scope, resource planning, sprint cadence, budget & delivery risk mitigation"
+          ],
+          "badge": "Ambiguity Clarification"
+        },
+        {
+          "role_name": "Product Manager",
+          "domain": "Product & Delivery",
+          "industry": "Information Technology Services",
+          "job_family": "Product & Delivery",
+          "career_level": "Mid-level",
+          "source": "ai_catalog",
+          "matched_skills": [
+            "Product Strategy",
+            "Requirements Engineering",
+            "Stakeholder Management",
+            "Product Analytics",
+            "Agile Delivery"
+          ]
+        }
+      ]
+    }
+  },
+  "Backend Developer": {
+    "resolution": {
+      "status": "unknown",
+      "is_ambiguous": false,
+      "query": "Backend Developer",
+      "clarification": {
+        "question": "Role 'Backend Developer' is unlisted in the canonical taxonomy. Please select a specialized domain or provide context before generating.",
+        "suggested_contexts": [
+          {
+            "domain": "Finance & Accounting",
+            "industry": "Banking & Financial Services"
+          },
+          {
+            "domain": "Software Engineering",
+            "industry": "Information Technology & Services"
+          },
+          {
+            "domain": "Corporate Executive & Leadership",
+            "industry": "Executive Management"
+          },
+          {
+            "domain": "Healthcare & Clinical Services",
+            "industry": "Hospital & Health Care"
+          }
+        ]
+      }
+    },
+    "search": {
+      "query": "Backend Developer",
+      "expanded_terms": [
+        "backend",
+        "developer",
+        "dev",
+        "development"
+      ],
+      "specializations": null,
+      "clarification": null,
+      "resolution": null,
+      "results": [
+        {
+          "role_name": "Senior Backend Developer",
+          "domain": "Software Engineering",
+          "industry": "Information Technology Services",
+          "job_family": "Software Engineering",
+          "career_level": "Senior",
+          "source": "ai_catalog",
+          "matched_skills": [
+            "Python",
+            "SQL",
+            "System Design",
+            "REST API Design",
+            "Docker"
+          ]
+        },
+        {
+          "role_name": "Full Stack Developer",
+          "domain": "Software & Web Development",
+          "industry": "Information Technology Services",
+          "job_family": "Software Engineering",
+          "career_level": "Mid-level",
+          "source": "ai_catalog",
+          "matched_skills": [
+            "Frontend Frameworks (React / Vue)",
+            "Backend Architecture (Node / Python / Java)",
+            "Relational & NoSQL Databases",
+            "RESTful API & GraphQL Design",
+            "Authentication & Security (OAuth / JWT)",
+            "Git Version Control & CI/CD"
+          ]
+        }
+      ]
+    }
+  },
+  "Python Developer": {
+    "resolution": {
+      "status": "exact",
+      "is_ambiguous": false,
+      "query": "Python Developer",
+      "canonical_role_id": "CAT-PYTHON-DEVELOPER",
+      "canonical_title": "Python Developer",
+      "display_title": "Python Developer",
+      "abbreviation": null,
+      "domain": "Software Engineering",
+      "industry": "Information Technology Services",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "disambiguation_hint": "Standard Information Technology Services role in Software Engineering",
+      "requires_confirmation": false
+    },
+    "search": {
+      "query": "Python Developer",
+      "expanded_terms": [
+        "python developer",
+        "py developer",
+        "python software engineer"
+      ],
+      "specializations": {
+        "umbrella_title": "Python Developer",
+        "description": "Python spans backend engineering, test automation, and machine learning. Choose the exact specialization reflecting your day-to-day responsibilities.",
+        "specializations": [
+          {
+            "role_name": "Python Backend Developer",
+            "stack_name": "FastAPI / Django + PostgreSQL + Docker",
+            "domain": "Software & Web Development",
+            "industry": "Information Technology Services",
+            "career_level": "Mid to Senior Level",
+            "canonical_name": "Python Backend Developer",
+            "aliases": [
+              "Backend Python Developer",
+              "Python API Engineer",
+              "Server-Side Python Developer"
+            ],
+            "shared_foundation": [
+              "Python Language & OOP",
+              "SQL Queries",
+              "Git Version Control"
+            ],
+            "role_specific_skills": [
+              "FastAPI / Django Web Frameworks",
+              "PostgreSQL Database Architecture & Query Optimization",
+              "Docker Containerization & Microservices",
+              "Asynchronous Concurrency (AsyncIO)",
+              "RESTful & gRPC API Design",
+              "Redis Caching & Celery Task Queues"
+            ],
+            "key_technologies": [
+              "Python",
+              "FastAPI",
+              "Django",
+              "PostgreSQL",
+              "Docker",
+              "AsyncIO",
+              "Redis",
+              "pytest"
+            ],
+            "responsibilities": [
+              "Design, build, and maintain robust, high-concurrency server-side APIs and services.",
+              "Architect relational database schemas, optimize slow queries, and ensure data integrity.",
+              "Implement asynchronous worker queues, distributed caching, and microservice communication.",
+              "Containerize application services and establish continuous deployment pipelines."
+            ],
+            "badge": "Backend Core"
+          },
+          {
+            "role_name": "Python Automation Engineer",
+            "stack_name": "Pytest + Playwright / Selenium + CI/CD",
+            "domain": "Quality Assurance & Test Automation",
+            "industry": "Software & Technology Services",
+            "career_level": "Mid to Senior Level",
+            "canonical_name": "Python Automation Engineer",
+            "aliases": [
+              "Python SDET",
+              "Test Automation Engineer (Python)",
+              "QA Automation Engineer"
+            ],
+            "shared_foundation": [
+              "Python Language & OOP",
+              "SQL Queries",
+              "Git Version Control"
+            ],
+            "role_specific_skills": [
+              "Pytest Framework Architecture & Plugin Design",
+              "Browser Automation (Playwright / Selenium)",
+              "API Contract & Integration Testing",
+              "CI/CD Pipeline Quality Gates (GitHub Actions / Jenkins)",
+              "Test Data Fixtures, Mocking & Parametrization",
+              "Performance & Load Testing (Locust)"
+            ],
+            "key_technologies": [
+              "Python",
+              "pytest",
+              "Playwright",
+              "Selenium",
+              "Requests",
+              "Locust",
+              "Docker",
+              "Git"
+            ],
+            "responsibilities": [
+              "Architect and maintain scalable automated regression and end-to-end test suites.",
+              "Design reusable test fixtures, synthetic test data generators, and mock service layers.",
+              "Integrate test executions into CI/CD pipelines as non-blocking or blocking quality gates.",
+              "Analyze test failure trends, isolate application defects, and verify bug remediations."
+            ],
+            "badge": "QA Automation"
+          },
+          {
+            "role_name": "Python AI/ML Engineer",
+            "stack_name": "PyTorch + Scikit-Learn + Pandas + MLOps",
+            "domain": "Data Science & Artificial Intelligence",
+            "industry": "AI, Analytics & Machine Learning",
+            "career_level": "Mid to Senior Level",
+            "canonical_name": "Python AI/ML Engineer",
+            "aliases": [
+              "Machine Learning Engineer (Python)",
+              "AI Engineer",
+              "MLOps Engineer"
+            ],
+            "shared_foundation": [
+              "Python Language & OOP",
+              "SQL Queries",
+              "Git Version Control"
+            ],
+            "role_specific_skills": [
+              "Deep Learning Frameworks (PyTorch / TensorFlow)",
+              "Tabular & Numerical Data Preprocessing (Pandas / NumPy)",
+              "Model Training, Validation & Evaluation (Scikit-Learn)",
+              "Vector Databases & Retrieval-Augmented Generation (RAG)",
+              "MLOps Pipeline Orchestration & Model Serving (MLflow / Triton)",
+              "Feature Engineering & Dimensionality Reduction"
+            ],
+            "key_technologies": [
+              "Python",
+              "PyTorch",
+              "Scikit-Learn",
+              "Pandas",
+              "NumPy",
+              "Hugging Face",
+              "Vector DBs",
+              "Docker"
+            ],
+            "responsibilities": [
+              "Design, train, evaluate, and fine-tune predictive and generative machine learning models.",
+              "Preprocess, clean, and engineer features from massive structured and unstructured datasets.",
+              "Implement vector search indexing, embeddings, and retrieval-augmented generation systems.",
+              "Deploy low-latency model inference endpoints and monitor production model drift."
+            ],
+            "badge": "AI & Machine Learning"
+          }
+        ]
+      },
+      "clarification": null,
+      "resolution": {
+        "status": "exact",
+        "is_ambiguous": false,
+        "query": "Python Developer",
+        "canonical_role_id": "CAT-PYTHON-DEVELOPER",
+        "canonical_title": "Python Developer",
+        "display_title": "Python Developer",
+        "abbreviation": null,
+        "domain": "Software Engineering",
+        "industry": "Information Technology Services",
+        "seniority": "Mid-level",
+        "pathway_type": "individual_contributor",
+        "disambiguation_hint": "Standard Information Technology Services role in Software Engineering",
+        "requires_confirmation": false
+      },
+      "results": [
+        {
+          "role_name": "Python Developer",
+          "display_title": "Python Developer",
+          "canonical_role_id": "CAT-PYTHON-DEVELOPER",
+          "domain": "Software Engineering",
+          "industry": "Information Technology Services",
+          "job_family": "individual_contributor",
+          "career_level": "Mid-level",
+          "source": "canonical_taxonomy",
+          "matched_skills": [
+            "Standard Information Technology Services role in Software Engineering"
+          ],
+          "badge": "Canonical Resolution"
+        },
+        {
+          "role_name": "Jr Python Developer",
+          "domain": "Software Engineering",
+          "industry": "Information Technology Services",
+          "job_family": "Software Engineering",
+          "career_level": "Entry / Junior",
+          "source": "ai_catalog",
+          "matched_skills": [
+            "Python",
+            "SQL",
+            "REST API Design",
+            "Git",
+            "Automated Testing"
+          ]
+        },
+        {
+          "role_name": "Senior Python Developer",
+          "domain": "Software Engineering",
+          "industry": "Information Technology Services",
+          "job_family": "Software Engineering",
+          "career_level": "Senior",
+          "source": "ai_catalog",
+          "matched_skills": [
+            "Python",
+            "SQL",
+            "REST API Design",
+            "Git",
+            "Automated Testing"
+          ]
+        },
+        {
+          "role_name": "Python Backend Developer",
+          "domain": "Software & Web Development",
+          "industry": "Information Technology Services",
+          "job_family": "FastAPI / Django + PostgreSQL + Docker",
+          "career_level": "Mid-level",
+          "source": "specialization_engine",
+          "matched_skills": [
+            "Python",
+            "FastAPI",
+            "Django",
+            "PostgreSQL",
+            "Docker",
+            "AsyncIO"
+          ],
+          "badge": "Backend Core"
+        },
+        {
+          "role_name": "Python Automation Engineer",
+          "domain": "Quality Assurance & Test Automation",
+          "industry": "Software & Technology Services",
+          "job_family": "Pytest + Playwright / Selenium + CI/CD",
+          "career_level": "Mid-level",
+          "source": "specialization_engine",
+          "matched_skills": [
+            "Python",
+            "pytest",
+            "Playwright",
+            "Selenium",
+            "Requests",
+            "Locust"
+          ],
+          "badge": "QA Automation"
+        },
+        {
+          "role_name": "Python AI/ML Engineer",
+          "domain": "Data Science & Artificial Intelligence",
+          "industry": "AI, Analytics & Machine Learning",
+          "job_family": "PyTorch + Scikit-Learn + Pandas + MLOps",
+          "career_level": "Mid-level",
+          "source": "specialization_engine",
+          "matched_skills": [
+            "Python",
+            "PyTorch",
+            "Scikit-Learn",
+            "Pandas",
+            "NumPy",
+            "Hugging Face"
+          ],
+          "badge": "AI & Machine Learning"
+        }
+      ]
+    }
+  },
+  "Clinical Data Analyst": {
+    "resolution": {
+      "status": "exact",
+      "is_ambiguous": false,
+      "query": "Clinical Data Analyst",
+      "canonical_role_id": "CAT-DATA-ANALYST",
+      "canonical_title": "Data Analyst",
+      "display_title": "Data Analyst",
+      "abbreviation": null,
+      "domain": "Data & Analytics",
+      "industry": "Cross-Industry",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "disambiguation_hint": "Standard Cross-Industry role in Data & Analytics",
+      "requires_confirmation": false
+    },
+    "search": {
+      "query": "Clinical Data Analyst",
+      "expanded_terms": [
+        "clinical",
+        "data analyst",
+        "business data analyst",
+        "bi analyst"
+      ],
+      "specializations": null,
+      "clarification": null,
+      "resolution": {
+        "status": "exact",
+        "is_ambiguous": false,
+        "query": "Clinical Data Analyst",
+        "canonical_role_id": "CAT-DATA-ANALYST",
+        "canonical_title": "Data Analyst",
+        "display_title": "Data Analyst",
+        "abbreviation": null,
+        "domain": "Data & Analytics",
+        "industry": "Cross-Industry",
+        "seniority": "Mid-level",
+        "pathway_type": "individual_contributor",
+        "disambiguation_hint": "Standard Cross-Industry role in Data & Analytics",
+        "requires_confirmation": false
+      },
+      "results": [
+        {
+          "role_name": "Data Analyst",
+          "display_title": "Data Analyst",
+          "canonical_role_id": "CAT-DATA-ANALYST",
+          "domain": "Data & Analytics",
+          "industry": "Cross-Industry",
+          "job_family": "individual_contributor",
+          "career_level": "Mid-level",
+          "source": "canonical_taxonomy",
+          "matched_skills": [
+            "Standard Cross-Industry role in Data & Analytics"
+          ],
+          "badge": "Canonical Resolution"
+        },
+        {
+          "role_name": "Junior Data Analyst",
+          "domain": "Data & Analytics",
+          "industry": "Cross-Industry",
+          "job_family": "Data & Analytics",
+          "career_level": "Entry / Junior",
+          "source": "ai_catalog",
+          "matched_skills": [
+            "SQL",
+            "Microsoft Excel",
+            "Power BI",
+            "Statistical Analysis"
+          ]
+        },
+        {
+          "role_name": "Quality Analyst",
+          "domain": "Quality Assurance & Testing",
+          "industry": "Information Technology Services",
+          "job_family": "Software Quality Engineering",
+          "career_level": "Mid-level",
+          "source": "ai_catalog",
+          "matched_skills": [
+            "Test Case Design & Execution",
+            "Test Automation (Selenium / Playwright)",
+            "API Testing (Postman / REST Assured)",
+            "Defect Lifecycle Management (JIRA)",
+            "Regression & Sanity Testing",
+            "SQL for Test Data Verification"
+          ]
+        }
+      ]
+    }
+  },
+  "Electrical Engineer": {
+    "resolution": {
+      "status": "exact",
+      "is_ambiguous": false,
+      "query": "Electrical Engineer",
+      "canonical_role_id": "CAT-ELECTRICIAN",
+      "canonical_title": "Electrician",
+      "display_title": "Electrician",
+      "abbreviation": null,
+      "domain": "Skilled Trades & Facilities",
+      "industry": "Construction & Facilities",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "disambiguation_hint": "Standard Construction & Facilities role in Skilled Trades & Facilities",
+      "requires_confirmation": false
+    },
+    "search": {
+      "query": "Electrical Engineer",
+      "expanded_terms": [
+        "electrical",
+        "engineer",
+        "eng",
+        "engineering"
+      ],
+      "specializations": null,
+      "clarification": null,
+      "resolution": {
+        "status": "exact",
+        "is_ambiguous": false,
+        "query": "Electrical Engineer",
+        "canonical_role_id": "CAT-ELECTRICIAN",
+        "canonical_title": "Electrician",
+        "display_title": "Electrician",
+        "abbreviation": null,
+        "domain": "Skilled Trades & Facilities",
+        "industry": "Construction & Facilities",
+        "seniority": "Mid-level",
+        "pathway_type": "individual_contributor",
+        "disambiguation_hint": "Standard Construction & Facilities role in Skilled Trades & Facilities",
+        "requires_confirmation": false
+      },
+      "results": [
+        {
+          "role_name": "Electrician",
+          "display_title": "Electrician",
+          "canonical_role_id": "CAT-ELECTRICIAN",
+          "domain": "Skilled Trades & Facilities",
+          "industry": "Construction & Facilities",
+          "job_family": "individual_contributor",
+          "career_level": "Mid-level",
+          "source": "canonical_taxonomy",
+          "matched_skills": [
+            "Standard Construction & Facilities role in Skilled Trades & Facilities"
+          ],
+          "badge": "Canonical Resolution"
+        },
+        {
+          "role_name": "AI Engineer",
+          "domain": "Artificial Intelligence & Data Science",
+          "industry": "Information Technology Services",
+          "job_family": "AI Systems & LLM Engineering",
+          "career_level": "Mid-level",
+          "source": "ai_catalog",
+          "matched_skills": [
+            "Python",
+            "PyTorch",
+            "Large Language Model (LLM) Fine-Tuning",
+            "Retrieval-Augmented Generation (RAG)",
+            "Vector Databases (Pinecone / Milvus / Qdrant)",
+            "Prompt Engineering & Evaluation"
+          ]
+        },
+        {
+          "role_name": "Production Engineer",
+          "domain": "Manufacturing & Industrial Engineering",
+          "industry": "Automotive, Aerospace & Heavy Manufacturing",
+          "job_family": "Plant Operations & Industrial Engineering",
+          "career_level": "Mid-level",
+          "source": "ai_catalog",
+          "matched_skills": [
+            "Lean Manufacturing",
+            "Six Sigma (DMAIC)",
+            "CAD / CAM (SolidWorks / AutoCAD)",
+            "Root Cause Analysis (5 Whys / Fishbone)",
+            "Process Optimization & Line Balancing",
+            "Standard Operating Procedures (SOPs)"
+          ]
+        },
+        {
+          "role_name": "Civil Site Engineer",
+          "domain": "Civil Engineering & Construction",
+          "industry": "Infrastructure & Real Estate",
+          "job_family": "Civil Engineering & Construction",
+          "career_level": "Mid-level",
+          "source": "ai_catalog",
+          "matched_skills": [
+            "Construction Supervision & Setting Out",
+            "Concrete Mix, Reinforcement & Quality Testing",
+            "AutoCAD & Structural Drawing Interpretation",
+            "Bill of Quantities (BOQ) & Progress Billing",
+            "Site HSE & Scaffolding Safety"
+          ]
+        },
+        {
+          "role_name": "Machine Learning Engineer",
+          "domain": "Artificial Intelligence & Data Science",
+          "industry": "Information Technology Services",
+          "job_family": "Machine Learning & MLOps",
+          "career_level": "Mid-level",
+          "source": "ai_catalog",
+          "matched_skills": [
+            "Python",
+            "Scikit-Learn",
+            "TensorFlow / PyTorch",
+            "Feature Engineering & Selection",
+            "MLOps & Continuous Training",
+            "Model Serving (TorchServe / Triton)"
+          ]
+        }
+      ]
+    }
+  },
+  "Video Editor": {
+    "resolution": {
+      "status": "exact",
+      "is_ambiguous": false,
+      "query": "Video Editor",
+      "canonical_role_id": "CAT-VIDEO-EDITOR",
+      "canonical_title": "Video Editor",
+      "display_title": "Video Editor",
+      "abbreviation": null,
+      "domain": "Media & Creative Production",
+      "industry": "Media, Film & Digital Content",
+      "seniority": "Mid-level",
+      "pathway_type": "individual_contributor",
+      "disambiguation_hint": "Standard Media, Film & Digital Content role in Media & Creative Production",
+      "requires_confirmation": false
+    },
+    "search": {
+      "query": "Video Editor",
+      "expanded_terms": [
+        "video",
+        "video editor",
+        "premiere pro",
+        "davinci resolve",
+        "editor"
+      ],
+      "specializations": {
+        "umbrella_title": "Video Editor",
+        "description": "Video production spans narrative film, commercial post-production, and independent freelance workflows.",
+        "specializations": [
+          {
+            "role_name": "Freelance Video Editor",
+            "stack_name": "Commercial & Digital Video Production",
+            "domain": "Creative & Multimedia",
+            "industry": "Media, Entertainment & Freelancing",
+            "key_technologies": [
+              "Adobe Premiere Pro",
+              "DaVinci Resolve",
+              "Adobe After Effects",
+              "Color Grading",
+              "Audio Mixing",
+              "Client Delivery"
+            ],
+            "badge": "High Demand"
+          },
+          {
+            "role_name": "Colorist / Finishing Artist",
+            "stack_name": "Color Grading & High-End Mastering",
+            "domain": "Creative & Multimedia",
+            "industry": "Film & Television Production",
+            "key_technologies": [
+              "DaVinci Resolve",
+              "Color Science (ACES/LUTs)",
+              "HDR Mastering",
+              "Monitor Calibration",
+              "Noise Reduction"
+            ],
+            "badge": "Post-Production"
+          }
+        ]
+      },
+      "clarification": null,
+      "resolution": {
+        "status": "exact",
+        "is_ambiguous": false,
+        "query": "Video Editor",
+        "canonical_role_id": "CAT-VIDEO-EDITOR",
+        "canonical_title": "Video Editor",
+        "display_title": "Video Editor",
+        "abbreviation": null,
+        "domain": "Media & Creative Production",
+        "industry": "Media, Film & Digital Content",
+        "seniority": "Mid-level",
+        "pathway_type": "individual_contributor",
+        "disambiguation_hint": "Standard Media, Film & Digital Content role in Media & Creative Production",
+        "requires_confirmation": false
+      },
+      "results": [
+        {
+          "role_name": "Video Editor",
+          "display_title": "Video Editor",
+          "canonical_role_id": "CAT-VIDEO-EDITOR",
+          "domain": "Media & Creative Production",
+          "industry": "Media, Film & Digital Content",
+          "job_family": "individual_contributor",
+          "career_level": "Mid-level",
+          "source": "canonical_taxonomy",
+          "matched_skills": [
+            "Standard Media, Film & Digital Content role in Media & Creative Production"
+          ],
+          "badge": "Canonical Resolution"
+        },
+        {
+          "role_name": "Freelance Video Editor",
+          "domain": "Media Production & Freelancing",
+          "industry": "Media, Entertainment & Freelancing",
+          "job_family": "Post-Production & Video Editing",
+          "career_level": "Mid-level",
+          "source": "ai_catalog",
+          "matched_skills": [
+            "Adobe Premiere Pro",
+            "DaVinci Resolve",
+            "Adobe After Effects",
+            "Color Grading & Color Correction",
+            "Audio Mixing & Noise Reduction",
+            "Video Codecs & Export Formats"
+          ]
+        },
+        {
+          "role_name": "Colorist / Finishing Artist",
+          "domain": "Creative & Multimedia",
+          "industry": "Film & Television Production",
+          "job_family": "Color Grading & High-End Mastering",
+          "career_level": "Mid-level",
+          "source": "specialization_engine",
+          "matched_skills": [
+            "DaVinci Resolve",
+            "Color Science (ACES/LUTs)",
+            "HDR Mastering",
+            "Monitor Calibration",
+            "Noise Reduction"
+          ],
+          "badge": "Post-Production"
+        }
+      ]
+    }
+  },
+  "xqzv739_unknown": {
+    "resolution": {
+      "status": "unknown",
+      "is_ambiguous": false,
+      "query": "xqzv739_unknown",
+      "clarification": {
+        "question": "Role 'xqzv739_unknown' is unlisted in the canonical taxonomy. Please select a specialized domain or provide context before generating.",
+        "suggested_contexts": [
+          {
+            "domain": "Finance & Accounting",
+            "industry": "Banking & Financial Services"
+          },
+          {
+            "domain": "Software Engineering",
+            "industry": "Information Technology & Services"
+          },
+          {
+            "domain": "Corporate Executive & Leadership",
+            "industry": "Executive Management"
+          },
+          {
+            "domain": "Healthcare & Clinical Services",
+            "industry": "Hospital & Health Care"
+          }
+        ]
+      }
+    },
+    "search": {
+      "query": "xqzv739_unknown",
+      "expanded_terms": [
+        "xqzv739_unknown"
+      ],
+      "specializations": null,
+      "clarification": null,
+      "resolution": null,
+      "results": []
+    }
+  }
+}

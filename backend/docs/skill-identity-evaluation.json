@@ -1,0 +1,75 @@
+{
+  "dataset_status": "draft_synthetic_regression_fixture_not_SME_gold",
+  "case_count": 6,
+  "scope": "Synthetic skill identity fixtures only; no role generation or RAG accuracy claim",
+  "skill_precision": 1.0,
+  "skill_recall": 1.0,
+  "duplicate_rate_before_deduplication": 0.25,
+  "unsupported_candidate_count": 2,
+  "unsupported_recommendation_rate": null,
+  "role_classification_accuracy": null,
+  "proficiency_level_agreement": null,
+  "unmeasured_reason": "Requires reviewed role requirements, levels, and generated recommendation outputs",
+  "cases": [
+    {
+      "industry": "Finance",
+      "role": "CFO",
+      "matched_skills": [
+        "Capital Allocation"
+      ],
+      "expected_skills": [
+        "Capital Allocation"
+      ]
+    },
+    {
+      "industry": "IT",
+      "role": "Software Engineer",
+      "matched_skills": [
+        "Python"
+      ],
+      "expected_skills": [
+        "Python"
+      ]
+    },
+    {
+      "industry": "HR",
+      "role": "HR Specialist",
+      "matched_skills": [
+        "Talent Acquisition"
+      ],
+      "expected_skills": [
+        "Talent Acquisition"
+      ]
+    },
+    {
+      "industry": "Healthcare",
+      "role": "Nurse",
+      "matched_skills": [
+        "Patient Care"
+      ],
+      "expected_skills": [
+        "Patient Care"
+      ]
+    },
+    {
+      "industry": "Engineering",
+      "role": "Mechanical Engineer",
+      "matched_skills": [
+        "CAD"
+      ],
+      "expected_skills": [
+        "CAD"
+      ]
+    },
+    {
+      "industry": "Retail",
+      "role": "Store Manager",
+      "matched_skills": [
+        "Inventory Management"
+      ],
+      "expected_skills": [
+        "Inventory Management"
+      ]
+    }
+  ]
+}
