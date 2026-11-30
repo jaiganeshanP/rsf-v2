@@ -68,7 +68,7 @@ export default function MovesPlannerPage() {
     <div className="mx-auto max-w-7xl space-y-6 p-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight text-[#F3F4F6] flex items-center gap-2">
             <Compass className="text-indigo-600 dark:text-indigo-400" /> Role Move & Transition Planner
           </h1>
           <p className="text-sm text-slate-500">
@@ -88,7 +88,7 @@ export default function MovesPlannerPage() {
       <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 items-center">
           <div className="lg:col-span-2">
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
               Current Source Role
             </label>
             <select
@@ -108,7 +108,7 @@ export default function MovesPlannerPage() {
           </div>
 
           <div className="lg:col-span-2">
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
               Target Destination Role
             </label>
             <select
@@ -133,7 +133,7 @@ export default function MovesPlannerPage() {
               onChange={(e) => setMandatoryOnly(e.target.checked)}
               className="rounded text-indigo-600"
             />
-            <label htmlFor="mand-only" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="mand-only" className="text-xs font-semibold text-[#9CA3AF]">
               Mandatory Skills Only Toggle
             </label>
           </div>
@@ -148,7 +148,7 @@ export default function MovesPlannerPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <span className="text-xs text-slate-500 font-medium">Skill Overlap</span>
-          <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">{overlapPct}%</p>
+          <p className="mt-1 text-2xl font-bold text-[#F3F4F6]">{overlapPct}%</p>
           <span className="text-[11px] text-emerald-600 font-medium">Shared foundational skills</span>
         </div>
 
@@ -166,7 +166,7 @@ export default function MovesPlannerPage() {
 
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <span className="text-xs text-slate-500 font-medium">Level Points to Close</span>
-          <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">{pointsToClose} pts</p>
+          <p className="mt-1 text-2xl font-bold text-[#F3F4F6]">{pointsToClose} pts</p>
           <span className="text-[11px] text-slate-400">Cumulative gap distance</span>
         </div>
 
@@ -181,7 +181,7 @@ export default function MovesPlannerPage() {
       <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+            <h2 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
               <Layers size={18} className="text-indigo-600" /> Skill Fingerprint Breakdown
             </h2>
             <p className="text-xs text-slate-500">Visual mapping of source capability vs destination requirement.</p>
@@ -195,7 +195,7 @@ export default function MovesPlannerPage() {
           {displayedSkills.map((sk) => (
             <div key={sk.name} className="space-y-1">
               <div className="flex justify-between text-xs">
-                <span className="font-semibold text-slate-800 dark:text-slate-200">
+                <span className="font-semibold text-[#F3F4F6]">
                   {sk.name}{" "}
                   <span className="text-[10px] text-slate-400 font-normal">({sk.type})</span>
                 </span>
@@ -203,7 +203,7 @@ export default function MovesPlannerPage() {
                   Source: L{sk.current} → Target: L{sk.target} {sk.gap > 0 ? `(Gap: +${sk.gap})` : "(Met)"}
                 </span>
               </div>
-              <div className="flex h-3 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+              <div className="flex h-3 w-full overflow-hidden rounded-full bg-[#191D26]">
                 <div
                   style={{ width: `${(sk.current / 5) * 100}%` }}
                   className="bg-indigo-600 transition-all"
@@ -225,7 +225,7 @@ export default function MovesPlannerPage() {
       {/* The 7 Nearest Moves */}
       <div className="rounded-xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900 overflow-hidden">
         <div className="border-b border-slate-200 p-4 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+          <h2 className="text-base font-bold text-[#F3F4F6]">
             The 7 Nearest Moves from {sourceRole}
           </h2>
           <p className="text-xs text-slate-500">
@@ -249,10 +249,10 @@ export default function MovesPlannerPage() {
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {NEAREST_7_MOVES.map((move) => (
                 <tr key={move.role_id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
-                  <td className="px-4 py-3 font-semibold text-slate-900 dark:text-slate-100">
+                  <td className="px-4 py-3 font-semibold text-[#F3F4F6]">
                     {move.role_title} <span className="font-mono text-xs text-slate-400 font-normal">({move.role_id})</span>
                   </td>
-                  <td className="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">{move.department}</td>
+                  <td className="px-4 py-3 text-xs text-[#9CA3AF]">{move.department}</td>
                   <td className="px-4 py-3 font-bold text-indigo-600">{move.overlap_pct}%</td>
                   <td className="px-4 py-3 text-xs">
                     <span

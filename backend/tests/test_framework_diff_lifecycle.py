@@ -11,6 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.main import app
+from app.auth import create_access_token
 from app.models import (
     Assessment,
     AssessmentAttempt,
@@ -25,6 +26,7 @@ from app.models import (
     LearningPlanItem,
     RoleSkillMapping,
     Skill,
+    User,
 )
 from app.database import SessionLocal
 
@@ -41,6 +43,12 @@ def db():
         yield session
     finally:
         session.close()
+
+
+def _headers(db, email):
+    user = db.scalar(select(User).where(User.email == email))
+    assert user is not None
+    return {"Authorization": f"Bearer {create_access_token(user)}"}
 
 
 def test_tc23_framework_published_vs_draft_diff(client: TestClient, db: Session):
@@ -64,13 +72,17 @@ def test_tc23_framework_published_vs_draft_diff(client: TestClient, db: Session)
             {"skill_name": "Python", "field": "required_proficiency", "published_value": 3, "draft_value": 4, "badge": "Modified"}
         ]
     }
-    save_res = client.post("/api/v1/frameworks/RS0001/draft", json=draft_payload)
+    maker = _headers(db, "expert@finedge.demo")
+    outsider = _headers(db, "hr@medicore.demo")
+    assert client.post("/api/v1/frameworks/RS0001/draft", json=draft_payload).status_code == 401
+    assert client.post("/api/v1/frameworks/RS0001/draft", headers=outsider, json=draft_payload).status_code == 404
+    save_res = client.post("/api/v1/frameworks/RS0001/draft", headers=maker, json=draft_payload)
     assert save_res.status_code == 200, save_res.text
     saved_data = save_res.json()
     assert saved_data["status"] == "DRAFT_PENDING"
 
     # 3. Retrieve diff via GET /api/v1/frameworks/RS0001/diff
-    diff_res = client.get("/api/v1/frameworks/RS0001/diff")
+    diff_res = client.get("/api/v1/frameworks/RS0001/diff", headers=maker)
     assert diff_res.status_code == 200, diff_res.text
     diff_data = diff_res.json()
 
@@ -175,14 +187,18 @@ def test_tc24_cascading_recalculation_on_publication(client: TestClient, db: Ses
     db.commit()
 
     # Create draft raising Python to L4
-    client.post("/api/v1/frameworks/RS0001/draft", json={
+    maker = _headers(db, "expert@finedge.demo")
+    publisher = _headers(db, "hr@finedge.demo")
+    client.post("/api/v1/frameworks/RS0001/draft", headers=maker, json={
         "skills_modified": [
             {"skill_id": "S002", "skill_name": "Python", "field": "required_proficiency", "draft_value": 4}
         ]
     })
 
     # Publish framework
-    pub_res = client.post("/api/v1/frameworks/RS0001/publish")
+    assert client.post("/api/v1/frameworks/RS0001/publish").status_code == 401
+    assert client.post("/api/v1/frameworks/RS0001/publish", headers=maker).status_code == 403
+    pub_res = client.post("/api/v1/frameworks/RS0001/publish", headers=publisher)
     assert pub_res.status_code == 200, pub_res.text
     pub_data = pub_res.json()
     assert pub_data["status"] == "PUBLISHED"

@@ -26,7 +26,7 @@ test.describe("RoleSkillMap v0.5.0 Assessment & Learning Browser Workflows", () 
     await page.goto("/learning/tasks");
     await expect(page.getByRole("heading", { name: "Daily Learning Tasks" })).toBeVisible();
     await expect(page.getByText("Actionable micro-learning tasks generated from your active career roadmap")).toBeVisible();
-    await expect(page.getByRole("button", { name: "all" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "all", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "today" })).toBeVisible();
     await expect(page.getByRole("button", { name: "completed" })).toBeVisible();
     await expect(page.getByText("Scheduled Today")).toBeVisible();

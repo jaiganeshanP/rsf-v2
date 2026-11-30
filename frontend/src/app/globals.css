@@ -5,14 +5,21 @@
 :root {
   --rsf-bg: #EAE1D9;
   --rsf-card: #F8F3EE;
+  --rsf-surface-elevated: #EDE4DB;
+  --rsf-surface-overlay: #F5EEE8;
   --rsf-sidebar: #332C2A;
   --rsf-sidebar-fg: #EAE1D9;
   --rsf-sidebar-muted: #A89A91;
   --rsf-muted: #E2D7CE;
   --rsf-border: #D8C9BE;
+  --rsf-border-subtle: rgba(216, 201, 190, 0.6);
+  --rsf-border-control: #D8C9BE;
+  --rsf-border-focus: #D4A76C;
   --rsf-accent: #E6BE8A;
   --rsf-accent-hover: #D4A76C;
+  --rsf-accent-active: #C77D57;
   --rsf-accent-fg: #302925; /* dark espresso text on champagne-gold for accessible contrast */
+  --rsf-accent-foreground: #8C5E35;
   --rsf-accent-soft: rgba(230, 190, 138, 0.22);
   --rsf-accent-border: #D4A76C;
   --rsf-accent-text: #8C5E35;
@@ -21,8 +28,26 @@
   --rsf-secondary-soft: rgba(201, 149, 135, 0.18);
   --rsf-text-primary: #302925;
   --rsf-text-secondary: #665851;
+  --rsf-text-muted: #8C7E75;
+
+  /* Semantic status tokens */
+  --rsf-success: #10B981;
+  --rsf-success-surface: rgba(16, 185, 129, 0.12);
+  --rsf-success-text: #059669;
+  --rsf-warning: #F59E0B;
+  --rsf-warning-surface: rgba(245, 158, 11, 0.12);
+  --rsf-warning-text: #D97706;
+  --rsf-danger: #EF4444;
+  --rsf-danger-surface: rgba(239, 68, 68, 0.12);
+  --rsf-danger-text: #DC2626;
+  --rsf-info: #0EA5E9;
+  --rsf-info-surface: rgba(14, 165, 233, 0.12);
+  --rsf-info-text: #0284C7;
+
+  /* Radii & geometry */
   --rsf-radius-card: 0.875rem;
   --rsf-radius-control: 0.5rem;
+  --rsf-radius-pill: 9999px;
 }
 
 /* Dark mode: Deep espresso carbon background (#1c1816) and elevated cards (#26211e) */
@@ -30,21 +55,48 @@ html.dark {
   color-scheme: dark;
   --rsf-bg: #1c1816;
   --rsf-card: #26211e;
+  --rsf-surface-elevated: #302a26;
+  --rsf-surface-overlay: #3a332e;
   --rsf-sidebar: #171312;
   --rsf-sidebar-fg: #EAE1D9;
   --rsf-sidebar-muted: #A89A91;
   --rsf-muted: #302a26;
   --rsf-border: #423a35;
+  --rsf-border-subtle: rgba(255, 255, 255, 0.08);
+  --rsf-border-control: rgba(255, 255, 255, 0.16);
+  --rsf-border-focus: #E6BE8A;
   --rsf-accent: #E6BE8A;
   --rsf-accent-hover: #D4A76C;
+  --rsf-accent-active: #C77D57;
   --rsf-accent-fg: #302925;
+  --rsf-accent-foreground: #E6BE8A;
   --rsf-accent-soft: rgba(230, 190, 138, 0.16);
   --rsf-accent-border: #D4A76C;
   --rsf-accent-text: #E6BE8A;
   --rsf-secondary: #C99587;
   --rsf-secondary-hover: #B88273;
+  --rsf-secondary-soft: rgba(201, 149, 135, 0.18);
   --rsf-text-primary: #F8F3EE;
   --rsf-text-secondary: #C4B5AA;
+  --rsf-text-muted: #A89A91;
+
+  /* Semantic status tokens */
+  --rsf-success: #10B981;
+  --rsf-success-surface: rgba(16, 185, 129, 0.18);
+  --rsf-success-text: #34D399;
+  --rsf-warning: #F59E0B;
+  --rsf-warning-surface: rgba(245, 158, 11, 0.18);
+  --rsf-warning-text: #FBBF24;
+  --rsf-danger: #EF4444;
+  --rsf-danger-surface: rgba(239, 68, 68, 0.18);
+  --rsf-danger-text: #F87171;
+  --rsf-info: #0EA5E9;
+  --rsf-info-surface: rgba(14, 165, 233, 0.18);
+  --rsf-info-text: #38BDF8;
+
+  --rsf-radius-card: 0.875rem;
+  --rsf-radius-control: 0.5rem;
+  --rsf-radius-pill: 9999px;
 }
 
 body {
@@ -55,6 +107,9 @@ body {
     radial-gradient(at 100% 0%, rgba(201, 149, 135, 0.06) 0px, transparent 55%);
   background-attachment: fixed;
   transition: background-color 150ms ease, color 150ms ease;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 html.dark body {
@@ -67,28 +122,42 @@ html.dark body {
 }
 
 /* Theme surface & corner bindings across all cards, panels, and controls */
-.bg-white {
+.bg-white,
+.bg-slate-50,
+.bg-gray-50,
+.bg-zinc-50 {
   background-color: var(--rsf-card);
 }
 
-.bg-slate-50 {
-  background-color: var(--rsf-muted);
+.bg-slate-100,
+.bg-gray-100,
+.bg-zinc-100 {
+  background-color: var(--rsf-surface-elevated);
 }
 
 .border-slate-200,
 .border-slate-100,
-.border-slate-300 {
+.border-slate-300,
+.border-gray-200,
+.border-zinc-200 {
   border-color: var(--rsf-border);
 }
 
 .text-slate-900,
 .text-slate-800,
-.text-slate-950 {
+.text-slate-950,
+.text-gray-900,
+.text-zinc-900,
+.text-black {
   color: var(--rsf-text-primary);
 }
 
 .text-slate-600,
-.text-slate-500 {
+.text-slate-500,
+.text-gray-600,
+.text-gray-500,
+.text-zinc-600,
+.text-zinc-500 {
   color: var(--rsf-text-secondary);
 }
 
@@ -198,6 +267,97 @@ html.dark body {
   border-color: var(--rsf-secondary);
 }
 
+/* ==========================================================================
+   Centralized Compatibility Bridge for newly introduced tech-theme utility classes
+   Ensures ALL pages, dashboards, modals and forms reflect the classical RSF palette
+   ========================================================================== */
+.bg-\[\#0B0D12\],
+.bg-\[\#0E1017\] {
+  background-color: var(--rsf-bg) !important;
+}
+
+.bg-\[\#12151C\],
+.bg-\[\#12151C\]\/60,
+.bg-\[\#12151C\]\/70,
+.bg-\[\#12151C\]\/80,
+.bg-\[\#12151C\]\/95 {
+  background-color: var(--rsf-card) !important;
+}
+
+.bg-\[\#191D26\],
+.bg-\[\#212631\] {
+  background-color: var(--rsf-surface-elevated) !important;
+}
+
+.border-white\/\[0\.08\],
+.border-white\/\[0\.10\],
+.border-white\/\[0\.12\],
+.border-white\/\[0\.15\],
+.border-white\/5,
+.border-white\/10,
+.border-white\/15,
+.border-white\/20,
+.border-white\/25,
+.border-\[rgba\(255\,255\,255\,0\.08\)\],
+.border-\[rgba\(255\,255\,255\,0\.1\)\] {
+  border-color: var(--rsf-border) !important;
+}
+
+.text-\[\#F3F4F6\],
+.text-\[\#F3F4F6\]\/70,
+.text-\[\#F3F4F6\]\/60,
+.dark\:text-\[\#12151C\] {
+  color: var(--rsf-text-primary) !important;
+}
+
+.text-\[\#9CA3AF\],
+.text-\[\#9CA3AF\]\/60,
+.text-\[\#9CA3AF\]\/70,
+.text-\[\#6B7280\] {
+  color: var(--rsf-text-secondary) !important;
+}
+
+.text-\[\#A5B4FC\],
+.text-\[\#6366F1\] {
+  color: var(--rsf-accent-text) !important;
+}
+
+.bg-\[\#6366F1\],
+.bg-\[\#4F46E5\],
+.bg-\[\#4338CA\] {
+  background-color: var(--rsf-accent) !important;
+  color: var(--rsf-accent-fg) !important;
+}
+
+.hover\:bg-\[\#4338CA\]:hover,
+.hover\:bg-\[\#4F46E5\]:hover,
+.hover\:bg-\[\#212631\]:hover {
+  background-color: var(--rsf-accent-hover) !important;
+  color: var(--rsf-accent-fg) !important;
+}
+
+.bg-\[\#6366F1\]\/10,
+.bg-\[\#6366F1\]\/15,
+.bg-\[\#4F46E5\]\/20,
+.bg-indigo-500\/10,
+.bg-indigo-500\/15,
+.bg-indigo-500\/20,
+.bg-white\/\[0\.03\],
+.bg-white\/\[0\.04\],
+.bg-white\/\[0\.05\],
+.bg-white\/\[0\.06\] {
+  background-color: var(--rsf-accent-soft) !important;
+}
+
+.border-\[\#6366F1\],
+.border-\[\#6366F1\]\/25,
+.border-\[\#6366F1\]\/30,
+.border-\[\#6366F1\]\/40,
+.border-\[\#6366F1\]\/50,
+.border-indigo-500\/30 {
+  border-color: var(--rsf-accent-border) !important;
+}
+
 /* Dark-mode neutral surfaces & crisp typography */
 html.dark .bg-white,
 html.dark .bg-white\/95,
@@ -205,14 +365,16 @@ html.dark .bg-white\/90,
 html.dark .bg-white\/85,
 html.dark .bg-white\/80,
 html.dark .bg-gray-50,
-html.dark .bg-zinc-50 {
+html.dark .bg-zinc-50,
+html.dark .bg-\[\#12151C\] {
   background-color: var(--rsf-card);
 }
 
 html.dark .bg-slate-50,
 html.dark .bg-slate-100,
 html.dark .bg-gray-100,
-html.dark .bg-zinc-100 {
+html.dark .bg-zinc-100,
+html.dark .bg-\[\#191D26\] {
   background-color: var(--rsf-muted);
 }
 
@@ -223,7 +385,9 @@ html.dark .bg-zinc-200 {
 }
 
 html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]),
-html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-white\/\[0\.05\] > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-white\/\[0\.08\] > :not([hidden]) ~ :not([hidden]) {
   border-color: var(--rsf-border);
 }
 
@@ -231,7 +395,8 @@ html.dark .text-slate-950,
 html.dark .text-slate-900,
 html.dark .text-gray-900,
 html.dark .text-zinc-900,
-html.dark .text-black {
+html.dark .text-black,
+html.dark .text-\[\#F3F4F6\] {
   color: var(--rsf-text-primary);
 }
 
@@ -249,12 +414,13 @@ html.dark .text-slate-500,
 html.dark .text-gray-600,
 html.dark .text-gray-500,
 html.dark .text-zinc-600,
-html.dark .text-zinc-500 {
+html.dark .text-zinc-500,
+html.dark .text-\[\#9CA3AF\] {
   color: var(--rsf-text-secondary);
 }
 
 html.dark .text-slate-400 {
-  color: #9E8F86;
+  color: var(--rsf-text-muted);
 }
 
 /* Preserved Semantic States: Success, Warning, Danger */
@@ -337,7 +503,7 @@ html.dark textarea {
   color: var(--rsf-text-primary) !important;
   background-color: var(--rsf-muted) !important;
   border-color: var(--rsf-border) !important;
-  caret-color: #E6BE8A;
+  caret-color: var(--rsf-accent);
   color-scheme: dark;
 }
 
@@ -633,5 +799,3 @@ html.dark .rsf-skeleton::after {
   border: 1px dashed var(--rsf-border);
   background-color: var(--rsf-card);
 }
-
-

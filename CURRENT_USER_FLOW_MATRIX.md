@@ -59,3 +59,6 @@ This matrix documents the user-facing navigation, persona workflows, API endpoin
    - **Previous State:** 16+ unsorted navigation items exposed indiscriminately across administrative sidebars.
    - **Corrected State:** Streamlined to 6–8 primary, task-focused items per persona, cleanly organized into intuitive categories (`Overview`, `My Growth`, `Team Management`, `Job & Skills`, `People`, `Workforce`, `Governance`, `Administration`).
 
+## 30 November 2026 browser regression evidence
+
+The current password-reset flow lands at `/welcome` after new-password authentication and retains the session on reload. A successful framework generation or retrieval opens `/frameworks/{framework_pixel_id}` using the exact identifier in the response. Verified examples are the authorized SEO Analyst draft and Financial Data Analyst knowledge-base result.

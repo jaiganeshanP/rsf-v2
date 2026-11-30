@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from http import HTTPStatus
 import time
@@ -26,7 +27,7 @@ from app.auth import (
 )
 from app.config import get_settings
 from app.database import check_db_connection, get_db, SessionLocal
-from app.models import Company, Department, User
+from app.models import Company, Department, Employee, User
 from app.services.idempotency import IdempotencyService
 from app.services.data_quality_service import DataQualityValidator, QualityValidationResult
 from app.schemas import (
@@ -97,6 +98,7 @@ from app.routers.proficiency_requests import router as proficiency_requests_rout
 from app.routers.framework_governance import router as framework_governance_router
 from app.routers.integrations import router as integrations_router
 from app.routers.internal_jobs import router as internal_jobs_router
+from app.routers.pixel_courses import router as pixel_courses_router
 from app.services.admin_portal import (
     cleanup_test_data,
     decide_framework_approval,
@@ -152,7 +154,16 @@ from app.services.role_specialization import compare_role_specializations
 
 settings = get_settings()
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    from app.ai.provider import validate_ai_configuration
+
+    validate_ai_configuration()
+    yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title=settings.app_name,
     version=settings.app_version,
     docs_url="/docs",
@@ -375,6 +386,7 @@ app.include_router(proficiency_requests_router)
 app.include_router(framework_governance_router)
 app.include_router(integrations_router)
 app.include_router(internal_jobs_router)
+app.include_router(pixel_courses_router)
 
 
 def _user_to_out(user: User) -> UserOut:
@@ -421,8 +433,8 @@ def _build_health_response(db: Session) -> JSONResponse | HealthResponse:
     except Exception:
         migration_head = "error"
 
-    from app.services.ai_circuit_breaker import ai_circuit_breaker
-    cb_state = ai_circuit_breaker.state
+    from app.ai.provider import framework_circuit_breaker_state
+    cb_state = framework_circuit_breaker_state()
 
     payload = HealthResponse(
         status="ok" if db_ok else "degraded",
@@ -487,14 +499,14 @@ def api_ai_diagnostic():
     """Safe diagnostic endpoint showing selected provider, base URL host, model,
     and whether credentials are present without exposing sensitive API secrets."""
     from urllib.parse import urlsplit
-    from app.ai.provider import resolve_ai_config, resolve_fallback_ai_config
+    from app.ai.provider import has_provider_credentials, resolve_ai_config, resolve_fallback_ai_config
 
     cfg = resolve_ai_config()
     base_url = cfg["base_url"]
     host = urlsplit(base_url).hostname or urlsplit(base_url).netloc or "unknown"
     is_local = cfg["provider"] in ("local_gguf", "llama_cpp", "ollama", "local", "localai", "vllm", "auto") or "11434" in base_url or "11435" in base_url or host in ("localhost", "127.0.0.1")
     offline = cfg["provider"] in ("stub", "offline", "none")
-    has_creds = bool(not offline and (is_local or (cfg["api_key"] and cfg["api_key"] != "sk-dummy")))
+    has_creds = bool(not offline and (is_local or has_provider_credentials(cfg["api_key"])))
 
     fb_cfg = resolve_fallback_ai_config()
 
@@ -508,7 +520,7 @@ def api_ai_diagnostic():
         timeout_seconds=cfg["timeout"],
         max_retries=cfg["max_retries"],
         fallback_provider=fb_cfg["provider"] if fb_cfg else None,
-        fallback_configured=bool(fb_cfg and fb_cfg.get("api_key") and fb_cfg["api_key"] not in ("sk-dummy", "your-openrouter-api-key-here")),
+        fallback_configured=bool(fb_cfg and has_provider_credentials(fb_cfg["api_key"])),
         service_reachable=None,
         inference_verified=None,
     )
@@ -527,16 +539,16 @@ def api_ai_health():
     elif hasattr(provider, "test_service_availability"):
         return provider.test_service_availability()
     return {
-        "status": "configured",
+        "status": "offline",
         "provider": getattr(provider, "provider_name", "stub"),
         "primary": {
-            "reachable": True,
-            "inference_verified": True,
+            "reachable": None,
+            "inference_verified": False,
             "provider": getattr(provider, "provider_name", "stub"),
             "model": getattr(provider, "model", "stub"),
         },
         "fallback": None,
-        "active_mode": "primary",
+        "active_mode": "none",
     }
 
 
@@ -1201,7 +1213,7 @@ def api_export_framework(
 def api_get_framework_diff(
     pixel_id: str,
     db: Session = Depends(get_db),
-    current_user: User | None = Depends(get_optional_user),
+    current_user: User = Depends(get_current_user),
 ):
     """Retrieve side-by-side comparison between published framework and pending draft changes."""
     from app.services.framework_diff_engine import get_framework_diff
@@ -1216,10 +1228,10 @@ def api_save_framework_draft(
     pixel_id: str,
     draft_payload: dict[str, Any] = Body(...),
     db: Session = Depends(get_db),
-    current_user: User | None = Depends(get_optional_user),
+    current_user: User = Depends(get_current_user),
 ):
     """Save or update draft modifications for a framework."""
-    if current_user is not None and current_user.role not in ("hr_admin", "expert", "super_admin"):
+    if current_user.role not in ("hr_admin", "expert", "org_admin", "platform_admin", "super_admin"):
         raise HTTPException(status_code=403, detail="Draft modifications require HR Admin or Framework Validator privileges.")
     from app.services.framework_diff_engine import save_framework_draft
     return save_framework_draft(db, pixel_id, draft_payload, user=current_user)
@@ -1232,7 +1244,7 @@ def api_save_framework_draft(
 def api_publish_framework(
     pixel_id: str,
     db: Session = Depends(get_db),
-    current_user: User | None = Depends(get_optional_user),
+    current_user: User = Depends(get_current_user),
 ):
     """Publish draft framework changes, freeze immutable snapshot, and cascade gap recalculations."""
     if current_user is not None:
@@ -1698,6 +1710,21 @@ def api_org_restore_mapping(
     )
 
 
+def _org_employee_department(db: Session, user: User, employee_id: str | None = None) -> str | None:
+    if user.role == "employee" and not user.employee_id:
+        raise HTTPException(403, "An assigned employee record is required")
+    if user.role != "dept_head":
+        return None
+    head = db.get(Employee, user.employee_id) if user.employee_id else None
+    if not head or head.company_id != user.company_id:
+        raise HTTPException(403, "An assigned department is required")
+    if employee_id is not None:
+        target = db.get(Employee, employee_id)
+        if not target or target.company_id != head.company_id or target.department_id != head.department_id:
+            raise HTTPException(404, "Employee not found in the assigned department")
+    return head.department_id
+
+
 @app.get(
     f"{settings.api_v1_prefix}/org/employees",
     response_model=list[OrgEmployeeSummaryOut],
@@ -1717,6 +1744,7 @@ def api_org_employees(
         scoped_company_id=scoped_company_id,
         only_employee_id=only_emp,
         manager_employee_id=mgr_emp,
+        department_id=_org_employee_department(db, current_user),
     )
 
 
@@ -1745,6 +1773,7 @@ def api_org_employee_gaps(
     db: Session = Depends(get_db),
 ):
     scoped_company_id = get_scoped_company_id(current_user)
+    _org_employee_department(db, current_user, employee_id)
     only_emp = current_user.employee_id if current_user.role == "employee" else None
     mgr_emp = current_user.employee_id if current_user.role == "manager" else None
     return get_employee_role_gaps(
@@ -1769,6 +1798,7 @@ def api_org_employee_career_readiness(
     db: Session = Depends(get_db),
 ):
     scoped_company_id = get_scoped_company_id(current_user)
+    _org_employee_department(db, current_user, employee_id)
     only_emp = current_user.employee_id if current_user.role == "employee" else None
     mgr_emp = current_user.employee_id if current_user.role == "manager" else None
     return get_employee_career_readiness(
@@ -1794,6 +1824,7 @@ def api_org_employee_all_assessments(
     db: Session = Depends(get_db),
 ):
     scoped_company_id = get_scoped_company_id(current_user)
+    _org_employee_department(db, current_user, employee_id)
     only_emp = current_user.employee_id if current_user.role == "employee" else None
     mgr_emp = current_user.employee_id if current_user.role == "manager" else None
     return get_employee_all_assessments(
@@ -1822,6 +1853,7 @@ def api_org_employee_assessments(
     db: Session = Depends(get_db),
 ):
     scoped_company_id = get_scoped_company_id(current_user)
+    _org_employee_department(db, current_user, employee_id)
     only_emp = current_user.employee_id if current_user.role == "employee" else None
     mgr_emp = current_user.employee_id if current_user.role == "manager" else None
     return get_employee_skill_assessments(

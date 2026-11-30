@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/lib/auth-context";
 import { getAuthToken } from "@/lib/api";
+import { SkillMappedCoursesView } from "@/components/learning/SkillMappedCoursesView";
 import {
   BookOpen, Download, Upload, Plus, Search, Filter, Layers,
   ShieldCheck, CheckCircle2, Tag, X, ExternalLink, Edit3,
@@ -290,14 +291,14 @@ export default function SkillsPage() {
             <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl border border-indigo-200 dark:bg-indigo-950/50 dark:border-indigo-800/60 dark:text-indigo-400">
               <BookOpen className="w-6 h-6" />
             </div>
-            <h1 aria-label="Skill Library" className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-zinc-100">
+            <h1 aria-label="Skill Library" className="text-2xl md:text-3xl font-extrabold tracking-tight text-[#F3F4F6]">
               Skill Library &amp; Taxonomy
             </h1>
             <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-bold text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">
               Master Governance
             </span>
           </div>
-          <p className="text-xs text-slate-600 dark:text-zinc-400 max-w-2xl">
+          <p className="text-xs text-[#9CA3AF] max-w-2xl">
             Centralized repository of master skill definitions, approved aliases, multi-level proficiencies, and active role mapping lineage.
           </p>
         </div>
@@ -382,56 +383,56 @@ export default function SkillsPage() {
       {/* 4 Quick Stat Cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900">
-          <div className="flex items-center justify-between text-slate-500 dark:text-zinc-400">
+          <div className="flex items-center justify-between text-[#9CA3AF]">
             <span className="text-xs font-semibold uppercase tracking-wider">Active Mapped Skills</span>
             <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           </div>
-          <div className="mt-2 text-xl sm:text-2xl font-black text-slate-900 dark:text-zinc-100" data-testid="active-skill-count">
+          <div className="mt-2 text-xl sm:text-2xl font-black text-[#F3F4F6]" data-testid="active-skill-count">
             {list.data?.active_count ?? "…"} active skills
           </div>
-          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-zinc-400">Linked to active roles</p>
+          <p className="mt-0.5 text-[11px] text-[#9CA3AF]">Linked to active roles</p>
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900">
-          <div className="flex items-center justify-between text-slate-500 dark:text-zinc-400">
+          <div className="flex items-center justify-between text-[#9CA3AF]">
             <span className="text-xs font-semibold uppercase tracking-wider">Total in View</span>
             <BookOpen className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
           </div>
           <div className="mt-2 text-xl sm:text-2xl font-black text-indigo-600 dark:text-indigo-400">
             {list.data?.total ?? 0}
           </div>
-          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-zinc-400">Filtered definitions</p>
+          <p className="mt-0.5 text-[11px] text-[#9CA3AF]">Filtered definitions</p>
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900">
-          <div className="flex items-center justify-between text-slate-500 dark:text-zinc-400">
+          <div className="flex items-center justify-between text-[#9CA3AF]">
             <span className="text-xs font-semibold uppercase tracking-wider">Library Scope</span>
             <Building2 className="h-4 w-4 text-blue-600 dark:text-blue-400" />
           </div>
-          <div className="mt-2 text-base font-bold text-slate-900 dark:text-zinc-100 capitalize">
+          <div className="mt-2 text-base font-bold text-[#F3F4F6] capitalize">
             {scope === "master" ? "Master Library" : "My Organisation"}
           </div>
-          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-zinc-400">
+          <p className="mt-0.5 text-[11px] text-[#9CA3AF]">
             {scope === "master" ? "All companies catalog" : "Tenant-scoped skills"}
           </p>
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900">
-          <div className="flex items-center justify-between text-slate-500 dark:text-zinc-400">
+          <div className="flex items-center justify-between text-[#9CA3AF]">
             <span className="text-xs font-semibold uppercase tracking-wider">Categories</span>
             <Layers className="h-4 w-4 text-purple-600 dark:text-purple-400" />
           </div>
           <div className="mt-2 text-xl sm:text-2xl font-black text-purple-600 dark:text-purple-400">
             {list.data?.categories?.length ?? 0}
           </div>
-          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-zinc-400">Distinct skill clusters</p>
+          <p className="mt-0.5 text-[11px] text-[#9CA3AF]">Distinct skill clusters</p>
         </div>
       </div>
 
       {/* Search & Filter Console Card */}
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-wrap items-center gap-4 text-xs">
         <label className="flex flex-col gap-1">
-          <span className="font-semibold text-slate-600 dark:text-zinc-400">Library View</span>
+          <span className="font-semibold text-[#9CA3AF]">Library View</span>
           <select
             className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 font-medium text-slate-800 outline-none focus:border-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
             value={scope}
@@ -443,7 +444,7 @@ export default function SkillsPage() {
         </label>
 
         <label className="flex flex-col gap-1 min-w-[200px] flex-1">
-          <span className="font-semibold text-slate-600 dark:text-zinc-400">Search Skills</span>
+          <span className="font-semibold text-[#9CA3AF]">Search Skills</span>
           <div className="relative">
             <Search className="absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400" />
             <input
@@ -456,7 +457,7 @@ export default function SkillsPage() {
         </label>
 
         <label className="flex flex-col gap-1">
-          <span className="font-semibold text-slate-600 dark:text-zinc-400">Category</span>
+          <span className="font-semibold text-[#9CA3AF]">Category</span>
           <select
             aria-label="Category"
             className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 font-medium text-slate-800 outline-none focus:border-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
@@ -471,7 +472,7 @@ export default function SkillsPage() {
         </label>
 
         <label className="flex flex-col gap-1">
-          <span className="font-semibold text-slate-600 dark:text-zinc-400">Type</span>
+          <span className="font-semibold text-[#9CA3AF]">Type</span>
           <select
             aria-label="Type"
             className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 font-medium text-slate-800 outline-none focus:border-indigo-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
@@ -505,7 +506,7 @@ export default function SkillsPage() {
     {importPreview && (
       <section aria-label="Skill import preview" className="space-y-4 rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5 dark:border-indigo-900/60 dark:bg-indigo-950/20">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-zinc-100 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-[#F3F4F6] flex items-center gap-2">
             <Upload className="h-5 w-5 text-indigo-600" />
             Review Skill Import
           </h2>
@@ -513,7 +514,7 @@ export default function SkillsPage() {
             Preview Mode
           </span>
         </div>
-        <p className="text-xs text-slate-600 dark:text-zinc-400">
+        <p className="text-xs text-[#9CA3AF]">
           {importPreview.total_rows} rows · {importPreview.valid_rows} new skills · {importPreview.duplicate_rows} duplicates · {importPreview.error_rows} conflicts / errors. Existing canonical skills are reused; their definitions and IDs are preserved.
         </p>
         <div className="space-y-2 max-h-48 overflow-y-auto text-xs">
@@ -528,7 +529,7 @@ export default function SkillsPage() {
             </p>
           ))}
           {importPreview.preview_rows.map((r, i) => (
-            <p key={i} className="text-slate-600 dark:text-zinc-400">
+            <p key={i} className="text-[#9CA3AF]">
               Insert: <strong>{r.name}</strong> · {r.category} · ID generated on confirmation
             </p>
           ))}
@@ -598,11 +599,11 @@ export default function SkillsPage() {
       <section ref={editorRef} aria-label="Skill editor" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 space-y-6">
         <div className="border-b border-slate-100 pb-4 dark:border-zinc-800 flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-100 flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#F3F4F6] flex items-center gap-2">
               <Edit3 className="h-5 w-5 text-indigo-600" />
               {editing === "new" ? (companyCreation ? "Create Company Skill" : "Create Master Skill") : "Edit Skill Definition"}
             </h2>
-            <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+            <p className="mt-1 text-xs text-[#9CA3AF]">
               Fields use the authorised Skill Library taxonomy. IDs are assigned only after server-side identity checks pass.
             </p>
           </div>
@@ -639,7 +640,7 @@ export default function SkillsPage() {
             <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-700 dark:text-zinc-300">
               Skill Name
               <input aria-label="name" name="name" className={inputClass} required value={form.name} onChange={e => setForm({...form, name: e.target.value})} />
-              <span className="text-[11px] font-normal text-slate-500 dark:text-zinc-400">Searches canonical names, aliases, archives and permitted scopes after you pause typing.</span>
+              <span className="text-[11px] font-normal text-[#9CA3AF]">Searches canonical names, aliases, archives and permitted scopes after you pause typing.</span>
             </label>
             <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-700 dark:text-zinc-300">
               Category
@@ -666,7 +667,7 @@ export default function SkillsPage() {
           <section className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-800/40" aria-label="Relationships">
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300">Relationships & Hierarchy</h3>
-              <p className="text-[11px] text-slate-500 dark:text-zinc-400">Select existing Skill IDs; parent and related skills are validated against your authorised tenant scope.</p>
+              <p className="text-[11px] text-[#9CA3AF]">Select existing Skill IDs; parent and related skills are validated against your authorised tenant scope.</p>
             </div>
             <label className="flex flex-col gap-1 text-xs font-semibold text-slate-700 dark:text-zinc-300">
               Search existing skills
@@ -744,7 +745,7 @@ export default function SkillsPage() {
           <section className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-800/40" aria-label="Proficiency definitions">
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300">Proficiency Definitions (Approved L1–L5 Scale)</h3>
-              <p className="text-[11px] text-slate-500 dark:text-zinc-400">Describe observable performance for each level. If you define one level, define all five.</p>
+              <p className="text-[11px] text-[#9CA3AF]">Describe observable performance for each level. If you define one level, define all five.</p>
             </div>
             <div className="grid gap-3 md:grid-cols-2">
               {(["L1", "L2", "L3", "L4", "L5"] as const).map(level => (
@@ -762,10 +763,10 @@ export default function SkillsPage() {
           <section className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-800/40" aria-label="Assessment criteria">
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300">Assessment Criteria</h3>
-              <p className="text-[11px] text-slate-500 dark:text-zinc-400">Capture evidence, approved methods and measurable outcomes.</p>
+              <p className="text-[11px] text-[#9CA3AF]">Capture evidence, approved methods and measurable outcomes.</p>
             </div>
             <fieldset>
-              <legend className="text-xs font-semibold text-slate-600 dark:text-zinc-400 mb-2">Approved Assessment Methods</legend>
+              <legend className="text-xs font-semibold text-[#9CA3AF] mb-2">Approved Assessment Methods</legend>
               <div className="flex flex-wrap gap-3">
                 {formOptions.data?.assessment_methods.map(method => (
                   <label key={method} className="flex items-center gap-1.5 text-xs text-slate-700 dark:text-zinc-300 cursor-pointer">
@@ -777,7 +778,7 @@ export default function SkillsPage() {
             </fieldset>
 
             <div className="space-y-2">
-              <span className="text-xs font-semibold text-slate-600 dark:text-zinc-400">Assessment Evidence Artifacts</span>
+              <span className="text-xs font-semibold text-[#9CA3AF]">Assessment Evidence Artifacts</span>
               <div className="flex flex-wrap gap-2">
                 {form.assessment_evidence.map(value => (
                   <span className="inline-flex items-center gap-1 rounded bg-slate-200/80 px-2.5 py-1 text-xs text-slate-800 dark:bg-zinc-700 dark:text-zinc-200" key={value}>
@@ -793,7 +794,7 @@ export default function SkillsPage() {
             </div>
 
             <div className="space-y-2">
-              <span className="text-xs font-semibold text-slate-600 dark:text-zinc-400">Measurable Outcomes</span>
+              <span className="text-xs font-semibold text-[#9CA3AF]">Measurable Outcomes</span>
               <div className="flex flex-wrap gap-2">
                 {form.assessment_outcomes.map(value => (
                   <span className="inline-flex items-center gap-1 rounded bg-slate-200/80 px-2.5 py-1 text-xs text-slate-800 dark:bg-zinc-700 dark:text-zinc-200" key={value}>
@@ -848,11 +849,11 @@ export default function SkillsPage() {
                 <p className="font-bold text-amber-900 dark:text-amber-200">
                   {m.name} · {m.id} · {m.scope} · {m.status}
                 </p>
-                <p className="text-slate-600 dark:text-zinc-400">
+                <p className="text-[#9CA3AF]">
                   {m.match_type === "possible" ? "Similar skill — review required" : "Confirmed existing skill"} · {m.roles_mapped} active mappings · {m.archived_mappings} archived mappings
                 </p>
                 {m.mappings?.map(mapping => (
-                  <p key={mapping.pixel_id} className="text-slate-500 dark:text-zinc-400">
+                  <p key={mapping.pixel_id} className="text-[#9CA3AF]">
                     {mapping.pixel_id} · {mapping.role_id} · {mapping.status}
                   </p>
                 ))}
@@ -945,8 +946,8 @@ export default function SkillsPage() {
                 {s?.status}
               </span>
             </div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-zinc-100">{s?.name}</h2>
-            <p className="text-xs text-slate-500 dark:text-zinc-400 capitalize">Scope: {s?.scope}</p>
+            <h2 className="text-2xl font-black text-[#F3F4F6]">{s?.name}</h2>
+            <p className="text-xs text-[#9CA3AF] capitalize">Scope: {s?.scope}</p>
           </div>
           <button
             onClick={() => setSelected(null)}
@@ -961,32 +962,37 @@ export default function SkillsPage() {
         ) : s && (
           <>
             <div className="rounded-xl bg-slate-50/75 p-4 dark:bg-zinc-800/40 space-y-1">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Definition</h3>
-              <p data-testid="skill-definition" className="text-sm font-medium text-slate-800 dark:text-zinc-200 leading-relaxed">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#9CA3AF]">Definition</h3>
+              <p data-testid="skill-definition" className="text-sm font-medium text-[#F3F4F6] leading-relaxed">
                 {s.definition}
               </p>
+            </div>
+
+            {/* Mapped Pixel Courses Integration */}
+            <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-800/30">
+              <SkillMappedCoursesView skillId={s.id} skillName={s.name} />
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
               <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3 dark:border-zinc-800 dark:bg-zinc-800/30">
                 <span className="text-[10px] font-bold uppercase text-slate-400 block mb-0.5">Category &amp; Type</span>
-                <span className="font-semibold text-slate-800 dark:text-zinc-200">{s.category} ({s.skill_type})</span>
+                <span className="font-semibold text-[#F3F4F6]">{s.category} ({s.skill_type})</span>
               </div>
               <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3 dark:border-zinc-800 dark:bg-zinc-800/30">
                 <span className="text-[10px] font-bold uppercase text-slate-400 block mb-0.5">Approved Aliases</span>
-                <span className="font-semibold text-slate-800 dark:text-zinc-200">{s.aliases.join(", ") || "None recorded"}</span>
+                <span className="font-semibold text-[#F3F4F6]">{s.aliases.join(", ") || "None recorded"}</span>
               </div>
               <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3 dark:border-zinc-800 dark:bg-zinc-800/30">
                 <span className="text-[10px] font-bold uppercase text-slate-400 block mb-0.5">Roles Mapped</span>
-                <span className="font-semibold text-slate-800 dark:text-zinc-200">{s.roles_mapped} active · {s.archived_mappings} archived</span>
+                <span className="font-semibold text-[#F3F4F6]">{s.roles_mapped} active · {s.archived_mappings} archived</span>
               </div>
               <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3 dark:border-zinc-800 dark:bg-zinc-800/30">
                 <span className="text-[10px] font-bold uppercase text-slate-400 block mb-0.5">Parent Skill</span>
-                <span className="font-semibold text-slate-800 dark:text-zinc-200">{s.parent_skill_id || "None"}</span>
+                <span className="font-semibold text-[#F3F4F6]">{s.parent_skill_id || "None"}</span>
               </div>
               <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3 dark:border-zinc-800 dark:bg-zinc-800/30 sm:col-span-2">
                 <span className="text-[10px] font-bold uppercase text-slate-400 block mb-0.5">Related Skills</span>
-                <span className="font-semibold text-slate-800 dark:text-zinc-200">{s.related_skills?.join(", ") || "None recorded"}</span>
+                <span className="font-semibold text-[#F3F4F6]">{s.related_skills?.join(", ") || "None recorded"}</span>
               </div>
             </div>
 
@@ -1038,7 +1044,7 @@ export default function SkillsPage() {
                     }
                   }}
                 >
-                  <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-zinc-400">
+                  <label className="flex items-center gap-2 text-xs text-[#9CA3AF]">
                     Propose Update:
                     <input name="reason" placeholder="Reason for library update…" required className={inputClass} />
                   </label>
@@ -1050,16 +1056,16 @@ export default function SkillsPage() {
             </div>
 
             <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-zinc-800">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Version History</h3>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#9CA3AF]">Version History</h3>
               <ol data-testid="skill-history" className="space-y-3">
                 {s.history?.map((h, i) => (
                   <li key={i} className="rounded-xl border border-slate-100 bg-slate-50/50 p-3.5 text-xs dark:border-zinc-800 dark:bg-zinc-800/30">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="font-bold text-slate-900 dark:text-zinc-100">{h.kind}</span>
+                      <span className="font-bold text-[#F3F4F6]">{h.kind}</span>
                       <span className="text-slate-400 text-[11px]">{h.date} {h.pixel_id && <code>{h.pixel_id}</code>}</span>
                     </div>
-                    <p className="text-slate-600 dark:text-zinc-400">{h.reason}</p>
-                    {h.definition && <p className="mt-1 text-slate-500 dark:text-zinc-400 italic">{h.definition}</p>}
+                    <p className="text-[#9CA3AF]">{h.reason}</p>
+                    {h.definition && <p className="mt-1 text-[#9CA3AF] italic">{h.definition}</p>}
                     {Boolean(h.before || h.after) && (
                       <details className="mt-2 text-slate-500">
                         <summary className="cursor-pointer font-semibold hover:text-indigo-600">Version diff details</summary>
@@ -1084,7 +1090,7 @@ export default function SkillsPage() {
       </div>
     ) : (
       <div className="space-y-3">
-        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400 px-1">
+        <div className="flex items-center justify-between text-xs text-[#9CA3AF] px-1">
           <span className="font-semibold">{list.data?.total ?? 0} skills found</span>
         </div>
 
@@ -1092,7 +1098,7 @@ export default function SkillsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50/75 dark:bg-zinc-800/50 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 border-b border-slate-200 dark:border-zinc-800">
+                <tr className="bg-slate-50/75 dark:bg-zinc-800/50 text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF] border-b border-white/10">
                   {["Skill", "Category / Type", "Status", "Roles Mapped", "Archived Mappings", ...(canWrite ? ["Actions"] : [])].map(x => (
                     <th className="p-3.5" key={x}>{x}</th>
                   ))}
@@ -1110,14 +1116,14 @@ export default function SkillsPage() {
                       </div>
                     </td>
                     <td className="p-3.5">
-                      <span className="font-semibold text-slate-800 dark:text-zinc-200">{skill.category}</span>
+                      <span className="font-semibold text-[#F3F4F6]">{skill.category}</span>
                       <div className="text-[11px] text-slate-400">{skill.skill_type}</div>
                     </td>
                     <td className="p-3.5">
                       <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                         skill.status.toLowerCase() === "active"
                           ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60"
-                          : "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400 border border-slate-200 dark:border-zinc-700"
+                          : "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400 border border-white/10"
                       }`}>
                         {skill.status}
                       </span>
@@ -1125,7 +1131,7 @@ export default function SkillsPage() {
                     <td className="p-3.5 font-semibold text-slate-700 dark:text-zinc-300">
                       {skill.roles_mapped}
                     </td>
-                    <td className="p-3.5 text-slate-500 dark:text-zinc-400">
+                    <td className="p-3.5 text-[#9CA3AF]">
                       {skill.archived_mappings}
                     </td>
                     {canWrite && (

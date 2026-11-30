@@ -5,12 +5,12 @@ API endpoints for company-level analytics, skill coverage heatmaps, and mobility
 
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, select
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.auth import get_current_user
-from app.models import Company, RoleSkillMapping, User
+from app.models import Company, Employee, RoleSkillMapping, User
 from app.schemas import (
     CompanyIntelligenceSummary,
     SkillCoverageHeatmapItem,
@@ -26,26 +26,32 @@ router = APIRouter(prefix="/api/v1/intelligence", tags=["Workforce Intelligence"
 
 
 def _resolve_company_id(requested_company_id: Optional[str], current_user: User, db: Optional[Session] = None) -> str:
-    if current_user.role not in ("super_admin", "platform_admin", "org_admin", "hr_admin", "executive", "analyst"):
+    if current_user.role not in ("super_admin", "platform_admin", "org_admin", "hr_admin", "dept_head", "executive", "analyst"):
         raise HTTPException(403, "HR or administrator permission required for company analytics")
-    if (current_user.role in ("executive", "analyst") and current_user.company_id
-            and requested_company_id and requested_company_id != current_user.company_id):
-        raise HTTPException(status_code=403, detail="Cannot access workforce intelligence data for another company")
-    if current_user.role in ("super_admin", "platform_admin", "executive", "analyst"):
+    if current_user.role in ("super_admin", "platform_admin"):
         result = requested_company_id or current_user.company_id
         if not result and db:
             result = db.scalar(select(Company.id).limit(1))
         if not result:
             result = "C001"
         return result
-    if requested_company_id and requested_company_id != current_user.company_id:
+    if not current_user.company_id or (requested_company_id and requested_company_id != current_user.company_id):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Cannot access workforce intelligence data for another company",
         )
-    if not current_user.company_id:
-        return "C001"
     return current_user.company_id
+
+
+def _department_scope(db: Session, user: User, department_id: str | None = None) -> str | None:
+    if user.role != "dept_head":
+        return department_id
+    head = db.get(Employee, user.employee_id) if user.employee_id else None
+    if not head or head.company_id != user.company_id:
+        raise HTTPException(403, "An assigned department is required")
+    if department_id and department_id != head.department_id:
+        raise HTTPException(403, "Workforce intelligence is limited to the assigned department")
+    return head.department_id
 
 
 @router.get("/mapping-inventory")
@@ -59,6 +65,10 @@ def get_mapping_inventory(
     if current_user.role not in ("super_admin", "platform_admin"):
         companies = companies.where(Company.id == _resolve_company_id(None, current_user))
     scoped_companies = companies.subquery()
+    department_id = _department_scope(db, current_user)
+    mapping_scope = RoleSkillMapping.company_id == scoped_companies.c.id
+    if department_id:
+        mapping_scope = and_(mapping_scope, RoleSkillMapping.department_id == department_id)
     rows = db.execute(
         select(
             scoped_companies.c.id,
@@ -68,7 +78,7 @@ def get_mapping_inventory(
             RoleSkillMapping.skill_trend,
             func.count(RoleSkillMapping.pixel_id),
         )
-        .outerjoin(RoleSkillMapping, RoleSkillMapping.company_id == scoped_companies.c.id)
+        .outerjoin(RoleSkillMapping, mapping_scope)
         .group_by(
             scoped_companies.c.id, scoped_companies.c.name, scoped_companies.c.industry,
             RoleSkillMapping.lifecycle_status, RoleSkillMapping.skill_trend,
@@ -86,7 +96,8 @@ def get_mapping_inventory(
         if lifecycle == "Active":
             company["active"] += count
             totals["active"] += count
-            totals[trend] += count
+            if trend in ("Current", "Emerging", "Declining"):
+                totals[trend] += count
         elif lifecycle == "Archived":
             company["archived"] += count
             totals["archived"] += count
@@ -107,6 +118,7 @@ def get_summary(
     current_user: User = Depends(get_current_user),
 ):
     target_company = _resolve_company_id(company_id, current_user, db)
+    department_id = _department_scope(db, current_user, department_id)
     min_group_size=max(5,min_group_size)
     summary = get_company_intelligence_summary(
         db=db,
@@ -138,6 +150,7 @@ def get_heatmap(
     current_user: User = Depends(get_current_user),
 ):
     target_company = _resolve_company_id(company_id, current_user)
+    department_id = _department_scope(db, current_user, department_id)
     return get_skill_coverage_heatmap(
         db=db,
         company_id=target_company,
@@ -153,10 +166,12 @@ def get_pipeline(
     current_user: User = Depends(get_current_user),
 ):
     target_company = _resolve_company_id(company_id, current_user)
+    department_id = _department_scope(db, current_user, department_id)
     return get_mobility_pipeline_overview(
         db=db,
         company_id=target_company,
         department_id=department_id,
+        candidate_department_id=department_id if current_user.role == "dept_head" else None,
         min_group_size=5,
     )
 

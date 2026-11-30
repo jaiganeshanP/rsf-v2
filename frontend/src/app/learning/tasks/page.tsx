@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, type LearningTaskOut } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
+import { EducationalReelsCard } from "@/components/learning/EducationalReelsCard";
 import {
   CheckCircle2,
   Clock,
@@ -194,7 +195,7 @@ function DailyLearningTaskQueueContent() {
   if (!user) {
     return (
       <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <p className="text-slate-700 dark:text-slate-300">Sign in to view your personalized daily learning tasks.</p>
+        <p className="text-[#9CA3AF]">Sign in to view your personalized daily learning tasks.</p>
         <Link
           href="/login"
           className="mt-3 inline-block rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700"
@@ -215,13 +216,13 @@ function DailyLearningTaskQueueContent() {
               ← Organization Portal
             </Link>
             <span className="text-slate-400">/</span>
-            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Daily Learning Task Queue</span>
+            <span className="text-xs font-semibold text-[#9CA3AF]">Daily Learning Task Queue</span>
           </div>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h1 className="mt-1 text-2xl font-bold text-[#F3F4F6] flex items-center gap-2">
             <span>Daily Learning Tasks</span>
             <Sparkles className="h-5 w-5 text-amber-500" />
           </h1>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-[#9CA3AF]">
             Actionable micro-learning tasks generated from your active career roadmap
           </p>
         </div>
@@ -231,7 +232,7 @@ function DailyLearningTaskQueueContent() {
             href="/me"
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
-            <GraduationCap className="h-4 w-4 text-[#C77D57]" />
+            <GraduationCap className="h-4 w-4 text-[#6366F1]" />
             <span>My Growth Roadmap</span>
           </Link>
 
@@ -292,19 +293,19 @@ function DailyLearningTaskQueueContent() {
       {/* Metrics Summary Strip */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Scheduled Today</span>
-          <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-white">{summary.todayCount}</p>
+          <span className="text-[11px] font-medium text-[#9CA3AF]">Scheduled Today</span>
+          <p className="mt-1 text-2xl font-bold text-[#F3F4F6]">{summary.todayCount}</p>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Pending Execution</span>
+          <span className="text-[11px] font-medium text-[#9CA3AF]">Pending Execution</span>
           <p className="mt-1 text-2xl font-bold text-amber-600 dark:text-amber-400">{summary.pendingCount}</p>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Completed Tasks</span>
+          <span className="text-[11px] font-medium text-[#9CA3AF]">Completed Tasks</span>
           <p className="mt-1 text-2xl font-bold text-emerald-600 dark:text-emerald-400">{summary.completedCount}</p>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Study Time (Est / Done)</span>
+          <span className="text-[11px] font-medium text-[#9CA3AF]">Study Time (Est / Done)</span>
           <p className="mt-1 text-2xl font-bold text-indigo-600 dark:text-indigo-400">
             {summary.totalActual}m <span className="text-sm font-normal text-slate-400">/ {summary.totalEst}m</span>
           </p>
@@ -383,7 +384,7 @@ function DailyLearningTaskQueueContent() {
             </button>
           ))}
         </div>
-        <span className="text-xs text-slate-500 dark:text-slate-400">
+        <span className="text-xs text-[#9CA3AF]">
           Showing {filteredTasks.length} of {tasks.length} task(s)
         </span>
       </div>
@@ -393,7 +394,7 @@ function DailyLearningTaskQueueContent() {
         <p className="text-xs text-slate-500 py-8 text-center">Loading learning tasks…</p>
       ) : filteredTasks.length === 0 ? (
         <div className="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center text-xs dark:border-slate-800 dark:bg-slate-900">
-          <p className="font-semibold text-slate-700 dark:text-slate-300">No tasks found for this view.</p>
+          <p className="font-semibold text-[#9CA3AF]">No tasks found for this view.</p>
           <p className="mt-1 text-slate-500">
             Generate or activate a learning roadmap in the Organization Gap Analysis view to populate daily tasks.
           </p>
@@ -465,10 +466,10 @@ function DailyLearningTaskQueueContent() {
                   <h3 className="font-semibold text-slate-900 text-sm dark:text-white">{task.title}</h3>
 
                   {task.description && (
-                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">{task.description}</p>
+                    <p className="text-xs text-[#9CA3AF] line-clamp-2">{task.description}</p>
                   )}
 
-                  <div className="flex flex-wrap items-center gap-4 pt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="flex flex-wrap items-center gap-4 pt-1 text-[11px] text-[#9CA3AF]">
                     <span className="flex items-center gap-1 font-mono">
                       <Clock className="h-3 w-3" /> Est: {task.estimated_minutes} mins
                     </span>
@@ -543,12 +544,17 @@ function DailyLearningTaskQueueContent() {
         </div>
       )}
 
+      {/* Educational Micro-Learning Reels */}
+      <div className="mt-8">
+        <EducationalReelsCard title="Supplementary Micro-Learning Reels" compact={true} limit={6} />
+      </div>
+
       {/* Completion Modal */}
       {completeModalTask && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">Complete Learning Task</h3>
-            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{completeModalTask.title}</p>
+            <h3 className="text-base font-bold text-[#F3F4F6]">Complete Learning Task</h3>
+            <p className="mt-1 text-xs text-[#9CA3AF]">{completeModalTask.title}</p>
 
             <form
               onSubmit={(e) => {
@@ -564,7 +570,7 @@ function DailyLearningTaskQueueContent() {
               className="mt-4 space-y-3 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 dark:text-slate-300">
+                <label className="block font-semibold text-[#9CA3AF]">
                   Actual Study Minutes Spent:
                 </label>
                 <input
@@ -579,7 +585,7 @@ function DailyLearningTaskQueueContent() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 dark:text-slate-300">
+                <label className="block font-semibold text-[#9CA3AF]">
                   Learner Reflection / Notes (optional):
                 </label>
                 <textarea
@@ -616,8 +622,8 @@ function DailyLearningTaskQueueContent() {
       {skipModalTask && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">Skip Task</h3>
-            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{skipModalTask.title}</p>
+            <h3 className="text-base font-bold text-[#F3F4F6]">Skip Task</h3>
+            <p className="mt-1 text-xs text-[#9CA3AF]">{skipModalTask.title}</p>
 
             <form
               onSubmit={(e) => {
@@ -630,7 +636,7 @@ function DailyLearningTaskQueueContent() {
               className="mt-4 space-y-3 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 dark:text-slate-300">
+                <label className="block font-semibold text-[#9CA3AF]">
                   Reason for Skipping (optional):
                 </label>
                 <input

@@ -140,7 +140,7 @@ export default function JobRolesPage() {
       {/* Top Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight text-[#F3F4F6] flex items-center gap-2">
             <Briefcase className="text-indigo-600 dark:text-indigo-400" /> Role Explorer &amp; Architecture
           </h1>
           <p className="text-sm text-slate-500">
@@ -255,7 +255,7 @@ export default function JobRolesPage() {
       {roleQuery === search.trim() && !rolesQuery.isPending && !rolesQuery.isError && roles.length === 0 && (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-800 dark:bg-slate-900">
           <Briefcase className="mx-auto h-12 w-12 text-slate-300 dark:text-slate-600" />
-          <h3 className="mt-3 text-base font-bold text-slate-900 dark:text-slate-100">
+          <h3 className="mt-3 text-base font-bold text-[#F3F4F6]">
             No Job Roles Found
           </h3>
           <p className="mt-1 text-xs text-slate-500 max-w-sm mx-auto">
@@ -308,19 +308,19 @@ export default function JobRolesPage() {
                   </span>
                 </div>
 
-                <h2 className="mt-2 text-base font-bold text-slate-900 dark:text-slate-100">
+                <h2 className="mt-2 text-base font-bold text-[#F3F4F6]">
                   {role.job_title}
                 </h2>
 
-                <div className="mt-3 space-y-1 text-xs text-slate-600 dark:text-slate-400">
+                <div className="mt-3 space-y-1 text-xs text-[#9CA3AF]">
                   <p>
-                    <strong className="text-slate-700 dark:text-slate-300">Dept:</strong> {role.department_name}
+                    <strong className="text-[#9CA3AF]">Dept:</strong> {role.department_name}
                   </p>
                   <p>
-                    <strong className="text-slate-700 dark:text-slate-300">Job Family:</strong> {role.job_family}
+                    <strong className="text-[#9CA3AF]">Job Family:</strong> {role.job_family}
                   </p>
                   <p>
-                    <strong className="text-slate-700 dark:text-slate-300">Company:</strong> {role.company_name}
+                    <strong className="text-[#9CA3AF]">Company:</strong> {role.company_name}
                   </p>
                   <p className="flex items-center gap-1 text-indigo-600 dark:text-indigo-400 font-medium pt-1">
                     <Award size={13} />
@@ -358,13 +358,13 @@ export default function JobRolesPage() {
       {showCreateModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 overflow-y-auto">
           <div className="w-full max-w-2xl rounded-xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900 my-8">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Create Draft Role</h3>
+            <h3 className="text-lg font-bold text-[#F3F4F6]">Create Draft Role</h3>
             <p className="text-xs text-slate-500 mt-0.5">Author a standardized role specification for organizational publication.</p>
 
             <form onSubmit={handleCreateDraft} className="mt-4 space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                     Role Title *
                   </label>
                   <input
@@ -377,7 +377,7 @@ export default function JobRolesPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                     Department *
                   </label>
                   <select
@@ -395,7 +395,7 @@ export default function JobRolesPage() {
 
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                     Job Family
                   </label>
                   <input
@@ -406,7 +406,7 @@ export default function JobRolesPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                     Career Level
                   </label>
                   <select
@@ -422,7 +422,7 @@ export default function JobRolesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                     Career Track
                   </label>
                   <select
@@ -438,7 +438,7 @@ export default function JobRolesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Role Summary
                 </label>
                 <textarea
@@ -451,7 +451,7 @@ export default function JobRolesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Responsibilities (one per line)
                 </label>
                 <textarea
@@ -490,7 +490,7 @@ export default function JobRolesPage() {
       {showExtractModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
           <div className="w-full max-w-xl rounded-xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+            <h3 className="text-lg font-bold text-[#F3F4F6] flex items-center gap-2">
               <FileText size={18} className="text-indigo-600" /> Extract Details from Job Description
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -531,7 +531,7 @@ export default function JobRolesPage() {
       {showAiModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+            <h3 className="text-lg font-bold text-[#F3F4F6] flex items-center gap-2">
               <Sparkles size={18} className="text-indigo-600" /> AI Draft a Profile
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -539,7 +539,7 @@ export default function JobRolesPage() {
             </p>
 
             <div className="mt-4 space-y-2">
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="block text-xs font-semibold text-[#9CA3AF]">
                 Draft a profile for:
               </label>
               <input

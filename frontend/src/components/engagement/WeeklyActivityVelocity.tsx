@@ -41,7 +41,7 @@ export function WeeklyActivityVelocity({
                 {weeklyHours} hrs
               </span>
               <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                Verified Study
+                Weekly study
               </span>
             </div>
           </div>

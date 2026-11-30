@@ -78,7 +78,7 @@ export default function AssessmentsPage() {
   if (!user) {
     return (
       <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <p className="text-slate-700 dark:text-slate-300">Sign in to view your formal assessments and skill verifications.</p>
+        <p className="text-[#9CA3AF]">Sign in to view your formal assessments and skill verifications.</p>
         <Link
           href="/login"
           className="mt-3 inline-block rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700"
@@ -100,13 +100,13 @@ export default function AssessmentsPage() {
               RoleSkill Framework
             </Link>
             <span className="text-slate-400">/</span>
-            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Assessment Portal</span>
+            <span className="text-xs font-semibold text-[#9CA3AF]">Assessment Portal</span>
           </div>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h1 className="mt-1 text-2xl font-bold text-[#F3F4F6] flex items-center gap-2">
             <span>Formal Skill Assessments &amp; Certifications</span>
             <Award className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
           </h1>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-[#9CA3AF]">
             Take official skill evaluations, complete assigned certifications, and earn verified proficiency badges.
           </p>
         </div>
@@ -134,7 +134,7 @@ export default function AssessmentsPage() {
       {/* Metrics Row */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Assigned Assessments</span>
+          <span className="text-[11px] font-medium text-[#9CA3AF]">Assigned Assessments</span>
           <p className="mt-1 text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">
             {assignments.length}
           </p>
@@ -142,15 +142,15 @@ export default function AssessmentsPage() {
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Available Catalog</span>
-          <p className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">
+          <span className="text-[11px] font-medium text-[#9CA3AF]">Available Catalog</span>
+          <p className="mt-1 text-3xl font-extrabold text-[#F3F4F6]">
             {catalog.length}
           </p>
           <p className="mt-1 text-[10px] text-slate-500">Official org assessments</p>
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Scheduled Sessions</span>
+          <span className="text-[11px] font-medium text-[#9CA3AF]">Scheduled Sessions</span>
           <p className="mt-1 text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">
             {schedules.length}
           </p>
@@ -158,8 +158,8 @@ export default function AssessmentsPage() {
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Verified Rule</span>
-          <p className="mt-1 text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1 pt-2">
+          <span className="text-[11px] font-medium text-[#9CA3AF]">Verified Rule</span>
+          <p className="mt-1 text-sm font-bold text-[#F3F4F6] flex items-center gap-1 pt-2">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
             <span>Anti-Degradation</span>
           </p>
@@ -168,7 +168,7 @@ export default function AssessmentsPage() {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex border-b border-slate-200 dark:border-slate-800">
+      <div className="flex border-b border-white/10">
         <button
           onClick={() => setActiveTab("assigned")}
           className={`flex items-center gap-1.5 border-b-2 px-4 py-2.5 text-xs font-semibold transition ${activeTab === "assigned"
@@ -211,7 +211,7 @@ export default function AssessmentsPage() {
           ) : assignments.length === 0 ? (
             <div className="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center text-xs dark:border-slate-800 dark:bg-slate-900">
               <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-500" />
-              <p className="mt-2 font-semibold text-slate-700 dark:text-slate-300">You are all caught up!</p>
+              <p className="mt-2 font-semibold text-[#9CA3AF]">You are all caught up!</p>
               <p className="mt-1 text-slate-500">
                 You have no pending required assessments. Explore the Assessment Catalog below to challenge yourself and verify additional competencies.
               </p>
@@ -242,7 +242,7 @@ export default function AssessmentsPage() {
                           <span className="rounded bg-indigo-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
                             {asgn.assessment_type.toUpperCase()}
                           </span>
-                          <h3 className="mt-1 text-base font-bold text-slate-900 dark:text-white">
+                          <h3 className="mt-1 text-base font-bold text-[#F3F4F6]">
                             {asgn.assessment_title}
                           </h3>
                         </div>
@@ -254,7 +254,7 @@ export default function AssessmentsPage() {
                         )}
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-400">
+                      <div className="grid grid-cols-2 gap-2 text-xs text-[#9CA3AF]">
                         <div className="flex items-center gap-1.5">
                           <Timer className="h-4 w-4 text-slate-400" />
                           <span>Duration: <strong>{asgn.time_limit_minutes} mins</strong></span>
@@ -278,7 +278,7 @@ export default function AssessmentsPage() {
                       {bestScore !== null && bestScore !== undefined && (
                         <div className="rounded-md bg-slate-50 p-2 text-xs dark:bg-slate-800/40">
                           <span className="text-slate-500">Highest Score Achieved: </span>
-                          <strong className="text-slate-900 dark:text-white font-mono">{bestScore}%</strong>
+                          <strong className="text-[#F3F4F6] font-mono">{bestScore}%</strong>
                         </div>
                       )}
                     </div>
@@ -318,7 +318,7 @@ export default function AssessmentsPage() {
             <p className="py-12 text-center text-xs text-slate-500">Loading assessment catalog…</p>
           ) : filteredCatalog.length === 0 ? (
             <div className="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center text-xs dark:border-slate-800 dark:bg-slate-900">
-              <p className="font-semibold text-slate-700 dark:text-slate-300">No assessments found.</p>
+              <p className="font-semibold text-[#9CA3AF]">No assessments found.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -338,7 +338,7 @@ export default function AssessmentsPage() {
                     </div>
 
                     <div>
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white line-clamp-1">
+                      <h3 className="text-sm font-bold text-[#F3F4F6] line-clamp-1">
                         {asm.title}
                       </h3>
                       {asm.description && (
@@ -396,7 +396,7 @@ export default function AssessmentsPage() {
           ) : schedules.length === 0 ? (
             <div className="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center text-xs dark:border-slate-800 dark:bg-slate-900">
               <Calendar className="mx-auto h-8 w-8 text-slate-400" />
-              <p className="mt-2 font-semibold text-slate-700 dark:text-slate-300">No active scheduled windows.</p>
+              <p className="mt-2 font-semibold text-[#9CA3AF]">No active scheduled windows.</p>
               <p className="mt-1 text-slate-500">
                 Scheduled proctored sessions will appear here with timezone details and start/end windows.
               </p>
@@ -411,7 +411,7 @@ export default function AssessmentsPage() {
                   <div className="flex items-start justify-between">
                     <div>
                       <span className="font-mono text-[10px] text-slate-500">{sch.schedule_uid}</span>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-white">{sch.title}</h3>
+                      <h3 className="text-base font-bold text-[#F3F4F6]">{sch.title}</h3>
                       <p className="text-xs text-indigo-600 dark:text-indigo-400">{sch.assessment_title}</p>
                     </div>
                     {sch.is_proctored && (

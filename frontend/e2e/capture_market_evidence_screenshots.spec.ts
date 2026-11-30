@@ -4,7 +4,9 @@ import path from "path";
 test("Capture market evidence integrity screenshots for AI Engineer and Zero Posting role", async ({ page }) => {
   test.setTimeout(120_000);
   const uniqueEmail = `evidence-tester-${Date.now()}@example.com`;
-  const artifactDir = "/Users/JAI/.gemini/antigravity/brain/3488b43c-924e-4b23-8fb5-df909ebc279c";
+  // Keep acceptance artifacts in the repository rather than a developer-local
+  // external directory that is absent in isolated CI environments.
+  const artifactDir = path.resolve(process.cwd(), "../backend/docs/audit-evidence");
 
   // 1. Signup flow
   await page.goto("/signup");

@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useState, useEffect, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { PasswordStrengthIndicator } from "@/components/lightswind-pro/password-strength";
-import { BrandLogo } from "@/components/BrandLogo";
 import { buildAuthRedirectUrl, isSafeAuthRedirect, useAuth } from "@/lib/auth-context";
 import { apiFetch } from "@/lib/api";
+import { AuthLayout } from "@/components/auth/AuthLayout";
+import { Button } from "@/components/ui/Button";
 
 interface DemoAccount {
   email: string;
@@ -15,6 +16,16 @@ interface DemoAccount {
   organisation?: string | null;
   department?: string | null;
   journey?: string | null;
+}
+
+function postLoginDestination(user: { role?: string; email?: string } | null | undefined) {
+  if (user?.email?.endsWith("@rsf.local")) {
+    if (user.role === "platform_admin" || user.role === "super_admin") return "/admin";
+    if (user.role === "manager") return "/manager";
+    if (user.role === "employee") return "/assessments";
+    if (user.role === "hr_admin" || user.role === "org_admin") return "/org";
+  }
+  return "/welcome";
 }
 
 export default function LoginPage() {
@@ -36,7 +47,6 @@ export default function LoginPage() {
     setPendingRole(params.get("role"));
   }, []);
 
-  // Automatically redirect authenticated users to their requested result or welcome dashboard
   useEffect(() => {
     if (!authLoading && user) {
       const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
@@ -71,11 +81,12 @@ export default function LoginPage() {
     try {
       const loggedInUser = await login(loginEmail, loginPassword);
       if (typeof window !== "undefined") {
+        const isFresherJourney = loginEmail.toLowerCase().includes("fresher");
         const isOrgEmployee = Boolean(loggedInUser?.company_id || loggedInUser?.employee_id || loggedInUser?.role === "employee");
-        if (isOrgEmployee) {
-          localStorage.removeItem("rsf_fresher_journey");
-        } else if (loginEmail.toLowerCase().includes("fresher")) {
+        if (isFresherJourney) {
           localStorage.setItem("rsf_fresher_journey", "true");
+        } else if (isOrgEmployee) {
+          localStorage.removeItem("rsf_fresher_journey");
         } else {
           localStorage.removeItem("rsf_fresher_journey");
         }
@@ -86,7 +97,6 @@ export default function LoginPage() {
         router.push(from);
         return;
       }
-      // Lands on personalized post-login welcome dashboard
       router.push("/welcome");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign in failed");
@@ -116,146 +126,135 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md py-10">
-      <section className="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-xl shadow-slate-200/50 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-none">
-        <div className="mb-4 flex justify-center">
-          <BrandLogo variant="full" className="w-full max-w-[190px] rounded-xl px-3 py-2 shadow-xs" priority />
-        </div>
-        <div className="mb-4 text-center">
-          <h1 className="text-xl font-black tracking-tight text-slate-900 dark:text-white">Sign in to Role Skill</h1>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
-            Access your verified workforce frameworks &amp; skills
+    <AuthLayout
+      title="Sign in to RSF"
+      subtitle="Access verified workforce frameworks, skill matrices and talent mobility"
+    >
+      {redirectTo && (
+        <div
+          role="status"
+          className="rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-2.5 text-xs text-[#A5B4FC]"
+        >
+          <p className="font-semibold">
+            {pendingRole
+              ? `Sign in to view your framework for “${pendingRole}”.`
+              : "Sign in to view your generated framework result."}
           </p>
         </div>
+      )}
 
-        {redirectTo && (
-          <div
-            role="status"
-            className="mb-4 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2.5 text-xs text-indigo-950 dark:border-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-200"
-          >
-            <p className="font-semibold">
-              {pendingRole
-                ? `Sign in to view your framework for “${pendingRole}”.`
-                : "Sign in to view your generated framework result."}
-            </p>
-          </div>
-        )}
+      {error && (
+        <div
+          role="alert"
+          className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-[#F87171] font-medium"
+        >
+          {error}
+        </div>
+      )}
 
-        {error && (
-          <div
-            role="alert"
-            className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-800 font-medium"
-          >
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-          <div>
-            <label htmlFor="email" className="block text-xs font-bold text-slate-700 dark:text-zinc-300">
-              Email address
-            </label>
-            <input
-              disabled={submitting}
-              id="email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="alex@example.com"
-              className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white shadow-2xs"
-            />
-          </div>
-
-          <div>
-            <div className="flex items-center justify-between mb-1">
-              <label htmlFor="login-password" className="block text-xs font-bold text-slate-700 dark:text-zinc-300">
-                Password
-              </label>
-              <Link
-                href="/forgot-password"
-                className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
-              >
-                Forgot password?
-              </Link>
-            </div>
-            <PasswordStrengthIndicator
-              value={password}
-              onChange={setPassword}
-              label={null}
-              showScore={false}
-              showVisibilityToggle={true}
-              placeholder="Enter your password"
-              inputProps={{
-                id: "login-password",
-                disabled: submitting,
-                required: true,
-                autoComplete: "current-password",
-              }}
-            />
-          </div>
-
-          <button
-            type="submit"
-            aria-label="Sign in"
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label htmlFor="email" className="block text-xs font-semibold text-[#F3F4F6] mb-1.5">
+            Email address
+          </label>
+          <input
             disabled={submitting}
-            className="w-full rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-4 py-2.5 text-sm font-bold text-[#302925] shadow-md shadow-[#E6BE8A]/30 transition-all hover:scale-[1.01] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E6BE8A] disabled:opacity-60 cursor-pointer"
-          >
-            {submitting ? "Signing in..." : "Sign in"}
-          </button>
-        </form>
+            id="email"
+            type="email"
+            required
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="alex@example.com"
+            className="w-full rounded-lg border border-white/15 bg-[#191D26] px-3.5 py-2 text-sm text-[#F3F4F6] placeholder:text-[#6B7280] focus:border-[#6366F1] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 transition-colors"
+          />
+        </div>
 
-        <p className="mt-4 text-center text-xs text-slate-600 dark:text-zinc-400">
-          New to Role Skill Framework?{" "}
-          <Link
-            href={
-              redirectTo
-                ? buildAuthRedirectUrl("/signup", redirectTo, pendingRole)
-                : "/signup"
-            }
-            className="font-bold text-[#665851] hover:text-[#302925] underline"
-          >
-            Create an account
-          </Link>
-        </p>
-
-        {demoAccounts.length > 0 && (
-          <div className="mt-5 rounded-2xl border border-[#D8C9BE] bg-[#F8F3EE] p-4 text-xs dark:border-[#423a35] dark:bg-[#26211e]">
-            <div className="flex items-center justify-between mb-1">
-              <span className="font-bold text-[#302925] dark:text-[#F8F3EE]">
-                Seeded Demo Accounts
-              </span>
-              <span className="text-[10px] font-bold text-[#302925] bg-[#E6BE8A] border border-[#D4A76C] px-2 py-0.5 rounded-full shadow-2xs">
-                1-Click Sign In
-              </span>
-            </div>
-            <p className="text-[11px] text-[#665851] dark:text-[#C4B5AA]">
-              Click any role to test instant authentication (password: <code className="font-mono text-[#302925] dark:text-[#E6BE8A] font-bold">demo1234</code>).
-            </p>
-            <div className="mt-3 max-h-60 overflow-y-auto grid grid-cols-2 gap-2 pr-1">
-              {demoAccounts.map((acct) => (
-                <button
-                  key={acct.email}
-                  type="button"
-                  disabled={submitting}
-                  onClick={() => handleDemoClick(acct)}
-                  className="group rounded-xl border border-[#D8C9BE] bg-white p-2.5 text-left shadow-2xs hover:border-[#D4A76C] hover:bg-[#E6BE8A]/15 dark:border-[#423a35] dark:bg-[#1c1816] dark:hover:border-[#E6BE8A] dark:hover:bg-[#E6BE8A]/10 transition-all cursor-pointer disabled:opacity-50"
-                >
-                  <div className="font-bold text-[#302925] dark:text-[#F8F3EE] group-hover:text-[#302925] dark:group-hover:text-[#E6BE8A] truncate">
-                    {acct.organisation ? `${acct.organisation} ${acct.role_label}` : acct.role_label}
-                  </div>
-                  <div className="font-mono text-[10px] text-[#665851] truncate mt-0.5">{acct.email}</div>
-                  <div className="mt-1 text-[10px] font-semibold text-[#302925] dark:text-[#E6BE8A] opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
-                    Demo access &rarr;
-                  </div>
-                </button>
-              ))}
-            </div>
+        <div>
+          <div className="flex items-center justify-between mb-1.5">
+            <label htmlFor="login-password" className="block text-xs font-semibold text-[#F3F4F6]">
+              Password
+            </label>
+            <Link
+              href="/forgot-password"
+              className="text-xs font-medium text-[#A5B4FC] hover:underline"
+            >
+              Forgot password?
+            </Link>
           </div>
-        )}
-      </section>
-    </div>
+          <PasswordStrengthIndicator
+            value={password}
+            onChange={setPassword}
+            label={null}
+            showScore={false}
+            showVisibilityToggle={true}
+            placeholder="Enter your password"
+            inputProps={{
+              id: "login-password",
+              disabled: submitting,
+              required: true,
+              autoComplete: "current-password",
+            }}
+          />
+        </div>
+
+        <Button
+          type="submit"
+          variant="primary"
+          size="md"
+          isLoading={submitting}
+          aria-label="Sign in"
+          className="w-full mt-2"
+        >
+          {submitting ? "Signing in…" : "Sign in"}
+        </Button>
+      </form>
+
+      <p className="text-center text-xs text-[#9CA3AF] pt-1">
+        New to Role Skill Framework?{" "}
+        <Link
+          href={
+            redirectTo
+              ? buildAuthRedirectUrl("/signup", redirectTo, pendingRole)
+              : "/signup"
+          }
+          className="font-semibold text-[#A5B4FC] hover:text-white underline underline-offset-2"
+        >
+          Create an account
+        </Link>
+      </p>
+
+      {demoAccounts.length > 0 && (
+        <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-xs">
+          <div className="flex items-center justify-between mb-2">
+            <span className="font-semibold text-[#F3F4F6]">
+              Seeded Demo Personas
+            </span>
+            <span className="text-[10px] font-bold text-[#A5B4FC] bg-[#6366F1]/15 border border-[#6366F1]/30 px-2 py-0.5 rounded-full">
+              1-Click Auth
+            </span>
+          </div>
+          <p className="text-[11px] text-[#9CA3AF] mb-2.5">
+            Click any persona to log in instantly (password: <code className="font-mono text-[#F3F4F6] font-semibold">demo1234</code>):
+          </p>
+          <div className="max-h-48 overflow-y-auto grid grid-cols-2 gap-1.5 pr-0.5 no-scrollbar">
+            {demoAccounts.map((acct) => (
+              <button
+                key={acct.email}
+                type="button"
+                disabled={submitting}
+                onClick={() => handleDemoClick(acct)}
+                className="group rounded-lg border border-white/10 bg-[#191D26] p-2 text-left hover:border-[#6366F1]/50 hover:bg-[#212631] transition-all cursor-pointer disabled:opacity-50"
+              >
+                <div className="font-semibold text-[#F3F4F6] group-hover:text-[#A5B4FC] truncate text-[11px]">
+                  {acct.organisation ? `${acct.organisation} ${acct.role_label}` : acct.role_label}
+                </div>
+                <div className="font-mono text-[9px] text-[#9CA3AF] truncate">{acct.email}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </AuthLayout>
   );
 }
-

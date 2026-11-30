@@ -385,9 +385,9 @@ export default function DataManagementPage() {
                   </div>
                 )}
 
-                <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-zinc-800">
+                <div className="overflow-x-auto rounded-lg border border-white/10">
                   <table className="w-full text-left text-[11px]">
-                    <thead className="bg-slate-50 dark:bg-zinc-900 border-b border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400">
+                    <thead className="bg-slate-50 dark:bg-zinc-900 border-b border-white/10 text-[#9CA3AF]">
                       <tr>
                         {visibleCols.map((col) => (
                           <th key={col} className="py-2 px-3 font-semibold uppercase tracking-wider text-[10px]">
@@ -410,7 +410,7 @@ export default function DataManagementPage() {
                             {visibleCols.map((col) => {
                               const isAuto = autoGen.includes(col);
                               return (
-                                <td key={col} className="max-w-[200px] truncate py-2 px-3 text-slate-800 dark:text-zinc-200">
+                                <td key={col} className="max-w-[200px] truncate py-2 px-3 text-[#F3F4F6]">
                                   <span>{String(row[col] ?? "")}</span>
                                   {isAuto && (
                                     <span className="ml-1.5 inline-block rounded bg-purple-100 px-1 py-0.2 text-[9px] font-bold text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">

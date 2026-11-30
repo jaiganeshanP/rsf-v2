@@ -6,11 +6,10 @@ import { useRouter } from "next/navigation";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { ArrowRight, Search, Zap, SlidersHorizontal, ChevronDown, Sparkles } from "lucide-react";
 import { api, getAuthToken, type ClarificationOut } from "@/lib/api";
-import { TourBannerTrigger } from "@/components/TutorialTour";
 import { BrandLogo } from "@/components/BrandLogo";
 import { buildAuthRedirectUrl, useAuth } from "@/lib/auth-context";
 import { SkillSphereCanvas } from "@/components/landing/SkillSphereCanvas";
-import { TiltCard, StatNumber, Magnetic } from "@/components/landing/LandingInteractive";
+import { TiltCard, Magnetic } from "@/components/landing/LandingInteractive";
 
 const SAMPLE_ROLES = [
   "CFO",
@@ -27,23 +26,6 @@ const SAMPLE_ROLES = [
   "CNC Machine Operator",
   "Wheel Alignment Technician",
   "Managing Director",
-];
-
-const MARQUEE_ROLES = [
-  "CFO",
-  "Data Analyst",
-  "Auditor",
-  "SEO Analyst",
-  "Java Developer",
-  "DevOps Engineer",
-  "Video Editor",
-  "QA Engineer",
-  "Cloud Architect",
-  "UX Researcher",
-  "Product Manager",
-  "Security Engineer",
-  "SDE",
-  "HRBP",
 ];
 
 const SYNONYM_SHOWCASE: ReadonlyArray<{ code: string; meaning: string }> = [
@@ -187,7 +169,25 @@ export default function WelcomeRoleSearchPage() {
     queryFn: api.getTaxonomy,
   });
 
+  const marketSummary = useQuery({
+    queryKey: ["market-dataset-summary"],
+    queryFn: api.getMarketSummary,
+  });
   const taxonomyDomains = taxonomyQuery.data?.domains ?? [];
+  const technologyRoles = new Map(taxonomyDomains.flatMap((entry) =>
+    entry.roles.filter((role) => role.stacks.length > 0).map((role) => [role.name.toLowerCase(), entry.name] as const),
+  ));
+  const marketRoles = [];
+  const seenMarketRoles = new Set<string>();
+  for (const segment of marketSummary.data?.segments ?? []) {
+    const title = segment.canonical_role.toLowerCase();
+    const taxonomyDomain = technologyRoles.get(title);
+    if (!taxonomyDomain || !segment.unique_postings || seenMarketRoles.has(title)) continue;
+    marketRoles.push({ segment, taxonomyDomain });
+    seenMarketRoles.add(title);
+    if (marketRoles.length === 6) break;
+  }
+
   const selectedTaxonomyDomain = taxonomyDomains.find(
     (d) => d.name.toLowerCase() === domain.trim().toLowerCase()
   );
@@ -356,7 +356,6 @@ export default function WelcomeRoleSearchPage() {
           <strong>Support Read-Only Mode:</strong> Framework inspection enabled with limited support permission. Generation, manual editing, and governance modifications are disabled.
         </div>
       )}
-      <TourBannerTrigger />
 
       {/* 1. Immersive Hero Section from index (24).html & tamilspellcheck.com */}
       <section className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
@@ -371,14 +370,14 @@ export default function WelcomeRoleSearchPage() {
             />
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-slate-900 dark:text-white">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-[#F3F4F6]">
             Understand the work.<br />
-            <span className="text-slate-800 dark:text-zinc-200">
+            <span className="text-[#F3F4F6]">
               Master every skill.
             </span>
           </h1>
 
-          <p className="mt-6 text-base sm:text-xl text-slate-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
+          <p className="mt-6 text-base sm:text-xl text-[#9CA3AF] leading-relaxed max-w-2xl">
             An AI-powered role and skill framework. Verified competencies, auditable pathways, zero guesswork.
           </p>
 
@@ -415,7 +414,7 @@ export default function WelcomeRoleSearchPage() {
                 href="#paths"
                 className="group inline-flex h-11 sm:h-12 items-center justify-center gap-1.5 rounded-full px-5 text-sm sm:text-base font-semibold text-slate-600 hover:text-slate-950 hover:bg-slate-100/70 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-zinc-800/70 transition-all whitespace-nowrap shrink-0"
               >
-                <span>Explore pathways</span>
+                <span>Explore Career Path</span>
                 <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
               </a>
             </Magnetic>
@@ -423,79 +422,42 @@ export default function WelcomeRoleSearchPage() {
         </div>
       </section>
 
-      {/* 2. Marquee Ticker Strip */}
-      <section aria-label="Role Marquee" className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white/80 py-4 text-slate-800 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200">
-        <div className="flex items-center gap-4">
-          <span className="hidden sm:inline-block shrink-0 pl-6 text-xs font-mono font-bold tracking-widest uppercase text-slate-500 dark:text-zinc-400">
-            EXPLORE ROLES →
-          </span>
-          <div className="flex-1 overflow-hidden">
-            <div className="animate-marquee gap-6 items-center">
-              {[...MARQUEE_ROLES, ...MARQUEE_ROLES].map((role, idx) => (
-                <button
-                  key={`${role}-${idx}`}
-                  type="button"
-                  onClick={() => {
-                    setJobRole(role);
-                    scrollToBuilder();
-                  }}
-                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-100 hover:text-slate-900 cursor-pointer whitespace-nowrap dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:bg-zinc-700 dark:hover:text-white"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-slate-400 dark:bg-zinc-400 inline-block" />
-                  <span>{role}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Animated Stats Section with 3D Tilt Cards */}
-      <section aria-label="Stats & Metrics" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
-        <TiltCard className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-6 shadow-sm hover:border-slate-300 hover:shadow-md transition-all dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">
-          <div className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
-            <StatNumber value={18} suffix="+" />
-          </div>
-          <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400">
-            IT &amp; industry domains
-          </p>
-        </TiltCard>
-
-        <TiltCard className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-6 shadow-sm hover:border-slate-300 hover:shadow-md transition-all dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">
-          <div className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
-            <StatNumber value={2400} suffix="+" />
-          </div>
-          <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400">
-            Verified skills
-          </p>
-        </TiltCard>
-
-        <TiltCard className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-6 shadow-sm hover:border-slate-300 hover:shadow-md transition-all dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">
-          <div className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
-            <StatNumber value={100} suffix="%" />
-          </div>
-          <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400">
-            Traceable evidence
-          </p>
-        </TiltCard>
-
-        <TiltCard className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-6 shadow-sm hover:border-slate-300 hover:shadow-md transition-all dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">
-          <div className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
-            <StatNumber value="Zero" />
-          </div>
-          <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400">
-            Guesswork
-          </p>
-        </TiltCard>
+      <section aria-label="Trending Roles" className="space-y-3 rounded-xl border border-slate-200 p-4 dark:border-zinc-800">
+        <h2 className="font-semibold">Trending Roles</h2>
+        {marketSummary.isPending ? (
+          <p role="status">Loading market evidence…</p>
+        ) : marketSummary.isError ? (
+          <p role="status">Market evidence is temporarily unavailable.</p>
+        ) : (
+          <>
+            <p className="text-sm">{(marketSummary.data?.total_unique_postings ?? 0).toLocaleString()} recorded postings across all roles.</p>
+            {marketRoles.length === 0 ? (
+              <p className="text-sm">No recorded market segments match roles with technology stacks.</p>
+            ) : (
+              <ul className="flex flex-wrap gap-2">
+                {marketRoles.map(({ segment, taxonomyDomain }) => (
+                  <li key={segment.canonical_role}>
+                    <button type="button"
+                      aria-pressed={jobRole.toLowerCase() === segment.canonical_role.toLowerCase()}
+                      className="rounded-lg border px-3 py-2 text-sm aria-pressed:border-indigo-600 aria-pressed:bg-indigo-50 dark:aria-pressed:bg-indigo-950"
+                      onClick={() => handleSelectRoleAndAutoLoad(segment.canonical_role, null, taxonomyDomain, segment.industry)}>
+                      {segment.canonical_role} · {segment.unique_postings.toLocaleString()} postings in {segment.geography}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
       </section>
 
       {/* 4. Pathways Section */}
       <section id="paths" className="space-y-4 sm:space-y-6">
         <div>
-          <div className="text-xs font-mono font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-400">
+          <div className="text-xs font-mono font-bold uppercase tracking-widest text-[#9CA3AF]">
             PATHWAYS
           </div>
-          <h2 className="mt-1 text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="mt-1 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#F3F4F6]">
             Two pathways. One truth.
           </h2>
         </div>
@@ -510,14 +472,14 @@ export default function WelcomeRoleSearchPage() {
           >
             <div className="flex h-full flex-col justify-between space-y-4 sm:space-y-6">
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white group-hover:text-slate-700 dark:group-hover:text-zinc-300 transition-colors">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#F3F4F6] group-hover:text-slate-700 dark:group-hover:text-zinc-300 transition-colors">
                   Fresher Pathway
                 </h3>
-                <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
                   Role-specific knowledge and practical tasks calibrated to entry-level work. Zero assumptions, step-by-step verified foundations.
                 </p>
               </div>
-              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-zinc-200 group-hover:text-slate-950 dark:group-hover:text-white">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#F3F4F6] group-hover:text-slate-950 dark:group-hover:text-white">
                 <span>Start Fresher Pathway</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </div>
@@ -533,14 +495,14 @@ export default function WelcomeRoleSearchPage() {
           >
             <div className="flex h-full flex-col justify-between space-y-4 sm:space-y-6">
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white group-hover:text-slate-700 dark:group-hover:text-zinc-300 transition-colors">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#F3F4F6] group-hover:text-slate-700 dark:group-hover:text-zinc-300 transition-colors">
                   Experienced Professional
                 </h3>
-                <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
                   Skills calibrated to Mid-Level, Senior or Lead, with evidence-backed proficiencies, architectural rubrics, and executive scope.
                 </p>
               </div>
-              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-zinc-200 group-hover:text-slate-950 dark:group-hover:text-white">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#F3F4F6] group-hover:text-slate-950 dark:group-hover:text-white">
                 <span>Start Experienced Pathway</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </div>
@@ -555,7 +517,7 @@ export default function WelcomeRoleSearchPage() {
           <div className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
             HOW IT WORKS
           </div>
-          <h2 className="mt-1 text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="mt-1 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#F3F4F6]">
             From role to roadmap.
           </h2>
         </div>
@@ -563,24 +525,24 @@ export default function WelcomeRoleSearchPage() {
         <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
           <div className="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <div className="text-4xl sm:text-5xl font-black text-slate-300 dark:text-zinc-700">01</div>
-            <h4 className="mt-2.5 sm:mt-3 text-base sm:text-lg font-bold text-slate-900 dark:text-white">Pick a role</h4>
-            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            <h4 className="mt-2.5 sm:mt-3 text-base sm:text-lg font-bold text-[#F3F4F6]">Pick a role</h4>
+            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
               Search any role or abbreviation across 18 domains with real-time synonyms and suggestions.
             </p>
           </div>
 
           <div className="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <div className="text-4xl sm:text-5xl font-black text-slate-300 dark:text-zinc-700">02</div>
-            <h4 className="mt-2.5 sm:mt-3 text-base sm:text-lg font-bold text-slate-900 dark:text-white">See the evidence</h4>
-            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            <h4 className="mt-2.5 sm:mt-3 text-base sm:text-lg font-bold text-[#F3F4F6]">See the evidence</h4>
+            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
               Explore skills, required proficiency levels, and the verified sources and industry rubrics behind them.
             </p>
           </div>
 
           <div className="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <div className="text-4xl sm:text-5xl font-black text-slate-300 dark:text-zinc-700">03</div>
-            <h4 className="mt-2.5 sm:mt-3 text-base sm:text-lg font-bold text-slate-900 dark:text-white">Close the gap</h4>
-            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            <h4 className="mt-2.5 sm:mt-3 text-base sm:text-lg font-bold text-[#F3F4F6]">Close the gap</h4>
+            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
               Compare directly to employee profiles, benchmark market demand, and generate customized learning plans.
             </p>
           </div>
@@ -609,10 +571,10 @@ export default function WelcomeRoleSearchPage() {
             <div className="border-b border-slate-200/90 bg-gradient-to-b from-slate-50/70 to-white p-4 dark:border-zinc-800 dark:from-zinc-900 dark:to-zinc-950">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="max-w-md">
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  <h3 className="text-base font-bold text-[#F3F4F6]">
                     Market insights
                   </h3>
-                  <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400 leading-snug">
+                  <p className="mt-0.5 text-xs text-[#9CA3AF] leading-snug">
                     Market measures are shown only when supported by permitted, non-synthetic job descriptions for the selected role and period.
                   </p>
                 </div>
@@ -624,7 +586,7 @@ export default function WelcomeRoleSearchPage() {
                       el?.focus();
                       el?.scrollIntoView({ behavior: "smooth", block: "center" });
                     }}
-                    className="group relative inline-flex items-center gap-1.5 rounded-full bg-[#E6BE8A] hover:bg-[#D4A76C] px-4 py-1.5 text-xs font-bold text-[#302925] shadow-md shadow-[#E6BE8A]/30 transition-all hover:scale-[1.03] cursor-pointer"
+                    className="group relative inline-flex items-center gap-1.5 rounded-full bg-[#6366F1] hover:bg-[#4F46E5] px-4 py-1.5 text-xs font-bold text-[#ffffff] shadow-md shadow-[#6366F1]/30 transition-all hover:scale-[1.03] cursor-pointer"
                   >
                     <span>Start Role Matching</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -653,12 +615,12 @@ export default function WelcomeRoleSearchPage() {
                     }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-slate-900 dark:text-white">Fresher Pathway</span>
+                    <span className="text-sm font-semibold text-[#F3F4F6]">Fresher Pathway</span>
                     <span className="rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-slate-300">
                       Guided execution
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                  <p className="mt-1 text-xs text-[#9CA3AF]">
                     Calibrates role-specific knowledge and practical tasks to entry-level work. Communication competencies require role context.
                   </p>
                 </button>
@@ -675,23 +637,52 @@ export default function WelcomeRoleSearchPage() {
                     }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-slate-900 dark:text-white">
+                    <span className="text-sm font-semibold text-[#F3F4F6]">
                       Experienced Professional Pathway
                     </span>
                     <span className="rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-slate-300">
                       Seniority-Scaled
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                  <p className="mt-1 text-xs text-[#9CA3AF]">
                     Generates Role-Specific skills calibrated to Mid-Level, Senior, or Lead seniority.
                   </p>
                 </button>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Role discovery filters">
+                  <label className="text-xs font-semibold text-[#9CA3AF]" htmlFor="pathway-filter">
+                    Career pathway
+                    <select
+                      id="pathway-filter"
+                      value={pathway}
+                      onChange={(e) => setPathway(e.target.value)}
+                      className="mt-1 block w-full rounded-md border border-slate-300 bg-white px-2.5 py-2 text-sm font-normal text-slate-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-slate-100"
+                    >
+                      <option value="">All pathways</option>
+                      <option value="individual_contributor">Individual contributor</option>
+                      <option value="management">Management</option>
+                      <option value="technical_specialist">Technical specialist</option>
+                      <option value="executive">Executive</option>
+                    </select>
+                  </label>
+                  <label className="text-xs font-semibold text-[#9CA3AF]" htmlFor="specialization-filter">
+                    Specialization
+                    <select
+                      id="specialization-filter"
+                      value={specializationFilter}
+                      onChange={(e) => setSpecializationFilter(e.target.value)}
+                      className="mt-1 block w-full rounded-md border border-slate-300 bg-white px-2.5 py-2 text-sm font-normal text-slate-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-slate-100"
+                    >
+                      <option value="">All specializations</option>
+                      {availableStacks.map((stack) => <option key={stack.name} value={stack.name}>{stack.name}</option>)}
+                    </select>
+                  </label>
+                </div>
                 {experienceLevel === "Experienced" && (
                   <div className="flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-zinc-800 dark:bg-zinc-800/60">
-                    <label htmlFor="seniority-select" className="font-semibold text-slate-800 dark:text-slate-200">
+                    <label htmlFor="seniority-select" className="font-semibold text-[#F3F4F6]">
                       Seniority Level:
                     </label>
                     <select
@@ -710,12 +701,12 @@ export default function WelcomeRoleSearchPage() {
                 )}
 
                 <div id="tour-role-search">
-                  <label htmlFor="job-role-input" className="block text-sm font-bold text-slate-900 dark:text-white">
+                  <label htmlFor="job-role-input" className="block text-sm font-bold text-[#F3F4F6]">
                     Job Role
                   </label>
                   <div className="mt-2 flex flex-col gap-3 sm:flex-row">
                     <div className="relative flex-1">
-                      <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-400 dark:text-zinc-500" />
+                      <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-[#9CA3AF]" />
                       <input
                         id="job-role-input"
                         aria-label="Job Role"
@@ -752,9 +743,9 @@ export default function WelcomeRoleSearchPage() {
                     <button
                       type="submit"
                       disabled={generateMutation.isPending}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-6 py-2.5 text-sm font-bold text-[#302925] shadow-md shadow-[#E6BE8A]/30 transition-all hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E6BE8A] disabled:opacity-60 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6366F1] hover:bg-[#4F46E5] px-6 py-2.5 text-sm font-bold text-[#ffffff] shadow-md shadow-[#6366F1]/30 transition-all hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] disabled:opacity-60 cursor-pointer"
                     >
-                      <Zap className="h-4 w-4 text-[#302925]" />
+                      <Zap className="h-4 w-4 text-[#ffffff]" />
                       <span>{generateMutation.isPending ? "Generating..." : "Generate Framework"}</span>
                     </button>
                   </div>
@@ -767,7 +758,7 @@ export default function WelcomeRoleSearchPage() {
                         <span className="font-bold text-blue-950 dark:text-blue-100">
                           {confirmedCanonical.display_title}
                         </span>
-                        <span className="text-slate-600 dark:text-slate-400">
+                        <span className="text-[#9CA3AF]">
                           · {confirmedCanonical.domain} ({confirmedCanonical.seniority})
                         </span>
                       </div>
@@ -787,7 +778,7 @@ export default function WelcomeRoleSearchPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                  <span className="mr-1 text-slate-500 dark:text-slate-400 font-semibold">Quick fill:</span>
+                  <span className="mr-1 text-[#9CA3AF] font-semibold">Quick fill:</span>
                   {SAMPLE_ROLES.map((sample) => (
                     <button
                       key={sample}
@@ -921,7 +912,7 @@ export default function WelcomeRoleSearchPage() {
                             <p className="text-xs font-bold text-indigo-950 dark:text-indigo-300 flex items-center gap-1.5">
                               <span className="text-sm">🎯</span> Select Specialized Stack for {expandedSearchQuery.data.specializations.umbrella_title}
                             </p>
-                            <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
+                            <p className="text-[11px] text-[#9CA3AF] mt-0.5">
                               {expandedSearchQuery.data.specializations.description}
                             </p>
                           </div>
@@ -969,11 +960,11 @@ export default function WelcomeRoleSearchPage() {
                     )}
 
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="font-semibold text-slate-900 dark:text-white">
+                      <p className="font-semibold text-[#F3F4F6]">
                         Matching roles ({expandedSearchQuery.data.results.length})
                       </p>
                       {expandedSearchQuery.data.expanded_terms.length > 1 && (
-                        <p className="text-slate-600 dark:text-slate-400">
+                        <p className="text-[#9CA3AF]">
                           Expanded keywords:{" "}
                           <span className="font-mono text-indigo-700 dark:text-indigo-400">
                             {expandedSearchQuery.data.expanded_terms.join(", ")}
@@ -1003,10 +994,10 @@ export default function WelcomeRoleSearchPage() {
                         <div className="flex items-start gap-2.5">
                           <span className="text-xl">🔍</span>
                           <div>
-                            <h3 className="text-xs font-bold text-slate-900 dark:text-slate-100">
+                            <h3 className="text-xs font-bold text-[#F3F4F6]">
                               Generate a draft for &ldquo;{jobRole}&rdquo;
                             </h3>
-                            <p className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-400">
+                            <p className="mt-0.5 text-[11px] text-[#9CA3AF]">
                               Domain and industry are optional. Suggested skills require review.
                             </p>
                           </div>
@@ -1052,7 +1043,7 @@ export default function WelcomeRoleSearchPage() {
                         {showRoleRequestForm && !roleRequestSubmittedId && (
                           <div className="rounded-md border border-slate-200 bg-white p-3.5 shadow-xs dark:border-zinc-800 dark:bg-zinc-850 space-y-2.5">
                             <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
+                              <span className="text-xs font-bold text-[#F3F4F6]">
                                 Submit Role for Taxonomy Review
                               </span>
                               <button
@@ -1072,7 +1063,7 @@ export default function WelcomeRoleSearchPage() {
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                               <div>
-                                <label className="block text-[10px] font-semibold text-slate-700 dark:text-slate-300">
+                                <label className="block text-[10px] font-semibold text-[#9CA3AF]">
                                   Requested Role Title *
                                 </label>
                                 <input
@@ -1084,7 +1075,7 @@ export default function WelcomeRoleSearchPage() {
                                 />
                               </div>
                               <div>
-                                <label className="block text-[10px] font-semibold text-slate-700 dark:text-slate-300">
+                                <label className="block text-[10px] font-semibold text-[#9CA3AF]">
                                   Target Industry
                                 </label>
                                 <input
@@ -1097,7 +1088,7 @@ export default function WelcomeRoleSearchPage() {
                                 />
                               </div>
                               <div>
-                                <label className="block text-[10px] font-semibold text-slate-700 dark:text-slate-300">
+                                <label className="block text-[10px] font-semibold text-[#9CA3AF]">
                                   Target Domain
                                 </label>
                                 <input
@@ -1110,7 +1101,7 @@ export default function WelcomeRoleSearchPage() {
                                 />
                               </div>
                               <div>
-                                <label className="block text-[10px] font-semibold text-slate-700 dark:text-slate-300">
+                                <label className="block text-[10px] font-semibold text-[#9CA3AF]">
                                   Requested Seniority
                                 </label>
                                 <select
@@ -1129,7 +1120,7 @@ export default function WelcomeRoleSearchPage() {
                             </div>
 
                             <div>
-                              <label className="block text-[10px] font-semibold text-slate-700 dark:text-slate-300">
+                              <label className="block text-[10px] font-semibold text-[#9CA3AF]">
                                 Rationale &amp; Competency Context
                               </label>
                               <textarea
@@ -1165,7 +1156,7 @@ export default function WelcomeRoleSearchPage() {
                         {/* Dynamic specializations explorer pills */}
                         {dynamicSpecializationsQuery.data?.specializations && dynamicSpecializationsQuery.data.specializations.length > 0 && (
                           <div className="pt-2 border-t border-amber-200/60 dark:border-zinc-800">
-                            <p className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                            <p className="text-[11px] font-semibold text-[#9CA3AF] mb-1.5">
                               Explore verified industry specializations:
                             </p>
                             <div className="flex flex-wrap gap-1.5">
@@ -1185,7 +1176,7 @@ export default function WelcomeRoleSearchPage() {
                                   className="rounded-md border border-slate-300 bg-white px-2 py-1 text-[11px] text-slate-700 hover:border-indigo-500 hover:text-indigo-600 disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-800 dark:text-slate-200 cursor-pointer"
                                 >
                                   <span className="font-medium">{spec.name}</span>
-                                  <span className="text-[9px] text-slate-600 dark:text-slate-400 ml-1">({spec.industry})</span>
+                                  <span className="text-[9px] text-[#9CA3AF] ml-1">({spec.industry})</span>
                                 </button>
                               ))}
                             </div>
@@ -1194,6 +1185,18 @@ export default function WelcomeRoleSearchPage() {
                       </div>
                       )
                     ) : (
+                      <>
+                      {expandedSearchQuery.data.resolution?.status === "unknown" && expandedSearchQuery.data.resolution?.is_plausible !== false && (
+                        <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50/60 p-4 dark:border-amber-900/40 dark:bg-zinc-900/90 space-y-3">
+                          <div>
+                            <h3 className="text-xs font-bold text-[#F3F4F6]">Generate a draft for &ldquo;{jobRole}&rdquo;</h3>
+                            <p className="mt-0.5 text-[11px] text-[#9CA3AF]">Related search results are not an approved framework. Any generated draft requires authorised review.</p>
+                          </div>
+                          <button type="button" onClick={() => submitWithContext()} disabled={generateMutation.isPending} className="rounded-md bg-indigo-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-60">
+                            {generateMutation.isPending ? "Generating draft…" : "Generate AI Draft"}
+                          </button>
+                        </div>
+                      )}
                       <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {expandedSearchQuery.data.results.slice(0, 8).map((item, itemIdx) => (
                           <button
@@ -1213,7 +1216,7 @@ export default function WelcomeRoleSearchPage() {
                           >
                             <div>
                               <div className="flex items-center gap-1.5">
-                                <p className="font-semibold text-slate-900 dark:text-white">
+                                <p className="font-semibold text-[#F3F4F6]">
                                   {item.display_title || item.role_name}
                                 </p>
                                 {item.match_type && <span className="rounded border px-1 text-[10px]">{item.match_type === "approved_alias" ? "Approved alias" : item.match_type === "exact" ? "Exact match" : "Related role"}</span>}
@@ -1223,7 +1226,7 @@ export default function WelcomeRoleSearchPage() {
                                   </span>
                                 )}
                               </div>
-                              <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                              <p className="text-[11px] text-[#9CA3AF]">
                                 {item.domain} · {item.industry}
                               </p>
                             </div>
@@ -1252,13 +1255,14 @@ export default function WelcomeRoleSearchPage() {
                           </button>
                         ))}
                       </div>
+                      </>
                     )}
                   </div>
                 )}
 
                 {/* Progressive Disclosure: Advanced Framework Parameters (Domain, Industry, Geography, Stacks) */}
                 <details className="group rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 transition-all dark:border-zinc-800 dark:bg-zinc-850/50">
-                  <summary className="flex cursor-pointer items-center justify-between font-bold text-xs text-slate-800 dark:text-slate-200 select-none">
+                  <summary className="flex cursor-pointer items-center justify-between font-bold text-xs text-[#F3F4F6] select-none">
                     <span className="flex items-center gap-2">
                       <SlidersHorizontal className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                       <span>Advanced Framework Parameters (Domain, Industry &amp; Stacks)</span>
@@ -1277,7 +1281,7 @@ export default function WelcomeRoleSearchPage() {
                   <div className="mt-4 space-y-4 pt-3 border-t border-slate-200/80 dark:border-zinc-800">
                     <div id="tour-domain-stacks" className="rounded-lg border border-slate-200 bg-white p-4 space-y-4 dark:border-zinc-800 dark:bg-zinc-900/50">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-300">
+                        <h2 className="text-xs font-semibold uppercase tracking-wide text-[#9CA3AF]">
                           Domain, Industry &amp; Specialization Parameters
                         </h2>
                         {(domain || industry || selectedStacks.length > 0) && (
@@ -1298,7 +1302,7 @@ export default function WelcomeRoleSearchPage() {
 
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div>
-                          <label htmlFor="tax-domain" className="block text-[11px] font-medium text-slate-700 dark:text-slate-300">
+                          <label htmlFor="tax-domain" className="block text-[11px] font-medium text-[#9CA3AF]">
                             Functional / IT Domain
                           </label>
                           <select
@@ -1321,7 +1325,7 @@ export default function WelcomeRoleSearchPage() {
                         </div>
 
                         <div>
-                          <label htmlFor="industry-select" className="block text-[11px] font-medium text-slate-700 dark:text-slate-300">
+                          <label htmlFor="industry-select" className="block text-[11px] font-medium text-[#9CA3AF]">
                             Industry Context
                           </label>
                           <input
@@ -1346,7 +1350,7 @@ export default function WelcomeRoleSearchPage() {
 
                       {availableStacks.length > 0 && (
                         <div>
-                          <p className="text-[11px] font-medium text-slate-700 dark:text-slate-300">
+                          <p className="text-[11px] font-medium text-[#9CA3AF]">
                             Specialization / Technology Stacks (affects required skills):
                           </p>
                           <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -1463,14 +1467,14 @@ export default function WelcomeRoleSearchPage() {
                         >
                           <div>
                             <div className="flex items-center justify-between gap-1">
-                              <span className="font-bold text-xs text-slate-900 dark:text-white">
+                              <span className="font-bold text-xs text-[#F3F4F6]">
                                 {cand.display_title || cand.canonical_title}
                               </span>
                               <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-900 dark:bg-amber-900/60 dark:text-amber-200">
                                 {cand.seniority}
                               </span>
                             </div>
-                            <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400">
+                            <p className="mt-1 text-[11px] text-[#9CA3AF]">
                               {cand.domain} · {cand.industry}
                             </p>
                           </div>
@@ -1511,7 +1515,7 @@ export default function WelcomeRoleSearchPage() {
         <div className="lg:col-span-5 space-y-6 pt-2 lg:sticky lg:top-20">
           <div>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.1]">
-              Calibrate competencies in <span className="text-slate-900 dark:text-white font-extrabold">real time</span>
+              Calibrate competencies in <span className="text-[#F3F4F6] font-extrabold">real time</span>
             </h2>
             <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Explore verified role-specific competencies, benchmark market demand, and generate auditable career pathways with zero hallucination.
@@ -1526,10 +1530,10 @@ export default function WelcomeRoleSearchPage() {
                 el?.focus();
                 el?.scrollIntoView({ behavior: "smooth", block: "center" });
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-6 py-3 text-sm font-bold text-[#302925] shadow-lg shadow-[#E6BE8A]/30 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6366F1] hover:bg-[#4F46E5] px-6 py-3 text-sm font-bold text-[#ffffff] shadow-lg shadow-[#6366F1]/30 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
             >
               <span>Search a Role</span>
-              <ArrowRight className="h-4 w-4 text-[#302925]" />
+              <ArrowRight className="h-4 w-4 text-[#ffffff]" />
             </button>
             <button
               type="button"
@@ -1542,10 +1546,10 @@ export default function WelcomeRoleSearchPage() {
 
           {!user ? (
             <div className="rounded-2xl border border-blue-200/80 bg-gradient-to-br from-blue-50/70 via-indigo-50/50 to-white p-5 shadow-xs dark:border-blue-900/60 dark:from-blue-950/40 dark:via-zinc-900 dark:to-zinc-900">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h3 className="text-sm font-bold text-[#F3F4F6]">
                 Save &amp; Export Your Frameworks
               </h3>
-              <p className="mt-1 text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+              <p className="mt-1 text-xs text-[#9CA3AF] leading-relaxed">
                 Create a free account to download frameworks as JSON/CSV, map organizational skill gaps, and track competencies.
               </p>
               <div className="mt-3 flex items-center gap-2">
@@ -1564,21 +1568,21 @@ export default function WelcomeRoleSearchPage() {
               </div>
             </div>
           ) : (
-            <div className="rounded-2xl border border-[#D8C9BE] bg-gradient-to-br from-[#F8F3EE] via-white to-[#EAE1D9]/50 p-5 shadow-xs dark:border-[#423a35] dark:from-[#26211e] dark:via-[#1c1816] dark:to-[#26211e]">
+            <div className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-gradient-to-br from-[#12151C] via-white to-[#191D26]/50 p-5 shadow-xs dark:border-[rgba(255,255,255,0.1)] dark:from-[#12151C] dark:via-[#0B0D12] dark:to-[#12151C]">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
-                  <h3 className="text-sm font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+                  <h3 className="text-sm font-bold text-[#F3F4F6] dark:text-[#12151C]">
                     Personalized Welcome Dashboard
                   </h3>
-                  <p className="mt-1 text-xs text-[#665851] dark:text-[#C4B5AA]">
+                  <p className="mt-1 text-xs text-[#9CA3AF] dark:text-[#9CA3AF]">
                     Access your role-specific metrics, team progress, and priority quick actions.
                   </p>
                 </div>
                 <Link
                   href="/welcome"
-                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-3.5 py-2 text-xs font-bold text-[#302925] shadow-sm transition hover:scale-[1.02] active:scale-[0.98]"
+                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#6366F1] hover:bg-[#4F46E5] px-3.5 py-2 text-xs font-bold text-[#ffffff] shadow-sm transition hover:scale-[1.02] active:scale-[0.98]"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-[#C77D57]" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#6366F1]" />
                   <span>Go to Dashboard</span>
                 </Link>
               </div>
@@ -1587,20 +1591,20 @@ export default function WelcomeRoleSearchPage() {
 
           <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-200/90 dark:border-zinc-800">
             <div className="rounded-xl border border-slate-200/70 bg-white/70 p-3 shadow-2xs backdrop-blur-xs dark:border-zinc-800/70 dark:bg-zinc-900/60">
-              <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">18+ Domains</div>
-              <div className="text-xs text-slate-500 dark:text-slate-400">Standardized tech &amp; business</div>
+              <div className="text-xl sm:text-2xl font-black text-[#F3F4F6]">18+ Domains</div>
+              <div className="text-xs text-[#9CA3AF]">Standardized tech &amp; business</div>
             </div>
             <div className="rounded-xl border border-slate-200/70 bg-white/70 p-3 shadow-2xs backdrop-blur-xs dark:border-zinc-800/70 dark:bg-zinc-900/60">
               <div className="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-400">2,400+ Skills</div>
-              <div className="text-xs text-slate-500 dark:text-slate-400">With verified proficiencies</div>
+              <div className="text-xs text-[#9CA3AF]">With verified proficiencies</div>
             </div>
             <div className="rounded-xl border border-slate-200/70 bg-white/70 p-3 shadow-2xs backdrop-blur-xs dark:border-zinc-800/70 dark:bg-zinc-900/60">
               <div className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400">100% Traceable</div>
-              <div className="text-xs text-slate-500 dark:text-slate-400">Evidence-backed rubrics</div>
+              <div className="text-xs text-[#9CA3AF]">Evidence-backed rubrics</div>
             </div>
             <div className="rounded-xl border border-slate-200/70 bg-white/70 p-3 shadow-2xs backdrop-blur-xs dark:border-zinc-800/70 dark:bg-zinc-900/60">
               <div className="text-xl sm:text-2xl font-black text-indigo-600 dark:text-indigo-400">Zero Guesswork</div>
-              <div className="text-xs text-slate-500 dark:text-slate-400">Auditable review decisions</div>
+              <div className="text-xs text-[#9CA3AF]">Auditable review decisions</div>
             </div>
           </div>
         </div>
@@ -1610,8 +1614,8 @@ export default function WelcomeRoleSearchPage() {
         <div id="tour-quick-presets" className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-7 dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Quick Presets &amp; Workflows</h2>
-              <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+              <h2 className="text-sm font-semibold text-[#F3F4F6]">Quick Presets &amp; Workflows</h2>
+              <p className="mt-0.5 text-xs text-[#9CA3AF]">
                 Pre-fill common role contexts or open market evidence and organization gap tools.
               </p>
             </div>
@@ -1690,15 +1694,15 @@ export default function WelcomeRoleSearchPage() {
               Upload Job Postings
             </button>
           </div>
-          <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-4 text-xs text-[#9CA3AF]">
             Evidence policy: Competency frameworks are calibrated strictly against industry data;
             unmapped roles remain marked Pending Approval until reviewed by HR.
           </p>
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-zinc-800 dark:bg-zinc-900">
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Shorthand Lookup</h2>
-          <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+          <h2 className="text-sm font-semibold text-[#F3F4F6]">Shorthand Lookup</h2>
+          <p className="mt-0.5 text-xs text-[#9CA3AF]">
             Select an abbreviation to populate the role search input.
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
@@ -1709,8 +1713,8 @@ export default function WelcomeRoleSearchPage() {
                 onClick={() => setJobRole(item.code)}
                 className="rsf-card-lift cursor-pointer rounded-md border border-slate-200 bg-slate-50 px-2.5 py-2 text-left hover:border-indigo-300 hover:bg-indigo-50 dark:border-zinc-800 dark:bg-zinc-800/80 dark:text-zinc-200 dark:hover:border-indigo-500 dark:hover:bg-zinc-800"
               >
-                <span className="block font-mono font-semibold text-slate-900 dark:text-white">{item.code}</span>
-                <span className="mt-0.5 block text-[11px] text-slate-600 dark:text-slate-400">{item.meaning}</span>
+                <span className="block font-mono font-semibold text-[#F3F4F6]">{item.code}</span>
+                <span className="mt-0.5 block text-[11px] text-[#9CA3AF]">{item.meaning}</span>
               </button>
             ))}
           </div>
@@ -1720,10 +1724,10 @@ export default function WelcomeRoleSearchPage() {
       {/* 7. Final CTA Banner (#go) from index (24).html & tamilspellcheck.com */}
       <section id="go" className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/95 p-8 sm:p-14 text-center shadow-xl dark:border-zinc-800 dark:bg-zinc-900/95">
         <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#F3F4F6]">
             Ready to map the work?
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed max-w-xl mx-auto">
+          <p className="text-sm sm:text-base text-[#9CA3AF] leading-relaxed max-w-xl mx-auto">
             Create your account to save, audit, and benchmark verified competency frameworks across your entire organization.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2 max-w-md sm:max-w-none mx-auto">
@@ -1763,10 +1767,10 @@ export default function WelcomeRoleSearchPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 flex flex-col items-center gap-3 text-center max-w-sm mx-4">
             <div className="h-10 w-10 animate-spin rounded-full border-4 border-indigo-600 border-t-transparent" />
-            <p className="text-base font-bold text-slate-900 dark:text-zinc-100">
+            <p className="text-base font-bold text-[#F3F4F6]">
               Loading Validated Framework
             </p>
-            <p className="text-xs text-slate-500 dark:text-zinc-400">
+            <p className="text-xs text-[#9CA3AF]">
               {autoLoadingTitle
                 ? `Retrieving verified competency standards for ${autoLoadingTitle}...`
                 : "Retrieving verified competency standards, required proficiencies, and evidence..."}

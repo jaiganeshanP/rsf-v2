@@ -1,10 +1,15 @@
 import { expect, test } from "@playwright/test";
 
 test("unavailable generation offers a manual framework with supporting references", async ({ page }) => {
-  await page.route("**/api/v1/frameworks/generate", route => route.fulfill({
-    status: 503, contentType: "application/json",
-    body: JSON.stringify({detail: "AI provider payment required: submit a framework for manual HR/Admin review."}),
-  }));
+  let releaseGeneration!: () => void;
+  const generationPending = new Promise<void>(resolve => { releaseGeneration = resolve; });
+  await page.route("**/api/v1/frameworks/generate", async route => {
+    await generationPending;
+    await route.fulfill({
+      status: 503, contentType: "application/json",
+      body: JSON.stringify({detail: "AI provider payment required: submit a framework for manual HR/Admin review."}),
+    });
+  });
   let submitted: Record<string, unknown> | undefined;
   await page.route("**/api/v1/frameworks/manual-review", route => {
     submitted = route.request().postDataJSON();
@@ -15,7 +20,15 @@ test("unavailable generation offers a manual framework with supporting reference
   await page.goto("/");
   await page.getByLabel("Job Role", {exact: true}).fill("Pressure Vessel Inspector");
   await page.getByRole("button", {name: "Generate Framework", exact: true}).click();
+  const loading = page.getByText("Loading Validated Framework", { exact: true });
+  try {
+    await expect(loading).toBeVisible();
+  } finally {
+    releaseGeneration();
+  }
   await expect(page.getByRole("alert").filter({hasText: "AI provider payment required"})).toContainText("AI provider payment required");
+  await expect(loading).toBeHidden();
+  await expect(page).toHaveURL("/");
   await page.getByText("Submit your framework for HR/Admin review", {exact: true}).click();
   await page.getByLabel("Manual framework competencies").fill("Vessel Inspection | 3 | Inspect vessel integrity against supplied standards. | Employer inspection standard section 3");
   await page.getByRole("button", {name: "Submit Framework for Review", exact: true}).click();

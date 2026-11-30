@@ -150,7 +150,7 @@ export default function AssessmentRunnerPage() {
       <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-8 text-center text-xs dark:border-rose-900/50 dark:bg-rose-950/30">
         <ShieldAlert className="mx-auto h-8 w-8 text-rose-600" />
         <h2 className="mt-2 text-base font-bold text-rose-950 dark:text-rose-200">Assessment Attempt Not Found</h2>
-        <p className="mt-1 text-slate-600 dark:text-slate-400">
+        <p className="mt-1 text-[#9CA3AF]">
           We could not load this assessment attempt or your session has expired.
         </p>
         <Link
@@ -178,7 +178,7 @@ export default function AssessmentRunnerPage() {
           </Link>
           <div>
             <span className="font-mono text-[10px] text-slate-400">UID: {attempt.attempt_uid}</span>
-            <h1 className="text-base font-bold text-slate-900 dark:text-white">{attempt.assessment_title}</h1>
+            <h1 className="text-base font-bold text-[#F3F4F6]">{attempt.assessment_title}</h1>
           </div>
         </div>
 
@@ -278,7 +278,7 @@ export default function AssessmentRunnerPage() {
 
               {/* Question Text */}
               <div>
-                <p className="text-base font-semibold leading-relaxed text-slate-900 dark:text-white">
+                <p className="text-base font-semibold leading-relaxed text-[#F3F4F6]">
                   {currentQuestion.question_text}
                 </p>
               </div>
@@ -287,7 +287,7 @@ export default function AssessmentRunnerPage() {
               <div className="space-y-3 pt-2">
                 {currentQuestion.question_type === "single_choice" && currentQuestion.options && (
                   <div className="space-y-2">
-                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <p className="text-xs font-semibold text-[#9CA3AF]">
                       Select one correct answer
                     </p>
                     {currentQuestion.options.map((opt, optIdx) => {
@@ -328,7 +328,7 @@ export default function AssessmentRunnerPage() {
 
                 {currentQuestion.question_type === "multiple_choice" && currentQuestion.options && (
                   <div className="space-y-2">
-                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <p className="text-xs font-semibold text-[#9CA3AF]">
                       Select all correct answers
                     </p>
                     {currentQuestion.options.map((opt, optIdx) => {
@@ -371,7 +371,7 @@ export default function AssessmentRunnerPage() {
 
                 {(currentQuestion.question_type === "open_ended" || currentQuestion.question_type === "code_challenge") && (
                   <div className="space-y-2">
-                    <label className="text-xs text-slate-600 dark:text-slate-400">
+                    <label className="text-xs text-[#9CA3AF]">
                       Write your comprehensive response below. Manager rubric evaluation applies:
                     </label>
                     <textarea
@@ -436,22 +436,22 @@ export default function AssessmentRunnerPage() {
                 <CheckCircle2 className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">Submit Assessment?</h3>
+                <h3 className="text-base font-bold text-[#F3F4F6]">Submit Assessment?</h3>
                 <p className="text-xs text-slate-500">Please review your submission details</p>
               </div>
             </div>
 
             <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-4 text-xs dark:border-slate-800 dark:bg-slate-800/40 space-y-2">
               <div className="flex justify-between">
-                <span className="text-slate-600 dark:text-slate-400">Total Questions:</span>
-                <span className="font-bold text-slate-900 dark:text-white">{questions.length}</span>
+                <span className="text-[#9CA3AF]">Total Questions:</span>
+                <span className="font-bold text-[#F3F4F6]">{questions.length}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-600 dark:text-slate-400">Answered Questions:</span>
+                <span className="text-[#9CA3AF]">Answered Questions:</span>
                 <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">{answeredCount}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-600 dark:text-slate-400">Unanswered Questions:</span>
+                <span className="text-[#9CA3AF]">Unanswered Questions:</span>
                 <span className="font-bold text-amber-600 dark:text-amber-400 font-mono">
                   {questions.length - answeredCount}
                 </span>

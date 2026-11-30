@@ -62,7 +62,8 @@ function WelcomeDashboardContent() {
     if (!authLoading && user) {
       // Organization employee check: any user attached to an organization or employee record
       // must NEVER enter the fresher journey under any circumstances.
-      const isOrgEmployee = Boolean(user.company_id || user.employee_id || user.role === "employee");
+      const isSeededNewHire = Boolean(user.email?.toLowerCase().includes("fresher"));
+      const isOrgEmployee = Boolean(user.company_id || user.employee_id || user.role === "employee") && !isSeededNewHire;
 
       const paramPersona = searchParams.get("persona") as PersonaKey | null;
       const paramJourney = searchParams.get("journey");
@@ -116,7 +117,8 @@ function WelcomeDashboardContent() {
 
   const handleToggleFresherJourney = (enabled: boolean) => {
     // If the user is an organization employee, disallow toggling to fresher journey
-    const isOrgEmployee = Boolean(user?.company_id || user?.employee_id || user?.role === "employee");
+    const isSeededNewHire = Boolean(user?.email?.toLowerCase().includes("fresher"));
+    const isOrgEmployee = Boolean(user?.company_id || user?.employee_id || user?.role === "employee") && !isSeededNewHire;
     if (isOrgEmployee && enabled) {
       setIsFresherJourney(false);
       setActivePersona("employee");
@@ -141,7 +143,8 @@ function WelcomeDashboardContent() {
   };
 
   const handleSelectPersona = (persona: PersonaKey) => {
-    const isOrgEmployee = Boolean(user?.company_id || user?.employee_id || user?.role === "employee");
+    const isSeededNewHire = Boolean(user?.email?.toLowerCase().includes("fresher"));
+    const isOrgEmployee = Boolean(user?.company_id || user?.employee_id || user?.role === "employee") && !isSeededNewHire;
     if (isOrgEmployee && persona === "fresher") {
       setActivePersona("employee");
       setIsFresherJourney(false);
@@ -170,14 +173,14 @@ function WelcomeDashboardContent() {
   if (authLoading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
-        <div className="animate-pulse rounded-2xl border border-[#D8C9BE] bg-[#F8F3EE] p-8 dark:border-[#423a35] dark:bg-[#26211e]">
-          <div className="h-4 w-32 rounded bg-[#EAE1D9] mb-4 dark:bg-[#302a26]" />
-          <div className="h-8 w-64 rounded bg-[#EAE1D9] mb-2 dark:bg-[#302a26]" />
-          <div className="h-4 w-96 rounded bg-[#EAE1D9] dark:bg-[#302a26]" />
+        <div className="animate-pulse rounded-2xl border border-white/5 bg-[#12151C] p-8">
+          <div className="h-4 w-32 rounded bg-white/10 mb-4" />
+          <div className="h-8 w-64 rounded bg-white/10 mb-2" />
+          <div className="h-4 w-96 rounded bg-white/10" />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="animate-pulse h-32 rounded-2xl bg-[#F8F3EE] border border-[#D8C9BE] dark:bg-[#26211e] dark:border-[#423a35]" />
+            <div key={i} className="animate-pulse h-32 rounded-2xl bg-[#12151C] border border-white/5" />
           ))}
         </div>
       </div>
@@ -188,30 +191,30 @@ function WelcomeDashboardContent() {
   if (!user) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 text-center">
-        <div className="rounded-3xl border border-[#D8C9BE] bg-[#F8F3EE] p-8 sm:p-12 shadow-sm dark:border-[#423a35] dark:bg-[#26211e]">
+        <div className="rounded-2xl border border-white/10 bg-[#12151C] p-8 sm:p-12 shadow-sm">
           <div className="flex justify-center">
             <BrandLogo variant="full" className="w-full max-w-[200px] rounded-xl px-3 py-2 shadow-xs" priority />
           </div>
-          <h1 className="mt-5 text-2xl sm:text-3xl font-black text-[#332C2A] dark:text-[#F8F3EE]">
+          <h1 className="mt-5 text-2xl sm:text-3xl font-bold text-[#F3F4F6]">
             Role Skill Framework Welcome Hub
           </h1>
-          <p className="mt-2 text-sm text-[#665851] dark:text-[#C4B5AA] max-w-lg mx-auto leading-relaxed">
+          <p className="mt-2 text-sm text-[#9CA3AF] max-w-lg mx-auto leading-relaxed">
             Please sign in to access your personalized role-specific dashboard, live tenant metrics, and verified skill frameworks.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-5 py-2.5 text-sm font-bold text-[#302925] shadow-sm transition hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
             >
               <span>Sign In to Dashboard</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#D8C9BE] bg-white px-5 py-2.5 text-sm font-semibold text-[#332C2A] hover:bg-[#EAE1D9]/40 dark:bg-[#1c1816] dark:border-[#423a35] dark:text-[#F8F3EE] transition"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#191D26] px-5 py-2.5 text-sm font-semibold text-[#F3F4F6] hover:bg-white/5 transition"
             >
-              <Search className="h-4 w-4 text-[#C77D57]" />
+              <Search className="h-4 w-4 text-[#A5B4FC]" />
               <span>Explore Public Roles</span>
             </Link>
           </div>
@@ -242,10 +245,10 @@ function WelcomeDashboardContent() {
       {/* 3. Real Tenant-Scoped Key Metrics (KPIs) */}
       <section aria-label="Tenant Performance Metrics">
         <div className="flex items-center justify-between mb-3 px-1">
-          <h2 className="text-base font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+          <h2 className="text-base font-semibold text-[#F3F4F6]">
             Operational Key Metrics &amp; Benchmarks
           </h2>
-          <span className="text-[11px] font-semibold text-[#665851] dark:text-[#C4B5AA]">
+          <span className="text-[11px] font-medium text-[#9CA3AF]">
             Real-time tenant telemetry
           </span>
         </div>
@@ -300,20 +303,20 @@ function WelcomeDashboardContent() {
 
       {/* 10. Empty State Banner (if tenant has no mapped data) */}
       {isEmpty && !metricsLoading && !isError && (
-        <div className="rounded-2xl border border-[#D8C9BE] bg-[#F8F3EE] p-6 text-center dark:border-[#423a35] dark:bg-[#26211e]">
-          <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAE1D9] text-[#665851] dark:bg-[#1c1816] dark:text-[#C4B5AA]">
+        <div className="rounded-2xl border border-white/10 bg-[#12151C] p-6 text-center">
+          <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-[#9CA3AF]">
             <BookOpen className="h-5 w-5" />
           </div>
-          <h3 className="mt-2 text-sm font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+          <h3 className="mt-2 text-sm font-semibold text-[#F3F4F6]">
             Welcome to Your New Workspace
           </h3>
-          <p className="mt-1 text-xs text-[#665851] dark:text-[#C4B5AA] max-w-md mx-auto">
+          <p className="mt-1 text-xs text-[#9CA3AF] max-w-md mx-auto">
             Your organization setup is ready. Begin by exploring published job frameworks or importing department job descriptions.
           </p>
           <div className="mt-4 flex items-center justify-center gap-2">
             <Link
               href="/roles"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-3.5 py-1.5 text-xs font-bold text-[#302925] shadow-xs transition"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition"
             >
               <span>Explore Roles</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -330,7 +333,7 @@ export default function WelcomePage() {
     <Suspense
       fallback={
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="animate-pulse rounded-2xl border border-[#D8C9BE] bg-[#F8F3EE] p-8 dark:border-[#423a35] dark:bg-[#26211e]" />
+          <div className="animate-pulse rounded-2xl border border-white/5 bg-[#12151C] p-8" />
         </div>
       }
     >

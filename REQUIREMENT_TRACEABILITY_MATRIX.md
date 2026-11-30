@@ -41,3 +41,16 @@ This Requirement Traceability Matrix correlates every core business requirement 
 | **REQ-013** | UI/UX Remediation: zero fake metrics & design system compliance | All Personas | Next.js 15 UI, Tailwind CSS, Warm Neutral Design System | Unsplash stock photos, mock fallbacks in `useWelcomeMetrics.ts` | Dynamic PostgreSQL aggregation | 48px baseline buttons, ClassyAvatar monograms, zero mock metrics, empty states for missing data | `e2e/persona-dashboards.spec.ts`, `frontend/npm run build` | **Fully Implemented** |
 | **REQ-014** | Role-based navigation for 9 distinct personas | All 9 Personas | `ApplicationShell.tsx`, `backend/app/auth.py` | Executive & Analyst roles borrowed HR credentials; Fresher blocked by missing employee ID | PostgreSQL `users.role`, `ROLE_PERMISSIONS` | Role-specific sidebar navigation; backend RBAC enforcement on every endpoint | `test_maker_checker_and_executive.py`, `e2e/persona-dashboards.spec.ts` | **Fully Implemented** |
 
+## 30 November 2026 regression evidence
+
+| Requirement or control | Verified evidence and remaining gap |
+|---|---|
+| CM-11 | PostgreSQL-backed browser comparison reached the published R001 → R002 and undefined R001 → R008 cases. Both rendered skill comparisons. The acceptance spec also checks the no-path advisory using the real R008 readiness response as a controlled aspiration. |
+| FR-024 | Authenticated contract discovery and integration status are covered by the browser spec. Vendor-side integration remains open for live verification. |
+| REQ-004 | The focused browser run opened the exact returned IDs for a persisted curated draft and an approved PostgreSQL framework. Application-level live Ollama and OpenRouter remain open. |
+| Framework import and publication | Both Framework Change Management browser tests passed on disposable PostgreSQL with a seeded platform administrator. |
+| Account recovery | Browser checked old-password rejection, new-password authentication and persistence at the Welcome Hub after reload. |
+
+## Local AI and integrations follow-up, 30 November 2026
+
+REQ-004 has new HTTP and PostgreSQL evidence for real Ollama generation, persisted provenance and database-first reuse. The OpenRouter free fallback remains pending live confirmation after HTTP 429. Pixel Courses authenticated read access passed directly against the configured service. Recommendation and roadmap synchronization remain open for live end-to-end verification.

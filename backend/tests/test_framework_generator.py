@@ -18,7 +18,7 @@ from app.services.market_research import seed_priority_market_jds
 from app.services.validator import deduplicate_and_validate_rows, normalize_skill_name
 
 WORKBOOK_PATH = (
-    Path(__file__).resolve().parents[2]
+    Path(__file__).resolve().parents[1]
     / "data"
     / "Role_Skill_Framework_3_Companies_3_Domains_Readable_v3_1.xlsx"
 )

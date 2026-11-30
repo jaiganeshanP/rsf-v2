@@ -231,10 +231,10 @@ function EmployeeValidationPage() {
                 Official ABC Taxonomy (65 Skills)
               </span>
             </div>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#F3F4F6] sm:text-3xl">
               Prior Skill Recognition & Competency Validation
             </h1>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-1 text-sm text-[#9CA3AF]">
               Submit empirical evidence (CV, portfolio, employment records), extract normalized skill claims against official taxonomy, and validate demonstrated proficiency via adaptive diagnostic assessments.
             </p>
           </div>
@@ -254,8 +254,8 @@ function EmployeeValidationPage() {
           <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white/80 p-3 text-xs dark:border-slate-800 dark:bg-slate-800/60">
             <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
             <div>
-              <strong className="text-slate-900 dark:text-white">Strict Anti-Degradation:</strong>
-              <p className="text-slate-600 dark:text-slate-400 mt-0.5">
+              <strong className="text-[#F3F4F6]">Strict Anti-Degradation:</strong>
+              <p className="text-[#9CA3AF] mt-0.5">
                 Existing verified skills are permanent and never downgraded or erased by failed diagnostics.
               </p>
             </div>
@@ -263,8 +263,8 @@ function EmployeeValidationPage() {
           <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white/80 p-3 text-xs dark:border-slate-800 dark:bg-slate-800/60">
             <Briefcase className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400 mt-0.5" />
             <div>
-              <strong className="text-slate-900 dark:text-white">Tenure vs Skill Rule:</strong>
-              <p className="text-slate-600 dark:text-slate-400 mt-0.5">
+              <strong className="text-[#F3F4F6]">Tenure vs Skill Rule:</strong>
+              <p className="text-[#9CA3AF] mt-0.5">
                 HR validates employment tenure only. Employment duration alone does NOT certify technical skills.
               </p>
             </div>
@@ -272,8 +272,8 @@ function EmployeeValidationPage() {
           <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white/80 p-3 text-xs dark:border-slate-800 dark:bg-slate-800/60">
             <Sliders className="h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400 mt-0.5" />
             <div>
-              <strong className="text-slate-900 dark:text-white">80% Threshold & Coverage:</strong>
-              <p className="text-slate-600 dark:text-slate-400 mt-0.5">
+              <strong className="text-[#F3F4F6]">80% Threshold & Coverage:</strong>
+              <p className="text-[#9CA3AF] mt-0.5">
                 Passing (80%) satisfies prerequisite competencies and skips redundant foundation modules.
               </p>
             </div>
@@ -379,11 +379,11 @@ function EmployeeValidationPage() {
       {activeTab === "evidence" && (
         <div className="space-y-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
               <FileText className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
               <span>Empirical Evidence Submission</span>
             </h2>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-[#9CA3AF]">
               Provide your CV/resume text, public portfolio, GitHub profile, and past employment history. Our parser will extract skills, match them to the canonical skill catalog, and record claims with provenance tracking.
             </p>
 
@@ -409,7 +409,7 @@ function EmployeeValidationPage() {
             </label>
             {/* CV Text Area */}
             <div className="mt-5 space-y-2">
-              <label className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+              <label className="text-xs font-semibold text-[#F3F4F6]">
                 Curriculum Vitae / Resume Text
               </label>
               <textarea
@@ -424,8 +424,8 @@ function EmployeeValidationPage() {
             {/* Online Profiles */}
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
-                  <Code2 className="h-3.5 w-3.5 text-slate-700 dark:text-slate-300" />
+                <label className="flex items-center gap-1.5 text-xs font-semibold text-[#F3F4F6]">
+                  <Code2 className="h-3.5 w-3.5 text-[#9CA3AF]" />
                   <span>GitHub Profile URL</span>
                 </label>
                 <input
@@ -437,7 +437,7 @@ function EmployeeValidationPage() {
                 />
               </div>
               <div>
-                <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                <label className="flex items-center gap-1.5 text-xs font-semibold text-[#F3F4F6]">
                   <Globe className="h-3.5 w-3.5" />
                   <span>Portfolio / Website URL</span>
                 </label>
@@ -461,10 +461,10 @@ function EmployeeValidationPage() {
                   className="mt-0.5 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-800"
                 />
                 <div className="text-xs">
-                  <span className="font-semibold text-slate-900 dark:text-white">
+                  <span className="font-semibold text-[#F3F4F6]">
                     Explicit AI Processing & Cloud Inference Consent (Optional)
                   </span>
-                  <p className="mt-0.5 text-slate-600 dark:text-slate-400">
+                  <p className="mt-0.5 text-[#9CA3AF]">
                     If checked, advanced LLM models will assist with contextual competency extraction. <strong>If unchecked</strong>, your CV will be processed exclusively using secure, local deterministic regex and privacy-preserving NLP without external cloud transmission.
                   </p>
                 </div>
@@ -476,11 +476,11 @@ function EmployeeValidationPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <h3 className="text-sm font-bold text-[#F3F4F6] flex items-center gap-2">
                   <Briefcase className="h-4 w-4 text-blue-600" />
                   <span>Employment History Records</span>
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#9CA3AF]">
                   Record past technical roles. Note: HR verification verifies tenure only; skill level validation requires diagnostic assessment.
                 </p>
               </div>
@@ -502,7 +502,7 @@ function EmployeeValidationPage() {
                 >
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
                     <div>
-                      <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Company Name</label>
+                      <label className="text-[11px] font-semibold text-[#9CA3AF]">Company Name</label>
                       <input
                         type="text"
                         value={rec.company_name}
@@ -516,7 +516,7 @@ function EmployeeValidationPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Job Title</label>
+                      <label className="text-[11px] font-semibold text-[#9CA3AF]">Job Title</label>
                       <input
                         type="text"
                         value={rec.job_title}
@@ -530,7 +530,7 @@ function EmployeeValidationPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Start Date</label>
+                      <label className="text-[11px] font-semibold text-[#9CA3AF]">Start Date</label>
                       <input
                         type="date"
                         value={rec.start_date}
@@ -543,7 +543,7 @@ function EmployeeValidationPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Duration (Months)</label>
+                      <label className="text-[11px] font-semibold text-[#9CA3AF]">Duration (Months)</label>
                       <div className="flex items-center gap-2 mt-1">
                         <input
                           type="number"
@@ -574,11 +574,11 @@ function EmployeeValidationPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <h3 className="text-sm font-bold text-[#F3F4F6] flex items-center gap-2">
                   <Award className="h-4 w-4 text-emerald-600" />
                   <span>Self-Declared Skills & Claimed Proficiency (L1–L5)</span>
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#9CA3AF]">
                   Declare skills you actively practice. These will enter the system as unvalidated claims awaiting diagnostic validation.
                 </p>
               </div>
@@ -599,7 +599,7 @@ function EmployeeValidationPage() {
                   className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 p-3 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-800/30"
                 >
                   <div className="w-36">
-                    <label className="text-[10px] font-semibold text-slate-700 dark:text-slate-300">Skill ID</label>
+                    <label className="text-[10px] font-semibold text-[#9CA3AF]">Skill ID</label>
                     <select
                       value={sk.skill_id}
                       onChange={(e) => {
@@ -614,7 +614,7 @@ function EmployeeValidationPage() {
                   </div>
 
                   <div className="w-40">
-                    <label className="text-[10px] font-semibold text-slate-700 dark:text-slate-300">Claimed Level</label>
+                    <label className="text-[10px] font-semibold text-[#9CA3AF]">Claimed Level</label>
                     <select
                       value={sk.claimed_level}
                       onChange={(e) => {
@@ -633,7 +633,7 @@ function EmployeeValidationPage() {
                   </div>
 
                   <div className="flex-1">
-                    <label className="text-[10px] font-semibold text-slate-700 dark:text-slate-300">Notes / Context</label>
+                    <label className="text-[10px] font-semibold text-[#9CA3AF]">Notes / Context</label>
                     <input
                       type="text"
                       value={sk.notes || ""}
@@ -682,11 +682,11 @@ function EmployeeValidationPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <h2 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
                   <Award className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
                   <span>Normalized Skill Claims for Employee {employeeId}</span>
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#9CA3AF]">
                   Every claim is mapped to the official ABC Technologies skill taxonomy. Claims remain unvalidated until confirmed via adaptive diagnostic assessment.
                 </p>
               </div>
@@ -715,7 +715,7 @@ function EmployeeValidationPage() {
                 </button>
               </div>
             ) : (
-              <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <div className="mt-4 overflow-x-auto rounded-xl border border-white/10">
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-slate-200 bg-slate-50 font-semibold text-slate-700 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">
                     <tr>
@@ -734,7 +734,7 @@ function EmployeeValidationPage() {
                         <td className="px-4 py-3 font-mono font-bold text-indigo-700 dark:text-indigo-400">
                           {claim.skill_id}
                         </td>
-                        <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">
+                        <td className="px-4 py-3 font-medium text-[#F3F4F6]">
                           {claim.raw_extracted_term || claim.skill_id}
                         </td>
                         <td className="px-4 py-3">
@@ -745,7 +745,7 @@ function EmployeeValidationPage() {
                             align="left"
                           />
                         </td>
-                        <td className="px-4 py-3 text-slate-600 dark:text-slate-400 capitalize">
+                        <td className="px-4 py-3 text-[#9CA3AF] capitalize">
                           {claim.evidence_source}
                         </td>
                         <td className="px-4 py-3">
@@ -812,11 +812,11 @@ function EmployeeValidationPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <h2 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
                   <Sliders className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
                   <span>Adaptive Diagnostic Runner</span>
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#9CA3AF]">
                   Calibrated diagnostic test with 10 questions per declared skill. Enforces an 80% passing threshold with rubric-based practical tasks for L3–L5.
                 </p>
               </div>
@@ -865,10 +865,10 @@ function EmployeeValidationPage() {
                     <span className="font-mono text-xs font-bold text-indigo-700 dark:text-indigo-400">
                       UID: {diagnosticQuery.data.diagnostic_uid}
                     </span>
-                    <h4 className="font-bold text-sm text-slate-900 dark:text-white mt-0.5">
+                    <h4 className="font-bold text-sm text-[#F3F4F6] mt-0.5">
                       Target Role: {diagnosticQuery.data.target_role_id ?? "Direct Skill Validation"}
                     </h4>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">
+                    <p className="text-xs text-[#9CA3AF]">
                       Passing Threshold: <strong>{diagnosticQuery.data.passing_threshold_percent}%</strong> | Status:{" "}
                       <span className="font-semibold uppercase">{diagnosticQuery.data.status}</span>
                     </p>
@@ -899,13 +899,13 @@ function EmployeeValidationPage() {
                         key={qNum}
                         className="rounded-lg border border-slate-200 p-3 bg-slate-50/60 dark:border-slate-800 dark:bg-slate-800/40 text-xs"
                       >
-                        <div className="flex items-center justify-between font-semibold text-slate-800 dark:text-slate-200">
+                        <div className="flex items-center justify-between font-semibold text-[#F3F4F6]">
                           <span>
                             Question {qNum} of 10 · {selectedDiagnosticSkill} (L{selectedDiagnosticLevel})
                           </span>
                           <span className="font-mono text-[10px] text-slate-500">10 Points</span>
                         </div>
-                        <p className="mt-1 text-slate-700 dark:text-slate-300">
+                        <p className="mt-1 text-[#9CA3AF]">
                           {qNum <= 6
                             ? `Verify core concept: In ${selectedDiagnosticSkill}, select the optimal architecture and standard pattern for Level ${selectedDiagnosticLevel} implementation.`
                             : `Practical Coding / Execution Task: Implement and optimize the standard workflow for ${selectedDiagnosticSkill} adhering to L${selectedDiagnosticLevel} descriptors.`}
@@ -967,7 +967,7 @@ function EmployeeValidationPage() {
                 {/* Evaluation Results Card */}
                 {diagnosticResult && (
                   <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-5 dark:border-emerald-900/50 dark:bg-emerald-950/20">
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-[#F3F4F6] flex items-center gap-2">
                       <Sparkles className="h-4 w-4 text-emerald-600" />
                       <span>Diagnostic Evaluation Breakdown</span>
                     </h4>
@@ -978,13 +978,13 @@ function EmployeeValidationPage() {
                         <div className="text-xl font-bold font-mono text-emerald-600">
                           {String(diagnosticResult.overall_score)}%
                         </div>
-                        <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+                        <span className="text-[11px] font-semibold text-[#9CA3AF]">
                           Threshold: 80.0%
                         </span>
                       </div>
                       <div className="rounded-lg bg-white p-3 shadow-xs dark:bg-slate-800">
                         <span className="text-slate-500">Validation Status:</span>
-                        <div className="text-base font-bold text-slate-900 dark:text-white mt-1">
+                        <div className="text-base font-bold text-[#F3F4F6] mt-1">
                           {diagnosticResult.overall_passed ? "PASSED (Demonstrated)" : "FAILED (Needs Foundation)"}
                         </div>
                         <span className="text-[11px] text-slate-500">
@@ -1015,11 +1015,11 @@ function EmployeeValidationPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <h2 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
                   <Compass className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
                   <span>Experience-Aware Role Gap Analysis</span>
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#9CA3AF]">
                   Combines verified experience, demonstrated competencies, and declared claims to construct an adaptive roadmap skipping prior competencies.
                 </p>
               </div>
@@ -1029,7 +1029,7 @@ function EmployeeValidationPage() {
                   aria-label="Target role and seniority"
                   value={selectedRoleId}
                   onChange={(e) => setSelectedRoleId(e.target.value)}
-                  className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold dark:border-slate-700 dark:bg-slate-800 text-slate-800 dark:text-slate-200"
+                  className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold dark:border-slate-700 dark:bg-slate-800 text-[#F3F4F6]"
                 >
                   <option value="">Select target role and seniority</option>
                   {rolesQuery.data?.map(role => <option key={role.id} value={role.id}>{role.name} · {role.seniority}</option>)}
@@ -1054,7 +1054,7 @@ function EmployeeValidationPage() {
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-4 text-xs">
                   <div className="rounded-xl border border-slate-200 p-4 bg-slate-50 dark:border-slate-800 dark:bg-slate-800/50">
                     <span className="text-slate-500">Verified Experience:</span>
-                    <div className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-1">
+                    <div className="text-xl font-bold font-mono text-[#F3F4F6] mt-1">
                       {gapsQuery.data.experience_profile?.total_experience_years ?? 0} years
                     </div>
                     <span className="text-[10px] text-slate-500">
@@ -1188,7 +1188,7 @@ function EmployeeValidationPage() {
       {activeTab === "hr_verification" && (
         <div className="space-y-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
               <ShieldCheck className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
               <span>HR Past Employment History Verification</span>
             </h2>
@@ -1200,7 +1200,7 @@ function EmployeeValidationPage() {
               <div className="rounded-xl border border-slate-200 p-4 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-800/30">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <span className="font-semibold text-slate-900 dark:text-white text-xs">
+                    <span className="font-semibold text-[#F3F4F6] text-xs">
                       Tech Solutions Inc. · Junior Backend Developer
                     </span>
                     <p className="text-[11px] text-slate-500">

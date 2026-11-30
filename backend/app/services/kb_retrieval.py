@@ -463,7 +463,13 @@ def search_roles_expanded(
         "expanded_terms": expanded_terms,
         "specializations": None,
         "clarification": None,
-        "resolution": ({"status":"unknown", "match_type":"unknown", "is_plausible":True, "can_generate":True, "query":q, "message":"No relevant role found"} if q and not results else None),
+        # Search suggestions do not make a governed-unknown title resolved.
+        # Preserve its generation eligibility when unrelated fuzzy results exist.
+        "resolution": (
+            {**resolved, "can_generate": True, "message": "No approved role framework found"}
+            if q and resolved.get("status") == "unknown" and resolved.get("is_plausible", True)
+            else ({"status":"unknown", "match_type":"unknown", "is_plausible":True, "can_generate":True, "query":q, "message":"No relevant role found"} if q and not results else None)
+        ),
         "results": results[:limit],
     }
 

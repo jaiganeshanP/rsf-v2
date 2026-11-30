@@ -50,7 +50,7 @@ export default function ImportCentrePage() {
     setIsProcessing(true);
     try {
       const token = typeof window !== "undefined" ? localStorage.getItem("token") || "" : "";
-      let formData = new FormData();
+      const formData = new FormData();
       if (fileObject) {
         formData.append("file", fileObject);
       } else if (pastedData.trim()) {
@@ -112,7 +112,7 @@ export default function ImportCentrePage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
+        <h1 className="text-2xl font-bold tracking-tight text-[#F3F4F6] flex items-center gap-2">
           <Upload className="text-indigo-600 dark:text-indigo-400" /> Enterprise Import Centre
         </h1>
         <p className="text-sm text-slate-500">
@@ -167,11 +167,11 @@ export default function ImportCentrePage() {
       {/* STEP 1: ADD DATA */}
       {step === 1 && (
         <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 space-y-4">
-          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">Step 1: Upload File or Paste Rows</h2>
+          <h2 className="text-base font-bold text-[#F3F4F6]">Step 1: Upload File or Paste Rows</h2>
 
           <div className="rounded-lg border-2 border-dashed border-slate-200 p-8 text-center hover:border-indigo-400 transition cursor-pointer dark:border-slate-800">
             <FileSpreadsheet size={36} className="mx-auto text-slate-400" />
-            <p className="mt-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
+            <p className="mt-2 text-sm font-semibold text-[#9CA3AF]">
               Drop your CSV or Excel (.xlsx) file here, or browse
             </p>
             <p className="text-xs text-slate-400 mt-1">Limit: 100,000 rows or 25 MB</p>
@@ -195,7 +195,7 @@ export default function ImportCentrePage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
               Or paste tabular rows directly (TSV / CSV format)
             </label>
             <textarea
@@ -225,7 +225,7 @@ export default function ImportCentrePage() {
         <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 space-y-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">Step 2: Pre-Commit Validation Report</h2>
+              <h2 className="text-base font-bold text-[#F3F4F6]">Step 2: Pre-Commit Validation Report</h2>
               <p className="text-xs text-slate-500">
                 Every row evaluated against database integrity rules. Unrecognized employee titles routed to Role Resolution.
               </p>
@@ -271,8 +271,8 @@ export default function ImportCentrePage() {
                 {rows.map((r) => (
                   <tr key={r.row_num} className="hover:bg-slate-50/50">
                     <td className="px-3 py-2 font-mono text-slate-400">#{r.row_num}</td>
-                    <td className="px-3 py-2 font-semibold text-slate-700 dark:text-slate-300">{r.entity}</td>
-                    <td className="px-3 py-2 font-medium text-slate-900 dark:text-slate-100">{r.name}</td>
+                    <td className="px-3 py-2 font-semibold text-[#9CA3AF]">{r.entity}</td>
+                    <td className="px-3 py-2 font-medium text-[#F3F4F6]">{r.name}</td>
                     <td className="px-3 py-2">
                       <span
                         className={`rounded px-2 py-0.5 font-bold text-[10px] ${
@@ -290,7 +290,7 @@ export default function ImportCentrePage() {
                         {r.action}
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-slate-600 dark:text-slate-400">{r.details}</td>
+                    <td className="px-3 py-2 text-[#9CA3AF]">{r.details}</td>
                   </tr>
                 ))}
               </tbody>

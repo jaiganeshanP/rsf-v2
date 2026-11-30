@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
+import { EducationalReelsCard } from "@/components/learning/EducationalReelsCard";
 
 interface TaskItem {
   id: number;
@@ -120,14 +121,14 @@ export default function MyLearningPage() {
         <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
           <Link href="/me" className="hover:text-indigo-600">My Dashboard</Link>
           <ChevronRight className="h-3 w-3" />
-          <span className="text-slate-800 dark:text-zinc-200">My Learning</span>
+          <span className="text-[#F3F4F6]">My Learning</span>
         </div>
         <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
+            <h1 className="text-2xl font-bold tracking-tight text-[#F3F4F6]">
               My Learning Workspace
             </h1>
-            <p className="text-sm text-slate-500 dark:text-zinc-400">
+            <p className="text-sm text-[#9CA3AF]">
               Manage your assigned development tasks, active study modules, and submit completion deliverables.
             </p>
           </div>
@@ -215,7 +216,7 @@ export default function MyLearningPage() {
         {filteredTasks.length === 0 ? (
           <div className="rounded-xl border border-dashed border-slate-200 bg-white p-12 text-center dark:border-zinc-800 dark:bg-zinc-900">
             <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-500" />
-            <p className="mt-2 text-sm font-semibold text-slate-800 dark:text-zinc-200">No tasks in this category</p>
+            <p className="mt-2 text-sm font-semibold text-[#F3F4F6]">No tasks in this category</p>
             <p className="text-xs text-slate-500">You are all caught up! Browse your complete learning catalog or request new assignments.</p>
           </div>
         ) : (
@@ -228,7 +229,7 @@ export default function MyLearningPage() {
                 className={`rounded-xl border bg-white p-5 shadow-sm transition dark:bg-zinc-900 ${
                   task.is_overdue
                     ? "border-rose-300 bg-rose-50/20 dark:border-rose-900/50"
-                    : "border-slate-200 dark:border-zinc-800"
+                    : "border-white/10"
                 }`}
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -259,11 +260,11 @@ export default function MyLearningPage() {
                         </span>
                       )}
                     </div>
-                    <h3 className="text-base font-bold text-slate-900 dark:text-zinc-100">
+                    <h3 className="text-base font-bold text-[#F3F4F6]">
                       {task.title}
                     </h3>
                     {task.description && (
-                      <p className="text-xs text-slate-600 dark:text-zinc-400 max-w-2xl">
+                      <p className="text-xs text-[#9CA3AF] max-w-2xl">
                         {task.description}
                       </p>
                     )}
@@ -387,6 +388,11 @@ export default function MyLearningPage() {
             );
           })
         )}
+      </div>
+
+      {/* Synchronized Educational Reels from Pixel Courses API */}
+      <div className="mt-10">
+        <EducationalReelsCard title="Educational Micro-Learning Reels" />
       </div>
     </div>
   );

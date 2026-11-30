@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import logging
 import uuid
 from typing import Any
 from datetime import datetime, timezone
@@ -23,6 +22,11 @@ from app.models import (
     CompanyMobilitySettings,
     EmployeeCareerAspiration,
     CareerMoveDecision,
+    DataChangeHistory,
+    DepartmentProfile,
+    UserNotification,
+    WorkforcePlan,
+    WorkforcePlanRole,
 )
 from app.schemas import (
     RoleComparisonMetricsOut,
@@ -45,11 +49,11 @@ from app.services.career_mobility_engine import (
     get_or_create_mobility_settings,
     suggest_candidate_career_paths,
     create_learning_plan_from_readiness_gaps,
+    create_career_move_proposal,
     get_related_roles,
     CAREER_LEVEL_RANKS,
 )
-
-logger = logging.getLogger(__name__)
+from app.services.workforce_planning_engine import calculate_workforce_plan
 
 router = APIRouter(prefix="/mobility", tags=["Career Mobility"])
 
@@ -71,16 +75,23 @@ def _employee(db,user,employee_id,owner=False,private=False,reason=None,target_r
     emp=db.get(Employee,employee_id)
     if not emp:raise HTTPException(404,"Employee not found")
     _tenant(user,emp.company_id)
-    own = (user.employee_id == employee_id) or (user.email and emp.email and user.email.lower() == emp.email.lower())
-    if own and not user.employee_id:
-        user.employee_id = emp.id
-        db.commit()
+    own = user.employee_id == employee_id
     if owner and not own:raise HTTPException(403,"Only the employee can change their aspirations")
     if user.role=="employee" and not own:raise HTTPException(403,"Access denied")
     if user.role=="manager" and not own:
         if not user.employee_id or emp.manager_id!=user.employee_id:raise HTTPException(403,"Assigned team access only")
         if private and not db.scalar(select(EmployeeCareerAspiration.id).where(EmployeeCareerAspiration.employee_id==employee_id,EmployeeCareerAspiration.shared_with_manager==True,*([EmployeeCareerAspiration.target_role_id==target_role_id] if target_role_id else [])).limit(1)):
             raise HTTPException(403,"Employee has not shared career information")
+    if user.role == "dept_head" and not own:
+        department_head = db.get(Employee, user.employee_id) if user.employee_id else None
+        if (
+            not department_head
+            or department_head.company_id != emp.company_id
+            or department_head.department_id != emp.department_id
+        ):
+            raise HTTPException(403, "Assigned department access only")
+    if private and not own and user.role not in ("manager", "hr_admin", "org_admin", "platform_admin", "super_admin"):
+        raise HTTPException(403, "Individual career information is restricted")
     if private and not own and user.role in ("hr_admin","org_admin","platform_admin","super_admin"):
         if not reason or len(reason.strip())<3:raise HTTPException(403,"A reason is required to access individual career information")
         from app.models import DataChangeHistory
@@ -739,19 +750,9 @@ def get_aspirations(
     current_user: User = Depends(get_current_user),
 ):
     """Retrieve employee aspirations. Enforces CM-10 manager sharing privacy."""
-    target_emp_id = employee_id
+    target_emp_id = employee_id or current_user.employee_id
     if not target_emp_id:
-        if current_user.employee_id:
-            target_emp_id = current_user.employee_id
-        else:
-            # Fallback by matching employee email to support administrators who are also employees
-            emp_by_email = db.execute(select(Employee).where(Employee.email == current_user.email)).scalar_one_or_none()
-            if emp_by_email:
-                target_emp_id = emp_by_email.id
-                current_user.employee_id = emp_by_email.id
-                db.commit()
-            else:
-                return []
+        return []
 
     emp = db.execute(select(Employee).where(Employee.id == target_emp_id)).scalar_one_or_none()
     if not emp:
@@ -803,15 +804,9 @@ def create_or_update_aspiration(
 ):
     eff_emp_id = employee_id or current_user.employee_id
     if not eff_emp_id:
-        emp_by_email = db.execute(select(Employee).where(Employee.email == current_user.email)).scalar_one_or_none()
-        if emp_by_email:
-            eff_emp_id = emp_by_email.id
-            current_user.employee_id = emp_by_email.id
-            db.commit()
-    if not eff_emp_id:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="An assigned employee account is required to record career aspirations")
     _employee(db,current_user,eff_emp_id,owner=True)
-    emp = db.execute(select(Employee).where(Employee.id == eff_emp_id)).scalar_one_or_none()
+    emp = db.scalar(select(Employee).where(Employee.id == eff_emp_id).with_for_update())
     if not emp:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Employee {eff_emp_id} not found")
 
@@ -827,6 +822,14 @@ def create_or_update_aspiration(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Current assigned role cannot be selected as a career mobility aspiration. Choose an alternative target role.",
         )
+
+    duplicate = db.scalar(select(EmployeeCareerAspiration.id).where(
+        EmployeeCareerAspiration.employee_id == eff_emp_id,
+        EmployeeCareerAspiration.target_role_id == target_role.id,
+        EmployeeCareerAspiration.aspiration_type != payload.aspiration_type,
+    ))
+    if duplicate:
+        raise HTTPException(409, "This role is already selected in the other career destination")
 
     # Upsert aspiration for this aspiration_type (PRIMARY / SECONDARY)
     existing = db.execute(
@@ -853,10 +856,14 @@ def create_or_update_aspiration(
         )
         db.add(aspiration)
 
+    readiness = calculate_employee_readiness(db, eff_emp_id, target_role.id)
+    if any(not skill.is_met for skill in readiness.skills):
+        create_learning_plan_from_readiness_gaps(
+            db, eff_emp_id, target_role.id, current_user.id, payload.aspiration_type,
+            readiness=readiness, commit=False,
+        )
     db.commit()
     db.refresh(aspiration)
-
-    readiness = calculate_employee_readiness(db, eff_emp_id, payload.target_role_id)
 
     return EmployeeCareerAspirationOut(
         id=aspiration.id,
@@ -990,11 +997,20 @@ def create_plan_from_aspiration(
 @router.get("/decisions", response_model=list[CareerMoveDecisionOut])
 def list_career_move_decisions(
     status_filter: str | None = Query(None, alias="status"),
+    company_id: str | None = Query(None),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    eff_company_id = _company(current_user)
-    q = select(CareerMoveDecision).where(CareerMoveDecision.company_id == eff_company_id)
+    role = current_user.role
+    if role not in ("employee", "manager", "dept_head", "hr_admin", "org_admin", "platform_admin", "super_admin"):
+        raise HTTPException(403, "Career move records are restricted")
+    scope = get_scoped_company_id(current_user)
+    if scope and company_id and company_id != scope:
+        raise HTTPException(404, "Organisation not found")
+    eff_company_id = scope or company_id
+    q = select(CareerMoveDecision)
+    if eff_company_id:
+        q = q.where(CareerMoveDecision.company_id == eff_company_id)
     if status_filter:
         q = q.where(CareerMoveDecision.decision_status == status_filter)
 
@@ -1002,6 +1018,13 @@ def list_career_move_decisions(
     elif current_user.role=="manager":
         team=select(Employee.id).where(Employee.manager_id==current_user.employee_id,Employee.company_id==eff_company_id) if current_user.employee_id else select(Employee.id).where(False)
         q=q.where(CareerMoveDecision.employee_id.in_(team))
+    elif role == "dept_head":
+        head = db.get(Employee, current_user.employee_id) if current_user.employee_id else None
+        if not head or head.company_id != eff_company_id:
+            raise HTTPException(403, "An assigned department is required")
+        q = q.where(CareerMoveDecision.employee_id.in_(select(Employee.id).where(
+            Employee.company_id == eff_company_id, Employee.department_id == head.department_id,
+        )))
     decisions = db.execute(q.order_by(CareerMoveDecision.created_at.desc())).scalars().all()
     results = []
     for d in decisions:
@@ -1039,6 +1062,8 @@ def propose_career_move(
     current_user: User = Depends(get_current_user),
 ):
     """Propose an official career move (CM-16). Never automatically promotes."""
+    if current_user.role not in ("employee", "manager", "dept_head", "hr_admin", "org_admin", "platform_admin", "super_admin"):
+        raise HTTPException(403, "Career move proposal permission required")
     emp = db.execute(select(Employee).where(Employee.id == payload.employee_id)).scalar_one_or_none()
     if not emp:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Employee {payload.employee_id} not found")
@@ -1052,39 +1077,12 @@ def propose_career_move(
     _employee(db,current_user,emp.id)
     _tenant(current_user,to_role.company_id)
 
-    # Calculate readiness snapshot
-    readiness = calculate_employee_readiness(db, emp.id, payload.to_role_id)
-
-    # Check path and skip-level
-    s_rank = CAREER_LEVEL_RANKS.get(from_role.career_level.lower().strip(), 3) if from_role else 3
-    t_rank = CAREER_LEVEL_RANKS.get(to_role.career_level.lower().strip(), 3)
-    is_skip_level = (t_rank - s_rank) >= 2 or from_role.job_family != to_role.job_family
-
-    existing_path = db.execute(
-        select(CareerPath).where(
-            CareerPath.from_role_id == emp.role_id,
-            CareerPath.to_role_id == payload.to_role_id,
-            CareerPath.status == "Published",
+    try:
+        decision = create_career_move_proposal(
+            db, emp, to_role, current_user.id, effective_date=payload.effective_date, notes=payload.notes,
         )
-    ).scalar_one_or_none()
-
-    dec_id = f"CMD-{uuid.uuid4().hex[:8].upper()}"
-    decision = CareerMoveDecision(
-        id=dec_id,
-        company_id=emp.company_id,
-        employee_id=emp.id,
-        from_role_id=emp.role_id,
-        to_role_id=payload.to_role_id,
-        career_path_id=existing_path.id if existing_path else None,
-        decision_status="PROPOSED",
-        is_skip_level_or_track_change=is_skip_level,
-        proposed_by_user_id=current_user.id,
-        readiness_percentage=readiness.share_met_percent,
-        readiness_band=readiness.readiness_band,
-        effective_date=payload.effective_date,
-        notes=payload.notes,
-    )
-    db.add(decision)
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
     db.commit()
     db.refresh(decision)
 
@@ -1118,7 +1116,7 @@ def act_on_career_move_decision(
 ):
     """Review, recommend, approve or reject career move (CM-16)."""
     decision = db.execute(
-        select(CareerMoveDecision).where(CareerMoveDecision.id == decision_id)
+        select(CareerMoveDecision).where(CareerMoveDecision.id == decision_id).with_for_update()
     ).scalar_one_or_none()
     if not decision:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Decision record not found")
@@ -1128,7 +1126,10 @@ def act_on_career_move_decision(
     if current_user.role not in ("manager", "hr_admin", "org_admin", "platform_admin", "super_admin"):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Approver permission required")
 
-    emp = db.execute(select(Employee).where(Employee.id == decision.employee_id)).scalar_one_or_none()
+    if decision.decision_status in ("APPROVED", "REJECTED"):
+        raise HTTPException(409, "This career move already has a final decision")
+
+    emp = db.scalar(select(Employee).where(Employee.id == decision.employee_id).with_for_update())
     from_r = db.execute(select(JobRole).where(JobRole.id == decision.from_role_id)).scalar_one_or_none()
     to_r = db.execute(select(JobRole).where(JobRole.id == decision.to_role_id)).scalar_one_or_none()
 
@@ -1140,7 +1141,7 @@ def act_on_career_move_decision(
         if action_payload.notes:
             decision.notes = f"{decision.notes or ''}\nRejection note: {action_payload.notes}".strip()
     elif action_payload.action == "APPROVE":
-        if current_user.role not in ("hr_admin", "org_admin", "platform_admin"):
+        if current_user.role not in ("hr_admin", "org_admin", "platform_admin", "super_admin"):
             raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only HR or Org Admin can approve moves")
 
         decision.decision_status = "APPROVED"
@@ -1148,10 +1149,42 @@ def act_on_career_move_decision(
         if decision.is_skip_level_or_track_change and not decision.executive_approver_id:
             raise HTTPException(409,"Skip-level or track-change moves require a separately recorded additional approval; no employee assignment changed")
 
-        # Officially execute the move in PostgreSQL
-        if emp:
-            emp.role_id = decision.to_role_id
-            logger.info("Executed official career move for employee %s to role %s", emp.id, decision.to_role_id)
+        if not emp or emp.role_id != decision.from_role_id:
+            raise HTTPException(409, "The employee's current role has changed. Review a new move decision.")
+        if not to_r or to_r.company_id != emp.company_id:
+            raise HTTPException(409, "The target role is unavailable in the employee's organisation")
+
+        target_department = db.get(DepartmentProfile, to_r.department_id)
+        if target_department and not target_department.is_active:
+            raise HTTPException(409, "The target department is inactive")
+        previous_department = emp.department_id
+        emp.role_id = decision.to_role_id
+        emp.department_id = to_r.department_id
+        db.add(DataChangeHistory(
+            entity_table="employees", entity_id=emp.id, change_type="career_move",
+            actor_user_id=current_user.id,
+            before_json={"role_id": decision.from_role_id, "department_id": previous_department},
+            after_json={"role_id": decision.to_role_id, "department_id": emp.department_id, "decision_id": decision.id},
+            reason=action_payload.notes,
+        ))
+        db.flush()
+        impacted_plans = db.scalars(select(WorkforcePlan.id).where(
+            WorkforcePlan.company_id == emp.company_id,
+            WorkforcePlan.status == "Draft",
+            WorkforcePlan.id.in_(select(WorkforcePlanRole.plan_id).where(
+                WorkforcePlanRole.role_id.in_((decision.from_role_id, decision.to_role_id))
+            )),
+        ).order_by(WorkforcePlan.id).with_for_update()).all()
+        for plan_id in impacted_plans:
+            calculate_workforce_plan(db, plan_id)
+        for employee_user_id in db.scalars(select(User.id).where(
+            User.company_id == emp.company_id, User.employee_id == emp.id, User.is_active.is_(True)
+        )):
+            db.add(UserNotification(
+                user_id=employee_user_id, tenant_id=emp.company_id, category="CAREER_MOVE",
+                title="Career move approved", message=f"Your role assignment changed to {to_r.job_title}.",
+                action_url="/me/career",
+            ))
 
     decision.updated_at = datetime.now(timezone.utc)
     db.commit()

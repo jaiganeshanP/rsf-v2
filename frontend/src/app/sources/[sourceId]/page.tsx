@@ -226,7 +226,7 @@ export default function SourceDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <span className="font-mono text-xs text-slate-500">{source.source_uid}</span>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{source.name}</h1>
+          <h1 className="text-2xl font-bold text-[#F3F4F6]">{source.name}</h1>
           <p className="text-xs text-slate-600 dark:text-slate-300">
             {source.base_url} · {source.country_code} · {source.language_code} ·{" "}
             {source.category_slug}
@@ -322,7 +322,7 @@ export default function SourceDetailPage() {
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <section className="rsf-card-lift rounded-xl border border-slate-200 bg-white p-5 shadow-sm text-xs space-y-2">
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+          <h2 className="text-sm font-semibold text-[#F3F4F6]">
             Permission & Compliance Classification
           </h2>
           <div>
@@ -354,7 +354,7 @@ export default function SourceDetailPage() {
         </section>
 
         <section className="rsf-card-lift rounded-xl border border-slate-200 bg-white p-5 shadow-sm text-xs space-y-2">
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+          <h2 className="text-sm font-semibold text-[#F3F4F6]">
             Health & Extraction Rules
           </h2>
           <div>
@@ -430,11 +430,11 @@ export default function SourceDetailPage() {
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                 <Database className="h-4 w-4" />
               </span>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              <h2 className="text-base font-bold text-[#F3F4F6]">
                 Harvested Market Data & Skills ({records.length})
               </h2>
             </div>
-            <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+            <p className="mt-1 text-xs text-[#9CA3AF]">
               Live job postings, skill requirements, and 5-factor quality scores harvested from this source.
             </p>
           </div>
@@ -463,20 +463,20 @@ export default function SourceDetailPage() {
         {/* Quick summary metric cards */}
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rsf-card-lift rounded-xl border border-slate-100 bg-slate-50/70 p-3 dark:border-zinc-800/80 dark:bg-zinc-800/40">
-            <div className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">Total Postings</div>
-            <div className="mt-1 text-lg font-bold text-slate-900 dark:text-white">{records.length}</div>
+            <div className="text-[11px] font-medium text-[#9CA3AF]">Total Postings</div>
+            <div className="mt-1 text-lg font-bold text-[#F3F4F6]">{records.length}</div>
           </div>
           <div className="rsf-card-lift rounded-xl border border-slate-100 bg-slate-50/70 p-3 dark:border-zinc-800/80 dark:bg-zinc-800/40">
-            <div className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">Validated Records</div>
+            <div className="text-[11px] font-medium text-[#9CA3AF]">Validated Records</div>
             <div className="mt-1 text-lg font-bold text-emerald-600 dark:text-emerald-400">{validatedCount}</div>
           </div>
           <div className="rsf-card-lift rounded-xl border border-slate-100 bg-slate-50/70 p-3 dark:border-zinc-800/80 dark:bg-zinc-800/40">
-            <div className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">Unique Skills Extracted</div>
+            <div className="text-[11px] font-medium text-[#9CA3AF]">Unique Skills Extracted</div>
             <div className="mt-1 text-lg font-bold text-indigo-600 dark:text-indigo-400">{uniqueSkillsCount}</div>
           </div>
           <div className="rsf-card-lift rounded-xl border border-slate-100 bg-slate-50/70 p-3 dark:border-zinc-800/80 dark:bg-zinc-800/40">
-            <div className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">Evidence Quality Avg</div>
-            <div className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
+            <div className="text-[11px] font-medium text-[#9CA3AF]">Evidence Quality Avg</div>
+            <div className="mt-1 text-lg font-bold text-[#F3F4F6]">
               {records.length > 0 && records[0].quality
                 ? `${Math.round(records.reduce((acc, r) => acc + (r.quality?.confidence_score || 0), 0) / records.length)}%`
                 : "—"}
@@ -497,7 +497,7 @@ export default function SourceDetailPage() {
           ) : (
             <table className="min-w-full divide-y divide-slate-200 text-left text-xs dark:divide-zinc-800">
               <thead>
-                <tr className="text-[11px] font-semibold uppercase text-slate-500 dark:text-zinc-400">
+                <tr className="text-[11px] font-semibold uppercase text-[#9CA3AF]">
                   <th className="py-2.5 pr-3">Role & Posting Title</th>
                   <th className="py-2.5 pr-3">Company & Region</th>
                   <th className="py-2.5 pr-3">Harvested Skills</th>
@@ -523,7 +523,7 @@ export default function SourceDetailPage() {
                       className="cursor-pointer transition hover:bg-slate-50/80 dark:hover:bg-zinc-800/50"
                     >
                       <td className="py-2.5 pr-3">
-                        <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <div className="font-semibold text-[#F3F4F6] flex items-center gap-1.5">
                           <span>{role}</span>
                           {rec.source_url && (
                             <a
@@ -541,7 +541,7 @@ export default function SourceDetailPage() {
                         <div className="font-mono text-[10px] text-slate-400">{rec.record_uid}</div>
                       </td>
                       <td className="py-2.5 pr-3">
-                        <div className="text-slate-800 dark:text-zinc-200">{company}</div>
+                        <div className="text-[#F3F4F6]">{company}</div>
                         <div className="text-[11px] text-slate-400">{country}</div>
                       </td>
                       <td className="py-2.5 pr-3 max-w-xs">
@@ -587,7 +587,7 @@ export default function SourceDetailPage() {
                           <span className="text-slate-400">—</span>
                         )}
                       </td>
-                      <td className="py-2.5 font-mono text-[11px] text-slate-500 dark:text-zinc-400">
+                      <td className="py-2.5 font-mono text-[11px] text-[#9CA3AF]">
                         {dateStr}
                       </td>
                     </tr>
@@ -606,7 +606,7 @@ export default function SourceDetailPage() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="font-mono text-xs text-slate-400">{selectedRecord.record_uid}</span>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                <h3 className="text-lg font-bold text-[#F3F4F6]">
                   {selectedRecord.normalized?.canonical_role || selectedRecord.normalized?.raw_title || "Extracted Record"}
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -644,23 +644,23 @@ export default function SourceDetailPage() {
                   <div className="mt-2 grid grid-cols-3 gap-2 text-center text-[11px]">
                     <div className="rounded bg-white p-1.5 dark:bg-zinc-900">
                       <div className="text-slate-400">Completeness</div>
-                      <div className="font-bold text-slate-900 dark:text-white">{selectedRecord.quality.completeness_score}%</div>
+                      <div className="font-bold text-[#F3F4F6]">{selectedRecord.quality.completeness_score}%</div>
                     </div>
                     <div className="rounded bg-white p-1.5 dark:bg-zinc-900">
                       <div className="text-slate-400">Validity</div>
-                      <div className="font-bold text-slate-900 dark:text-white">{selectedRecord.quality.validity_score}%</div>
+                      <div className="font-bold text-[#F3F4F6]">{selectedRecord.quality.validity_score}%</div>
                     </div>
                     <div className="rounded bg-white p-1.5 dark:bg-zinc-900">
                       <div className="text-slate-400">Reliability</div>
-                      <div className="font-bold text-slate-900 dark:text-white">{selectedRecord.quality.reliability_score}%</div>
+                      <div className="font-bold text-[#F3F4F6]">{selectedRecord.quality.reliability_score}%</div>
                     </div>
                     <div className="rounded bg-white p-1.5 dark:bg-zinc-900">
                       <div className="text-slate-400">Freshness</div>
-                      <div className="font-bold text-slate-900 dark:text-white">{selectedRecord.quality.freshness_score}%</div>
+                      <div className="font-bold text-[#F3F4F6]">{selectedRecord.quality.freshness_score}%</div>
                     </div>
                     <div className="rounded bg-white p-1.5 dark:bg-zinc-900">
                       <div className="text-slate-400">Verification</div>
-                      <div className="font-bold text-slate-900 dark:text-white">{selectedRecord.quality.verification_score}%</div>
+                      <div className="font-bold text-[#F3F4F6]">{selectedRecord.quality.verification_score}%</div>
                     </div>
                     <div className="rounded bg-emerald-50 p-1.5 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200">
                       <div>Confidence</div>
@@ -695,7 +695,7 @@ export default function SourceDetailPage() {
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm text-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Recent Crawl Jobs</h2>
+            <h2 className="text-sm font-semibold text-[#F3F4F6]">Recent Crawl Jobs</h2>
             <p className="mt-0.5 text-[11px] text-slate-500">
               Audit trail of automated and manual crawls, policy enforcement, and extraction results.
             </p>
@@ -720,7 +720,7 @@ export default function SourceDetailPage() {
                 <tr key={j.id} className="hover:bg-slate-50/70 transition-colors">
                   <td className="py-2 px-3 font-mono text-[11px]">{j.job_uid}</td>
                   <td className="py-2 px-3 max-w-[200px]">
-                    <div className="font-semibold text-slate-800 dark:text-slate-200 truncate">
+                    <div className="font-semibold text-[#F3F4F6] truncate">
                       {j.source_name || source.name}
                     </div>
                     <a
@@ -809,7 +809,7 @@ export default function SourceDetailPage() {
       </section>
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm text-xs">
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+        <h2 className="text-sm font-semibold text-[#F3F4F6]">
           Operational & Error Logs
         </h2>
         <div className="mt-3 space-y-2">
@@ -850,7 +850,7 @@ export default function SourceDetailPage() {
                 <ShieldCheck className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-[#F3F4F6]">
                   Admin Source Policy Review & Compliance Authorization
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -900,7 +900,7 @@ export default function SourceDetailPage() {
               className="mt-4 space-y-4 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-800 dark:text-slate-200">
+                <label className="block font-semibold text-[#F3F4F6]">
                   Policy Decision:
                 </label>
                 <div className="mt-2 space-y-2">
@@ -953,7 +953,7 @@ export default function SourceDetailPage() {
                         className="mt-0.5"
                       />
                       <div>
-                        <div className="font-semibold text-slate-900 dark:text-white">{opt.title}</div>
+                        <div className="font-semibold text-[#F3F4F6]">{opt.title}</div>
                         <div className="text-[11px] text-slate-600 dark:text-slate-300 font-normal">
                           {opt.desc}
                         </div>
@@ -965,7 +965,7 @@ export default function SourceDetailPage() {
 
               {reviewDecision === "APPROVED_WITH_RESTRICTIONS" && (
                 <div>
-                  <label className="block font-semibold text-slate-800 dark:text-slate-200">
+                  <label className="block font-semibold text-[#F3F4F6]">
                     Enforced Crawl Delay (seconds):
                   </label>
                   <input
@@ -980,7 +980,7 @@ export default function SourceDetailPage() {
               )}
 
               <div>
-                <label className="block font-semibold text-slate-800 dark:text-slate-200">
+                <label className="block font-semibold text-[#F3F4F6]">
                   Review Justification & Audit Notes (Recorded with reviewer ID & timestamp):
                 </label>
                 <textarea

@@ -270,6 +270,12 @@ def seed_skillprint_catalogue(db: Session) -> dict[str, int]:
         return slug
 
     existing_skills = list(db.scalars(select(Skill)))
+    # Imported legacy skills predate category_slug. Backfill them with a
+    # canonical category before adding newer catalogue skills.
+    for skill in existing_skills:
+        if not skill.category_slug:
+            skill.category_slug = _ensure_category_slug(skill.category or "Uncategorized")
+    db.flush()
     existing_meta = {m.skill_id: m for m in db.scalars(select(SkillLibraryMetadata))}
     reserved = {t.normalized_term for t in db.scalars(select(SkillIdentityTerm).where(SkillIdentityTerm.scope_key == "global"))}
 

@@ -134,8 +134,12 @@ test("From Taxonomy to Talent Mobility on a fresh Acme database", async ({ brows
       const plans = await json(await requestAs(employee).get(`${api}/learning/roadmaps`));
       const saved = plans.find((row: { plan_uid: string }) => row.plan_uid === plan.plan_uid);
       const details = await json(await requestAs(employee).get(`${api}/learning/roadmaps/${saved.id}`));
-      expect(Object.values(details.stages).flat()).toEqual([
+      const items = Object.values(details.stages as Record<string, { gap: number; status: string }[]>).flat();
+      expect(items.filter(item => item.gap > 0)).toEqual([
         expect.objectContaining({ skill_name: "Risk Control Testing", current_level: 3, target_level: 4, gap: 1 }),
+      ]);
+      expect(items.filter(item => item.gap === 0)).toEqual([
+        expect.objectContaining({ skill_name: "Model Validation", status: "completed", gap: 0 }),
       ]);
       await employee.goto("/learning/tasks");
       await expect(employee.getByText("Test a synthetic approval control", { exact: true }).first()).toBeVisible();
@@ -167,7 +171,7 @@ test("From Taxonomy to Talent Mobility on a fresh Acme database", async ({ brows
         ]));
       }
       const recalculation = executive.waitForResponse(res => res.url().endsWith("/calculate") && res.request().method() === "POST");
-      await executive.getByRole("button", { name: "Recalculate", exact: true }).click();
+      await executive.getByRole("button", { name: "Recalculate Capacity", exact: true }).click();
       const projection = await json(await recalculation);
       expect(projection.roles).toEqual(expect.arrayContaining([
         expect.objectContaining({ role_id: "ACME-SENIOR", current_headcount: 0, planned_headcount: 3 }),

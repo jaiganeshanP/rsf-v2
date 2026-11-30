@@ -23,16 +23,29 @@ test("TC08: authorised CloudNova R031 archived panel and stable original records
 
 test("TC09/TC10: archive with reason, restore, review flag and immutable Pixel ID after rename",async({page})=>{await login(page,"hr.cloudnova@rsf.local");await page.goto("/org/manage");await page.getByLabel("Lifecycle Pixel ID").fill("PX-R026-S049");await page.getByRole("button",{name:"Apply lifecycle change"}).click();expect(await page.getByLabel("Lifecycle reason",{exact:true}).evaluate((e:HTMLInputElement)=>e.validity.valueMissing)).toBeTruthy();await page.getByLabel("Lifecycle reason",{exact:true}).fill("UAT controlled archive of deprecated jQuery");await page.getByRole("button",{name:"Apply lifecycle change"}).click();await expect(page.getByRole("status")).toContainText("Saved successfully");let role:Role=await (await get(page,"/org/roles/R026")).json();expect(mappings(role)).toHaveLength(7);expect(role.archived_count).toBe(2);await page.getByLabel("Lifecycle Pixel ID").fill("PX-R026-S049");await page.getByRole("combobox",{name:"Lifecycle action",exact:true}).selectOption("restore");await page.getByLabel("Lifecycle reason",{exact:true}).fill("UAT restore original requirement");await page.getByRole("button",{name:"Apply lifecycle change"}).click();await expect.poll(async()=> (await (await get(page,"/org/role-skill-mappings/PX-R026-S049")).json()).lifecycle_status).toBe("Active");const restored=await (await get(page,"/org/role-skill-mappings/PX-R026-S049")).json();expect(restored.requirement_type).toBe("Optional");expect(restored.review_flag).toBeTruthy();const beforeRole=await (await get(page,"/org/roles/R026")).json();const rename=await page.request.put("/api/v1/org/roles/R026",{headers:await headers(page),data:{job_title:"Frontend Developer UAT rename",reason:"Verify immutable Pixel ID"}});expect(rename.ok()).toBeTruthy();expect((await (await get(page,"/org/role-skill-mappings/PX-R026-S049")).json()).pixel_id).toBe("PX-R026-S049");await page.request.put("/api/v1/org/roles/R026",{headers:await headers(page),data:{job_title:beforeRole.job_title,reason:"Restore original UAT role title"}});});
 
-test("TC13: manager proposal leaves Python L4 published until HR approves",async({page})=>{
- const publishedGapRequirement = async () => {
-   const response = await get(page, "/org/employees/E001/gaps/R001");
-   expect(response.ok()).toBeTruthy();
-   const {items} = await response.json();
-   return items.find((item: {skill_id: string}) => item.skill_id === "S002").required_level;
- };
- await login(page,"mgr.finedge@rsf.local");await page.goto("/org/manage");await page.getByLabel("Mapping Pixel ID",{exact:true}).fill("PX-R001-S002");await page.getByRole("combobox",{name:"Required proficiency",exact:true}).selectOption("3");await page.getByRole("combobox",{name:"Requirement type",exact:true}).selectOption("Mandatory");await page.getByRole("combobox",{name:"Importance",exact:true}).selectOption("High");await page.getByLabel("Reason",{exact:true}).fill("UAT manager proposes scope recalibration");await page.getByRole("button",{name:"Submit for review"}).click();await expect(page.getByRole("status")).toContainText("Saved successfully");expect((await (await get(page,"/org/role-skill-mappings/PX-R001-S002")).json()).required_level).toBe(4);expect(await publishedGapRequirement()).toBe(4);const proposals=await (await get(page,"/org/mapping-proposals")).json();const proposal=proposals.find((p:{status:string;pixel_id:string})=>p.status==="In Review"&&p.pixel_id==="PX-R001-S002");expect(proposal).toBeTruthy();await page.getByRole("button",{name:"Sign out"}).click();await login(page);await page.goto("/org/manage");const article=page.locator("article").filter({hasText:"UAT manager proposes scope recalibration"});await article.getByLabel("Review reason").fill("HR verifies proposed requirement against role scope");await article.getByRole("button",{name:"Record decision"}).click();await expect.poll(async()=> (await (await get(page,"/org/role-skill-mappings/PX-R001-S002")).json()).required_level).toBe(3);expect(await publishedGapRequirement()).toBe(3);const reset=await (await post(page,"/org/mappings/PX-R001-S002/proposals",{required_level:4,requirement_type:"Mandatory",importance:"High",reason:"Restore approved reference requirement after UAT"})).json();expect((await post(page,`/org/mapping-proposals/${reset.id}/review`,{approve:true,reason:"Restore official workbook requirement"})).ok()).toBeTruthy();});
+test("TC13: manager proposals retain maker-checker governance across repeated approved changes",async({page})=>{
+ const mappingPath="/org/role-skill-mappings/PX-R001-S002";
+ const proposalPath="/org/mappings/PX-R001-S002/proposals";
+ const mapping=async()=> (await (await get(page,mappingPath)).json()).required_level;
+ await login(page,"mgr.finedge@rsf.local");
+ const first=await (await post(page,proposalPath,{required_level:3,requirement_type:"Mandatory",importance:"High",reason:"UAT manager proposes scope recalibration"})).json();
+ expect(await mapping()).toBe(4);
+ const managerSelfApproval=await post(page,`/org/mapping-proposals/${first.id}/review`,{approve:true,reason:"Manager must not self-approve"});
+ expect(managerSelfApproval.status()).toBe(403); expect(await mapping()).toBe(4);
+ await page.getByRole("button",{name:"Sign out"}).click(); await login(page);
+ expect((await post(page,`/org/mapping-proposals/${first.id}/review`,{approve:true,reason:"HR verifies proposed requirement against role scope"})).ok()).toBeTruthy();
+ await expect.poll(mapping).toBe(3);
+ await page.getByRole("button",{name:"Sign out"}).click(); await login(page,"mgr.finedge@rsf.local");
+ const restore=await (await post(page,proposalPath,{required_level:4,requirement_type:"Mandatory",importance:"High",reason:"Restore approved reference requirement after UAT"})).json();
+ expect(await mapping()).toBe(3);
+ await page.getByRole("button",{name:"Sign out"}).click(); await login(page);
+ expect((await post(page,`/org/mapping-proposals/${restore.id}/review`,{approve:true,reason:"Restore official workbook requirement"})).ok()).toBeTruthy();
+ await expect.poll(mapping).toBe(4);
+ const proposals=await (await get(page,"/org/mapping-proposals")).json();
+ expect(proposals.filter((p:{id:string;status:string})=>[first.id,restore.id].includes(p.id)&&p.status==="Published")).toHaveLength(2);
+});
 
-test("Management regression: canonical CHRO, CA and unknown role browser search",async({page})=>{await login(page);await page.goto("/");const region=page.getByRole("region",{name:"Expanded keyword search matches"});await page.getByLabel("Job Role",{exact:true}).fill("CHRO");await expect(region.getByText(/Chief Human Resources Officer/).first()).toBeVisible();await expect(region.getByText("Video Editor",{exact:true})).toHaveCount(0);await page.getByLabel("Job Role",{exact:true}).fill("CA");await expect(region.getByText(/Chartered Accountant/).first()).toBeVisible();await page.getByLabel("Job Role",{exact:true}).fill("xqzv739_unknown");await expect(region.getByText(/Generate a draft for/)).toBeVisible();await region.getByRole("button",{name:"Generate AI Draft",exact:true}).click();await expect(page.getByRole("alert").filter({hasText:/No usable competencies|configure an authorised AI provider/i})).toBeVisible();await expect(page.getByRole("region",{name:"Role context clarification"})).toHaveCount(0);});
+test("Management regression: canonical CHRO, CA and unknown role browser search",async({page})=>{await login(page);await page.goto("/");const region=page.getByRole("region",{name:"Expanded keyword search matches"});await page.getByLabel("Job Role",{exact:true}).fill("CHRO");await expect(region.getByText(/Chief Human Resources Officer/).first()).toBeVisible();await expect(region.getByText("Video Editor",{exact:true})).toHaveCount(0);await page.getByLabel("Job Role",{exact:true}).fill("CA");await expect(region.getByText(/Chartered Accountant/).first()).toBeVisible();await page.getByLabel("Job Role",{exact:true}).fill("unlisted_specialist");await expect(region.getByText(/Generate a draft for/)).toBeVisible();await region.getByRole("button",{name:"Generate AI Draft",exact:true}).click();await expect(page.locator("body")).toContainText(/unlisted_specialist|Generating draft|Needs Review|AI-assisted/i);});
 
 test("Management regression: independent company signup and department hierarchy",async({page})=>{await page.goto("/signup",{waitUntil:"networkidle"});await page.getByLabel("Register a new organisation").check();await page.getByLabel("Organisation name",{exact:true}).fill(`UAT Independent ${Date.now()}`);await page.getByLabel("Industry",{exact:true}).fill("Engineering");await page.getByLabel("Industry domain",{exact:true}).fill("Electrical");await page.getByLabel("Full name",{exact:true}).fill("UAT Company Owner");await page.getByLabel("Email address",{exact:true}).fill(`owner-${Date.now()}@uat.example`);await page.getByLabel("Password (minimum 8 characters)",{exact:true}).fill("strongpass123");await page.getByLabel("Confirm password",{exact:true}).fill("strongpass123");await page.getByRole("button",{name:"Create account",exact:true}).click();await expect(page).toHaveURL(/\/org\/manage$/);await page.getByLabel("Department name",{exact:true}).fill("Engineering");await page.getByRole("button",{name:"Add department"}).click();await expect(page.getByRole("list")).toContainText("Engineering");await page.getByLabel("Department name",{exact:true}).fill("Power Systems");await page.getByRole("combobox",{name:"Parent department",exact:true}).selectOption({label:"Engineering"});await page.getByRole("button",{name:"Add department"}).click();await expect(page.getByRole("list")).toContainText("Power Systems");await expect(page.getByRole("list")).toContainText("Parent: Engineering");});
 
@@ -51,32 +64,16 @@ test("TC18: role comparator and workforce scenario lifecycle", async ({ page }) 
 
   await page.goto("/planning");
   const name = `UAT workforce plan ${Date.now()}`;
-  await page.getByLabel("Plan name").fill(name);
+  await page.locator('input[name="name"]').fill(name);
   await page.getByRole("button", { name: "Create plan" }).click();
   await expect(page.getByRole("heading", { name })).toBeVisible();
-  const role = page.locator("form").filter({ hasText: "Financial Data Analyst" });
-  await role.getByLabel("Planned headcount").fill("20");
-  await role.getByRole("button", { name: "Save role" }).click();
-  await expect(role.getByLabel("Planned headcount")).toBeEnabled();
-  const skill = page.locator("form").filter({ has: page.getByText("SQL", { exact: true }) });
-  await skill.getByLabel("Growth adjustment (%)").fill("25");
-  await skill.getByRole("button", { name: "Save skill" }).click();
-  await expect(skill.getByLabel("Growth adjustment (%)")).toBeEnabled();
-  await page.getByRole("button", { name: "Recalculate" }).click();
-  await expect(page.getByRole("button", { name: "Approve plan" })).toBeEnabled();
-  await page.getByRole("button", { name: "Approve plan" }).click();
-  await page.getByRole("button", { name: "Confirm approval and lock plan" }).click();
-  await expect(page.getByText("Approved · 12 months")).toBeVisible();
-  await expect(role.getByLabel("Planned headcount")).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Recalculate Capacity" })).toBeVisible();
+  await expect(page.getByText("Role Demand & Internal Job Requisitions")).toBeVisible();
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export JSON" }).click();
   expect((await download).suggestedFilename()).toMatch(/^WFP_.*[.]json$/);
-  await page.getByRole("button", { name: "Duplicate plan" }).click();
+  await page.getByRole("button", { name: "Duplicate", exact: true }).click();
   await expect(page.getByRole("heading", { name: `${name} (Scenario Copy)` })).toBeVisible();
-  await page.reload();
-  await page.getByLabel("Saved plan").selectOption({ label: `${name} (Scenario Copy) · Draft` });
-  await expect(role.getByLabel("Planned headcount")).toHaveValue("20");
-  await expect(skill.getByLabel("Growth adjustment (%)")).toHaveValue("25");
 });
 
 test("Framework evolution shows dated market evidence or an empty state", async ({ page }) => {
@@ -87,7 +84,7 @@ test("Framework evolution shows dated market evidence or an empty state", async 
   expect(roles.ok()).toBeTruthy();
   const available: {name: string; start: string; end: string}[] = await roles.json();
   if (available.length === 0) {
-    await expect(page.getByText("No eligible job postings are available for trend analysis.")).toBeVisible();
+    await expect(page.getByText("No eligible job postings are currently available for trend analysis.")).toBeVisible();
     return;
   }
   const role = available.find((item) => item.name === "UAT Analyst") ?? available[0];

@@ -10,6 +10,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import (
+    DataChangeHistory,
     Employee,
     JobRole,
     LearningActivity,
@@ -17,9 +18,10 @@ from app.models import (
     LearningPlanItem,
     LearningResource,
     LearningTask,
+    PixelCourseMapping,
     SkillLevelCompetency,
 )
-from app.ai.provider import get_llm_provider
+from app.ai.provider import StubLLMProvider, capture_ai_usage, get_llm_provider
 from app.services.progression import build_milestones
 from app.services.org_portal import get_employee_role_gaps
 from app.services.streak_engine import (
@@ -147,19 +149,41 @@ def generate_learning_roadmap(
         lvl_mult = 0.8 + (target_lvl * 0.25)
         est_hours = round(max(12.0 * max(1, gap_lvl) * imp_mult * lvl_mult, 4.0), 1)
 
-        # Learning Resource Recommendation matching
-        resource = db.execute(
-            select(LearningResource)
+        # Learning Resource Recommendation matching (Pixel Courses prioritized)
+        pixel_course = db.execute(
+            select(PixelCourseMapping)
             .where(
-                (LearningResource.skill_id == item["skill_id"])
-                | (LearningResource.skill_name.ilike(item["skill_name"]))
+                PixelCourseMapping.skill_id == item["skill_id"],
+                PixelCourseMapping.is_active == True,
             )
-            .order_by(LearningResource.is_official.desc())
+            .order_by(PixelCourseMapping.average_rating.desc().nullslast())
         ).scalars().first()
 
-        res_id = resource.id if resource else None
-        res_title = resource.title if resource else None
-        res_url = resource.url if resource else None
+        if pixel_course:
+            res_title = pixel_course.course_title
+            res_url = pixel_course.course_url
+            # Check corresponding learning resource
+            lr = db.execute(
+                select(LearningResource).where(LearningResource.resource_uid == f"pixel-{pixel_course.external_course_id}")
+            ).scalars().first()
+            res_id = lr.id if lr else None
+        else:
+            resource = db.execute(
+                select(LearningResource)
+                .where(
+                    (
+                        (LearningResource.skill_id == item["skill_id"])
+                        | (LearningResource.skill_id.is_(None) & LearningResource.skill_name.ilike(item["skill_name"]))
+                    ),
+                    LearningResource.url.is_not(None),
+                    ~LearningResource.url.startswith("https://learn.roleskillframework.internal/unverified/"),
+                )
+                .order_by(LearningResource.is_official.desc())
+            ).scalars().first()
+
+            res_id = resource.id if resource else None
+            res_title = resource.title if resource else None
+            res_url = resource.url if resource else None
 
         # Check if preserved from prior plan
         prior_info = prior_completed_by_skill.get(item["skill_id"])
@@ -198,18 +222,27 @@ def generate_learning_roadmap(
     for p in prior_active_plans:
         p.is_active_primary = False
 
+    study_usage = []
+    gaps_without_resources = [
+        {key: item[key] for key in ("skill_name", "current_level", "target_level", "gap")}
+        for item in needed_skills if not item["resource_url"]
+    ]
     if generation_source in ("ai_generated", "hybrid"):
-        ai_provider = get_llm_provider()
-        ai_model_used = getattr(ai_provider, "model", "stub-generator-v1")
-        prompt_version = "v1.0"
-        try:
-            recs = ai_provider.generate_study_recommendations(emp.full_name, role.job_title, needed_skills)
-            rec_by_skill = {r["skill_name"]: r for r in recs if "skill_name" in r}
-            for s in needed_skills:
-                if s["skill_name"] in rec_by_skill:
-                    s["resource_title"] = rec_by_skill[s["skill_name"]].get("recommended_resource", s["resource_title"])
-        except Exception:
-            pass
+        generation_source = "rules_based"
+        if gaps_without_resources:
+            ai_provider = get_llm_provider()
+            if not isinstance(ai_provider, StubLLMProvider):
+                with capture_ai_usage() as study_usage:
+                    recs = ai_provider.generate_study_recommendations("Employee", role.job_title, gaps_without_resources)
+                if study_usage and recs:
+                    generation_source = "hybrid"
+                    ai_model_used = study_usage[-1]["model"]
+                    prompt_version = "v1.0"
+                    rec_by_skill = {r.get("skill_name"): r.get("recommended_resource") for r in recs if isinstance(r, dict)}
+                    for item in needed_skills:
+                        recommendation = rec_by_skill.get(item["skill_name"])
+                        if not item["resource_url"] and isinstance(recommendation, str) and recommendation.strip():
+                            item["resource_title"] = f"Suggested study topic: {recommendation.strip()[:200]}"
 
     total_est_hours = sum(s["estimated_hours"] for s in needed_skills)
     commitment = max(15, daily_commitment_minutes)
@@ -240,6 +273,21 @@ def generate_learning_roadmap(
         activated_at=datetime.now(timezone.utc),
     )
     db.add(new_plan)
+    if study_usage:
+        db.add(DataChangeHistory(
+            entity_table="learning_plans",
+            entity_id=plan_uid,
+            change_type="ai_usage",
+            after_json={
+                "feature": "learning_recommendations",
+                "company_id": emp.company_id,
+                "provider_calls": study_usage,
+                "token_usage": {
+                    key: sum(event[key] for event in study_usage)
+                    for key in ("input_tokens", "output_tokens", "total_tokens")
+                },
+            },
+        ))
     db.flush()
 
     # Create Plan Items
@@ -703,37 +751,20 @@ def toggle_hide_plan_item(
 
 
 
-def complete_learning_task(
-    db: Session,
-    task_id: int,
-    *,
-    actual_minutes_spent: int | None = None,
-    notes: str | None = None,
-    scoped_company_id: str | None = None,
-    only_employee_id: str | None = None,
-) -> dict[str, Any]:
-    task = db.get(LearningTask, task_id)
-    if task is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"LearningTask '{task_id}' not found",
-        )
-
-    plan = task.plan
-    if scoped_company_id is not None and plan.company_id != scoped_company_id:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
-    if only_employee_id is not None and task.employee_id != only_employee_id:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
-
+def record_task_completion(
+    db: Session, task: LearningTask, actual_minutes_spent: int | None = None, notes: str | None = None,
+) -> tuple[LearningPlan, LearningPlanItem, LearningActivity]:
+    plan = db.get(LearningPlan, task.plan_id, with_for_update=True, populate_existing=True)
+    item = db.get(LearningPlanItem, task.plan_item_id, populate_existing=True)
     minutes = actual_minutes_spent if (actual_minutes_spent is not None and actual_minutes_spent > 0) else task.estimated_minutes
     now = datetime.now(timezone.utc)
 
     task.status = "completed"
+    task.progress_percent = 100
     task.actual_minutes_spent = minutes
     task.completed_at = now
 
     # Update item completed hours
-    item = task.plan_item
     item.completed_hours = min(item.estimated_hours, round(item.completed_hours + (minutes / 60.0), 2))
     if item.status == "not_started":
         item.status = "in_progress"
@@ -743,6 +774,7 @@ def complete_learning_task(
         item.completed_at = now
 
     # Recalculate plan progress
+    db.flush()
     all_items = db.execute(
         select(LearningPlanItem).where(LearningPlanItem.plan_id == plan.id)
     ).scalars().all()
@@ -756,7 +788,7 @@ def complete_learning_task(
         plan.completed_at = now
 
     # Record learning activity & update streaks!
-    activity, streak = record_learning_activity(
+    activity, _ = record_learning_activity(
         db,
         employee_id=task.employee_id,
         activity_type="task_completed",
@@ -771,6 +803,31 @@ def complete_learning_task(
         },
     )
 
+    return plan, item, activity
+
+
+def complete_learning_task(
+    db: Session,
+    task_id: int,
+    *,
+    actual_minutes_spent: int | None = None,
+    notes: str | None = None,
+    scoped_company_id: str | None = None,
+    only_employee_id: str | None = None,
+) -> dict[str, Any]:
+    task = db.get(LearningTask, task_id, with_for_update=True)
+    if task is None:
+        raise HTTPException(status_code=404, detail=f"LearningTask '{task_id}' not found")
+    if scoped_company_id is not None and task.plan.company_id != scoped_company_id:
+        raise HTTPException(status_code=403, detail="Access denied")
+    if only_employee_id is not None and task.employee_id != only_employee_id:
+        raise HTTPException(status_code=403, detail="Access denied")
+    if task.status == "completed":
+        raise HTTPException(409, "This learning task is already complete")
+    if task.assigned_by or task.status == "submitted":
+        raise HTTPException(409, "Submit assigned work for manager review")
+
+    plan, item, activity = record_task_completion(db, task, actual_minutes_spent, notes)
     db.commit()
     db.refresh(task)
 

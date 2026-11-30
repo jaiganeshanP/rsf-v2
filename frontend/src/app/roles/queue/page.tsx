@@ -118,9 +118,9 @@ export default function RoleResolutionQueuePage() {
           <div className="flex items-center gap-2 text-sm text-slate-500">
             <Link href="/roles" className="hover:underline">Job Roles</Link>
             <ChevronRight size={14} />
-            <span className="font-medium text-slate-900 dark:text-slate-100">Role Resolution Queue</span>
+            <span className="font-medium text-[#F3F4F6]">Role Resolution Queue</span>
           </div>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#F3F4F6]">
             Role Resolution Queue
           </h1>
           <p className="text-sm text-slate-500">
@@ -147,7 +147,7 @@ export default function RoleResolutionQueuePage() {
       {/* Main Queue Table */}
       <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="border-b border-slate-200 p-4 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 flex justify-between items-center">
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Unresolved Items</h2>
+          <h2 className="text-sm font-semibold text-[#F3F4F6]">Unresolved Items</h2>
           <span className="text-xs text-slate-400">Rule: Resolved titles are automatically learned as Alternative Titles</span>
         </div>
 
@@ -174,10 +174,10 @@ export default function RoleResolutionQueuePage() {
                 pendingItems.map((item) => (
                   <tr key={item.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
                     <td className="px-4 py-3 font-mono text-xs text-slate-500">{item.id}</td>
-                    <td className="px-4 py-3 font-medium text-slate-900 dark:text-slate-100">
+                    <td className="px-4 py-3 font-medium text-[#F3F4F6]">
                       {item.unresolved_title}
                     </td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-slate-400">
+                    <td className="px-4 py-3 text-[#9CA3AF]">
                       <span className="inline-flex items-center gap-1 rounded bg-slate-100 px-2 py-0.5 text-xs dark:bg-slate-800">
                         <Building2 size={12} /> {item.department}
                       </span>
@@ -243,15 +243,15 @@ export default function RoleResolutionQueuePage() {
       {modalMode === "resolve" && selectedItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+            <h3 className="text-lg font-bold text-[#F3F4F6]">
               Resolve Unrecognized Title
             </h3>
             <p className="mt-1 text-sm text-slate-500">
-              Map <strong className="text-slate-900 dark:text-slate-100">&ldquo;{selectedItem.unresolved_title}&rdquo;</strong> to an existing published role.
+              Map <strong className="text-[#F3F4F6]">&ldquo;{selectedItem.unresolved_title}&rdquo;</strong> to an existing published role.
             </p>
 
             <div className="mt-4 space-y-3">
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+              <label className="block text-xs font-medium text-[#9CA3AF]">
                 Select Target Canonical Role
               </label>
               <select
@@ -296,15 +296,15 @@ export default function RoleResolutionQueuePage() {
       {modalMode === "new" && selectedItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+            <h3 className="text-lg font-bold text-[#F3F4F6]">
               Create New Role from Unmatched Title
             </h3>
             <p className="mt-1 text-sm text-slate-500">
-              Create a new draft role profile for <strong className="text-slate-900 dark:text-slate-100">&ldquo;{selectedItem.unresolved_title}&rdquo;</strong>.
+              Create a new draft role profile for <strong className="text-[#F3F4F6]">&ldquo;{selectedItem.unresolved_title}&rdquo;</strong>.
             </p>
 
             <div className="mt-4 space-y-3">
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+              <label className="block text-xs font-medium text-[#9CA3AF]">
                 New Role Title
               </label>
               <input

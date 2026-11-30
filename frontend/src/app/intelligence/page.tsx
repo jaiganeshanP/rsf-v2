@@ -103,7 +103,8 @@ interface MappingInventory {
 
 export default function WorkforceIntelligencePage() {
   const { hasPermission, user } = useAuth();
-  const canView = hasPermission("intelligence:read") || hasPermission("org:employees:read") || hasPermission("org:read_all");
+  const isDepartmentHead = user?.role === "dept_head";
+  const canView = isDepartmentHead || hasPermission("intelligence:read") || hasPermission("org:employees:read") || hasPermission("org:read_all");
   const isPlatform = user?.role === "platform_admin" || user?.role === "super_admin";
   const [industry, setIndustry] = useState("");
   const [companyId, setCompanyId] = useState("");
@@ -122,6 +123,8 @@ export default function WorkforceIntelligencePage() {
   const [heatmap, setHeatmap] = useState<SkillHeatmapItem[]>([]);
   const [pipeline, setPipeline] = useState<MobilityPipelineRole[]>([]);
   const [selectedDept, setSelectedDept] = useState<string>("");
+  const [departments, setDepartments] = useState<DepartmentIntelligence[]>([]);
+  const [metricsRetry, setMetricsRetry] = useState(0);
   const [loading, setLoading] = useState<boolean>(true);
   const [loadError, setLoadError] = useState("");
 
@@ -176,6 +179,7 @@ export default function WorkforceIntelligencePage() {
         );
         if (controller.signal.aborted) return;
         setSummary(nextSummary);
+        if (!selectedDept) setDepartments(nextSummary.department_breakdown);
         setHeatmap(nextHeatmap);
         setPipeline(nextPipeline);
       } catch {
@@ -186,7 +190,7 @@ export default function WorkforceIntelligencePage() {
     };
     void loadWorkforceMetrics();
     return () => controller.abort();
-  }, [selectedDept, canView, user, isPlatform, companyId]);
+  }, [selectedDept, canView, user, isPlatform, companyId, metricsRetry]);
 
   const handleExportCSV = () => {
     if (!summary) return;
@@ -239,14 +243,14 @@ export default function WorkforceIntelligencePage() {
             <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl border border-blue-200 dark:bg-blue-950/50 dark:border-blue-800/60 dark:text-blue-400">
               <BarChart3 className="w-6 h-6" />
             </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-zinc-100">
+            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-[#F3F4F6]">
               Workforce Intelligence Dashboard
             </h1>
             <span className="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950 dark:text-blue-300 dark:border-blue-800">
               Enterprise Analytics
             </span>
           </div>
-          <p className="text-sm text-slate-600 dark:text-zinc-400 max-w-2xl">
+          <p className="text-sm text-[#9CA3AF] max-w-2xl">
             Turn individual competency assessments into enterprise-level workforce insights. Strictly active mappings, privacy-governed group aggregations, and talent pipeline diagnostics.
           </p>
         </div>
@@ -255,7 +259,7 @@ export default function WorkforceIntelligencePage() {
           <button
             onClick={handleExportCSV}
             disabled={loading || !summary}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-white dark:bg-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700 transition-all cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-[#12151C] hover:bg-slate-50 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 border border-white/10 transition-all cursor-pointer shadow-xs"
           >
             <Download className="w-4 h-4" />
             Export Report
@@ -266,15 +270,15 @@ export default function WorkforceIntelligencePage() {
       <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900" aria-labelledby="mapping-inventory-heading">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-3 dark:border-zinc-800">
           <div>
-            <h2 id="mapping-inventory-heading" className="text-base font-bold text-slate-900 dark:text-zinc-100 flex items-center gap-2">
+            <h2 id="mapping-inventory-heading" className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
               <Layers className="h-4 w-4 text-blue-600 dark:text-blue-400" />
               Role-Skill Mapping Inventory
             </h2>
-            <p className="text-xs text-slate-500 dark:text-zinc-400">
+            <p className="text-xs text-[#9CA3AF]">
               Aggregated governance inventory across active company roles and master taxonomies.
             </p>
           </div>
-          <label className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-zinc-400">
+          <label className="flex items-center gap-2 text-xs font-semibold text-[#9CA3AF]">
             Industry:
             <select
               className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-800 outline-none focus:border-blue-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 cursor-pointer"
@@ -301,8 +305,8 @@ export default function WorkforceIntelligencePage() {
                 ["Current", "Current Demand", "text-blue-600 dark:text-blue-400"],
                 ["Emerging", "Emerging Skills", "text-purple-600 dark:text-purple-400"],
                 ["Declining", "Declining Skills", "text-amber-600 dark:text-amber-400"],
-                ["archived", "Archived Mappings", "text-slate-500 dark:text-zinc-400"],
-                ["all", "Total Repository", "text-slate-900 dark:text-zinc-100"],
+                ["archived", "Archived Mappings", "text-[#9CA3AF]"],
+                ["all", "Total Repository", "text-[#F3F4F6]"],
               ] as const).map(([key, label, color]) => (
                 <div key={key} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3 dark:border-zinc-800 dark:bg-zinc-800/40">
                   <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{label}</dt>
@@ -312,7 +316,7 @@ export default function WorkforceIntelligencePage() {
             </dl>
 
             <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-              <span className="font-semibold text-slate-500 dark:text-zinc-400">Tenant Scopes:</span>
+              <span className="font-semibold text-[#9CA3AF]">Tenant Scopes:</span>
               <ul className="flex flex-wrap items-center gap-2">
                 {inventory.data.companies.map((company) => (
                   <li key={company.company_id} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-slate-700 shadow-2xs dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
@@ -333,11 +337,24 @@ export default function WorkforceIntelligencePage() {
                   onChange={(event) => {
                     setCompanyId(event.target.value);
                     setSelectedDept("");
+                    setDepartments([]);
                   }}
                 >
                   <option value="">Select an organisation</option>
                   {inventory.data.companies.map((company) => (
                     <option key={company.company_id} value={company.company_id}>{company.name}</option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {!isDepartmentHead && departments.length > 0 && (
+              <label className="flex items-center gap-2 text-xs font-semibold">
+                Department for workforce metrics
+                <select className="rounded-lg border bg-white p-2 dark:bg-slate-900" value={selectedDept}
+                  onChange={(event) => setSelectedDept(event.target.value)}>
+                  <option value="">All departments</option>
+                  {departments.map((department) => (
+                    <option key={department.department_id} value={department.department_id}>{department.department_name}</option>
                   ))}
                 </select>
               </label>
@@ -349,6 +366,7 @@ export default function WorkforceIntelligencePage() {
         <div role="alert" className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-800 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">
           <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
           <span>{loadError}</span>
+          <button type="button" className="underline" onClick={() => setMetricsRetry((current) => current + 1)}>Retry metrics</button>
         </div>
       )}
 
@@ -360,8 +378,8 @@ export default function WorkforceIntelligencePage() {
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Headcount</span>
               <Users className="h-4 w-4 text-blue-600 dark:text-blue-400" />
             </div>
-            <div className="text-2xl font-black text-slate-900 dark:text-zinc-100">{employeeMetric(summary.total_employees)}</div>
-            <span className="text-[11px] text-slate-500 dark:text-zinc-400">Live roster</span>
+            <div className="text-2xl font-black text-[#F3F4F6]">{employeeMetric(summary.total_employees)}</div>
+            <span className="text-[11px] text-[#9CA3AF]">Live roster</span>
           </div>
 
           <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs dark:bg-zinc-900 dark:border-zinc-800 transition-all hover:shadow-md hover:-translate-y-0.5">
@@ -370,7 +388,7 @@ export default function WorkforceIntelligencePage() {
               <Briefcase className="h-4 w-4 text-blue-600 dark:text-blue-400" />
             </div>
             <div className="text-2xl font-black text-blue-600 dark:text-blue-400">{summary.total_roles}</div>
-            <span className="text-[11px] text-slate-500 dark:text-zinc-400">{summary.roles_with_complete_profiles} with profiles</span>
+            <span className="text-[11px] text-[#9CA3AF]">{summary.roles_with_complete_profiles} with profiles</span>
           </div>
 
           <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs dark:bg-zinc-900 dark:border-zinc-800 transition-all hover:shadow-md hover:-translate-y-0.5">
@@ -379,7 +397,7 @@ export default function WorkforceIntelligencePage() {
               <Layers className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
             </div>
             <div className="text-2xl font-black text-indigo-600 dark:text-indigo-400">{summary.total_mapped_skills}</div>
-            <span className="text-[11px] text-slate-500 dark:text-zinc-400">Active mappings</span>
+            <span className="text-[11px] text-[#9CA3AF]">Active mappings</span>
           </div>
 
           <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs dark:bg-zinc-900 dark:border-zinc-800 transition-all hover:shadow-md hover:-translate-y-0.5">
@@ -425,7 +443,7 @@ export default function WorkforceIntelligencePage() {
       )}
 
       {/* Tab Controls */}
-      <div className="flex space-x-1 border border-slate-200 dark:border-zinc-800 bg-slate-100/80 dark:bg-zinc-800/60 p-1 rounded-2xl max-w-xl">
+      <div className="flex space-x-1 border border-white/10 bg-slate-100/80 dark:bg-zinc-800/60 p-1 rounded-2xl max-w-xl">
         <button
           onClick={() => setActiveTab("overview")}
           className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
@@ -469,7 +487,7 @@ export default function WorkforceIntelligencePage() {
             <strong>Privacy Protection Active:</strong> Aggregated views strictly suppress groups smaller than {summary?.privacy_threshold ?? 5} people (Section 17.5 &amp; Section 27).
           </span>
         </div>
-        <span className="text-slate-500 dark:text-zinc-400 font-mono text-[11px]">Cycle: {summary?.reporting_period}</span>
+        <span className="text-[#9CA3AF] font-mono text-[11px]">Cycle: {summary?.reporting_period}</span>
       </div>
 
       {/* TAB 1: EXECUTIVE OVERVIEW */}
@@ -480,11 +498,11 @@ export default function WorkforceIntelligencePage() {
             {/* Gap distribution */}
             <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs dark:bg-zinc-900 dark:border-zinc-800 flex flex-col justify-between">
               <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-zinc-100 mb-1 flex items-center gap-2">
+                <h3 className="text-base font-bold text-[#F3F4F6] mb-1 flex items-center gap-2">
                   <Users className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   Workforce Skill Gap Distribution
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-zinc-400 mb-6">
+                <p className="text-xs text-[#9CA3AF] mb-6">
                   Employees categorized by required level gap points against their current role.
                 </p>
 
@@ -505,11 +523,11 @@ export default function WorkforceIntelligencePage() {
                       <div key={band}>
                         <div className="flex items-center justify-between text-xs font-semibold mb-1.5">
                           <span className="text-slate-700 dark:text-zinc-300">{band}</span>
-                          <span className="text-slate-500 dark:text-zinc-400">
+                          <span className="text-[#9CA3AF]">
                             {count} employees ({pct}%)
                           </span>
                         </div>
-                        <div className="w-full bg-slate-100 dark:bg-zinc-800 h-2.5 rounded-full overflow-hidden">
+                        <div className="w-full bg-[#191D26] h-2.5 rounded-full overflow-hidden">
                           <div className={`${color} h-full rounded-full transition-all duration-500`} style={{ width: `${pct}%` }} />
                         </div>
                       </div>
@@ -518,7 +536,7 @@ export default function WorkforceIntelligencePage() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 dark:border-zinc-800 mt-6 text-xs text-slate-500 dark:text-zinc-400 flex items-center justify-between">
+              <div className="pt-4 border-t border-slate-100 dark:border-zinc-800 mt-6 text-xs text-[#9CA3AF] flex items-center justify-between">
                 <span>Assessed Base: {employeeMetric(`${summary.employees_assessed} / ${summary.total_employees}`)}</span>
                 <span className="font-bold text-emerald-600 dark:text-emerald-400">{employeeMetric(`${summary.assessment_coverage_pct}% Complete`)}</span>
               </div>
@@ -526,11 +544,11 @@ export default function WorkforceIntelligencePage() {
 
             {/* Top 10 Critical Skill Deficits */}
             <div className="lg:col-span-2 p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs dark:bg-zinc-900 dark:border-zinc-800">
-              <h3 className="text-base font-bold text-slate-900 dark:text-zinc-100 mb-1 flex items-center gap-2">
+              <h3 className="text-base font-bold text-[#F3F4F6] mb-1 flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-amber-500" />
                 Top Skill Deficits Requiring Training Intervention
               </h3>
-              <p className="text-xs text-slate-500 dark:text-zinc-400 mb-4">
+              <p className="text-xs text-[#9CA3AF] mb-4">
                 Skills with highest cumulative gap points across active employee roles.
               </p>
 
@@ -542,7 +560,7 @@ export default function WorkforceIntelligencePage() {
                 <div className="overflow-x-auto rounded-xl border border-slate-100 dark:border-zinc-800">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="bg-slate-50/75 dark:bg-zinc-800/50 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 border-b border-slate-200 dark:border-zinc-800">
+                      <tr className="bg-slate-50/75 dark:bg-zinc-800/50 text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF] border-b border-white/10">
                         <th className="p-3">Skill Name</th>
                         <th className="p-3">Trend</th>
                         <th className="p-3 text-center">Roles</th>
@@ -555,7 +573,7 @@ export default function WorkforceIntelligencePage() {
                     <tbody className="divide-y divide-slate-100 dark:divide-zinc-800/60 text-slate-700 dark:text-zinc-300">
                       {summary.critical_shortages.map((item) => (
                         <tr key={item.skill_id} className="hover:bg-slate-50/70 dark:hover:bg-zinc-800/40 transition-colors">
-                          <td className="p-3 font-semibold text-slate-900 dark:text-zinc-100">
+                          <td className="p-3 font-semibold text-[#F3F4F6]">
                             {item.skill_name}
                             <span className="block text-[10px] text-slate-400 font-normal">{item.category}</span>
                           </td>
@@ -576,7 +594,7 @@ export default function WorkforceIntelligencePage() {
                           <td className="p-3 text-center font-bold text-amber-600 dark:text-amber-400">
                             {item.employees_with_gap_count}
                           </td>
-                          <td className="p-3 text-right font-mono text-slate-600 dark:text-zinc-400">
+                          <td className="p-3 text-right font-mono text-[#9CA3AF]">
                             L{item.avg_required_level} &rarr; L{item.avg_current_level}
                           </td>
                           <td className="p-3 text-right font-bold text-rose-600 dark:text-rose-400 font-mono">
@@ -604,11 +622,11 @@ export default function WorkforceIntelligencePage() {
           <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs dark:bg-zinc-900 dark:border-zinc-800">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-zinc-100 flex items-center gap-2">
+                <h3 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
                   <Briefcase className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   Departmental Health &amp; Assessment Coverage
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-zinc-400">
+                <p className="text-xs text-[#9CA3AF]">
                   Groups smaller than 5 are masked to prevent individual re-identification (Section 27).
                 </p>
               </div>
@@ -617,7 +635,7 @@ export default function WorkforceIntelligencePage() {
             <div className="overflow-x-auto rounded-xl border border-slate-100 dark:border-zinc-800">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-50/75 dark:bg-zinc-800/50 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 border-b border-slate-200 dark:border-zinc-800">
+                  <tr className="bg-slate-50/75 dark:bg-zinc-800/50 text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF] border-b border-white/10">
                     <th className="p-3">Department</th>
                     <th className="p-3 text-center">Headcount</th>
                     <th className="p-3 text-center">Assessed</th>
@@ -629,21 +647,21 @@ export default function WorkforceIntelligencePage() {
                 <tbody className="divide-y divide-slate-100 dark:divide-zinc-800/60 text-slate-700 dark:text-zinc-300">
                   {summary.department_breakdown.map((dept) => (
                     <tr key={dept.department_id} className="hover:bg-slate-50/70 dark:hover:bg-zinc-800/40 transition-colors">
-                      <td className="p-3 font-bold text-slate-900 dark:text-zinc-100">
+                      <td className="p-3 font-bold text-[#F3F4F6]">
                         {dept.department_name}
                         <span className="block text-[10px] text-slate-400 font-normal font-mono">{dept.department_id}</span>
                       </td>
 
                       {dept.is_suppressed ? (
                         <td colSpan={4} className="p-3 text-center text-slate-500 italic bg-slate-50/60 dark:bg-zinc-800/40">
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 text-[11px] font-semibold border border-slate-200 dark:border-zinc-700">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#191D26] text-[#9CA3AF] text-[11px] font-semibold border border-white/10">
                             <EyeOff className="w-3.5 h-3.5 text-amber-500" />
                             Metrics Suppressed (&lt; 5 members)
                           </span>
                         </td>
                       ) : (
                         <>
-                          <td className="p-3 text-center font-bold text-slate-800 dark:text-zinc-200">
+                          <td className="p-3 text-center font-bold text-[#F3F4F6]">
                             {dept.total_employees}
                           </td>
                           <td className="p-3 text-center font-bold text-emerald-600 dark:text-emerald-400">
@@ -652,7 +670,7 @@ export default function WorkforceIntelligencePage() {
                           <td className="p-3 text-center font-mono">
                             <div className="inline-flex items-center gap-2">
                               <span className="font-bold text-slate-700 dark:text-zinc-300">{dept.assessment_rate_pct}%</span>
-                              <div className="w-16 bg-slate-100 dark:bg-zinc-800 h-2 rounded-full overflow-hidden">
+                              <div className="w-16 bg-[#191D26] h-2 rounded-full overflow-hidden">
                                 <div
                                   className="bg-emerald-500 h-full rounded-full transition-all duration-500"
                                   style={{ width: `${dept.assessment_rate_pct}%` }}
@@ -691,11 +709,11 @@ export default function WorkforceIntelligencePage() {
         <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs dark:bg-zinc-900 dark:border-zinc-800 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-zinc-100 flex items-center gap-2">
+              <h3 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
                 <Flame className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 Enterprise Skill Coverage Matrix
               </h3>
-              <p className="text-xs text-slate-500 dark:text-zinc-400">
+              <p className="text-xs text-[#9CA3AF]">
                 Evaluates verified proficiency levels against role requirements for all active framework skills.
               </p>
             </div>
@@ -716,7 +734,7 @@ export default function WorkforceIntelligencePage() {
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-zinc-100">{item.skill_name}</h4>
+                    <h4 className="text-sm font-bold text-[#F3F4F6]">{item.skill_name}</h4>
                     <span className="text-[11px] text-slate-400">{item.category}</span>
                   </div>
                   <span
@@ -736,8 +754,8 @@ export default function WorkforceIntelligencePage() {
 
                 <div>
                   <div className="flex items-center justify-between text-xs font-semibold mb-1.5">
-                    <span className="text-slate-500 dark:text-zinc-400">Coverage</span>
-                    <span className="text-slate-800 dark:text-zinc-200 font-bold">{item.coverage_pct}%</span>
+                    <span className="text-[#9CA3AF]">Coverage</span>
+                    <span className="text-[#F3F4F6] font-bold">{item.coverage_pct}%</span>
                   </div>
                   <div className="w-full bg-slate-100 dark:bg-zinc-700 h-2 rounded-full overflow-hidden">
                     <div
@@ -755,10 +773,10 @@ export default function WorkforceIntelligencePage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 dark:border-zinc-800 text-[11px] text-slate-500 dark:text-zinc-400 text-center">
+                <div className="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 dark:border-zinc-800 text-[11px] text-[#9CA3AF] text-center">
                   <div>
                     <span className="block text-slate-400 text-[10px] uppercase font-semibold">Requiring</span>
-                    <span className="font-bold text-slate-800 dark:text-zinc-200">{item.roles_requiring} roles</span>
+                    <span className="font-bold text-[#F3F4F6]">{item.roles_requiring} roles</span>
                   </div>
                   <div>
                     <span className="block text-slate-400 text-[10px] uppercase font-semibold">Proficient</span>
@@ -766,7 +784,7 @@ export default function WorkforceIntelligencePage() {
                   </div>
                   <div>
                     <span className="block text-slate-400 text-[10px] uppercase font-semibold">Evaluated</span>
-                    <span className="font-bold text-slate-800 dark:text-zinc-200">{item.employees_evaluated} staff</span>
+                    <span className="font-bold text-[#F3F4F6]">{item.employees_evaluated} staff</span>
                   </div>
                 </div>
               </div>
@@ -780,11 +798,11 @@ export default function WorkforceIntelligencePage() {
         <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs dark:bg-zinc-900 dark:border-zinc-800 space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-zinc-100 flex items-center gap-2">
+              <h3 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
                 <Compass className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 Internal Talent Mobility &amp; Succession Pipeline (Section 21.8)
               </h3>
-              <p className="text-xs text-slate-500 dark:text-zinc-400">
+              <p className="text-xs text-[#9CA3AF]">
                 Talent readiness bands for all published roles. Highlights vulnerable roles with zero internal succession.
               </p>
             </div>
@@ -793,7 +811,7 @@ export default function WorkforceIntelligencePage() {
           <div className="overflow-x-auto rounded-xl border border-slate-100 dark:border-zinc-800">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-slate-50/75 dark:bg-zinc-800/50 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 border-b border-slate-200 dark:border-zinc-800">
+                <tr className="bg-slate-50/75 dark:bg-zinc-800/50 text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF] border-b border-white/10">
                   <th className="p-3">Target Role</th>
                   <th className="p-3">Department</th>
                   <th className="p-3 text-center">Ready Now (&ge;90%)</th>
@@ -806,11 +824,11 @@ export default function WorkforceIntelligencePage() {
               <tbody className="divide-y divide-slate-100 dark:divide-zinc-800/60 text-slate-700 dark:text-zinc-300">
                 {pipeline.map((p) => (
                   <tr key={p.role_id} className="hover:bg-slate-50/70 dark:hover:bg-zinc-800/40 transition-colors">
-                    <td className="p-3 font-bold text-slate-900 dark:text-zinc-100">
+                    <td className="p-3 font-bold text-[#F3F4F6]">
                       {p.role_title}
                       <span className="block text-[10px] text-slate-400 font-normal font-mono">{p.role_id}</span>
                     </td>
-                    <td className="p-3 text-slate-600 dark:text-zinc-400">{p.department_name}</td>
+                    <td className="p-3 text-[#9CA3AF]">{p.department_name}</td>
                     <td className="p-3 text-center font-bold text-emerald-600 dark:text-emerald-400">
                       {p.ready_now_count > 0 ? (
                         <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800 text-[11px]">

@@ -210,6 +210,19 @@ def get_ai_knowledge_registry_summary(db: Session, company_id: str | None = None
             "pii_sanitized": True,
         })
 
+    evidence = DataChangeHistory.after_json
+    feature = evidence["feature"].as_string()
+    token_fields = ("input_tokens", "output_tokens", "total_tokens")
+    usage_query = select(
+        feature, *(func.sum(evidence["token_usage"][key].as_integer()) for key in token_fields)
+    ).where(feature.is_not(None), evidence["token_usage"]["total_tokens"].as_integer().is_not(None))
+    if company_id:
+        usage_query = usage_query.where(evidence["company_id"].as_string() == company_id)
+    usage_by_feature = {
+        name: dict(zip(token_fields, counts))
+        for name, *counts in db.execute(usage_query.group_by(feature))
+    }
+
     return {
         "total_records": total,
         "all_sources_count": total,
@@ -220,6 +233,7 @@ def get_ai_knowledge_registry_summary(db: Session, company_id: str | None = None
         "persistence_status": "Active (100% Persisted in PostgreSQL)",
         "relational_counts": rel_counts,
         "sanitized_history": sanitized_history,
+        "usage_by_feature": usage_by_feature,
     }
 
 
@@ -299,6 +313,8 @@ def get_admin_reconciliation(db: Session) -> dict[str, Any]:
     latest_run = db.execute(
         select(ImportRun).order_by(desc(ImportRun.imported_at), desc(ImportRun.id)).limit(1)
     ).scalar_one_or_none()
+    if latest_run and latest_run.reconciliation_json:
+        return {**latest_run.reconciliation_json, "imported_at": latest_run.imported_at}
     report = build_reconciliation_report(
         db=db,
         source_filename=latest_run.source_filename if latest_run else "not_imported",
@@ -311,8 +327,14 @@ def get_admin_reconciliation(db: Session) -> dict[str, Any]:
 
 def cleanup_test_data(db: Session) -> dict[str, Any]:
     """Clean transient UAT signup entities and restore modified R020 trend baselines."""
+    companies_with_audit_actors = select(User.company_id).join(
+        DataChangeHistory, DataChangeHistory.actor_user_id == User.id,
+    ).where(User.company_id.is_not(None))
     test_companies = (
-        db.execute(select(Company.id).where(Company.id.not_in(["C001", "C002", "C003"])))
+        db.execute(select(Company.id).where(
+            Company.id.not_in(["C001", "C002", "C003"]),
+            Company.id.not_in(companies_with_audit_actors),
+        ))
         .scalars()
         .all()
     )
@@ -331,7 +353,6 @@ def cleanup_test_data(db: Session) -> dict[str, Any]:
             db.execute(delete(DepartmentProfile).where(DepartmentProfile.department_id.in_(test_depts)))
             db.execute(delete(Department).where(Department.id.in_(test_depts)))
         if test_users:
-            db.execute(delete(DataChangeHistory).where(DataChangeHistory.actor_user_id.in_(test_users)))
             db.execute(delete(User).where(User.id.in_(test_users)))
         db.execute(delete(Company).where(Company.id.in_(test_companies)))
 

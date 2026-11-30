@@ -67,6 +67,7 @@ def get_company_intelligence_summary(
     mapping_query = db.query(RoleSkillMapping).filter(
         RoleSkillMapping.company_id == company_id,
         RoleSkillMapping.lifecycle_status == "Active",
+        RoleSkillMapping.approval_status == "Published",
     )
     if job_family:
         employees = [employee for employee in employees if employee.role_id in role_ids]
@@ -341,6 +342,7 @@ def get_skill_coverage_heatmap(
     mapping_query = db.query(RoleSkillMapping).filter(
         RoleSkillMapping.company_id == company_id,
         RoleSkillMapping.lifecycle_status == "Active",
+        RoleSkillMapping.approval_status == "Published",
     )
     if department_id:
         dept_roles = (
@@ -446,6 +448,7 @@ def get_mobility_pipeline_overview(
     company_id: str,
     department_id: Optional[str] = None,
     min_group_size: int = 0,
+    candidate_department_id: str | None = None,
 ) -> List[MobilityPipelineRoleSummary]:
     """
     Evaluates internal talent pipeline for all published roles in the company.
@@ -477,13 +480,18 @@ def get_mobility_pipeline_overview(
         incoming_paths_by_role[p.to_role_id].append(p)
 
     # Aspirations
-    employees = db.query(Employee).filter(Employee.company_id == company_id).all()
+    employee_query = db.query(Employee).filter(Employee.company_id == company_id)
+    if candidate_department_id:
+        employee_query = employee_query.filter(Employee.department_id == candidate_department_id)
+    employees = employee_query.all()
+    employee_ids_by_role: dict[str, set[str]] = {}
+    for employee in employees:
+        employee_ids_by_role.setdefault(employee.role_id, set()).add(employee.id)
     emp_ids = [e.id for e in employees]
-    aspirations = (
-        db.query(EmployeeCareerAspiration)
-        .filter(EmployeeCareerAspiration.employee_id.in_(emp_ids))
-        .all()
-    ) if emp_ids else []
+    aspiration_query = db.query(EmployeeCareerAspiration).filter(EmployeeCareerAspiration.employee_id.in_(emp_ids))
+    if candidate_department_id:
+        aspiration_query = aspiration_query.filter(EmployeeCareerAspiration.shared_with_manager.is_(True))
+    aspirations = aspiration_query.all() if emp_ids else []
     asp_by_target: Dict[str, List[EmployeeCareerAspiration]] = {}
     for a in aspirations:
         if a.target_role_id not in asp_by_target:
@@ -500,13 +508,7 @@ def get_mobility_pipeline_overview(
         # Collect candidate employee IDs (from incoming paths + aspirations)
         candidate_emp_ids = set()
         for p in in_paths:
-            source_emps = (
-                db.query(Employee.id)
-                .filter(Employee.company_id == company_id, Employee.role_id == p.from_role_id)
-                .all()
-            )
-            for se in source_emps:
-                candidate_emp_ids.add(se[0])
+            candidate_emp_ids.update(employee_ids_by_role.get(p.from_role_id, set()))
         for a in in_asps:
             candidate_emp_ids.add(a.employee_id)
 

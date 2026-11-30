@@ -16,8 +16,9 @@ Provides:
 from __future__ import annotations
 
 import logging
+import uuid
 from datetime import date, datetime, timedelta, timezone
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
@@ -35,6 +36,7 @@ from app.models import (
     EmployeeSkillClaim,
     EmployeeSkillHistory,
     FrameworkVersionSnapshot,
+    InternalJobPosting,
     JobRole,
     LearningPlan,
     LearningTask,
@@ -49,6 +51,7 @@ from app.models import (
 from app.services.career_mobility_engine import (
     calculate_employee_readiness,
     compare_roles,
+    create_learning_plan_from_readiness_gaps,
     get_or_create_mobility_settings,
 )
 from app.services.proficiency_records import latest_verified_by_skill
@@ -61,18 +64,6 @@ router = APIRouter(prefix="/api/v1/me", tags=["Employee Skill Journey"])
 def _get_current_employee(current_user: User, db: Session) -> Employee:
     """Ensure current user is linked to an authorized employee record."""
     if not current_user.employee_id:
-        # Fallback to finding employee by verified user email within same organization
-        if current_user.company_id:
-            emp = db.execute(
-                select(Employee).where(
-                    Employee.email == current_user.email,
-                    Employee.company_id == current_user.company_id,
-                )
-            ).scalar_one_or_none()
-            if emp:
-                current_user.employee_id = emp.id
-                db.commit()
-                return emp
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Employee profile not found for this account. Contact your administrator.",
@@ -110,6 +101,7 @@ def get_my_skills_summary(
             select(RoleSkillMapping).where(
                 RoleSkillMapping.role_id == role.id,
                 RoleSkillMapping.lifecycle_status == "Active",
+                RoleSkillMapping.approval_status == "Published",
             )
         ).scalars().all()
 
@@ -356,6 +348,7 @@ def get_my_skill_journey(
             select(RoleSkillMapping).where(
                 RoleSkillMapping.role_id == role.id,
                 RoleSkillMapping.lifecycle_status == "Active",
+                RoleSkillMapping.approval_status == "Published",
             )
         ).scalars().all()
         req_mappings = {m.skill_id: m.required_level for m in mappings}
@@ -450,6 +443,7 @@ def get_my_single_skill_history(
                 RoleSkillMapping.role_id == emp.role_id,
                 RoleSkillMapping.skill_id == skill_id,
                 RoleSkillMapping.lifecycle_status == "Active",
+                RoleSkillMapping.approval_status == "Published",
             )
         ).scalars().first()
         if mapping:
@@ -492,6 +486,7 @@ def get_my_remaining_skills(
         select(RoleSkillMapping).where(
             RoleSkillMapping.role_id == emp.role_id,
             RoleSkillMapping.lifecycle_status == "Active",
+            RoleSkillMapping.approval_status == "Published",
         )
     ).scalars().all()
 
@@ -731,20 +726,19 @@ def get_my_career_progress(
     aspirations = db.execute(
         select(EmployeeCareerAspiration).where(
             EmployeeCareerAspiration.employee_id == emp.id,
-            EmployeeCareerAspiration.company_id == emp.company_id,
         ).order_by(desc(EmployeeCareerAspiration.created_at))
     ).scalars().all()
 
     results = []
     for asp in aspirations:
         target_role = db.get(JobRole, asp.target_role_id)
-        if target_role:
+        if target_role and target_role.company_id == emp.company_id:
             readiness = calculate_employee_readiness(db, emp.id, target_role.id)
             results.append({
                 "aspiration_id": asp.id,
                 "target_role_id": target_role.id,
                 "target_role_title": target_role.job_title,
-                "target_timeframe_months": asp.target_timeframe_months,
+                "target_timeframe_months": None,
                 "shared_with_manager": asp.shared_with_manager,
                 "readiness_percent": readiness.share_met_percent,
                 "readiness_band": readiness.readiness_band,
@@ -759,8 +753,8 @@ class ProgressUpdatePayload(BaseModel):
 
 
 class MeetingRequestPayload(BaseModel):
-    meeting_with: str = Field(..., description="manager or hr")
-    agenda: str
+    meeting_with: Literal["manager", "hr"]
+    agenda: str = Field(min_length=1, max_length=2000)
     proposed_date: str | None = None
     notes: str | None = None
 
@@ -768,7 +762,7 @@ class MeetingRequestPayload(BaseModel):
 class AspirationUpdatePayload(BaseModel):
     primary_aspiration: str | None = None
     secondary_aspiration: str | None = None
-    is_shared_with_manager: bool = True
+    is_shared_with_manager: bool = False
     target_timeframe_months: int = 12
 
 
@@ -826,7 +820,7 @@ def get_my_skills(
     return {
         "employee_id": emp.id,
         "employee_name": emp.full_name,
-        "role_title": summary.get("employee", {}).get("role_title", "Financial Data Analyst"),
+        "role_title": summary.get("employee", {}).get("role_title", "Unassigned"),
         "department": summary.get("employee", {}).get("department_name", "Analytics"),
         "metrics": {
             "skills_met_count": skills_met,
@@ -884,7 +878,16 @@ def create_meeting_request(
 ) -> dict[str, Any]:
     """Create a meeting request for manager or HR career alignment."""
     emp = _get_current_employee(current_user, db)
-    import uuid
+    if payload.meeting_with == "manager" and not emp.manager_id:
+        raise HTTPException(409, "A reporting manager must be assigned before requesting a meeting")
+    recipients = select(User.id).where(User.company_id == emp.company_id, User.is_active.is_(True))
+    if payload.meeting_with == "manager":
+        recipients = recipients.where(User.employee_id == emp.manager_id, User.role == "manager")
+    else:
+        recipients = recipients.where(User.role == "hr_admin")
+    recipient_ids = db.scalars(recipients).all()
+    if not recipient_ids:
+        raise HTTPException(409, "No active recipient is assigned for this meeting request")
     req = EmployeeMeetingRequest(
         request_uid=f"MR-{uuid.uuid4().hex[:8].upper()}",
         employee_id=emp.id,
@@ -896,6 +899,12 @@ def create_meeting_request(
         status="Requested",
     )
     db.add(req)
+    for recipient_id in recipient_ids:
+        db.add(UserNotification(
+            user_id=recipient_id, tenant_id=emp.company_id, category="MEETING_REQUEST",
+            title="Career meeting requested", message=f"{emp.full_name} requested a career meeting.",
+            action_url="/manager" if payload.meeting_with == "manager" else "/org",
+        ))
     db.commit()
     db.refresh(req)
     return {
@@ -925,13 +934,13 @@ def get_employee_aspirations(
     secondary_role = db.get(JobRole, secondary_asp.target_role_id) if secondary_asp else None
 
     return {
-        "current_role": curr_role.job_title if curr_role else "Financial Data Analyst",
-        "primary_aspiration": primary_role.job_title if primary_role else (primary_asp.target_role_id if primary_asp else "BI Analyst"),
-        "primary_aspiration_id": primary_asp.target_role_id if primary_asp else "R002",
-        "secondary_aspiration": secondary_role.job_title if secondary_role else (secondary_asp.target_role_id if secondary_asp else "AML Analyst"),
-        "secondary_aspiration_id": secondary_asp.target_role_id if secondary_asp else "R008",
-        "is_shared_with_manager": primary_asp.shared_with_manager if primary_asp else True,
-        "target_timeframe_months": 12,
+        "current_role": curr_role.job_title if curr_role else None,
+        "primary_aspiration": primary_role.job_title if primary_role and primary_role.company_id == emp.company_id else None,
+        "primary_aspiration_id": primary_role.id if primary_role and primary_role.company_id == emp.company_id else None,
+        "secondary_aspiration": secondary_role.job_title if secondary_role and secondary_role.company_id == emp.company_id else None,
+        "secondary_aspiration_id": secondary_role.id if secondary_role and secondary_role.company_id == emp.company_id else None,
+        "is_shared_with_manager": primary_asp.shared_with_manager if primary_asp else False,
+        "target_timeframe_months": None,
     }
 
 
@@ -943,28 +952,38 @@ def update_employee_aspirations(
 ) -> dict[str, Any]:
     """Update employee career aspirations and manager sharing toggle."""
     emp = _get_current_employee(current_user, db)
-    asp = db.execute(
-        select(EmployeeCareerAspiration).where(
-            EmployeeCareerAspiration.employee_id == emp.id,
-            EmployeeCareerAspiration.aspiration_type == "PRIMARY",
-        )
-    ).scalar_one_or_none()
+    db.execute(select(Employee.id).where(Employee.id == emp.id).with_for_update())
+    existing = {
+        row.aspiration_type: row
+        for row in db.scalars(select(EmployeeCareerAspiration).where(EmployeeCareerAspiration.employee_id == emp.id))
+    }
+    requested = {"PRIMARY": payload.primary_aspiration, "SECONDARY": payload.secondary_aspiration}
+    targets = {slot: requested[slot] or (existing[slot].target_role_id if slot in existing else None) for slot in requested}
+    if targets["PRIMARY"] and targets["PRIMARY"] == targets["SECONDARY"]:
+        raise HTTPException(409, "Primary and secondary career destinations must be different")
 
-    if not asp:
-        import uuid
-        asp = EmployeeCareerAspiration(
-            id=f"ASP-{uuid.uuid4().hex[:8]}",
-            employee_id=emp.id,
-            target_role_id=payload.primary_aspiration or "R002",
-            aspiration_type="PRIMARY",
-            shared_with_manager=payload.is_shared_with_manager,
-        )
-        db.add(asp)
-    else:
-        if payload.primary_aspiration:
-            asp.target_role_id = payload.primary_aspiration
-        asp.shared_with_manager = payload.is_shared_with_manager
-
+    for slot, role_id in targets.items():
+        if not role_id:
+            continue
+        role = db.get(JobRole, role_id)
+        if not role or role.company_id != emp.company_id or role_id == emp.role_id:
+            raise HTTPException(422, "Choose a role in your organisation that differs from your current role")
+        if requested[slot] and any(
+            row.target_role_id == role_id and other_slot != slot for other_slot, row in existing.items()
+        ):
+            raise HTTPException(409, "Update each occupied destination separately")
+        aspiration = existing.get(slot)
+        if aspiration is None:
+            aspiration = EmployeeCareerAspiration(id=f"ASP-{uuid.uuid4().hex[:8]}", employee_id=emp.id, aspiration_type=slot)
+            db.add(aspiration)
+        aspiration.target_role_id = role.id
+        aspiration.shared_with_manager = payload.is_shared_with_manager
+        if requested[slot]:
+            readiness = calculate_employee_readiness(db, emp.id, role.id)
+            if any(not skill.is_met for skill in readiness.skills):
+                create_learning_plan_from_readiness_gaps(
+                    db, emp.id, role.id, current_user.id, slot, readiness=readiness, commit=False,
+                )
     db.commit()
     return {
         "status": "success",
@@ -979,27 +998,23 @@ def get_internal_job_postings(
     db: Session = Depends(get_db),
 ) -> list[dict[str, Any]]:
     """List open internal job postings with skill match percentages."""
+    from app.services.internal_talent_matching import match_employee_to_vacancies
+
+    emp = _get_current_employee(current_user, db)
+    matches = match_employee_to_vacancies(db, emp.id, emp.company_id)["vacancies"]
+    posted_dates = dict(db.execute(select(InternalJobPosting.id, InternalJobPosting.created_at).where(
+        InternalJobPosting.company_id == emp.company_id, InternalJobPosting.status == "Published",
+    )).all())
     return [
         {
-            "id": "IJP-101",
-            "title": "Senior BI & Analytics Engineer",
-            "department": "Data & Analytics",
-            "location": "Hybrid / Global",
-            "match_percent": 84,
-            "skills_matched": ["SQL", "Data Modeling", "Python"],
-            "skills_missing": ["Tableau Server Admin"],
-            "posted_date": "2026-11-10",
-        },
-        {
-            "id": "IJP-102",
-            "title": "Financial Systems Architect",
-            "department": "Finance & IT",
-            "location": "New York, USA",
-            "match_percent": 72,
-            "skills_matched": ["Financial Reporting", "ERP Integration"],
-            "skills_missing": ["SAP S/4 HANA", "SOX Auditing"],
-            "posted_date": "2026-11-15",
-        },
+            "id": match["posting_uid"], "title": match["title"],
+            "department": match["department"], "location": match["location"],
+            "match_percent": match["matching_percentage"],
+            "skills_matched": [skill["skill_name"] for skill in match["matched_skills"]],
+            "skills_missing": [skill["skill_name"] for skill in match["missing_skills"]],
+            "posted_date": posted_dates[match["posting_id"]].date().isoformat(),
+        }
+        for match in matches if match["posting_id"] in posted_dates
     ]
 
 
@@ -1010,13 +1025,16 @@ def apply_internal_job(
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
     """Submit an internal application for an open job posting."""
+    from app.routers.internal_jobs import apply_to_internal_job
+
     emp = _get_current_employee(current_user, db)
-    return {
-        "status": "success",
-        "job_id": job_id,
-        "employee_id": emp.id,
-        "message": f"Application submitted for {job_id}. HR and Hiring Manager notified.",
-    }
+    posting_id = db.scalar(select(InternalJobPosting.id).where(
+        InternalJobPosting.company_id == emp.company_id, InternalJobPosting.posting_uid == job_id,
+    ))
+    if posting_id is None:
+        raise HTTPException(404, "Internal job posting not found")
+    application = apply_to_internal_job(posting_id, current_user=current_user, db=db)
+    return {**application, "job_id": job_id, "employee_id": emp.id}
 
 
 @router.get("/notifications")
@@ -1053,4 +1071,11 @@ def mark_notification_read(
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
     """Mark a notification as read."""
+    notification = db.scalar(select(UserNotification).where(
+        UserNotification.id == notification_id, UserNotification.user_id == current_user.id,
+    ))
+    if notification is None:
+        raise HTTPException(404, "Notification not found")
+    notification.is_read = True
+    db.commit()
     return {"status": "success", "notification_id": notification_id, "read": True}

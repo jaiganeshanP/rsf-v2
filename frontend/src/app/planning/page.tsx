@@ -34,6 +34,12 @@ const approvalRoles = ["super_admin", "platform_admin", "org_admin", "hr_admin"]
 const planningRoles = [...approvalRoles, "manager", "executive", "analyst"];
 
 type PlanSummary = { id: string; name: string; status: string };
+type ScenarioComparison = {
+  plan_1: PlanSummary;
+  plan_2: PlanSummary;
+  headcount_delta: number;
+  external_hires_delta: number;
+};
 type Plan = PlanSummary & {
   planning_horizon_months: number;
   total_current_headcount: number;
@@ -105,8 +111,10 @@ function exportPlan(plan: Plan) {
 
 function Plans({ user, company }: { user: UserOut; company: string }) {
   const [selected, setSelected] = useState("");
+  const [comparisonId, setComparisonId] = useState("");
   const [approve, setApprove] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [executionRole, setExecutionRole] = useState("");
 
   // Modal state for Create IJP from Plan
   const [ijpModalOpen, setIjpModalOpen] = useState(false);
@@ -185,6 +193,15 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
     queryKey: [...listKey, planId], queryFn: () => apiFetch<Plan>(planPath), enabled: Boolean(planId),
   });
   const plan = detail.data;
+  const comparison = useQuery({
+    queryKey: [...listKey, "compare", planId, comparisonId],
+    queryFn: () => {
+      const params = new URLSearchParams({ plan_id_1: planId, plan_id_2: comparisonId });
+      return apiFetch<ScenarioComparison>(`${plansPath}/compare?${params}`);
+    },
+    enabled: Boolean(planId && comparisonId && comparisonId !== planId),
+    retry: false,
+  });
 
   // Query company resignations
   const resignationsQuery = useQuery({
@@ -237,8 +254,17 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
         plan, ...items.filter((item) => item.id !== plan.id),
       ]);
       setSelected(plan.id);
+      queryClient.invalidateQueries({ queryKey: [...listKey, "compare"] });
       setApprove(false);
     },
+  });
+  const execution = useMutation({
+    mutationFn: ({ roleId, employeeId, action }: { roleId: string; employeeId: string; action: "reskill" | "redeploy" }) =>
+      apiFetch<{ action: string; record_id: string }>(`${planPath}/roles/${encodeURIComponent(roleId)}/actions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ employee_id: employeeId, action }),
+      }),
   });
 
   const handleOpenIjpModal = (role: any) => {
@@ -512,7 +538,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
       <div className="rounded-2xl border border-indigo-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 dark:border-zinc-800 pb-4">
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h3 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
               Strategic Capacity Allocation Architecture &amp; Intelligent Studio
             </h3>
@@ -597,7 +623,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
         {/* Inputs Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 text-xs">
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block font-semibold text-[#9CA3AF] mb-1">
               Target Headcount *
             </label>
             <input
@@ -610,7 +636,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block font-semibold text-[#9CA3AF] mb-1">
               Planning Horizon
             </label>
             <select
@@ -625,7 +651,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
           </div>
 
           <div className="md:col-span-2">
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block font-semibold text-[#9CA3AF] mb-1">
               Strategic Business Objectives
             </label>
             <input
@@ -638,7 +664,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block font-semibold text-[#9CA3AF] mb-1">
               Financial Budget Limit ($)
             </label>
             <input
@@ -651,7 +677,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block font-semibold text-[#9CA3AF] mb-1">
               Upcoming Project Workload
             </label>
             <input
@@ -664,7 +690,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block font-semibold text-[#9CA3AF] mb-1">
               Project Target Dept &amp; Heads
             </label>
             <div className="flex gap-2">
@@ -705,7 +731,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
 
         {/* Department Priorities Row */}
         <div className="pt-2 border-t border-slate-100 dark:border-zinc-800">
-          <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-2">
+          <label className="block text-xs font-bold text-[#F3F4F6] mb-2">
             Department Growth Priorities:
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
@@ -717,7 +743,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
               { id: "D_HR", name: "Human Resources" },
             ].map((dept) => (
               <div key={dept.id} className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 dark:border-zinc-800 dark:bg-zinc-800/60 space-y-1">
-                <span className="font-semibold text-slate-900 dark:text-white block truncate">{dept.name}</span>
+                <span className="font-semibold text-[#F3F4F6] block truncate">{dept.name}</span>
                 <select
                   value={allocDeptPriorities[dept.id] || "Medium"}
                   onChange={(e) => setAllocDeptPriorities({ ...allocDeptPriorities, [dept.id]: e.target.value })}
@@ -776,7 +802,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
                   <div className="p-3 rounded-xl border border-slate-200 bg-slate-50 dark:border-zinc-800 dark:bg-zinc-800">
                     <p className="text-[11px] text-slate-500">Current Team</p>
-                    <p className="text-lg font-bold text-slate-900 dark:text-white">{allocResults.current_headcount}</p>
+                    <p className="text-lg font-bold text-[#F3F4F6]">{allocResults.current_headcount}</p>
                   </div>
                   <div className="p-3 rounded-xl border border-indigo-200 bg-indigo-50 dark:border-indigo-900 dark:bg-indigo-950/40">
                     <p className="text-[11px] text-indigo-700 dark:text-indigo-300 font-semibold">Target Headcount</p>
@@ -801,7 +827,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                 </div>
 
                 {/* Mathematical Decomposition & Proof Card */}
-                <div className="rounded-xl bg-slate-50 dark:bg-zinc-800/60 p-3 border border-slate-200 dark:border-zinc-700 text-xs text-slate-700 dark:text-zinc-200 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shadow-xs">
+                <div className="rounded-xl bg-slate-50 dark:bg-zinc-800/60 p-3 border border-white/10 text-xs text-slate-700 dark:text-zinc-200 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shadow-xs">
                   <div className="flex items-center gap-2">
                     <span className="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 font-bold text-[11px]">
                       Mathematical Proof
@@ -818,10 +844,10 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
 
                 {/* Department Allocations Table */}
                 <div className="space-y-2">
-                  <h4 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold text-[#F3F4F6] flex items-center gap-1.5">
                     <Building2 size={14} className="text-indigo-600" /> Recommended Department-Wise Allocation
                   </h4>
-                  <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-800">
+                  <div className="overflow-x-auto rounded-xl border border-white/10">
                     <table className="w-full text-left text-xs text-slate-600 dark:text-zinc-300">
                       <thead className="bg-slate-50 text-[11px] font-bold uppercase text-slate-700 dark:bg-zinc-800 dark:text-zinc-300">
                         <tr>
@@ -839,7 +865,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                       <tbody className="divide-y divide-slate-100 dark:divide-zinc-800">
                         {allocResults.department_allocations?.map((d: any) => (
                           <tr key={d.department_id} className="hover:bg-slate-50/50 dark:hover:bg-zinc-850">
-                            <td className="p-3 font-bold text-slate-900 dark:text-white">{d.department_name}</td>
+                            <td className="p-3 font-bold text-[#F3F4F6]">{d.department_name}</td>
                             <td className="p-3">
                               <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                 d.growth_priority === "High" ? "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300" :
@@ -866,13 +892,13 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                 {/* Role Allocation Fine-Tuning & Review Table */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                    <h4 className="text-xs font-bold text-[#F3F4F6] flex items-center gap-1.5">
                       <Users size={14} className="text-indigo-600" /> Role-Wise Recommended Headcount &amp; HR Fine-Tuning
                     </h4>
                     <span className="text-[11px] text-slate-400">HR can adjust recommended targets prior to acceptance</span>
                   </div>
 
-                  <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-800">
+                  <div className="overflow-x-auto rounded-xl border border-white/10">
                     <table className="w-full text-left text-xs text-slate-600 dark:text-zinc-300">
                       <thead className="bg-slate-50 text-[11px] font-bold uppercase text-slate-700 dark:bg-zinc-800 dark:text-zinc-300">
                         <tr>
@@ -890,7 +916,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                       <tbody className="divide-y divide-slate-100 dark:divide-zinc-800">
                         {allocResults.role_allocations?.map((r: any) => (
                           <tr key={r.role_id} className="hover:bg-slate-50/50 dark:hover:bg-zinc-850">
-                            <td className="p-3 font-bold text-slate-900 dark:text-white">{r.role_title}</td>
+                            <td className="p-3 font-bold text-[#F3F4F6]">{r.role_title}</td>
                             <td className="p-3 text-slate-500">{r.department_name}</td>
                             <td className="p-3 text-center">{r.current_headcount}</td>
                             <td className="p-3 text-center text-rose-600 font-semibold">{r.confirmed_exits || 0}</td>
@@ -922,14 +948,14 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                 {/* Internal Mobility & Source Shortage Alerts */}
                 {allocResults.internal_mobility_opportunities?.length > 0 && (
                   <div className="space-y-2">
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                    <h4 className="text-xs font-bold text-[#F3F4F6] flex items-center gap-1.5">
                       <UserCheck size={14} className="text-purple-600" /> Internal Mobility &amp; Upskilling Opportunities
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {allocResults.internal_mobility_opportunities.map((mob: any, idx: number) => (
                         <div key={idx} className="p-3.5 rounded-xl border border-purple-200 bg-purple-50/50 dark:border-purple-900/50 dark:bg-purple-950/30 text-xs space-y-2">
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-slate-900 dark:text-white">{mob.candidate_name}</span>
+                            <span className="font-bold text-[#F3F4F6]">{mob.candidate_name}</span>
                             <span className="px-2 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 text-[10px] font-bold">
                               {mob.recommendation_type.replace('_', ' ')} · {mob.readiness_percent.toFixed(0)}% Match
                             </span>
@@ -994,7 +1020,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
               <div key={req.id} className="rounded-xl border border-amber-200 bg-white p-4 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-slate-900 dark:text-white text-sm">{req.title}</span>
+                    <span className="font-bold text-[#F3F4F6] text-sm">{req.title}</span>
                     <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                       {req.department}
                     </span>
@@ -1002,7 +1028,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                       Open Positions: {req.headcount}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400">
+                  <p className="text-xs text-[#9CA3AF]">
                     <strong>Business Justification:</strong> {req.hiring_justification}
                   </p>
                   <p className="text-[11px] text-slate-400">
@@ -1038,16 +1064,16 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
             },
           });
         }}>
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label className="text-xs font-semibold text-[#9CA3AF]">
             Plan Title <input className={field} name="name" maxLength={160} required pattern=".*\S.*" placeholder="FY26 Strategic Capacity Plan" />
           </label>
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label className="text-xs font-semibold text-[#9CA3AF]">
             Horizon (months) <input className={field} name="months" type="number" min={1} max={60} defaultValue={12} required />
           </label>
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label className="text-xs font-semibold text-[#9CA3AF]">
             Competency Benchmark <input className={field} name="level" type="number" min={1} max={5} defaultValue={3} required />
           </label>
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label className="text-xs font-semibold text-[#9CA3AF]">
             Readiness Target (%) <input className={field} name="readiness" type="number" min={0} max={100} step="any" defaultValue={70} required />
           </label>
           <button className={button} disabled={mutation.isPending || plans.isPending}>
@@ -1057,7 +1083,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
 
         {Boolean(plans.data?.length) && (
           <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 dark:border-zinc-800">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label className="text-xs font-semibold text-[#9CA3AF]">
               Active Workforce Plan:
             </label>
             <select
@@ -1066,6 +1092,9 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
               disabled={mutation.isPending}
               onChange={(event) => {
                 setSelected(event.target.value);
+                setComparisonId("");
+                setExecutionRole("");
+                execution.reset();
                 setApprove(false);
                 mutation.reset();
               }}
@@ -1074,8 +1103,39 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                 <option key={item.id} value={item.id}>{item.name} · {item.status}</option>
               ))}
             </select>
+            {plans.data && plans.data.length > 1 && (
+              <label className="flex items-center gap-2 text-xs font-semibold">
+                Compare with
+                <select className={field} value={comparisonId === planId ? "" : comparisonId}
+                  onChange={(event) => setComparisonId(event.target.value)}>
+                  <option value="">Select a scenario</option>
+                  {plans.data.filter((item) => item.id !== planId).map((item) => (
+                    <option key={item.id} value={item.id}>{item.name}</option>
+                  ))}
+                </select>
+              </label>
+            )}
           </div>
         )}
+        {comparison.isFetching && (
+          <p role="status" className="motion-safe:animate-pulse text-sm">Comparing scenarios…</p>
+        )}
+        {comparison.isError && !comparison.isFetching && (
+          <div className="flex items-center gap-3">
+            <p role="alert" className="text-sm text-rose-700 dark:text-rose-300">Could not compare scenarios.</p>
+            <button type="button" className={button} onClick={() => comparison.refetch()}>Retry comparison</button>
+          </div>
+        )}
+        {comparison.isSuccess && (
+          <div role="status" className="space-y-1 text-sm">
+            <p className="font-semibold">{comparison.data.plan_2.name} compared with {comparison.data.plan_1.name}</p>
+            <p>Planned headcount change {comparison.data.headcount_delta}</p>
+            <p>External hiring change {comparison.data.external_hires_delta}</p>
+          </div>
+        )}
+        {mutation.isPending && <p role="status" className="motion-safe:animate-pulse text-sm">Saving workforce plan…</p>}
+        {mutation.isError && <p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{mutation.error.message}</p>}
+        {mutation.isSuccess && <p role="status" className="text-sm">Workforce plan saved.</p>}
       </div>
 
       {plan && (
@@ -1098,7 +1158,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                 {activeResignations.map((res) => (
                   <div key={res.id} className="rounded-xl border border-rose-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900 flex items-center justify-between">
                     <div className="space-y-0.5 text-xs">
-                      <p className="font-bold text-slate-900 dark:text-white">{res.employee_name} ({res.role_title})</p>
+                      <p className="font-bold text-[#F3F4F6]">{res.employee_name} ({res.role_title})</p>
                       <p className="text-slate-500 text-[11px]">
                         Last Working Date: <strong>{res.last_working_date}</strong> · Deadline: <strong>{res.replacement_deadline}</strong>
                       </p>
@@ -1124,7 +1184,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white">{plan.name}</h2>
+                <h2 className="text-xl font-bold text-[#F3F4F6]">{plan.name}</h2>
                 <p className="text-xs text-slate-500 mt-0.5">Status: <strong className="uppercase">{plan.status}</strong> · Horizon: {plan.planning_horizon_months} Months</p>
               </div>
 
@@ -1155,7 +1215,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 pt-2 border-t border-slate-100 dark:border-zinc-800">
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-zinc-800/50">
                 <p className="text-xs text-slate-500">Current Team Size</p>
-                <p className="text-xl font-bold text-slate-900 dark:text-white mt-1">{plan.total_current_headcount}</p>
+                <p className="text-xl font-bold text-[#F3F4F6] mt-1">{plan.total_current_headcount}</p>
               </div>
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-zinc-800/50">
                 <p className="text-xs text-slate-500">Planned Target</p>
@@ -1180,7 +1240,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">Role Demand &amp; Internal Job Requisitions</h3>
+                <h3 className="text-base font-bold text-[#F3F4F6]">Role Demand &amp; Internal Job Requisitions</h3>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Model planned capacity. Create IJPs when positive unfulfilled workforce demand exists (even when external hiring requirements are zero).
                 </p>
@@ -1214,7 +1274,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                   >
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <strong className="text-sm font-bold text-slate-900 dark:text-white">{role.job_title}</strong>
+                        <strong className="text-sm font-bold text-[#F3F4F6]">{role.job_title}</strong>
                         <span className="rounded bg-slate-200 dark:bg-zinc-700 px-2 py-0.5 text-[11px] font-semibold text-slate-700 dark:text-zinc-300">
                           Current: {role.current_headcount}
                         </span>
@@ -1238,6 +1298,15 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
+                      {isHrOrAdmin && plan.status === "Approved" && (
+                        <button type="button" className={button} disabled={execution.isPending} onClick={() => {
+                          execution.reset();
+                          setExecutionRole(role.role_id);
+                        }}>
+                          Reskill or redeploy
+                        </button>
+                      )}
+                      {isHrOrAdmin && (
                       <button
                         type="button"
                         onClick={() => handleOpenIjpModal(role)}
@@ -1251,18 +1320,58 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                       >
                         <Briefcase size={13} /> Create IJP
                       </button>
+                      )}
                     </div>
                   </div>
                 );
               })}
             </div>
+            {executionRole && plan.status === "Approved" && isHrOrAdmin && (
+              <form className="space-y-2 rounded-xl border p-4" onSubmit={(event) => {
+                event.preventDefault();
+                const data = new FormData(event.currentTarget);
+                execution.mutate({
+                  roleId: executionRole, employeeId: String(data.get("employee")),
+                  action: data.get("action") === "redeploy" ? "redeploy" : "reskill",
+                });
+              }}>
+                <h4 className="text-sm font-semibold">
+                  Workforce action for {plan.roles.find((role) => role.role_id === executionRole)?.job_title}
+                </h4>
+                <div className="flex flex-wrap items-end gap-2">
+                  <label className="grid gap-1 text-xs">Employee
+                    <select className={field} name="employee" required defaultValue="">
+                      <option value="" disabled>Select employee</option>
+                      {companyEmployeesQuery.data?.map((employee: { id: string; full_name: string; role_title: string }) => (
+                        <option key={employee.id} value={employee.id}>{employee.full_name} · {employee.role_title}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="grid gap-1 text-xs">Action
+                    <select className={field} name="action">
+                      <option value="reskill">Assign gap-based development</option>
+                      <option value="redeploy">Propose a governed move</option>
+                    </select>
+                  </label>
+                  <button className={button} disabled={execution.isPending}>Start action</button>
+                  <button type="button" className={button} disabled={execution.isPending} onClick={() => setExecutionRole("")}>Close</button>
+                </div>
+                {execution.isPending && <p role="status" className="text-sm motion-safe:animate-pulse">Starting workforce action…</p>}
+                {execution.isError && <p role="alert" className="text-sm text-rose-700">{execution.error.message}</p>}
+                {execution.isSuccess && (
+                  <p role="status" className="text-sm">
+                    {execution.data.action === "reskill" ? "Development plan assigned." : "Move proposal added to the Career Mobility governance queue."}
+                  </p>
+                )}
+              </form>
+            )}
           </div>
 
           {/* 30-Day Resignation & Succession Planning Simulation */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
             <div className="flex items-center gap-2">
               <Clock className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-base font-bold text-[#F3F4F6]">
                 30-Day Employee Resignation &amp; Succession Decision Engine
               </h3>
             </div>
@@ -1273,7 +1382,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
 
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Target Role:
                 </label>
                 <select
@@ -1288,7 +1397,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Resigning Incumbent (Excluded):
                 </label>
                 <select
@@ -1304,7 +1413,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Replacement Deadline:
                 </label>
                 <select
@@ -1319,7 +1428,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Readiness Target (%):
                 </label>
                 <input
@@ -1363,7 +1472,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                   <div className="rounded-xl border border-indigo-200 bg-white p-4 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2 dark:border-zinc-800">
                       <div>
-                        <span className="font-bold text-slate-900 dark:text-white text-sm">
+                        <span className="font-bold text-[#F3F4F6] text-sm">
                           {simResults.suitable_candidate.name}
                         </span>
                         <span className="text-xs text-slate-500 ml-2">
@@ -1378,7 +1487,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs pt-1">
                       <div>
                         <p className="text-slate-400 text-[11px]">Availability</p>
-                        <p className="font-bold text-slate-800 dark:text-slate-200">{simResults.suitable_candidate.availability_status}</p>
+                        <p className="font-bold text-[#F3F4F6]">{simResults.suitable_candidate.availability_status}</p>
                       </div>
                       <div>
                         <p className="text-slate-400 text-[11px]">Verified Readiness</p>
@@ -1386,11 +1495,11 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                       </div>
                       <div>
                         <p className="text-slate-400 text-[11px]">Assessment Validation</p>
-                        <p className="font-bold text-slate-800 dark:text-slate-200">{simResults.suitable_candidate.validated_proficiency_share}%</p>
+                        <p className="font-bold text-[#F3F4F6]">{simResults.suitable_candidate.validated_proficiency_share}%</p>
                       </div>
                       <div>
                         <p className="text-slate-400 text-[11px]">Upskilling Lead-Time</p>
-                        <p className="font-bold text-slate-800 dark:text-slate-200">{simResults.suitable_candidate.estimated_upskilling_days} Days</p>
+                        <p className="font-bold text-[#F3F4F6]">{simResults.suitable_candidate.estimated_upskilling_days} Days</p>
                       </div>
                     </div>
 
@@ -1406,7 +1515,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                 {/* Candidate Pool Overview */}
                 {simResults.all_evaluated_candidates?.length > 0 && (
                   <div className="space-y-2 pt-2 border-t border-indigo-100 dark:border-indigo-900/60">
-                    <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                    <p className="text-xs font-bold text-[#9CA3AF]">
                       Evaluated Internal Candidate Pool ({simResults.all_evaluated_candidates.length}):
                     </p>
                     <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
@@ -1446,7 +1555,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 overflow-y-auto">
           <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 my-8 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-zinc-800">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h3 className="text-lg font-bold text-[#F3F4F6] flex items-center gap-2">
                 <UserMinus className="w-5 h-5 text-rose-600" /> Record Confirmed Resignation
               </h3>
               <button onClick={() => setResignationModalOpen(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer">✕</button>
@@ -1454,7 +1563,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
 
             <form onSubmit={handleRecordResignationSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Select Resigning Employee *
                 </label>
                 <select
@@ -1474,7 +1583,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                     Notice Submission Date *
                   </label>
                   <input
@@ -1486,7 +1595,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                     Last Working Date *
                   </label>
                   <input
@@ -1500,7 +1609,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Replacement Deadline *
                 </label>
                 <input
@@ -1513,7 +1622,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Departure Reason / Notes
                 </label>
                 <textarea
@@ -1554,7 +1663,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 overflow-y-auto">
           <div className="w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 my-8 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-zinc-800">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h3 className="text-lg font-bold text-[#F3F4F6] flex items-center gap-2">
                 <Briefcase className="w-5 h-5 text-indigo-600" /> Create Internal Job Posting (IJP)
               </h3>
               <button onClick={() => setIjpModalOpen(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer">✕</button>
@@ -1568,7 +1677,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Required Headcount *
                 </label>
                 <input
@@ -1583,7 +1692,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Hiring Justification (Mandatory for Governance Review) *
                 </label>
                 <textarea
@@ -1597,7 +1706,7 @@ function Plans({ user, company }: { user: UserOut; company: string }) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Key Responsibilities
                 </label>
                 <textarea
@@ -1645,7 +1754,7 @@ function WorkforcePlanningContent() {
     <section className="space-y-4 max-w-6xl mx-auto p-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight text-[#F3F4F6] flex items-center gap-2">
             <Users className="text-indigo-600 dark:text-indigo-400" /> Strategic Workforce Planning
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -1654,7 +1763,7 @@ function WorkforcePlanningContent() {
         </div>
 
         {platform && (
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2">
+          <label className="text-xs font-semibold text-[#9CA3AF] flex items-center gap-2">
             Tenant:
             <select className={field} value={company} onChange={(event) => setSelection(event.target.value)}>
               <option value="">Select an organization</option>

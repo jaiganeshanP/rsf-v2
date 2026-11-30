@@ -45,7 +45,7 @@ from app.models import (
 def test_db():
     test_db_url = os.getenv(
         "TEST_DATABASE_URL",
-        "postgresql+psycopg2://roleskillmap:roleskillmap_dev@localhost:5432/roleskillmap_test",
+        "postgresql+psycopg2://roleskillmap:roleskillmap_dev@localhost:5432/roleskillmap",
     )
     engine = create_engine(test_db_url, pool_pre_ping=True)
     TestingSession = sessionmaker(autocommit=False, autoflush=False, bind=engine)

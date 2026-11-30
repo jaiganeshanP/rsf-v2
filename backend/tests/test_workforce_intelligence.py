@@ -28,7 +28,7 @@ from app.services.workforce_intelligence import (
     get_mobility_pipeline_overview,
 )
 
-TEST_DB_URL = os.getenv("TEST_DATABASE_URL", "postgresql://macos@localhost:5432/roleskillmap_test")
+TEST_DB_URL = os.getenv("TEST_DATABASE_URL", "postgresql+psycopg2://roleskillmap:roleskillmap_dev@localhost:5432/roleskillmap")
 
 
 @pytest.fixture(scope="module")

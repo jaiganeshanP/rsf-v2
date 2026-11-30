@@ -7,8 +7,10 @@ import {
   PasswordStrengthIndicator,
   type StrengthLevel,
 } from "@/components/lightswind-pro/password-strength";
-import { BrandLogo } from "@/components/BrandLogo";
+import { GraduationCap, Briefcase, Building2 } from "lucide-react";
 import { buildAuthRedirectUrl, isSafeAuthRedirect, useAuth } from "@/lib/auth-context";
+import { AuthLayout } from "@/components/auth/AuthLayout";
+import { Button } from "@/components/ui/Button";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -20,8 +22,6 @@ export default function SignupPage() {
   const [companyName, setCompanyName] = useState("");
   const [industry, setIndustry] = useState("");
   const [industryDomain, setIndustryDomain] = useState("");
-  const [workJobTitle, setWorkJobTitle] = useState("");
-  const [fresherEducation, setFresherEducation] = useState("Recent graduate");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -85,198 +85,209 @@ export default function SignupPage() {
     : "/login";
 
   return (
-    <div className="mx-auto max-w-md py-8">
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="mb-4 flex justify-center">
-          <BrandLogo variant="full" className="w-full max-w-[185px] rounded-xl px-3 py-2 shadow-xs" priority />
-        </div>
-        <h1 className="text-xl font-bold text-slate-900 dark:text-white">Create your Role Skill Framework account</h1>
-        {redirectTo && (
-          <div
-            role="status"
-            className="mt-3 rounded-lg border border-indigo-200 bg-indigo-50 px-3.5 py-2.5 text-xs text-indigo-950 dark:border-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-200"
-          >
-            <p className="font-semibold">
-              {pendingRole
-                ? `Your framework for “${pendingRole}” is ready.`
-                : "Your Role Skill Framework result is ready."}
-            </p>
-            <p className="mt-0.5 text-[11px] opacity-90">
-              Sign up or{" "}
-              <Link href={loginHref} className="font-bold underline">
-                sign in
-              </Link>{" "}
-              to view the full result screen immediately.
-            </p>
-          </div>
-        )}
-        <div className="mt-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-[11px] text-slate-600 dark:border-zinc-800 dark:bg-zinc-800/60 dark:text-zinc-300">
-          <p className="font-semibold text-slate-800 dark:text-zinc-200">Public Signup Policy:</p>
-          <p className="mt-0.5">
-            Public signups create individual user accounts (Fresher, Job Seeker, or Employee). Multi-tenant enterprise organizations are provisioned by Platform Administrators or via verified organization registration below.
+    <AuthLayout
+      title="Create account"
+      subtitle="Join Role Skill Framework to model and master enterprise skills"
+    >
+      {redirectTo && (
+        <div
+          role="status"
+          className="rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-2.5 text-xs text-[#A5B4FC]"
+        >
+          <p className="font-semibold">
+            {pendingRole
+              ? `Your framework for “${pendingRole}” is ready.`
+              : "Your Role Skill Framework result is ready."}
+          </p>
+          <p className="mt-0.5 text-[11px] opacity-90">
+            Sign up or{" "}
+            <Link href={loginHref} className="font-semibold underline">
+              sign in
+            </Link>{" "}
+            to view the full result screen immediately.
           </p>
         </div>
+      )}
 
-        {error && (
-          <div
-            role="alert"
-            className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800"
-          >
-            {error}
+      {error && (
+        <div
+          role="alert"
+          className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-[#F87171] font-medium"
+        >
+          {error}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="space-y-3.5">
+        <label className="flex items-center gap-2 text-xs font-semibold text-[#F3F4F6] cursor-pointer select-none">
+          <input
+            aria-label="Register a new organisation"
+            type="checkbox"
+            checked={registerOrganisation}
+            onChange={(e) => setRegisterOrganisation(e.target.checked)}
+            className="rounded border-white/20 bg-[#191D26] text-[#6366F1] focus:ring-[#6366F1]"
+          />
+          <span>Register a new organisation</span>
+          <span className="font-normal text-[#9CA3AF]">(as Administrator)</span>
+        </label>
+
+        {registerOrganisation && (
+          <div className="space-y-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-xs">
+            <p className="text-[11px] text-[#9CA3AF]">
+              Create your organisation and its initial administrator account.
+            </p>
+            {[
+              { label: "Organisation name", value: companyName, set: setCompanyName },
+              { label: "Industry", value: industry, set: setIndustry },
+              { label: "Industry domain", value: industryDomain, set: setIndustryDomain },
+            ].map((f) => (
+              <label key={f.label} className="block text-xs font-medium text-[#F3F4F6]">
+                {f.label} <span className="text-[#EF4444]">*</span>
+                <input
+                  aria-label={f.label}
+                  required
+                  minLength={2}
+                  maxLength={255}
+                  className="mt-1 block w-full rounded-lg border border-white/15 bg-[#191D26] p-2 text-sm text-[#F3F4F6] placeholder:text-[#6B7280] focus:border-[#6366F1] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20"
+                  value={f.value}
+                  onChange={(e) => f.set(e.target.value)}
+                />
+              </label>
+            ))}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-          <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-zinc-300 cursor-pointer">
-            <input aria-label="Register a new organisation" type="checkbox" checked={registerOrganisation} onChange={e => setRegisterOrganisation(e.target.checked)}/>
-            <span>Register a new organisation</span>
-            <span className="font-normal text-slate-500">(as Administrator)</span>
-          </label>
-          {registerOrganisation && (
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-zinc-800 dark:bg-zinc-850">
-              <p className="text-xs text-slate-600 dark:text-zinc-400">
-                Create your organisation and its administrator account. Existing organisations use accounts assigned by their administrator.
-              </p>
-              {[{ label: "Organisation name", value: companyName, set: setCompanyName }, { label: "Industry", value: industry, set: setIndustry }, { label: "Industry domain", value: industryDomain, set: setIndustryDomain }].map(f => (
-                <label key={f.label} className="block text-xs font-medium text-slate-700 dark:text-zinc-300">
-                  {f.label} <span className="text-rose-500">*</span>
-                  <input aria-label={f.label} required minLength={2} maxLength={255} className="mt-1 block w-full rounded-lg border border-slate-300 bg-white p-2 text-slate-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white" value={f.value} onChange={e => f.set(e.target.value)} />
-                </label>
-              ))}
-            </div>
-          )}
-
-          {!registerOrganisation && (
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2 dark:border-zinc-800 dark:bg-zinc-850/50">
-              <label className="block text-xs font-bold text-slate-800 dark:text-zinc-200">
-                How will you use Role Skill Framework?
-              </label>
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                <button
-                  type="button"
-                  onClick={() => setAccountPurpose("fresher")}
-                  className={`rounded-lg border p-2.5 text-left transition font-semibold cursor-pointer ${
-                    accountPurpose === "fresher"
-                      ? "border-indigo-600 bg-indigo-50 text-indigo-900 ring-1 ring-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-200"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
-                  }`}
-                >
-                  <div>🎓 Fresher / Job seeker</div>
-                  <p className="mt-0.5 text-[10px] font-normal text-slate-500 dark:text-zinc-400 leading-tight">
-                    Explore entry roles, self-assess skills, and build learning roadmaps.
-                  </p>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAccountPurpose("employee")}
-                  className={`rounded-lg border p-2.5 text-left transition font-semibold cursor-pointer ${
-                    accountPurpose === "employee"
-                      ? "border-blue-600 bg-blue-50 text-blue-900 ring-1 ring-blue-600 dark:bg-blue-950/50 dark:text-blue-200"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
-                  }`}
-                >
-                  <div>💼 Working Professional</div>
-                  <p className="mt-0.5 text-[10px] font-normal text-slate-500 dark:text-zinc-400 leading-tight">
-                    Connect your workplace or track verified corporate competencies.
-                  </p>
-                </button>
-              </div>
-
-              {accountPurpose === "employee" && (
-                <div className="mt-2 rounded-lg border border-blue-200 bg-blue-50/80 p-2 text-[11px] text-blue-900 dark:border-blue-900/60 dark:bg-blue-950/40 dark:text-blue-300">
-                  <strong>Notice:</strong> Selecting Employee indicates intent and does not automatically grant corporate access. Your employer must verify or invite your account.
+        {!registerOrganisation && (
+          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 space-y-2">
+            <span className="block text-xs font-semibold text-[#F3F4F6]">
+              How will you use Role Skill Framework?
+            </span>
+            <div className="grid grid-cols-2 gap-2 text-xs">
+              <button
+                type="button"
+                onClick={() => setAccountPurpose("fresher")}
+                className={`rounded-lg border p-2 text-left transition font-medium cursor-pointer ${
+                  accountPurpose === "fresher"
+                    ? "border-[#6366F1] bg-[#6366F1]/15 text-[#F3F4F6] ring-1 ring-[#6366F1]"
+                    : "border-white/10 bg-[#191D26] text-[#9CA3AF] hover:text-[#F3F4F6]"
+                }`}
+              >
+                <div className="flex items-center gap-1.5 font-bold text-[#F3F4F6]">
+                  <GraduationCap className="h-3.5 w-3.5 text-[#A5B4FC]" />
+                  <span>Job Seeker</span>
                 </div>
-              )}
+                <p className="mt-0.5 text-[10px] text-[#9CA3AF] leading-tight">
+                  Entry roles &amp; roadmaps.
+                </p>
+              </button>
+              <button
+                type="button"
+                onClick={() => setAccountPurpose("employee")}
+                className={`rounded-lg border p-2 text-left transition font-medium cursor-pointer ${
+                  accountPurpose === "employee"
+                    ? "border-[#6366F1] bg-[#6366F1]/15 text-[#F3F4F6] ring-1 ring-[#6366F1]"
+                    : "border-white/10 bg-[#191D26] text-[#9CA3AF] hover:text-[#F3F4F6]"
+                }`}
+              >
+                <div className="flex items-center gap-1.5 font-bold text-[#F3F4F6]">
+                  <Briefcase className="h-3.5 w-3.5 text-[#A5B4FC]" />
+                  <span>Professional</span>
+                </div>
+                <p className="mt-0.5 text-[10px] text-[#9CA3AF] leading-tight">
+                  Corporate competencies.
+                </p>
+              </button>
             </div>
-          )}
-
-          <div>
-            <label htmlFor="full-name" className="block text-xs font-medium text-slate-700">
-              Full name
-            </label>
-            <input
-              id="full-name"
-              type="text"
-              required
-              minLength={2}
-              autoComplete="name"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              placeholder="Alex Doe"
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
-            />
           </div>
+        )}
 
-          <div>
-            <label htmlFor="signup-email" className="block text-xs font-medium text-slate-700">
-              Email address
-            </label>
-            <input
-              id="signup-email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="alex@example.com"
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
-            />
-          </div>
-
-          <PasswordStrengthIndicator
-            value={password}
-            onChange={setPassword}
-            onStrengthChange={setPasswordStrength}
-            label="Password (minimum 8 characters)"
-            showScore={true}
-            showScoreNumber={true}
-            showVisibilityToggle={true}
-            placeholder="Create a strong password"
-            inputProps={{
-              id: "signup-password",
-              required: true,
-              minLength: 8,
-              autoComplete: "new-password",
-              "aria-describedby": "signup-strength-status",
-            }}
+        <div>
+          <label htmlFor="full-name" className="block text-xs font-semibold text-[#F3F4F6] mb-1">
+            Full name
+          </label>
+          <input
+            id="full-name"
+            type="text"
+            required
+            minLength={2}
+            autoComplete="name"
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+            placeholder="Alex Doe"
+            className="w-full rounded-lg border border-white/15 bg-[#191D26] px-3.5 py-2 text-sm text-[#F3F4F6] placeholder:text-[#6B7280] focus:border-[#6366F1] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 transition-colors"
           />
-          <span id="signup-strength-status" className="sr-only">
-            Password strength: {passwordStrength}
-          </span>
+        </div>
 
-          <div>
-            <label htmlFor="confirm-password" className="block text-xs font-medium text-slate-700">
-              Confirm password
-            </label>
-            <input
-              id="confirm-password"
-              type="password"
-              required
-              minLength={8}
-              autoComplete="new-password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
-            />
-          </div>
+        <div>
+          <label htmlFor="signup-email" className="block text-xs font-semibold text-[#F3F4F6] mb-1">
+            Email address
+          </label>
+          <input
+            id="signup-email"
+            type="email"
+            required
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="alex@example.com"
+            className="w-full rounded-lg border border-white/15 bg-[#191D26] px-3.5 py-2 text-sm text-[#F3F4F6] placeholder:text-[#6B7280] focus:border-[#6366F1] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 transition-colors"
+          />
+        </div>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-4 py-2.5 text-sm font-bold text-[#302925] shadow-md shadow-[#E6BE8A]/30 transition-all hover:scale-[1.01] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E6BE8A] disabled:opacity-60 cursor-pointer"
-          >
-            {submitting ? "Creating account..." : "Create account"}
-          </button>
-        </form>
+        <PasswordStrengthIndicator
+          value={password}
+          onChange={setPassword}
+          onStrengthChange={setPasswordStrength}
+          label="Password (min. 8 characters)"
+          showScore={true}
+          showScoreNumber={true}
+          showVisibilityToggle={true}
+          placeholder="Create a strong password"
+          inputProps={{
+            id: "signup-password",
+            required: true,
+            minLength: 8,
+            autoComplete: "new-password",
+            "aria-describedby": "signup-strength-status",
+          }}
+        />
+        <span id="signup-strength-status" className="sr-only">
+          Password strength: {passwordStrength}
+        </span>
 
-        <p className="mt-4 text-center text-xs text-slate-600">
-          Already have an account?{" "}
-          <Link href={loginHref} className="font-bold text-[#302925] hover:underline">
-            Sign in
-          </Link>
-        </p>
-      </section>
-    </div>
+        <div>
+          <label htmlFor="confirm-password" className="block text-xs font-semibold text-[#F3F4F6] mb-1">
+            Confirm password
+          </label>
+          <input
+            id="confirm-password"
+            type="password"
+            required
+            minLength={8}
+            autoComplete="new-password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            className="w-full rounded-lg border border-white/15 bg-[#191D26] px-3.5 py-2 text-sm text-[#F3F4F6] placeholder:text-[#6B7280] focus:border-[#6366F1] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 transition-colors"
+          />
+        </div>
+
+        <Button
+          type="submit"
+          variant="primary"
+          size="md"
+          isLoading={submitting}
+          className="w-full mt-3"
+        >
+          {submitting ? "Creating account…" : "Create account"}
+        </Button>
+      </form>
+
+      <p className="text-center text-xs text-[#9CA3AF] pt-2">
+        Already have an account?{" "}
+        <Link href={loginHref} className="font-semibold text-[#A5B4FC] hover:text-white underline underline-offset-2">
+          Sign in
+        </Link>
+      </p>
+    </AuthLayout>
   );
 }
-

@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Response, UploadFile, status
-from sqlalchemy import desc, select
+from sqlalchemy import desc, func, select
 from sqlalchemy.orm import Session
 
 from app.auth import get_current_user, get_scoped_company_id, require_permission
@@ -15,6 +15,7 @@ from app.config import get_settings
 from app.database import get_db
 from app.models import (
     Company,
+    DataChangeHistory,
     Employee,
     InternalJobApplication,
     InternalJobPosting,
@@ -23,10 +24,11 @@ from app.models import (
     User,
     UserNotification,
 )
-from app.services.career_mobility_engine import calculate_employee_readiness
+from app.services.career_mobility_engine import calculate_employee_readiness, create_career_move_proposal
 from app.services.ats_connector import get_ats_provider
 
 settings = get_settings()
+APPLICATION_REVIEW_ROLES = ("super_admin", "platform_admin", "org_admin", "hr_admin")
 router = APIRouter(
     prefix=f"{settings.api_v1_prefix}/internal-jobs",
     tags=["Internal Job Postings (IGPT)"],
@@ -47,6 +49,8 @@ def list_internal_jobs(
 
     if company_id:
         stmt = stmt.where(InternalJobPosting.company_id == company_id)
+    if current_user.role not in APPLICATION_REVIEW_ROLES:
+        stmt = stmt.where(InternalJobPosting.status == "Published")
     if status_filter and status_filter.lower() != "all":
         stmt = stmt.where(InternalJobPosting.status == status_filter)
     if department:
@@ -588,7 +592,7 @@ def explore_internal_job_framework(
     if scoped_company_id and post.company_id != scoped_company_id:
         raise HTTPException(status_code=403, detail="Tenant isolation: job posting belongs to a different organisation.")
 
-    if current_user.role == "employee" and post.status != "Published":
+    if current_user.role not in APPLICATION_REVIEW_ROLES and post.status != "Published":
         raise HTTPException(status_code=404, detail=f"Job posting {posting_id} is not published or unavailable.")
 
     requested_emp_id = employee_id.strip() if employee_id and employee_id.strip() else None
@@ -633,7 +637,7 @@ def create_ijp_from_workforce_plan(
     if current_user.role not in ("super_admin", "platform_admin", "org_admin", "hr_admin"):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="HR or Administrator permission required to create IJP.")
 
-    plan = db.get(WorkforcePlan, payload.plan_id)
+    plan = db.scalar(select(WorkforcePlan).where(WorkforcePlan.id == payload.plan_id).with_for_update())
     if not plan:
         raise HTTPException(status_code=404, detail=f"Workforce plan '{payload.plan_id}' not found.")
 
@@ -916,7 +920,7 @@ def list_posting_applications(
     db: Session = Depends(get_db),
 ):
     """HR view: Review all employee applications for a specific internal job posting."""
-    if current_user.role not in ("super_admin", "platform_admin", "org_admin", "hr_admin"):
+    if current_user.role not in APPLICATION_REVIEW_ROLES:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="HR or Admin permission required to review applications.")
 
     post = db.get(InternalJobPosting, posting_id)
@@ -950,6 +954,8 @@ def list_posting_applications(
             "match_readiness_percent": a.match_readiness_percent,
             "applied_at": a.applied_at.isoformat() if a.applied_at else None,
             "reviewed_at": a.reviewed_at.isoformat() if a.reviewed_at else None,
+            "transfer_decision_id": a.transfer_decision_id,
+            "transfer_status": a.transfer_decision.decision_status if a.transfer_decision else None,
         })
 
     return {"applications": results, "total": len(results), "posting_title": post.title}
@@ -965,10 +971,12 @@ def record_application_decision(
     """HR records candidate selection decision (Shortlisted, Selected, Rejected).
     Selecting an applicant confirms an approved internal movement (without auto-transferring records).
     """
-    if current_user.role not in ("super_admin", "platform_admin", "org_admin", "hr_admin"):
+    if current_user.role not in APPLICATION_REVIEW_ROLES:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="HR or Admin permission required to record decisions.")
 
-    app_record = db.get(InternalJobApplication, application_id)
+    app_record = db.scalar(select(InternalJobApplication).where(
+        InternalJobApplication.id == application_id
+    ).with_for_update())
     if not app_record:
         raise HTTPException(status_code=404, detail=f"Application {application_id} not found.")
 
@@ -984,11 +992,65 @@ def record_application_decision(
             detail=f"Invalid decision status '{payload.decision}'. Must be one of: {', '.join(valid_decisions)}.",
         )
 
+    if app_record.transfer_decision_id and payload.decision != "Selected":
+        raise HTTPException(409, "This application is linked to a career move. Review the linked decision.")
+
+    previous_status = app_record.status
+    if payload.decision == "Selected" and not app_record.transfer_decision_id:
+        db.execute(select(InternalJobPosting.id).where(InternalJobPosting.id == post.id).with_for_update())
+        if post.status != "Published":
+            raise HTTPException(409, "The vacancy must be published before selecting an applicant")
+        selected_count = db.scalar(select(func.count(InternalJobApplication.id)).where(
+            InternalJobApplication.posting_id == post.id,
+            InternalJobApplication.status == "Selected",
+            InternalJobApplication.id != app_record.id,
+        ))
+        if selected_count >= post.headcount:
+            raise HTTPException(409, "All approved positions for this vacancy already have selections")
+        employee = app_record.employee
+        if not employee or employee.company_id != post.company_id:
+            raise HTTPException(404, "Applicant not found in the vacancy organisation")
+        if post.role and post.role_id != employee.role_id:
+            try:
+                move = create_career_move_proposal(
+                    db, employee, post.role, current_user.id,
+                    notes=f"Selected for internal vacancy {post.posting_uid}",
+                    reuse_active=True,
+                )
+            except ValueError as exc:
+                raise HTTPException(409, str(exc)) from exc
+            already_linked = db.scalar(select(InternalJobApplication.id).where(
+                InternalJobApplication.transfer_decision_id == move.id,
+                InternalJobApplication.id != app_record.id,
+            ))
+            if already_linked:
+                raise HTTPException(409, "The applicant already has a pending transfer to this role")
+            app_record.transfer_decision = move
+
     app_record.status = payload.decision
     app_record.hr_notes = payload.hr_notes
     app_record.reviewed_by_user_id = current_user.id
     app_record.reviewed_at = datetime.now(timezone.utc)
     app_record.updated_at = datetime.now(timezone.utc)
+    if previous_status != payload.decision:
+        db.add(DataChangeHistory(
+            entity_table="internal_job_applications", entity_id=app_record.application_uid,
+            change_type="decision", actor_user_id=current_user.id,
+            before_json={"status": previous_status}, after_json={
+                "status": payload.decision, "posting_id": post.id, "company_id": post.company_id,
+            },
+        ))
+        if payload.decision in ("Selected", "Rejected"):
+            for user_id in db.scalars(select(User.id).where(
+                User.employee_id == app_record.employee_id, User.company_id == post.company_id,
+                User.is_active.is_(True),
+            )):
+                db.add(UserNotification(
+                    user_id=user_id, tenant_id=post.company_id, category="INTERNAL_JOB_APPLICATION",
+                    title="Internal application updated",
+                    message=f"Your application for {post.title} was {payload.decision.lower()}.",
+                    action_url="/me/career",
+                ))
 
     db.commit()
 
@@ -998,6 +1060,8 @@ def record_application_decision(
         "status": app_record.status,
         "employee_id": app_record.employee_id,
         "is_confirmed_internal_movement": payload.decision == "Selected",
+        "transfer_decision_id": app_record.transfer_decision_id,
+        "transfer_status": app_record.transfer_decision.decision_status if app_record.transfer_decision else None,
     }
 
 

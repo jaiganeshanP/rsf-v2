@@ -21,18 +21,18 @@
   },
   "step_4_evidence_claims": {
     "status": "PASS",
-    "submission_uid": "SUB-B8CEF14C53F6",
+    "submission_uid": "SUB-C6E9EE5C4065",
     "extracted_skills_count": 0
   },
   "step_5_diagnostic_generation": {
     "status": "PASS",
-    "diagnostic_uid": "DIAG-06E5E5E21A",
-    "assessment_id": 10,
+    "diagnostic_uid": "DIAG-6CBB84E20C",
+    "assessment_id": 75,
     "total_questions": 20
   },
   "step_6_7_evaluation": {
     "status": "PASS",
-    "attempt_uid": "ATT-CFF37ABCDD",
+    "attempt_uid": "ATT-E1950B46E2",
     "overall_score": 80.0,
     "overall_passed": true,
     "skills_evaluated": 2
@@ -40,21 +40,21 @@
   "step_8_gap_analysis": {
     "status": "PASS",
     "total_skills": 12,
-    "met_skills": 2,
-    "below_requirement": 1,
+    "met_skills": 3,
+    "below_requirement": 0,
     "not_assessed": 9
   },
   "step_9_roadmap": {
     "status": "PASS",
-    "plan_id": 5,
-    "total_estimated_hours": 263.2,
+    "plan_id": 100,
+    "total_estimated_hours": 248.1,
     "items_count": 0
   },
   "step_10_task_completion": {
     "status": "PASS",
-    "task_id": 1,
+    "task_id": 464,
     "task_status": "completed",
-    "plan_progress_percent": 1.1
+    "plan_progress_percent": 0.5
   },
   "step_11_streaks": {
     "status": "PASS",
@@ -65,14 +65,14 @@
   },
   "step_12_readiness_invariant": {
     "status": "PASS",
-    "overall_coverage_percent": 16.7,
-    "mandatory_coverage_percent": 66.7,
-    "readiness_level": "Assessment Incomplete",
+    "overall_coverage_percent": 25.0,
+    "mandatory_coverage_percent": 100.0,
+    "readiness_level": "High Potential",
     "invariant_preserved": true
   },
   "step_13_manager_visibility": {
     "status": "PASS",
-    "team_size": 2,
+    "team_size": 3,
     "preview_mode": true,
     "read_only": true
   }

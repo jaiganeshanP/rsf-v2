@@ -165,7 +165,7 @@ def test_circuit_breaker_and_qwen_fallback(monkeypatch):
     )
     qwen_fallback.provider_name = "local_gguf"
 
-    def fake_post(url, headers=None, json=None, timeout=None):
+    def fake_post(url, headers=None, json=None, timeout=None, **transport):
         if "api.openai.com" in url:
             raise httpx.TimeoutException("OpenAI timed out")
         resp = MagicMock()

@@ -1,9 +1,11 @@
 {
   "configuration": {
-    "provider": "openrouter",
-    "base_url": "https://openrouter.ai/api/v1",
-    "model": "google/gemini-2.5-flash",
-    "timeout": 60.0,
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen2.5:1.5b",
+    "complex_model": "gpt-6.1-terra",
+    "use_responses_api": true,
+    "timeout": 90.0,
     "max_retries": 1,
     "max_tokens": 4096
   },
@@ -13,70 +15,218 @@
     "selected_model_listed": true
   },
   "counts_before": {
-    "role_skill_mappings": 278,
-    "assessment_attempts": 22,
-    "skills": 65,
-    "job_roles": 36,
-    "generated_frameworks": 662
+    "role_skill_mappings": 2893,
+    "assessment_attempts": 61,
+    "skills": 469,
+    "job_roles": 498,
+    "generated_frameworks": 189
   },
   "digests_before": {
-    "role_skill_mappings": "deaa74adbf1a226b64d9c68be33b0206",
-    "assessment_attempts": "087859b6791dbb3d9821e1fe84f4a2a8",
-    "skills": "905e5ceff19b853a070963e2bf2f4f27",
-    "job_roles": "56dc7d3cb9c955b0f90770ccf09e05db",
-    "generated_frameworks": "35708e643a450bd5bad038e261bc4a78"
+    "role_skill_mappings": "559a616385ea2e43fc774cfb479c885b",
+    "assessment_attempts": "b4c824f075e4ca611ee47bee8742e97a",
+    "skills": "d5d34a6bc0fbab6612f2b2da9b9aa02a",
+    "job_roles": "d10a636a6eebf8d717db923da170972e",
+    "generated_frameworks": "76613c70d495fafbc99426d57dde2913"
   },
   "approval_audit": [
     {
-      "pixel_id": "FW-R025-6A0F49",
+      "pixel_id": "TEMP-FW-21F632",
+      "canonical_role_id": "CAN-FOOD-FSO",
+      "role_name": "Food Safety Officer",
+      "approval_id": "APR-44AA9981",
+      "status": "Approved",
+      "created_by_user_id": null
+    },
+    {
+      "pixel_id": "TEMP-FW-0ED15F",
       "canonical_role_id": null,
-      "role_name": "Backend Developer",
-      "approval_id": "APR-4E1B8753",
-      "status": "Approved",
-      "created_by_user_id": 52
-    },
-    {
-      "pixel_id": "TEMP-FW-95ADCA",
-      "canonical_role_id": "CAN-FIN-CFO",
-      "role_name": "Chief Financial Officer",
-      "approval_id": "APR-26A75429",
+      "role_name": "Bioinformatics Pipeline Engineer 0d77bc",
+      "approval_id": "APR-D6B8A4EF",
       "status": "Approved",
       "created_by_user_id": null
     },
     {
-      "pixel_id": "TEMP-FW-D7683F",
-      "canonical_role_id": "CAN-FIN-CFO",
-      "role_name": "Chief Financial Officer",
-      "approval_id": "APR-4E1AD113",
+      "pixel_id": "TEMP-FW-C2D323",
+      "canonical_role_id": null,
+      "role_name": "Bioinformatics Pipeline Engineer 326cab",
+      "approval_id": "APR-A6AD1851",
       "status": "Approved",
       "created_by_user_id": null
     },
     {
-      "pixel_id": "FW-R001-F448F9",
-      "canonical_role_id": "OFFICIAL-R001",
-      "role_name": "Financial Data Analyst",
-      "approval_id": "APR-E2D06EDF",
-      "status": "Approved",
-      "created_by_user_id": 3
-    },
-    {
-      "pixel_id": "TEMP-FW-107FFA",
-      "canonical_role_id": "CAN-AMB-FOREMAN-CONST",
-      "role_name": "Construction Foreman",
-      "approval_id": "APR-5D6F6E5C",
+      "pixel_id": "FW-APPROVED-1795756834",
+      "canonical_role_id": null,
+      "role_name": "Regulated Nuclear Safety Officer 1795756834",
+      "approval_id": "APR-1795756834",
       "status": "Approved",
       "created_by_user_id": null
+    },
+    {
+      "pixel_id": "FW-APPROVED-1795756891",
+      "canonical_role_id": null,
+      "role_name": "Regulated Nuclear Safety Officer 1795756891",
+      "approval_id": "APR-1795756891",
+      "status": "Approved",
+      "created_by_user_id": null
+    },
+    {
+      "pixel_id": "FW-APPROVED-1795757441",
+      "canonical_role_id": null,
+      "role_name": "Regulated Nuclear Safety Officer 1795757441",
+      "approval_id": "APR-1795757441",
+      "status": "Approved",
+      "created_by_user_id": null
+    },
+    {
+      "pixel_id": "TEMP-FW-29780F",
+      "canonical_role_id": "CAN-ROLE-84A08489",
+      "role_name": "Bioinformatics Pipeline Engineer 5f5d16",
+      "approval_id": "APR-E3F70B5D",
+      "status": "Approved",
+      "created_by_user_id": null
+    },
+    {
+      "pixel_id": "TEMP-FW-68084C",
+      "canonical_role_id": "CAN-ROLE-622F9378",
+      "role_name": "Quantum Distributed Systems Engineer 1795758648",
+      "approval_id": "APR-0DDFC79B",
+      "status": "Approved",
+      "created_by_user_id": 175
+    },
+    {
+      "pixel_id": "TEMP-FW-AA862A",
+      "canonical_role_id": "CAN-ROLE-43442838",
+      "role_name": "Quantum Distributed Systems Engineer 1795758686",
+      "approval_id": "APR-A29B510E",
+      "status": "Approved",
+      "created_by_user_id": 175
+    },
+    {
+      "pixel_id": "TEMP-FW-15964D",
+      "canonical_role_id": "CAN-ROLE-AD831F79",
+      "role_name": "Quantum Distributed Systems Engineer 1795758738",
+      "approval_id": "APR-86877D19",
+      "status": "Approved",
+      "created_by_user_id": 175
+    },
+    {
+      "pixel_id": "TEMP-FW-786FFB",
+      "canonical_role_id": "CAN-ROLE-A8A87636",
+      "role_name": "Quantum Distributed Systems Engineer 1795758778",
+      "approval_id": "APR-B2388A4E",
+      "status": "Approved",
+      "created_by_user_id": 175
+    },
+    {
+      "pixel_id": "TEMP-FW-A78956",
+      "canonical_role_id": "CAN-ROLE-431B3B79",
+      "role_name": "Quantum Distributed Systems Engineer 1795758803",
+      "approval_id": "APR-3EF7201D",
+      "status": "Approved",
+      "created_by_user_id": 175
+    },
+    {
+      "pixel_id": "FW-APPROVED-1795758804",
+      "canonical_role_id": null,
+      "role_name": "Regulated Nuclear Safety Officer 1795758804",
+      "approval_id": "APR-1795758804",
+      "status": "Approved",
+      "created_by_user_id": null
+    },
+    {
+      "pixel_id": "TEMP-FW-1DB04C",
+      "canonical_role_id": "CAN-ROLE-B8655132",
+      "role_name": "Bioinformatics Pipeline Engineer 8c32fc",
+      "approval_id": "APR-D0F58E78",
+      "status": "Approved",
+      "created_by_user_id": null
+    },
+    {
+      "pixel_id": "FW-APPROVED-1795850445",
+      "canonical_role_id": null,
+      "role_name": "Regulated Nuclear Safety Officer 1795850445",
+      "approval_id": "APR-1795850445",
+      "status": "Approved",
+      "created_by_user_id": null
+    },
+    {
+      "pixel_id": "TEMP-FW-5B5E51",
+      "canonical_role_id": "CAN-ROLE-33A835E1",
+      "role_name": "Bioinformatics Pipeline Engineer c0973b",
+      "approval_id": "APR-7A922529",
+      "status": "Approved",
+      "created_by_user_id": null
+    },
+    {
+      "pixel_id": "TEMP-FW-CBD3F3",
+      "canonical_role_id": "CAN-ROLE-33450133",
+      "role_name": "Quantum Distributed Systems Engineer 1795855815",
+      "approval_id": "APR-84796CB1",
+      "status": "Approved",
+      "created_by_user_id": 175
+    },
+    {
+      "pixel_id": "TEMP-FW-CD3528",
+      "canonical_role_id": "CAN-ROLE-3C86120F",
+      "role_name": "Bioinformatics Pipeline Engineer 31b0aa",
+      "approval_id": "APR-CAEFA345",
+      "status": "Approved",
+      "created_by_user_id": null
+    },
+    {
+      "pixel_id": "FW-APPROVED-1795856466",
+      "canonical_role_id": null,
+      "role_name": "Regulated Nuclear Safety Officer 1795856466",
+      "approval_id": "APR-1795856466",
+      "status": "Approved",
+      "created_by_user_id": null
+    },
+    {
+      "pixel_id": "TEMP-FW-59334B",
+      "canonical_role_id": "CAN-ROLE-612701C8",
+      "role_name": "Quantum Distributed Systems Engineer 1795856467",
+      "approval_id": "APR-239F4F81",
+      "status": "Approved",
+      "created_by_user_id": 175
+    },
+    {
+      "pixel_id": "TEMP-FW-5F5564",
+      "canonical_role_id": "CAN-ROLE-CA72BE36",
+      "role_name": "Bioinformatics Pipeline Engineer f330b6",
+      "approval_id": "APR-00FE4167",
+      "status": "Approved",
+      "created_by_user_id": null
+    },
+    {
+      "pixel_id": "FW-APPROVED-1795857218",
+      "canonical_role_id": null,
+      "role_name": "Regulated Nuclear Safety Officer 1795857218",
+      "approval_id": "APR-1795857218",
+      "status": "Approved",
+      "created_by_user_id": null
+    },
+    {
+      "pixel_id": "TEMP-FW-93B6AF",
+      "canonical_role_id": "CAN-ROLE-9631C39B",
+      "role_name": "Quantum Distributed Systems Engineer 1795857223",
+      "approval_id": "APR-C44908A7",
+      "status": "Approved",
+      "created_by_user_id": 175
     }
   ],
   "minimal_invocation": {
-    "result": "FAIL",
-    "http_status": 402
+    "result": "PASS",
+    "status": "authenticated",
+    "status_code": 200,
+    "model": "qwen2.5:1.5b",
+    "provider": "openai-compatible",
+    "response_sample": "OK"
   },
   "live_ai_framework": {
     "result": "FAIL",
-    "error_type": "HTTPException",
-    "http_status": 503,
-    "detail": "AI provider payment required: Upstream account has insufficient credits. Submit this role for manual HR/Admin review or configure active AI credentials."
+    "error_type": "GenerationError",
+    "http_status": 502,
+    "detail": "Invalid model output: JSON or competency schema validation failed. Retry or submit a framework for manual HR/Admin review."
   },
   "real_framework_requests": [
     {
@@ -84,7 +234,7 @@
       "http_status": 200,
       "requested_role": "Financial Data Analyst",
       "canonical_role_id": "OFFICIAL-R001",
-      "pixel_id": "FW-R001-F448F9",
+      "pixel_id": "FW-R001-B228AA",
       "skill_count": 12,
       "detail": null
     },
@@ -93,24 +243,24 @@
       "http_status": 200,
       "requested_role": "Chief Financial Officer",
       "canonical_role_id": "CAN-FIN-CFO",
-      "pixel_id": "TEMP-FW-D7683F",
+      "pixel_id": "TEMP-FW-752533",
       "skill_count": 10,
       "detail": null
     }
   ],
   "counts_after": {
-    "role_skill_mappings": 278,
-    "assessment_attempts": 22,
-    "skills": 65,
-    "job_roles": 36,
-    "generated_frameworks": 662
+    "role_skill_mappings": 2893,
+    "assessment_attempts": 61,
+    "skills": 469,
+    "job_roles": 498,
+    "generated_frameworks": 190
   },
   "digests_after": {
-    "role_skill_mappings": "deaa74adbf1a226b64d9c68be33b0206",
-    "assessment_attempts": "087859b6791dbb3d9821e1fe84f4a2a8",
-    "skills": "905e5ceff19b853a070963e2bf2f4f27",
-    "job_roles": "56dc7d3cb9c955b0f90770ccf09e05db",
-    "generated_frameworks": "35708e643a450bd5bad038e261bc4a78"
+    "role_skill_mappings": "559a616385ea2e43fc774cfb479c885b",
+    "assessment_attempts": "b4c824f075e4ca611ee47bee8742e97a",
+    "skills": "d5d34a6bc0fbab6612f2b2da9b9aa02a",
+    "job_roles": "d10a636a6eebf8d717db923da170972e",
+    "generated_frameworks": "1d5623c447e86dc268f98f372871c610"
   },
-  "existing_records_unchanged": true
+  "existing_records_unchanged": false
 }

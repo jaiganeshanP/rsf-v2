@@ -22,6 +22,7 @@ from app.models import (
     LearningTask,
     MappingDraft,
     MappingLifecycleEvent,
+    PixelCourseMapping,
     ProficiencyLevel,
     RoleAbbreviationMapping,
     RoleAlias,
@@ -304,7 +305,9 @@ def search_org_roles(
                 )
             )
             mapping_ids = select(RoleSkillMapping.role_id).where(RoleSkillMapping.pixel_id.in_(pixels))
-        mapping_ids = mapping_ids.where(RoleSkillMapping.lifecycle_status == "Active")
+        mapping_ids = mapping_ids.where(
+            RoleSkillMapping.lifecycle_status == "Active", RoleSkillMapping.approval_status == "Published",
+        )
         if scoped_company_id:
             mapping_ids = mapping_ids.where(RoleSkillMapping.company_id == scoped_company_id)
         roles = db.scalars(stmt.where(JobRole.id.in_(mapping_ids))).all()
@@ -808,6 +811,7 @@ def list_org_employees(
     scoped_company_id: str | None = None,
     only_employee_id: str | None = None,
     manager_employee_id: str | None = None,
+    department_id: str | None = None,
 ) -> list[dict[str, Any]]:
     from app.models import Department, User
     stmt = (
@@ -820,6 +824,8 @@ def list_org_employees(
         stmt = stmt.where(Employee.company_id == scoped_company_id)
     if only_employee_id is not None:
         stmt = stmt.where(Employee.id == only_employee_id)
+    if department_id is not None:
+        stmt = stmt.where(Employee.department_id == department_id)
     if manager_employee_id is not None:
         stmt = stmt.where(
             (Employee.manager_id == manager_employee_id) | (Employee.id == manager_employee_id)
@@ -982,6 +988,40 @@ def get_employee_role_gaps(
             )
 
     gap_result = compute_gap_analysis(active_reqs, assessments_by_skill, level_names)
+
+    # Enrich gap items with verified Pixel Courses (only for unmet competencies)
+    gap_skill_ids = [
+        it["skill_id"] for it in gap_result.get("items", [])
+        if it.get("status") in ("below_requirement", "not_assessed", "upgrade_needed")
+    ]
+    courses_by_skill: dict[str, list[dict[str, Any]]] = {}
+    if gap_skill_ids:
+        c_rows = (
+            db.execute(
+                select(PixelCourseMapping).where(
+                    PixelCourseMapping.skill_id.in_(gap_skill_ids),
+                    PixelCourseMapping.is_active == True,
+                ).order_by(PixelCourseMapping.average_rating.desc().nullslast())
+            )
+            .scalars()
+            .all()
+        )
+        for c in c_rows:
+            courses_by_skill.setdefault(c.skill_id, []).append({
+                "external_course_id": c.external_course_id,
+                "course_title": c.course_title,
+                "course_url": c.course_url,
+                "course_source": c.course_source,
+                "difficulty_level": c.difficulty_level,
+                "average_rating": c.average_rating,
+                "duration_minutes": c.duration_minutes,
+            })
+
+    for it in gap_result.get("items", []):
+        if it.get("status") in ("below_requirement", "not_assessed", "upgrade_needed"):
+            it["recommended_courses"] = courses_by_skill.get(it["skill_id"], [])
+        else:
+            it["recommended_courses"] = []
     return {
         "employee": {
             "employee_id": emp.id,

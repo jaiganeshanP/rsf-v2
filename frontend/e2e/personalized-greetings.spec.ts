@@ -212,7 +212,6 @@ test.describe("Personalized Greetings Across All Nine Logins", () => {
     await expect(page.locator('[data-testid="greeting-user-name"]')).toHaveText("FinEdge Manager");
 
     // 2. Open User Menu and Sign Out
-    await page.getByRole("button", { name: "More" }).click();
     await page.getByRole("button", { name: /Sign out/i }).click();
 
     // Verify redirected or logged out

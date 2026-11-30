@@ -318,14 +318,14 @@ export default function GlobalSourcesDashboardPage() {
             <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl border border-indigo-200 dark:bg-indigo-950/50 dark:border-indigo-800/60 dark:text-indigo-400">
               <ShieldCheck className="w-6 h-6" />
             </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-[#F3F4F6]">
               Global Evidence Sources
             </h1>
             <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-bold text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">
               Collection Engine
             </span>
           </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400 max-w-2xl">
+          <p className="text-xs text-[#9CA3AF] max-w-2xl">
             Discover, permission-classify, crawl, normalize, and score evidence quality across 500+ worldwide sources without bypassing access restrictions.
           </p>
         </div>
@@ -365,7 +365,7 @@ export default function GlobalSourcesDashboardPage() {
           { label: "Approved Sources", val: ov?.approved_sources ?? "—", badgeColor: "text-teal-600 dark:text-teal-400" },
           { label: "Pending Review", val: ov?.manual_review_sources ?? "—", badgeColor: "text-amber-600 dark:text-amber-400" },
           { label: "Rejected Sources", val: ov?.rejected_sources ?? "—", badgeColor: "text-red-600 dark:text-red-400" },
-          { label: "Disabled Sources", val: ov?.disabled_sources ?? "—", badgeColor: "text-slate-500 dark:text-slate-400" },
+          { label: "Disabled Sources", val: ov?.disabled_sources ?? "—", badgeColor: "text-[#9CA3AF]" },
           { label: "Active Crawling", val: ov?.active_sources ?? "—", badgeColor: "text-indigo-600 dark:text-indigo-400" },
           { label: "Restricted / Blocked", val: ov?.restricted_sources ?? "—", badgeColor: "text-rose-600 dark:text-rose-400" },
           { label: "Failed / Degraded", val: ov?.failed_sources ?? "—", badgeColor: "" },
@@ -386,10 +386,10 @@ export default function GlobalSourcesDashboardPage() {
             key={kpi.label}
             className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 transition-all hover:shadow-md hover:-translate-y-0.5"
           >
-            <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF]">
               {kpi.label}
             </div>
-            <div className={`mt-1.5 text-xl font-black text-slate-900 dark:text-white ${kpi.badgeColor}`}>
+            <div className={`mt-1.5 text-xl font-black text-[#F3F4F6] ${kpi.badgeColor}`}>
               {kpi.val}
             </div>
           </div>
@@ -399,16 +399,16 @@ export default function GlobalSourcesDashboardPage() {
       {ov && (
         <div className="flex flex-wrap items-center gap-6 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-xs text-slate-600 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
           <span className="flex items-center gap-1.5">
-            <span className="font-semibold text-slate-500 dark:text-zinc-400">Last Successful Crawl:</span>{" "}
-            <span className="font-bold text-slate-800 dark:text-zinc-200">
+            <span className="font-semibold text-[#9CA3AF]">Last Successful Crawl:</span>{" "}
+            <span className="font-bold text-[#F3F4F6]">
               {ov.last_successful_crawl
                 ? new Date(ov.last_successful_crawl).toLocaleString()
                 : "None yet"}
             </span>
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="font-semibold text-slate-500 dark:text-zinc-400">Next Scheduled Crawl:</span>{" "}
-            <span className="font-bold text-slate-800 dark:text-zinc-200">
+            <span className="font-semibold text-[#9CA3AF]">Next Scheduled Crawl:</span>{" "}
+            <span className="font-bold text-[#F3F4F6]">
               {ov.next_scheduled_crawl
                 ? new Date(ov.next_scheduled_crawl).toLocaleString()
                 : "No active scheduled source yet"}
@@ -567,7 +567,7 @@ export default function GlobalSourcesDashboardPage() {
             </button>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-zinc-800">
+          <div className="overflow-x-auto rounded-xl border border-white/10">
             <table className="min-w-full divide-y divide-slate-100 text-left text-xs dark:divide-zinc-800">
               <thead className="bg-slate-50/75 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:bg-zinc-800/50 dark:text-zinc-400">
                 <tr>
@@ -596,7 +596,7 @@ export default function GlobalSourcesDashboardPage() {
                     <td className="px-3.5 py-3 font-medium text-slate-700 dark:text-zinc-300">
                       {src.country_code} / {src.language_code}
                     </td>
-                    <td className="px-3.5 py-3 text-slate-600 dark:text-zinc-400">{src.category_slug}</td>
+                    <td className="px-3.5 py-3 text-[#9CA3AF]">{src.category_slug}</td>
                     <td className="px-3.5 py-3">
                       <span
                         className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
@@ -617,11 +617,11 @@ export default function GlobalSourcesDashboardPage() {
                       )}
                     </td>
                     <td className="px-3.5 py-3">
-                      <div className="font-semibold text-slate-800 dark:text-zinc-200">{src.collection_method}</div>
+                      <div className="font-semibold text-[#F3F4F6]">{src.collection_method}</div>
                       <div className="text-[11px] text-slate-400 capitalize">{src.crawl_frequency}</div>
                     </td>
                     <td className="px-3.5 py-3">
-                      <div className="font-semibold text-slate-800 dark:text-zinc-200">{src.health_status}</div>
+                      <div className="font-semibold text-[#F3F4F6]">{src.health_status}</div>
                       <div className="text-[11px] text-slate-400 font-mono">
                         Comp: {src.avg_completeness}% · Val: {src.validation_rate}%
                       </div>
@@ -723,7 +723,7 @@ export default function GlobalSourcesDashboardPage() {
       {/* Tab 2: Register Manual Website */}
       {tab === "register" && (
         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+          <h2 className="text-base font-semibold text-[#F3F4F6]">
             Register New Website Source
           </h2>
           <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
@@ -868,7 +868,7 @@ export default function GlobalSourcesDashboardPage() {
       {/* Tab 3: Self-Healing Review Queue */}
       {tab === "reviews" && (
         <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+          <h2 className="text-base font-semibold text-[#F3F4F6]">
             Structure Drift & Self-Healing Approval Queue
           </h2>
           {!canReadOps ? (
@@ -882,7 +882,7 @@ export default function GlobalSourcesDashboardPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <span className="font-mono text-[11px] text-slate-500">{rev.review_uid}</span>{" "}
-                      <span className="font-semibold text-slate-900 dark:text-white">{rev.title}</span>
+                      <span className="font-semibold text-[#F3F4F6]">{rev.title}</span>
                     </div>
                     <span className="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-900">
                       {rev.status}
@@ -928,7 +928,7 @@ export default function GlobalSourcesDashboardPage() {
         <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+              <h2 className="text-base font-semibold text-[#F3F4F6]">
                 Crawl Jobs & Automated Pipeline Execution
               </h2>
               <p className="mt-0.5 text-xs text-slate-500">
@@ -1111,7 +1111,7 @@ export default function GlobalSourcesDashboardPage() {
       {tab === "quality" && (
         <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
           <div>
-            <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-base font-semibold text-[#F3F4F6]">
               Extracted Records & 5-Factor Data Quality Breakdown
             </h2>
             <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
@@ -1140,7 +1140,7 @@ export default function GlobalSourcesDashboardPage() {
                 {recordsQuery.data?.map((rec) => (
                   <tr key={rec.id}>
                     <td className="px-3 py-2">
-                      <div className="font-semibold text-slate-900 dark:text-white">
+                      <div className="font-semibold text-[#F3F4F6]">
                         {rec.normalized?.canonical_role || rec.normalized?.raw_title || rec.record_uid}
                       </div>
                       <div className="text-[11px] text-slate-500">
@@ -1176,7 +1176,7 @@ export default function GlobalSourcesDashboardPage() {
       {/* Tab 6: Error Monitoring & Notifications */}
       {tab === "logs" && (
         <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+          <h2 className="text-base font-semibold text-[#F3F4F6]">
             Error Monitoring & Suggested Corrective Actions
           </h2>
           {!canReadOps ? (
@@ -1191,7 +1191,7 @@ export default function GlobalSourcesDashboardPage() {
                       ? "border-red-300 bg-red-50 text-red-950"
                       : lg.level === "WARNING"
                         ? "border-amber-300 bg-amber-50 text-amber-950"
-                        : "border-slate-200 bg-slate-50 text-slate-800 dark:text-slate-200"
+                        : "border-slate-200 bg-slate-50 text-[#F3F4F6]"
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 font-semibold">
@@ -1229,7 +1229,7 @@ export default function GlobalSourcesDashboardPage() {
                 <ShieldCheck className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-[#F3F4F6]">
                   Admin Source Policy Review & Compliance Authorization
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -1282,7 +1282,7 @@ export default function GlobalSourcesDashboardPage() {
               className="mt-4 space-y-4 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-800 dark:text-slate-200">
+                <label className="block font-semibold text-[#F3F4F6]">
                   Policy Decision:
                 </label>
                 <div className="mt-2 space-y-2">
@@ -1335,7 +1335,7 @@ export default function GlobalSourcesDashboardPage() {
                         className="mt-0.5"
                       />
                       <div>
-                        <div className="font-semibold text-slate-900 dark:text-white">{opt.title}</div>
+                        <div className="font-semibold text-[#F3F4F6]">{opt.title}</div>
                         <div className="text-[11px] text-slate-600 dark:text-slate-300 font-normal">
                           {opt.desc}
                         </div>
@@ -1347,7 +1347,7 @@ export default function GlobalSourcesDashboardPage() {
 
               {reviewDecision === "APPROVED_WITH_RESTRICTIONS" && (
                 <div>
-                  <label className="block font-semibold text-slate-800 dark:text-slate-200">
+                  <label className="block font-semibold text-[#F3F4F6]">
                     Enforced Crawl Delay (seconds):
                   </label>
                   <input
@@ -1362,7 +1362,7 @@ export default function GlobalSourcesDashboardPage() {
               )}
 
               <div>
-                <label className="block font-semibold text-slate-800 dark:text-slate-200">
+                <label className="block font-semibold text-[#F3F4F6]">
                   Review Justification & Audit Notes (Recorded with reviewer ID & timestamp):
                 </label>
                 <textarea

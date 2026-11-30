@@ -95,8 +95,12 @@ async function auditRoute(
 test.describe("Final Visual & Functional Acceptance Suite across 9 Personas", () => {
   test.setTimeout(180_000);
 
-  test.afterAll(async () => {
-    const outPath = path.join(process.cwd(), "../backend/docs/audit-evidence/acceptance-audit-data.json");
+  test.afterAll(async ({}, testInfo) => {
+    const destination = process.env.PLAYWRIGHT_AUDIT_OUTPUT;
+    if (destination) fs.mkdirSync(destination, { recursive: true });
+    const outPath = destination
+      ? path.join(destination, `acceptance-audit-data-worker-${testInfo.workerIndex}.json`)
+      : path.join(process.cwd(), "../backend/docs/audit-evidence/acceptance-audit-data.json");
     fs.writeFileSync(outPath, JSON.stringify(auditResults, null, 2), "utf-8");
   });
 
@@ -183,8 +187,54 @@ test.describe("Final Visual & Functional Acceptance Suite across 9 Personas", ()
     expect(pageText).toContain("Skills Met");
     expect(pageText).toContain("Gap Points");
 
-    // Verify CM-11 No defined path notice
-    expect(pageText).toContain("No defined path between roles");
+    // FinEdge publishes R001 → R002 and leaves R001 → R008 undefined.
+    await page.getByRole("button", { name: "Path Comparator", exact: true }).click();
+    const comparator = page.getByRole("heading", { name: /Role-to-Role Skill Comparator/ }).locator("..");
+    const [source, target] = await comparator.getByRole("combobox").all();
+    await source.selectOption("R001");
+    await target.selectOption("R002");
+    await expect(page.getByText("Official Career Path Defined (CP-R001-R002)", { exact: true })).toBeVisible();
+    await expect(page.getByRole("columnheader", { name: "Target Role Skill" })).toBeVisible();
+
+    await target.selectOption("R008");
+    await expect(page.getByText(/No Defined Path.*Spontaneous/)).toBeVisible();
+    await expect(page.getByRole("columnheader", { name: "Target Role Skill" })).toBeVisible();
+
+    const employeeToken = await page.evaluate(() => localStorage.getItem("rsf_access_token"));
+    expect(employeeToken).toBeTruthy();
+    const readinessResponse = await page.request.get("/api/v1/mobility/readiness/E001/R008", {
+      headers: { Authorization: `Bearer ${employeeToken}` },
+    });
+    expect(readinessResponse.ok()).toBeTruthy();
+    const readiness = await readinessResponse.json();
+    expect(readiness).toMatchObject({ current_role_id: "R001", target_role_id: "R008", has_defined_path: false });
+    expect(readiness.skills.length).toBeGreaterThan(0);
+
+    // Display the real R008 readiness as the secondary aspiration without changing shared demo data.
+    const aspirationsUrl = "**/api/v1/mobility/aspirations";
+    await page.route(aspirationsUrl, async (route) => {
+      const response = await route.fetch();
+      const existing = await response.json();
+      await route.fulfill({ response, json: [
+        ...existing.filter((aspiration: { aspiration_type: string }) => aspiration.aspiration_type === "PRIMARY"),
+        {
+          id: "cm11-secondary-fixture",
+          aspiration_type: "SECONDARY",
+          shared_with_manager: false,
+          notes: null,
+          employee_id: readiness.employee_id,
+          employee_name: readiness.employee_name,
+          target_role_id: readiness.target_role_id,
+          target_role_title: readiness.target_role_title,
+          readiness,
+        },
+      ] });
+    });
+    await page.reload();
+    await expect(page.getByText("No defined path between roles:", { exact: true })).toBeVisible();
+    await expect(page.getByText("Career Readiness Score", { exact: true })).toHaveCount(2);
+    await expect(page.getByRole("button", { name: "Create 3-Stage Development Plan from Gaps" })).toHaveCount(2);
+    await page.unroute(aspirationsUrl);
 
     // Verify both Career Explorer (/mobility) and My Career Options (/me/career)
     await page.goto("/me/career");
@@ -192,8 +242,18 @@ test.describe("Final Visual & Functional Acceptance Suite across 9 Personas", ()
     const meCareerText = await page.textContent("body") || "";
     expect(meCareerText.length).toBeGreaterThan(100);
 
-    // Verify FR-024 HRMS/LMS integration via API and UI
+    // FR-024 covers the HRMS and LMS integration contracts.
     await loginAs(page, "orgadmin@finedge.demo");
+    const token = await page.evaluate(() => localStorage.getItem("rsf_access_token"));
+    expect(token).toBeTruthy();
+    const headers = { Authorization: `Bearer ${token}` };
+    const contracts = await page.request.get("/api/v1/integrations/contracts", { headers });
+    expect(contracts.ok()).toBeTruthy();
+    expect((await contracts.json()).map((contract: { system: string }) => contract.system))
+      .toEqual(expect.arrayContaining(["workday", "bamboohr", "cornerstone"]));
+    const status = await page.request.get("/api/v1/integrations/status", { headers });
+    expect(status.ok()).toBeTruthy();
+    expect(await status.json()).toEqual(expect.objectContaining({ is_configured: expect.any(Boolean) }));
     await page.goto("/org/manage");
     await page.waitForTimeout(1000);
     const orgManageText = (await page.textContent("body")) || "";

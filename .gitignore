@@ -36,12 +36,20 @@ uvicorn.log
 *.db
 *.sqlite3
 **/storage/import_staging/
+.*-pg/
+.rsf-*-pg/
 
-# OS files
+# OS and Temp files
 .DS_Store
 Thumbs.db
+Microsoft/
+backend/scratch/
 
-# Test outputs
+# Test and Audit outputs
 frontend/test-results/
 test-results/
 *.tsbuildinfo
+audit-artifacts/
+enterprise-audit-*/
+enterprise-audit-*
+*.xml

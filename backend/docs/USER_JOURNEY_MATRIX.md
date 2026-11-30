@@ -232,3 +232,6 @@
   - API: `GET /api/v1/intelligence/workforce-summary` -> HTTP 200 (Enforces privacy threshold in SQL query).
   - DB: Verified queries join on department count filter `HAVING COUNT(employee_id) >= 5`.
 
+## 30 November 2026 closure evidence
+
+The completed supervisor passed the nine individual persona checks and all four connected business journeys. Subsequent disposable PostgreSQL checks verified draft and approved framework navigation, Framework Change Management publication and cross-page visibility, and the new-account reset and Welcome Hub session flow. The 134-test follow-up recorded 102 passed, 25 failed and 7 skipped. The fresh-environment governed IJP-demand journey remains open.

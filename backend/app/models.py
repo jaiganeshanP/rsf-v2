@@ -3316,11 +3316,13 @@ class InternalJobApplication(Base):
     match_readiness_percent: Mapped[float | None] = mapped_column(Float, nullable=True)
     reviewed_by_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    transfer_decision_id: Mapped[str | None] = mapped_column(ForeignKey("career_move_decisions.id", ondelete="RESTRICT"), unique=True, nullable=True)
     applied_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
 
     posting: Mapped["InternalJobPosting"] = relationship()
     employee: Mapped["Employee"] = relationship()
+    transfer_decision: Mapped["CareerMoveDecision | None"] = relationship()
 
 
 class RecruitmentIntegrationSync(Base):
@@ -3397,5 +3399,63 @@ class SkillCandidateTerm(Base):
     growth_run_uid: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+
+
+class PixelCourseMapping(Base):
+    __tablename__ = "pixel_course_mappings"
+    __table_args__ = (
+        UniqueConstraint("skill_id", "external_course_id", name="uq_pixel_course_skill_course"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    skill_id: Mapped[str] = mapped_column(ForeignKey("skills.id", ondelete="CASCADE"), nullable=False, index=True)
+    skill_name: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    external_course_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    course_title: Mapped[str] = mapped_column(String(512), nullable=False)
+    course_url: Mapped[str] = mapped_column(String(1024), nullable=False)
+    course_source: Mapped[str] = mapped_column(String(64), nullable=False, default="Pixel Courses")
+    course_description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    difficulty_level: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    average_rating: Mapped[float | None] = mapped_column(Float, nullable=True)
+    duration_minutes: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    view_count: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    cached_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+    skill: Mapped["Skill"] = relationship()
+
+
+class PixelEducationalReel(Base):
+    __tablename__ = "pixel_educational_reels"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    reel_id: Mapped[str] = mapped_column(String(128), unique=True, nullable=False, index=True)
+    reel_url: Mapped[str] = mapped_column(String(1024), nullable=False)
+    category: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    view_count: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    base_language: Mapped[str | None] = mapped_column(String(64), nullable=True, default="English")
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    cached_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+
+class PixelCoursesSyncHistory(Base):
+    __tablename__ = "pixel_courses_sync_history"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    company_id: Mapped[str | None] = mapped_column(ForeignKey("companies.id", ondelete="SET NULL"), nullable=True, index=True)
+    triggered_by_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    sync_type: Mapped[str] = mapped_column(String(64), nullable=False)  # skills_import, reels_import, reels_sync, courses_sync
+    total_records: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    created_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    skipped_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    failed_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    status: Mapped[str] = mapped_column(String(32), nullable=False, default="SUCCESS")  # SUCCESS, PARTIAL_SUCCESS, FAILED
+    error_details: Mapped[str | None] = mapped_column(Text, nullable=True)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    company: Mapped["Company | None"] = relationship()
+    triggered_by: Mapped["User | None"] = relationship(foreign_keys=[triggered_by_user_id])
 
 

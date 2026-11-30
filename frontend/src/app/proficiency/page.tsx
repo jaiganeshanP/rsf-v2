@@ -105,7 +105,7 @@ export default function ProficiencyLevelsPage() {
     <div className="mx-auto max-w-5xl space-y-6 p-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight text-[#F3F4F6] flex items-center gap-2">
             <Award className="text-indigo-600 dark:text-indigo-400" /> Proficiency Levels & Descriptors
           </h1>
           <p className="text-sm text-slate-500">
@@ -159,7 +159,7 @@ export default function ProficiencyLevelsPage() {
 
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Behavioral Descriptor
                 </label>
                 <textarea
@@ -172,7 +172,7 @@ export default function ProficiencyLevelsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Evaluation Guidance & Evidence Criteria
                 </label>
                 <textarea

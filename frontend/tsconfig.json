@@ -35,6 +35,11 @@
     ".next-dev/types/**/*.ts",
     ".next-eod/types/**/*.ts",
     ".next-perf/types/**/*.ts",
+    ".next-playwright-compat/types/**/*.ts",
+    ".next-playwright-final/types/**/*.ts",
+    ".next-playwright-governance/types/**/*.ts",
+    ".next-playwright-lifecycle/types/**/*.ts",
+    ".next-playwright-retest/types/**/*.ts",
     ".next-prod/types/**/*.ts",
     ".next-rsf-sql/types/**/*.ts",
     ".next-skill-form-u2/types/**/*.ts",
@@ -43,7 +48,8 @@
     "e2e/**/*.ts",
     "next-env.d.ts",
     "src/**/*.ts",
-    "src/**/*.tsx"
+    "src/**/*.tsx",
+    ".next-stakeholder-closure/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from app.ai import LLMProvider, RoleGenerationInput, get_llm_provider
 from app.ai.errors import GenerationError
+from app.ai.provider import capture_ai_usage
 from app.config import get_settings
 from app.models import FrameworkApproval, GeneratedFramework, ValidatedRoleSkill, Skill
 from app.services.skill_identity import attach_canonical_identities
@@ -116,10 +117,6 @@ def _enrich_rows_with_market_evidence(
     return market
 
 
-_FRAMEWORK_RESPONSE_CACHE: dict[tuple[Any, ...], tuple[float, dict[str, Any]]] = {}
-_FRAMEWORK_CACHE_TTL = 120.0
-
-
 logger = logging.getLogger(__name__)
 
 _GENERATION_LOCKS: dict[str, threading.Lock] = {}
@@ -188,8 +185,7 @@ def persist_generated_framework_artifacts(
 
 
 def clear_framework_cache() -> None:
-    """Invalidate the in-memory framework response cache and global AI cache."""
-    _FRAMEWORK_RESPONSE_CACHE.clear()
+    """Invalidate the provider cache."""
     try:
         from app.ai.provider import clear_global_ai_cache
         clear_global_ai_cache()
@@ -225,7 +221,8 @@ def generate_role_framework(
     company_scope = (actor.company_id or "__UNASSIGNED__") if actor and actor.role not in ("super_admin", "platform_admin") else None
     if public_only and not actor:
         company_scope = "__PUBLIC_CATALOG__"
-    cleaned_role = job_role.strip()
+    input_query = job_role.strip()
+    cleaned_role = input_query
     if not cleaned_role:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
@@ -233,36 +230,6 @@ def generate_role_framework(
         )
 
     active_lock: threading.Lock | None = None
-    import copy
-    import time
-    bind = db.get_bind()
-    url = bind.engine.url
-    _bind_url = str(url)
-    _is_in_memory_sqlite = url.get_backend_name() == "sqlite" and (
-        url.database in (None, "", ":memory:") or url.query.get("mode") == "memory"
-    )
-    _cache_key = (
-        _bind_url,
-        company_scope,
-        created_by_user_id,
-        public_only,
-        cleaned_role.lower(),
-        canonical_role_id,
-        domain,
-        industry,
-        geography,
-        experience_level,
-        seniority,
-        skill_trend,
-        tuple(tech_stacks or ()),
-        start_date,
-        end_date,
-    )
-    if not _is_in_memory_sqlite and llm_provider is None and not require_ai and not regenerate:
-        _cached = _FRAMEWORK_RESPONSE_CACHE.get(_cache_key)
-        if _cached and (time.time() - _cached[0]) < _FRAMEWORK_CACHE_TTL:
-            return copy.deepcopy(_cached[1])
-
     # 0. Canonical role taxonomy resolution & ambiguity check
     from app.services.canonical_role_engine import (
         ensure_canonical_abbreviations_seeded,
@@ -409,7 +376,7 @@ def generate_role_framework(
     resolved_canonical_title = selected_canonical.get("canonical_title") if selected_canonical else None
     resolved_display_title = selected_canonical.get("display_title") if selected_canonical else None
     resolved_abbreviation = selected_canonical.get("abbreviation") if selected_canonical else None
-    orig_query = original_query or cleaned_role
+    orig_query = original_query or input_query
 
     effective_role_query = resolved_canonical_title or cleaned_role
     effective_domain = domain.strip() if domain and domain.strip() else (selected_canonical.get("domain") if selected_canonical else None)
@@ -541,6 +508,7 @@ def generate_role_framework(
     # GENERATION ORDER STEP 1: Existing Approved Framework Publication
     # -------------------------------------------------------------------------
     local_ai_draft = False
+    provider_usage = []
     draft_codes: list[str] = []
     approved_fw = None
     saved_fw = None
@@ -590,11 +558,9 @@ def generate_role_framework(
             and (not public_only or not any(r.get("source_company_id") for r in fw.response_json["framework"]))), None)
 
         saved_fw = None
-        if approved_fw is None and not regenerate and not require_ai:
+        if approved_fw is None and kb_result is None and not regenerate and not require_ai:
             saved_query = (
                 select(GeneratedFramework)
-                .where(GeneratedFramework.approval_id.is_(None))
-                .where(GeneratedFramework.approval_id.is_(None))
                 .where(GeneratedFramework.approval_id.is_(None))
                 .where(
                     or_(
@@ -632,6 +598,10 @@ def generate_role_framework(
                 saved_query = saved_query.where(
                     func.lower(GeneratedFramework.geography) == geography.strip().lower()
                 )
+            if start_date:
+                saved_query = saved_query.where(GeneratedFramework.observation_start == obs_start)
+            if end_date:
+                saved_query = saved_query.where(GeneratedFramework.observation_end == obs_end)
             saved_candidates = db.scalars(
                 saved_query.order_by(
                     GeneratedFramework.created_at.desc(), GeneratedFramework.id.desc()
@@ -689,7 +659,7 @@ def generate_role_framework(
         assumptions.append(
             f"Serving published approved framework ({approved_fw.approval_id}) for '{canonical_role}'."
         )
-    elif saved_fw is not None:
+    elif saved_fw is not None and kb_result is None:
         import copy
         cached_resp = copy.deepcopy(saved_fw.response_json)
         orig_mode = cached_resp.get("source_mode")
@@ -700,18 +670,14 @@ def generate_role_framework(
             retrieved_from_db=True,
             retrieval_timestamp=datetime.now(timezone.utc).isoformat(),
         )
+        # Retrieval must retain the caller's designation, even when the saved
+        # canonical framework was originally generated via an expanded title.
+        if cached_resp.get("role_summary"):
+            cached_resp["role_summary"]["original_query"] = orig_query
         if "validation" in cached_resp and "assumptions" in cached_resp["validation"]:
             cached_resp["validation"]["assumptions"].append(
                 f"Retrieved saved framework ({saved_fw.pixel_id}) directly from PostgreSQL database."
             )
-        if (
-            not _is_in_memory_sqlite
-            and llm_provider is None
-            and not require_ai
-            and not regenerate
-            and cached_resp.get("status") == "ok"
-        ):
-            _FRAMEWORK_RESPONSE_CACHE[_cache_key] = (time.time(), copy.deepcopy(cached_resp))
         return cached_resp
     # -------------------------------------------------------------------------
     # GENERATION ORDER STEP 2: Verified Competency & Skill Evidence
@@ -764,6 +730,8 @@ def generate_role_framework(
             job_role=effective_role_query, domain=effective_domain, industry=effective_industry,
             geography=geo, experience_level=resolved_experience, seniority=resolved_seniority,
             tech_stacks=tuple(selected_stacks),
+            tenant_id=company_scope,
+            cache_provider_result=False,
         )
         # Exact curated catalogs are draft standards, never DB-approved publications.
         catalog_output = None
@@ -788,8 +756,15 @@ def generate_role_framework(
                 if not regenerate and not require_ai:
                     from app.models import User
                     double_check_query = select(GeneratedFramework).where(
-                        func.lower(GeneratedFramework.role_name) == effective_role_query.strip().lower()
+                        func.lower(GeneratedFramework.role_name) == effective_role_query.strip().lower(),
+                        GeneratedFramework.approval_id.is_(None),
                     )
+                    if geography:
+                        double_check_query = double_check_query.where(func.lower(GeneratedFramework.geography) == geo.lower())
+                    if start_date:
+                        double_check_query = double_check_query.where(GeneratedFramework.observation_start == obs_start)
+                    if end_date:
+                        double_check_query = double_check_query.where(GeneratedFramework.observation_end == obs_end)
                     if effective_industry:
                         double_check_query = double_check_query.where(
                             func.lower(GeneratedFramework.industry) == effective_industry.strip().lower()
@@ -838,6 +813,8 @@ def generate_role_framework(
                             inference_status="database_retrieved",
                             retrieved_from_db=True,
                         )
+                        if ret_payload.get("role_summary"):
+                            ret_payload["role_summary"]["original_query"] = orig_query
                         return ret_payload
 
                 provider = llm_provider or get_llm_provider()
@@ -886,10 +863,11 @@ def generate_role_framework(
                         "skills": [str(r["skill_name"])[:200] for r in ref_rows[:5]],
                         "usage": "Terminology reference only; not evidence for the requested role"})
                 from dataclasses import replace
-                llm_out = provider.generate_role_framework(replace(
-                    payload, evidence_skills=evidence_names,
-                    reference_frameworks=tuple(references), allow_unverified_proposals=True,
-                ))
+                with capture_ai_usage() as provider_usage:
+                    llm_out = provider.generate_role_framework(replace(
+                        payload, evidence_skills=evidence_names,
+                        reference_frameworks=tuple(references), allow_unverified_proposals=True,
+                    ))
                 if not llm_out.skills:
                     raise GenerationError("unknown_role", "No usable competencies could be generated for this role. Enter a specific occupational title or submit a framework for manual HR/Admin review.", 422)
                 allowed_names = {normalize_skill_name(n).casefold() for n in evidence_names}
@@ -1061,10 +1039,10 @@ def generate_role_framework(
     validated_rows, requires_review, warnings = deduplicate_and_validate_rows(
         candidate_rows, role_name=canonical_role
     )
-    if local_ai_draft and not 5 <= len(validated_rows) <= 7:
+    if local_ai_draft and len(validated_rows) < 5:
         if active_lock:
             active_lock.release()
-        raise GenerationError("invalid_model_output", "Invalid model output: 5 to 7 distinct valid competencies are required. Retry or submit a framework for manual HR/Admin review.", 502)
+        raise GenerationError("invalid_model_output", "Invalid model output: fewer than five distinct competencies passed validation. Retry or submit a framework for manual HR/Admin review.", 502)
     if source_mode != "kb_only" and not validated_rows:
         if active_lock:
             active_lock.release()
@@ -1140,6 +1118,7 @@ def generate_role_framework(
         "provenance": (
             dict(
                 llm_out.provenance,
+                provider_calls=provider_usage,
                 draft_framework_id=framework_pixel_id,
                 validation_results={"status": "ok", "requires_review": requires_review, "codes": draft_codes},
             )
@@ -1192,17 +1171,6 @@ def generate_role_framework(
                 active_lock.release()
             raise
 
-    # Published snapshots are immutable during retrieval; approval changes use the review workflow.
-
-    if (
-        not _is_in_memory_sqlite
-        and llm_provider is None
-        and not require_ai
-        and not regenerate
-        and response_payload.get("status") == "ok"
-        and response_payload.get("source_mode") != "ai_synthesis"
-    ):
-        _FRAMEWORK_RESPONSE_CACHE[_cache_key] = (time.time(), copy.deepcopy(response_payload))
     if active_lock is not None and active_lock.locked():
         active_lock.release()
     return response_payload

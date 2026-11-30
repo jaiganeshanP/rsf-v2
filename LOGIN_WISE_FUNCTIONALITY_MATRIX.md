@@ -59,3 +59,11 @@ This document specifies the exact login-wise functionality for all **nine RSF pe
 | **Expert Reviewer** | Role Evolution | `/evolution` | Validate market signals & emerging skills | Review external trend evidence, approve signal | Trend verified; feeds M06 governance proposals | `POST /api/v1/evolution/signals/{id}/verdict` | `UPDATE evolution_signals`<br>`INSERT INTO trend_taxonomies` | `expert` | `test_prd_v3_100_percent_compliance.py` | **VERIFIED** |
 | **Executive / Analyst** | Workforce Intelligence | `/intelligence` | Strategic capability & risk heatmaps | Inspect organization heatmaps ($n \ge 5$) | Macro capability trends; privacy suppression active | `GET /api/v1/intelligence/summary`<br>`GET /api/v1/intelligence/heatmap` | Aggregated read with $n < 5$ suppression | `role IN ('executive', 'analyst')` | `test_executive_role_permissions...` | **VERIFIED** |
 | **Executive / Analyst** | Workforce Planning | `/planning` | Read-only scenario exploration & modeling | Model attrition, demand horizons, hiring needs | Scenario projections generated; no framework edits | `GET /api/v1/planning/scenarios`<br>`POST /api/v1/planning/scenarios` | Read `workforce_plans`, `role_skill_mappings` | `planning:read` | `test_executive_role_permissions...` | **VERIFIED** |
+
+## 30 November 2026 login regression evidence
+
+All nine individual persona acceptance tests passed in the completed 131-test supervised run. The password-reset browser retest verified that a newly signed-up account signs in at the Welcome Hub after changing its password. The old password was rejected and the authenticated session survived reload. Legacy seeded accounts retain their configured operational landing pages.
+
+## 30 November 2026 local runtime follow-up
+
+The fresh PostgreSQL suite exercised the nine persona acceptance routes through the production frontend preview. The authenticated Platform Admin exercised the full framework generation endpoint using real Ollama and opened the persisted reuse path through the same API proxy.

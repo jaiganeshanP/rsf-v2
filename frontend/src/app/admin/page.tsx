@@ -36,6 +36,7 @@ import { api, type AdminFrameworkSummaryOut, type AIKnowledgeRegistrySummaryOut,
 import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/components/lib/utils";
 import { PersonalizedGreeting } from "@/components/PersonalizedGreeting";
+import { PixelCoursesAdminPanel } from "@/components/admin/PixelCoursesAdminPanel";
 
 export default function AdminPortalPage() {
   const { user, hasPermission, login } = useAuth();
@@ -117,17 +118,17 @@ export default function AdminPortalPage() {
   if (!user) {
     return (
       <div className="mx-auto max-w-lg py-12 text-center">
-        <section className="rounded-2xl border border-[#D8C9BE] bg-[#F8F3EE] p-8 shadow-sm dark:border-[#423a35] dark:bg-[#26211e]">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E6BE8A] text-[#332C2A] shadow-md shadow-[#E6BE8A]/30">
+        <section className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#12151C] p-8 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#A5B4FC] text-[#F3F4F6] shadow-md shadow-[#A5B4FC]/30">
             <ShieldAlert className="h-7 w-7" />
           </div>
-          <h1 className="mt-4 text-xl font-bold text-[#332C2A] dark:text-[#F8F3EE]">Admin Portal</h1>
-          <p className="mt-2 text-sm text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+          <h1 className="mt-4 text-xl font-bold text-[#F3F4F6] dark:text-[#12151C]">Admin Portal</h1>
+          <p className="mt-2 text-sm text-[#F3F4F6]/70 dark:text-[#12151C]/70">
             Sign in with a Government Admin or Platform Super Admin account to inspect cross-tenant statistics, governance, and master taxonomies.
           </p>
           <Link
             href="/login"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#C77D57] to-[#E6BE8A] px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:opacity-95"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#6366F1] to-[#A5B4FC] px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:opacity-95"
           >
             Sign in
           </Link>
@@ -155,13 +156,13 @@ export default function AdminPortalPage() {
             onClick={async () => {
               await login("platform@rsf.local", "demo1234");
             }}
-            className="rounded-lg bg-[#332C2A] px-3.5 py-2 text-xs font-semibold text-[#F8F3EE] hover:bg-black transition"
+            className="rounded-lg bg-[#F3F4F6] px-3.5 py-2 text-xs font-semibold text-[#12151C] hover:bg-black transition"
           >
             Switch to Platform Super Admin
           </button>
           <Link
             href="/login"
-            className="rounded-lg border border-[#D8C9BE] bg-white px-3.5 py-2 text-xs font-semibold text-[#332C2A] hover:bg-[#F8F3EE] transition"
+            className="rounded-lg border border-[rgba(255,255,255,0.08)] bg-white px-3.5 py-2 text-xs font-semibold text-[#F3F4F6] hover:bg-[#12151C] transition"
           >
             Sign in with another account
           </Link>
@@ -184,19 +185,19 @@ export default function AdminPortalPage() {
       <PersonalizedGreeting activePersona="super_admin" showJourneyToggle={false} />
 
       {/* Top Action Bar & Telemetry Quick Link */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[#D8C9BE]/60 pb-5 dark:border-[#423a35]">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[rgba(255,255,255,0.08)]/60 pb-5 dark:border-[rgba(255,255,255,0.1)]">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6BE8A]/30 px-3 py-1 text-xs font-bold text-[#332C2A] dark:text-[#E6BE8A] border border-[#E6BE8A]/50">
-              <Sparkles className="h-3 w-3 text-[#C77D57]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#A5B4FC]/30 px-3 py-1 text-xs font-bold text-[#F3F4F6] dark:text-[#A5B4FC] border border-[#A5B4FC]/50">
+              <Sparkles className="h-3 w-3 text-[#6366F1]" />
               Platform Admin Overview
             </span>
             <span className="text-xs text-slate-500 font-mono">PostgreSQL Backed</span>
           </div>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#332C2A] dark:text-[#F8F3EE]">
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#F3F4F6] dark:text-[#12151C]">
             Platform Administration &amp; Multi-Tenant Control Hub
           </h1>
-          <p className="mt-1 text-sm text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+          <p className="mt-1 text-sm text-[#F3F4F6]/70 dark:text-[#12151C]/70">
             Real-time global skill library telemetry, tenant growth, maker-checker dual control, and duplicate prevention.
           </p>
         </div>
@@ -208,14 +209,14 @@ export default function AdminPortalPage() {
               void frameworksQuery.refetch();
               void reconciliationQuery.refetch();
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#D8C9BE] bg-white px-3.5 py-2 text-xs font-semibold text-[#332C2A] shadow-sm hover:bg-[#F8F3EE] transition dark:border-[#423a35] dark:bg-[#26211e] dark:text-[#F8F3EE]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[rgba(255,255,255,0.08)] bg-white px-3.5 py-2 text-xs font-semibold text-[#F3F4F6] shadow-sm hover:bg-[#12151C] transition dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] dark:text-[#12151C]"
           >
-            <RefreshCw className={cn("h-3.5 w-3.5 text-[#C77D57]", overviewQuery.isFetching && "animate-spin")} />
+            <RefreshCw className={cn("h-3.5 w-3.5 text-[#6366F1]", overviewQuery.isFetching && "animate-spin")} />
             Sync Data
           </button>
           <Link
             href="/admin/health"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#C77D57] to-[#E6BE8A] px-4 py-2 text-xs font-bold text-white shadow-md hover:opacity-95 transition"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#6366F1] to-[#A5B4FC] px-4 py-2 text-xs font-bold text-white shadow-md hover:opacity-95 transition"
           >
             <Server className="h-3.5 w-3.5" />
             System Health &amp; Telemetry →
@@ -224,10 +225,10 @@ export default function AdminPortalPage() {
       </div>
 
       {/* 2. Interactive Filter Controls */}
-      <section className="rounded-2xl border border-[#D8C9BE] bg-[#F8F3EE]/60 p-4 shadow-sm dark:border-[#423a35] dark:bg-[#26211e]/60">
+      <section className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#12151C]/60 p-4 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]/60">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#332C2A] dark:text-[#F8F3EE]">
-            <Filter className="h-4 w-4 text-[#C77D57]" />
+          <div className="flex items-center gap-2 text-xs font-bold text-[#F3F4F6] dark:text-[#12151C]">
+            <Filter className="h-4 w-4 text-[#6366F1]" />
             <span>Interactive Governance Filters:</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
@@ -238,7 +239,7 @@ export default function AdminPortalPage() {
                 id="filter-cat"
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full rounded-xl border border-[#D8C9BE] bg-white px-3 py-1.5 text-xs text-[#332C2A] shadow-xs focus:border-[#C77D57] focus:outline-none dark:border-[#423a35] dark:bg-[#302a26] dark:text-[#F8F3EE]"
+                className="w-full rounded-xl border border-[rgba(255,255,255,0.08)] bg-white px-3 py-1.5 text-xs text-[#F3F4F6] shadow-xs focus:border-[#6366F1] focus:outline-none dark:border-[rgba(255,255,255,0.1)] dark:bg-[#191D26] dark:text-[#12151C]"
               >
                 <option value="all">All Skill Categories</option>
                 {(overview?.filters?.categories || []).map((cat) => (
@@ -254,7 +255,7 @@ export default function AdminPortalPage() {
                 id="filter-trend"
                 value={selectedTrend}
                 onChange={(e) => setSelectedTrend(e.target.value)}
-                className="w-full rounded-xl border border-[#D8C9BE] bg-white px-3 py-1.5 text-xs text-[#332C2A] shadow-xs focus:border-[#C77D57] focus:outline-none dark:border-[#423a35] dark:bg-[#302a26] dark:text-[#F8F3EE]"
+                className="w-full rounded-xl border border-[rgba(255,255,255,0.08)] bg-white px-3 py-1.5 text-xs text-[#F3F4F6] shadow-xs focus:border-[#6366F1] focus:outline-none dark:border-[rgba(255,255,255,0.1)] dark:bg-[#191D26] dark:text-[#12151C]"
               >
                 <option value="all">All Trends</option>
                 <option value="Emerging">Emerging</option>
@@ -271,7 +272,7 @@ export default function AdminPortalPage() {
                 id="filter-company"
                 value={selectedCompany}
                 onChange={(e) => setSelectedCompany(e.target.value)}
-                className="w-full rounded-xl border border-[#D8C9BE] bg-white px-3 py-1.5 text-xs text-[#332C2A] shadow-xs focus:border-[#C77D57] focus:outline-none dark:border-[#423a35] dark:bg-[#302a26] dark:text-[#F8F3EE]"
+                className="w-full rounded-xl border border-[rgba(255,255,255,0.08)] bg-white px-3 py-1.5 text-xs text-[#F3F4F6] shadow-xs focus:border-[#6366F1] focus:outline-none dark:border-[rgba(255,255,255,0.1)] dark:bg-[#191D26] dark:text-[#12151C]"
               >
                 <option value="all">All Tenants (25)</option>
                 {(overview?.filters?.companies || []).map((c) => (
@@ -289,7 +290,7 @@ export default function AdminPortalPage() {
                 setSelectedCompany("all");
                 setSelectedDomain("all");
               }}
-              className="rounded-xl border border-[#D8C9BE] bg-white px-3 py-1.5 text-xs font-semibold text-[#332C2A] hover:bg-[#F8F3EE] dark:border-[#423a35] dark:bg-[#302a26] dark:text-[#F8F3EE]"
+              className="rounded-xl border border-[rgba(255,255,255,0.08)] bg-white px-3 py-1.5 text-xs font-semibold text-[#F3F4F6] hover:bg-[#12151C] dark:border-[rgba(255,255,255,0.1)] dark:bg-[#191D26] dark:text-[#12151C]"
             >
               Reset Filters
             </button>
@@ -300,17 +301,17 @@ export default function AdminPortalPage() {
       {/* 3. Primary Metrics Grid — Real PostgreSQL Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Tenants & Growth */}
-        <div className="rounded-2xl border border-[#D8C9BE] bg-white p-5 shadow-sm dark:border-[#423a35] dark:bg-[#26211e]">
+        <div className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-5 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#332C2A]/60 dark:text-[#F8F3EE]/60">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#F3F4F6]/60 dark:text-[#12151C]/60">
               Active Tenants
             </span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E6BE8A]/30 text-[#C77D57]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#A5B4FC]/30 text-[#6366F1]">
               <Building2 className="h-4 w-4" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-[#332C2A] dark:text-[#F8F3EE]">
+            <span className="text-3xl font-extrabold text-[#F3F4F6] dark:text-[#12151C]">
               {overview?.organization_statistics?.total_tenants ?? 25}
             </span>
             <span className="inline-flex items-center text-xs font-bold text-emerald-600 dark:text-emerald-400">
@@ -318,10 +319,10 @@ export default function AdminPortalPage() {
               +4 this quarter
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+          <p className="mt-1 text-xs text-[#F3F4F6]/70 dark:text-[#12151C]/70">
             {overview?.organization_statistics?.total_departments ?? 53} Depts · {overview?.organization_statistics?.total_employees ?? 5} Key Headcount
           </p>
-          <div className="mt-4 pt-3 border-t border-[#D8C9BE]/40 flex items-center justify-between text-xs font-semibold text-[#C77D57] dark:text-[#E6BE8A]">
+          <div className="mt-4 pt-3 border-t border-[rgba(255,255,255,0.08)]/40 flex items-center justify-between text-xs font-semibold text-[#6366F1] dark:text-[#A5B4FC]">
             <Link href="/org" className="hover:underline flex items-center gap-1">
               Tenant Directory <ArrowRight className="h-3 w-3" />
             </Link>
@@ -329,27 +330,27 @@ export default function AdminPortalPage() {
         </div>
 
         {/* Global Skill Taxonomy Library */}
-        <div className="rounded-2xl border border-[#D8C9BE] bg-white p-5 shadow-sm dark:border-[#423a35] dark:bg-[#26211e]">
+        <div className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-5 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#332C2A]/60 dark:text-[#F8F3EE]/60">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#F3F4F6]/60 dark:text-[#12151C]/60">
               Global Skill Library
             </span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#C77D57]/20 text-[#C77D57]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#6366F1]/20 text-[#6366F1]">
               <BookOpen className="h-4 w-4" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-[#332C2A] dark:text-[#F8F3EE]">
+            <span className="text-3xl font-extrabold text-[#F3F4F6] dark:text-[#12151C]">
               {overview?.global_skill_library?.total_skills ?? 65}
             </span>
             <span className="text-xs text-slate-500 font-mono">
               ({overview?.global_skill_library?.total_universal_skills ?? 70} Universal)
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+          <p className="mt-1 text-xs text-[#F3F4F6]/70 dark:text-[#12151C]/70">
             {overview?.global_skill_library?.total_mappings ?? 278} Standardized Role Mappings
           </p>
-          <div className="mt-4 pt-3 border-t border-[#D8C9BE]/40 flex items-center justify-between text-xs font-semibold text-[#C77D57] dark:text-[#E6BE8A]">
+          <div className="mt-4 pt-3 border-t border-[rgba(255,255,255,0.08)]/40 flex items-center justify-between text-xs font-semibold text-[#6366F1] dark:text-[#A5B4FC]">
             <Link href="/skills" className="hover:underline flex items-center gap-1">
               Explore Taxonomy <ArrowRight className="h-3 w-3" />
             </Link>
@@ -357,9 +358,9 @@ export default function AdminPortalPage() {
         </div>
 
         {/* Pending Approvals & Maker-Checker */}
-        <div className="rounded-2xl border border-[#D8C9BE] bg-white p-5 shadow-sm dark:border-[#423a35] dark:bg-[#26211e]">
+        <div className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-5 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#332C2A]/60 dark:text-[#F8F3EE]/60">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#F3F4F6]/60 dark:text-[#12151C]/60">
               Governance &amp; Dual Control
             </span>
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
@@ -367,17 +368,17 @@ export default function AdminPortalPage() {
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-[#332C2A] dark:text-[#F8F3EE]">
+            <span className="text-3xl font-extrabold text-[#F3F4F6] dark:text-[#12151C]">
               {overview?.pending_governance?.total_pending ?? 0}
             </span>
             <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
               100% Dual Control
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+          <p className="mt-1 text-xs text-[#F3F4F6]/70 dark:text-[#12151C]/70">
             {overview?.pending_governance?.pending_framework_approvals ?? 0} Frameworks · {overview?.pending_governance?.pending_mapping_proposals ?? 0} Proposals
           </p>
-          <div className="mt-4 pt-3 border-t border-[#D8C9BE]/40 flex items-center justify-between text-xs font-semibold text-[#C77D57] dark:text-[#E6BE8A]">
+          <div className="mt-4 pt-3 border-t border-[rgba(255,255,255,0.08)]/40 flex items-center justify-between text-xs font-semibold text-[#6366F1] dark:text-[#A5B4FC]">
             <Link href="/approvals" className="hover:underline flex items-center gap-1">
               Review Queue <ArrowRight className="h-3 w-3" />
             </Link>
@@ -385,9 +386,9 @@ export default function AdminPortalPage() {
         </div>
 
         {/* Duplicate Skill & Pixel ID Monitoring */}
-        <div className="rounded-2xl border border-[#D8C9BE] bg-white p-5 shadow-sm dark:border-[#423a35] dark:bg-[#26211e]">
+        <div className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-5 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#332C2A]/60 dark:text-[#F8F3EE]/60">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#F3F4F6]/60 dark:text-[#12151C]/60">
               Pixel ID Integrity
             </span>
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
@@ -395,17 +396,17 @@ export default function AdminPortalPage() {
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-[#332C2A] dark:text-[#F8F3EE]">
+            <span className="text-3xl font-extrabold text-[#F3F4F6] dark:text-[#12151C]">
               {overview?.pixel_monitoring?.total_pixel_ids ?? 278}
             </span>
             <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
               0 Leaks
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+          <p className="mt-1 text-xs text-[#F3F4F6]/70 dark:text-[#12151C]/70">
             {overview?.pixel_monitoring?.crosswalk_count ?? 278} Crosswalk Mappings Verified
           </p>
-          <div className="mt-4 pt-3 border-t border-[#D8C9BE]/40 flex items-center justify-between text-xs font-semibold text-[#C77D57] dark:text-[#E6BE8A]">
+          <div className="mt-4 pt-3 border-t border-[rgba(255,255,255,0.08)]/40 flex items-center justify-between text-xs font-semibold text-[#6366F1] dark:text-[#A5B4FC]">
             <span className="font-mono text-[11px] text-emerald-700 dark:text-emerald-400">Zero Duplicates</span>
           </div>
         </div>
@@ -414,36 +415,36 @@ export default function AdminPortalPage() {
       {/* 4. Global Skill Distribution Visualization & Emerging vs Declining Trends */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Global Skill Distribution Visualization */}
-        <section className="rounded-2xl border border-[#D8C9BE] bg-white p-6 shadow-sm dark:border-[#423a35] dark:bg-[#26211e] space-y-4">
+        <section className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-6 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+              <h2 className="text-base font-bold text-[#F3F4F6] dark:text-[#12151C]">
                 Global Skill Distribution Visualization
               </h2>
-              <p className="text-xs text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+              <p className="text-xs text-[#F3F4F6]/70 dark:text-[#12151C]/70">
                 PostgreSQL breakdown across canonical competency categories
               </p>
             </div>
-            <span className="text-xs font-bold text-[#C77D57] bg-[#E6BE8A]/20 px-2.5 py-1 rounded-full border border-[#E6BE8A]/40">
+            <span className="text-xs font-bold text-[#6366F1] bg-[#A5B4FC]/20 px-2.5 py-1 rounded-full border border-[#A5B4FC]/40">
               6 Categories
             </span>
           </div>
 
           <div className="space-y-3 pt-2">
             {(overview?.global_skill_library?.categories_distribution || []).map((cat, idx) => {
-              const colors = ["#C77D57", "#E6BE8A", "#332C2A", "#8E7D73", "#5C504A", "#B38C6D"];
+              const colors = ["#6366F1", "#A5B4FC", "#F3F4F6", "#9CA3AF", "#9CA3AF", "#4F46E5"];
               const color = colors[idx % colors.length];
               return (
                 <div key={cat.category} className="space-y-1">
                   <div className="flex items-center justify-between text-xs font-semibold">
-                    <span className="text-[#332C2A] dark:text-[#F8F3EE] truncate max-w-[260px]">
+                    <span className="text-[#F3F4F6] dark:text-[#12151C] truncate max-w-[260px]">
                       {cat.category}
                     </span>
-                    <span className="font-mono text-[#332C2A]/80 dark:text-[#F8F3EE]/80">
+                    <span className="font-mono text-[#F3F4F6]/80 dark:text-[#12151C]/80">
                       {cat.count} skills ({cat.percentage}%)
                     </span>
                   </div>
-                  <div className="h-2.5 w-full rounded-full bg-[#EAE1D9]/70 dark:bg-[#302a26] overflow-hidden">
+                  <div className="h-2.5 w-full rounded-full bg-[#191D26]/70 dark:bg-[#191D26] overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all duration-500"
                       style={{ width: `${Math.max(5, cat.percentage)}%`, backgroundColor: color }}
@@ -454,22 +455,22 @@ export default function AdminPortalPage() {
             })}
           </div>
 
-          <div className="pt-3 border-t border-[#D8C9BE]/40 flex items-center justify-between text-xs">
+          <div className="pt-3 border-t border-[rgba(255,255,255,0.08)]/40 flex items-center justify-between text-xs">
             <span className="text-slate-500">Total Canonical Competencies: 65</span>
-            <Link href="/skills" className="font-semibold text-[#C77D57] hover:underline flex items-center gap-1">
+            <Link href="/skills" className="font-semibold text-[#6366F1] hover:underline flex items-center gap-1">
               Browse Full Catalog <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
         </section>
 
         {/* Emerging & Declining Skill Trends */}
-        <section className="rounded-2xl border border-[#D8C9BE] bg-white p-6 shadow-sm dark:border-[#423a35] dark:bg-[#26211e] space-y-4">
+        <section className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-6 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+              <h2 className="text-base font-bold text-[#F3F4F6] dark:text-[#12151C]">
                 Emerging &amp; Declining Skill Trends
               </h2>
-              <p className="text-xs text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+              <p className="text-xs text-[#F3F4F6]/70 dark:text-[#12151C]/70">
                 Market demand signals calibrated from external labor telemetry
               </p>
             </div>
@@ -491,7 +492,7 @@ export default function AdminPortalPage() {
               </span>
               <ul className="space-y-1.5 text-xs">
                 {(overview?.skill_trends?.emerging_sample || []).slice(0, 3).map((s) => (
-                  <li key={s.pixel_id} className="rounded-lg bg-white/80 p-2 shadow-2xs dark:bg-[#26211e]">
+                  <li key={s.pixel_id} className="rounded-lg bg-white/80 p-2 shadow-2xs dark:bg-[#12151C]">
                     <div className="font-semibold text-slate-900 dark:text-zinc-100 truncate">{s.skill_name}</div>
                     <div className="text-[10px] text-slate-500 truncate">{s.role_title} · L{s.required_level}</div>
                   </li>
@@ -506,7 +507,7 @@ export default function AdminPortalPage() {
               </span>
               <ul className="space-y-1.5 text-xs">
                 {(overview?.skill_trends?.declining_sample || []).slice(0, 3).map((s) => (
-                  <li key={s.pixel_id} className="rounded-lg bg-white/80 p-2 shadow-2xs dark:bg-[#26211e]">
+                  <li key={s.pixel_id} className="rounded-lg bg-white/80 p-2 shadow-2xs dark:bg-[#12151C]">
                     <div className="font-semibold text-slate-900 dark:text-zinc-100 truncate">{s.skill_name}</div>
                     <div className="text-[10px] text-slate-500 truncate">{s.role_title} · L{s.required_level}</div>
                   </li>
@@ -515,9 +516,9 @@ export default function AdminPortalPage() {
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[#D8C9BE]/40 flex items-center justify-between text-xs">
+          <div className="pt-3 border-t border-[rgba(255,255,255,0.08)]/40 flex items-center justify-between text-xs">
             <span className="text-slate-500">217 Stable / Current Skills in Active Production</span>
-            <Link href="/evolution" className="font-semibold text-[#C77D57] hover:underline flex items-center gap-1">
+            <Link href="/evolution" className="font-semibold text-[#6366F1] hover:underline flex items-center gap-1">
               Framework Evolution Engine <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
@@ -527,13 +528,13 @@ export default function AdminPortalPage() {
       {/* 5. Data Quality, Import Validation & Platform Audit Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Data Quality and Import Validation */}
-        <section className="rounded-2xl border border-[#D8C9BE] bg-white p-6 shadow-sm dark:border-[#423a35] dark:bg-[#26211e] space-y-4">
+        <section className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-6 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+              <h2 className="text-base font-bold text-[#F3F4F6] dark:text-[#12151C]">
                 Data Quality &amp; Import Validation
               </h2>
-              <p className="text-xs text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+              <p className="text-xs text-[#F3F4F6]/70 dark:text-[#12151C]/70">
                 Automated schema reconciliation and master taxonomy integrity
               </p>
             </div>
@@ -543,14 +544,14 @@ export default function AdminPortalPage() {
           </div>
 
           <div className="grid grid-cols-2 gap-3 text-xs">
-            <div className="rounded-xl border border-[#D8C9BE]/70 bg-[#F8F3EE]/50 p-3">
+            <div className="rounded-xl border border-[rgba(255,255,255,0.08)]/70 bg-[#12151C]/50 p-3">
               <span className="text-slate-500">Total Ingest Runs</span>
-              <p className="mt-1 text-lg font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+              <p className="mt-1 text-lg font-bold text-[#F3F4F6] dark:text-[#12151C]">
                 {overview?.data_quality_and_imports?.total_import_runs ?? 4} Ingest Runs
               </p>
               <p className="text-[10px] text-slate-500">Latest: {overview?.data_quality_and_imports?.latest_import_filename}</p>
             </div>
-            <div className="rounded-xl border border-[#D8C9BE]/70 bg-[#F8F3EE]/50 p-3">
+            <div className="rounded-xl border border-[rgba(255,255,255,0.08)]/70 bg-[#12151C]/50 p-3">
               <span className="text-slate-500">Reconciliation Leaks</span>
               <p className="mt-1 text-lg font-bold text-emerald-700 dark:text-emerald-400">
                 0 Leaks Detected
@@ -560,23 +561,23 @@ export default function AdminPortalPage() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs">
-            <Link href="/framework-management" className="font-semibold text-[#C77D57] hover:underline flex items-center gap-1">
+            <Link href="/framework-management" className="font-semibold text-[#6366F1] hover:underline flex items-center gap-1">
               Framework Management <ArrowRight className="h-3 w-3" />
             </Link>
-            <Link href="/data-management" className="font-semibold text-[#C77D57] hover:underline flex items-center gap-1">
+            <Link href="/data-management" className="font-semibold text-[#6366F1] hover:underline flex items-center gap-1">
               Data Management Center <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
         </section>
 
         {/* Platform Audit Activity Stream */}
-        <section className="rounded-2xl border border-[#D8C9BE] bg-white p-6 shadow-sm dark:border-[#423a35] dark:bg-[#26211e] space-y-4">
+        <section className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-6 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+              <h2 className="text-base font-bold text-[#F3F4F6] dark:text-[#12151C]">
                 Platform Audit Activity Stream
               </h2>
-              <p className="text-xs text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+              <p className="text-xs text-[#F3F4F6]/70 dark:text-[#12151C]/70">
                 Immutable ledger of change events across all enterprise tenants
               </p>
             </div>
@@ -587,11 +588,11 @@ export default function AdminPortalPage() {
             {(overview?.platform_audit_activity || []).slice(0, 5).map((log) => (
               <div
                 key={log.id}
-                className="rounded-xl border border-[#D8C9BE]/50 bg-[#F8F3EE]/30 p-2.5 flex items-center justify-between hover:bg-[#F8F3EE]/70 transition"
+                className="rounded-xl border border-[rgba(255,255,255,0.08)]/50 bg-[#12151C]/30 p-2.5 flex items-center justify-between hover:bg-[#12151C]/70 transition"
               >
                 <div className="min-w-0 pr-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] font-bold uppercase rounded bg-[#EAE1D9] px-1.5 py-0.5 text-[#332C2A]">
+                    <span className="font-mono text-[10px] font-bold uppercase rounded bg-[#191D26] px-1.5 py-0.5 text-[#F3F4F6]">
                       {log.change_type}
                     </span>
                     <span className="font-semibold text-slate-800 dark:text-zinc-200 truncate">
@@ -611,7 +612,7 @@ export default function AdminPortalPage() {
 
           <div className="pt-2 flex items-center justify-between text-xs">
             <span className="text-slate-500">Total Audited Events: 1,200+</span>
-            <Link href="/approvals" className="font-semibold text-[#C77D57] hover:underline flex items-center gap-1">
+            <Link href="/approvals" className="font-semibold text-[#6366F1] hover:underline flex items-center gap-1">
               Audit Governance Log <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
@@ -619,18 +620,18 @@ export default function AdminPortalPage() {
       </div>
 
       {/* 6. Administrative AI Knowledge Registry & Governance */}
-      <section id="ai-knowledge-registry" className="scroll-mt-24 rounded-2xl border border-[#D8C9BE] bg-white p-6 shadow-sm dark:border-[#423a35] dark:bg-[#26211e] space-y-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#D8C9BE]/60 pb-4 dark:border-[#423a35]">
+      <section id="ai-knowledge-registry" className="scroll-mt-24 rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-6 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] space-y-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[rgba(255,255,255,0.08)]/60 pb-4 dark:border-[rgba(255,255,255,0.1)]">
           <div>
             <div className="flex items-center gap-2">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">
                 <Sparkles className="h-4 w-4" />
               </span>
-              <h2 className="text-lg font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+              <h2 className="text-lg font-bold text-[#F3F4F6] dark:text-[#12151C]">
                 Administrative AI Knowledge Registry
               </h2>
             </div>
-            <p className="mt-1 text-xs text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+            <p className="mt-1 text-xs text-[#F3F4F6]/70 dark:text-[#12151C]/70">
               Database-backed centralized repository for Ollama, OpenRouter, and imported knowledge. Every entry is ACID-persisted in PostgreSQL before governance review.
             </p>
           </div>
@@ -661,11 +662,11 @@ export default function AdminPortalPage() {
                   "rounded-xl border p-3.5 text-left transition",
                   providerFilter === "all"
                     ? "border-indigo-500 bg-indigo-50/60 ring-2 ring-indigo-500/30 dark:border-indigo-400 dark:bg-indigo-950/30"
-                    : "border-[#D8C9BE]/60 bg-[#F8F3EE]/40 hover:bg-[#F8F3EE] dark:border-[#423a35] dark:bg-[#302a26]/40"
+                    : "border-[rgba(255,255,255,0.08)]/60 bg-[#12151C]/40 hover:bg-[#12151C] dark:border-[rgba(255,255,255,0.1)] dark:bg-[#191D26]/40"
                 )}
               >
-                <div className="text-[11px] font-semibold text-slate-600 dark:text-zinc-400">All Sources</div>
-                <div className="mt-1 text-xl font-bold text-[#332C2A] dark:text-[#F8F3EE] tabular-nums">{allCount}</div>
+                <div className="text-[11px] font-semibold text-slate-600 dark:text-zinc-400">All registered</div>
+                <div className="mt-1 text-xl font-bold text-[#F3F4F6] dark:text-[#12151C] tabular-nums">{allCount}</div>
                 <div className="mt-1 text-[10px] text-slate-500">Total registered in DB</div>
               </button>
 
@@ -676,7 +677,7 @@ export default function AdminPortalPage() {
                   "rounded-xl border p-3.5 text-left transition",
                   providerFilter === "openrouter"
                     ? "border-purple-500 bg-purple-50/60 ring-2 ring-purple-500/30 dark:border-purple-400 dark:bg-purple-950/30"
-                    : "border-[#D8C9BE]/60 bg-[#F8F3EE]/40 hover:bg-[#F8F3EE] dark:border-[#423a35] dark:bg-[#302a26]/40"
+                    : "border-[rgba(255,255,255,0.08)]/60 bg-[#12151C]/40 hover:bg-[#12151C] dark:border-[rgba(255,255,255,0.1)] dark:bg-[#191D26]/40"
                 )}
               >
                 <div className="flex items-center justify-between">
@@ -694,7 +695,7 @@ export default function AdminPortalPage() {
                   "rounded-xl border p-3.5 text-left transition",
                   providerFilter === "ollama"
                     ? "border-teal-500 bg-teal-50/60 ring-2 ring-teal-500/30 dark:border-teal-400 dark:bg-teal-950/30"
-                    : "border-[#D8C9BE]/60 bg-[#F8F3EE]/40 hover:bg-[#F8F3EE] dark:border-[#423a35] dark:bg-[#302a26]/40"
+                    : "border-[rgba(255,255,255,0.08)]/60 bg-[#12151C]/40 hover:bg-[#12151C] dark:border-[rgba(255,255,255,0.1)] dark:bg-[#191D26]/40"
                 )}
               >
                 <div className="flex items-center justify-between">
@@ -712,7 +713,7 @@ export default function AdminPortalPage() {
                   "rounded-xl border p-3.5 text-left transition",
                   providerFilter === "imported"
                     ? "border-amber-500 bg-amber-50/60 ring-2 ring-amber-500/30 dark:border-amber-400 dark:bg-amber-950/30"
-                    : "border-[#D8C9BE]/60 bg-[#F8F3EE]/40 hover:bg-[#F8F3EE] dark:border-[#423a35] dark:bg-[#302a26]/40"
+                    : "border-[rgba(255,255,255,0.08)]/60 bg-[#12151C]/40 hover:bg-[#12151C] dark:border-[rgba(255,255,255,0.1)] dark:bg-[#191D26]/40"
                 )}
               >
                 <div className="text-[11px] font-semibold text-amber-700 dark:text-amber-300">Imported</div>
@@ -727,7 +728,7 @@ export default function AdminPortalPage() {
                   "rounded-xl border p-3.5 text-left transition",
                   providerFilter === "manual"
                     ? "border-slate-500 bg-slate-50/60 ring-2 ring-slate-500/30 dark:border-slate-400 dark:bg-slate-950/30"
-                    : "border-[#D8C9BE]/60 bg-[#F8F3EE]/40 hover:bg-[#F8F3EE] dark:border-[#423a35] dark:bg-[#302a26]/40"
+                    : "border-[rgba(255,255,255,0.08)]/60 bg-[#12151C]/40 hover:bg-[#12151C] dark:border-[rgba(255,255,255,0.1)] dark:bg-[#191D26]/40"
                 )}
               >
                 <div className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Manual / Curated</div>
@@ -739,7 +740,28 @@ export default function AdminPortalPage() {
         })()}
 
         {/* Dual Filter Controls Bar */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-[#D8C9BE]/60 bg-[#F8F3EE]/50 p-2.5 dark:border-[#423a35] dark:bg-[#302a26]/50">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-[rgba(255,255,255,0.08)]/60 bg-[#12151C]/50 p-2.5 dark:border-[rgba(255,255,255,0.1)] dark:bg-[#191D26]/50">
+          {Object.keys(registrySummaryQuery.data?.usage_by_feature ?? {}).length > 0 && (
+            <table className="w-full text-left text-xs">
+              <caption className="mb-2 text-left font-semibold">Measured AI tokens</caption>
+              <thead>
+                <tr><th>Feature</th><th>Input</th><th>Output</th><th>Total</th></tr>
+              </thead>
+              <tbody>
+                {Object.entries(registrySummaryQuery.data?.usage_by_feature ?? {}).map(([feature, usage]) => (
+                  <tr key={feature}>
+                    <th scope="row" className="py-1 font-medium">
+                      {feature === "framework_generation" ? "Framework generation" : "Learning recommendations"}
+                    </th>
+                    <td>{usage.input_tokens.toLocaleString()}</td>
+                    <td>{usage.output_tokens.toLocaleString()}</td>
+                    <td>{usage.total_tokens.toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+
           {/* Provider Filter Tabs */}
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
             <span className="text-[11px] font-bold text-slate-500 px-2 uppercase tracking-wider">Provider:</span>
@@ -757,7 +779,7 @@ export default function AdminPortalPage() {
                 className={cn(
                   "rounded-lg px-2.5 py-1 text-xs font-semibold transition shrink-0",
                   providerFilter === p.id
-                    ? "bg-white text-indigo-700 shadow-sm dark:bg-[#26211e] dark:text-indigo-300"
+                    ? "bg-white text-indigo-700 shadow-sm dark:bg-[#12151C] dark:text-indigo-300"
                     : "text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-200"
                 )}
               >
@@ -777,8 +799,8 @@ export default function AdminPortalPage() {
                 className={cn(
                   "rounded-lg px-2.5 py-1 text-xs font-semibold transition shrink-0 whitespace-nowrap",
                   approvalTab === tab
-                    ? "bg-white text-[#C77D57] shadow-sm dark:bg-[#26211e] dark:text-[#E6BE8A]"
-                    : "text-[#332C2A]/70 hover:text-[#332C2A] dark:text-[#F8F3EE]/70 dark:hover:text-[#F8F3EE]"
+                    ? "bg-white text-[#6366F1] shadow-sm dark:bg-[#12151C] dark:text-[#A5B4FC]"
+                    : "text-[#F3F4F6]/70 hover:text-[#F3F4F6] dark:text-[#12151C]/70 dark:hover:text-[#12151C]"
                 )}
               >
                 {tab}
@@ -792,7 +814,7 @@ export default function AdminPortalPage() {
         )}
 
         {filteredFrameworks.length === 0 ? (
-          <div className="py-8 text-center text-xs text-slate-500 border border-dashed rounded-xl border-[#D8C9BE] dark:border-[#423a35]">
+          <div className="py-8 text-center text-xs text-slate-500 border border-dashed rounded-xl border-[rgba(255,255,255,0.08)] dark:border-[rgba(255,255,255,0.1)]">
             <Database className="mx-auto h-8 w-8 text-slate-400 mb-2" />
             <p className="font-semibold text-slate-700 dark:text-zinc-300">No frameworks found matching current filters.</p>
             <p className="mt-1 text-slate-500">
@@ -801,8 +823,8 @@ export default function AdminPortalPage() {
           </div>
         ) : (
           <div className="overflow-x-auto table-responsive">
-            <table className="min-w-full divide-y divide-[#D8C9BE]/60 text-left text-xs dark:divide-[#423a35]">
-              <thead className="bg-[#F8F3EE] font-semibold text-[#332C2A] dark:bg-[#302a26] dark:text-[#F8F3EE]">
+            <table className="min-w-full divide-y divide-[rgba(255,255,255,0.08)]/60 text-left text-xs dark:divide-[rgba(255,255,255,0.1)]">
+              <thead className="bg-[#12151C] font-semibold text-[#F3F4F6] dark:bg-[#191D26] dark:text-[#12151C]">
                 <tr>
                   <th className="px-3.5 py-3">Framework Pixel ID</th>
                   <th className="px-3.5 py-3">Role &amp; Context</th>
@@ -814,7 +836,7 @@ export default function AdminPortalPage() {
                   <th className="px-3.5 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#D8C9BE]/40 dark:divide-[#423a35]">
+              <tbody className="divide-y divide-[rgba(255,255,255,0.08)]/40 dark:divide-[rgba(255,255,255,0.1)]">
                 {filteredFrameworks.map((fw) => {
                   const prov = (fw.provider || "knowledge_base").toLowerCase();
                   const isOpenRouter = prov === "openrouter";
@@ -823,11 +845,11 @@ export default function AdminPortalPage() {
                   const isManual = prov === "manual";
 
                   return (
-                    <tr key={fw.pixel_id} className="hover:bg-[#F8F3EE]/40 dark:hover:bg-[#302a26]/40">
+                    <tr key={fw.pixel_id} className="hover:bg-[#12151C]/40 dark:hover:bg-[#191D26]/40">
                       <td className="px-3.5 py-3 font-mono">
                         <Link
                           href={`/frameworks/${fw.pixel_id}`}
-                          className="font-bold text-[#C77D57] hover:underline"
+                          className="font-bold text-[#6366F1] hover:underline"
                         >
                           {fw.pixel_id}
                         </Link>
@@ -838,7 +860,7 @@ export default function AdminPortalPage() {
                         )}
                       </td>
                       <td className="px-3.5 py-3">
-                        <p className="font-semibold text-[#332C2A] dark:text-[#F8F3EE]">{fw.role_name}</p>
+                        <p className="font-semibold text-[#F3F4F6] dark:text-[#12151C]">{fw.role_name}</p>
                         <p className="text-[11px] text-slate-500">
                           {fw.domain} · {fw.industry} · {fw.geography}
                         </p>
@@ -1043,6 +1065,11 @@ export default function AdminPortalPage() {
 
       {/* 8. Organization Setup, Review & Issue Reporting */}
       <OrganizationManagementSection />
+
+      {/* 9. Pixel Courses API Integration Management */}
+      <section id="pixel-courses-integration" className="scroll-mt-24">
+        <PixelCoursesAdminPanel />
+      </section>
     </div>
   );
 }
@@ -1090,13 +1117,13 @@ function TaxonomyAdminSection() {
   });
 
   return (
-    <section className="rounded-2xl border border-[#D8C9BE] bg-white p-6 shadow-sm dark:border-[#423a35] dark:bg-[#26211e] space-y-4">
+    <section className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-6 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-base font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+          <h2 className="text-base font-bold text-[#F3F4F6] dark:text-[#12151C]">
             Master Domains, Roles &amp; Tech Stacks
           </h2>
-          <p className="mt-1 text-xs text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+          <p className="mt-1 text-xs text-[#F3F4F6]/70 dark:text-[#12151C]/70">
             Configured canonical domains ({allDomains.length}). Add new domains or search across configured specializations.
           </p>
         </div>
@@ -1109,13 +1136,13 @@ function TaxonomyAdminSection() {
             placeholder="Search domains or roles…"
             value={domainSearch}
             onChange={(e) => setDomainSearch(e.target.value)}
-            className="w-full rounded-xl border border-[#D8C9BE] bg-white pl-8 pr-3 py-1.5 text-xs text-[#332C2A] focus:border-[#C77D57] focus:outline-none dark:border-[#423a35] dark:bg-[#302a26] dark:text-[#F8F3EE]"
+            className="w-full rounded-xl border border-[rgba(255,255,255,0.08)] bg-white pl-8 pr-3 py-1.5 text-xs text-[#F3F4F6] focus:border-[#6366F1] focus:outline-none dark:border-[rgba(255,255,255,0.1)] dark:bg-[#191D26] dark:text-[#12151C]"
           />
         </div>
       </div>
 
       {feedback && (
-        <div className="rounded-xl border border-[#E6BE8A] bg-[#F8F3EE] p-2.5 text-xs text-[#332C2A] dark:bg-[#302a26] dark:text-[#F8F3EE]">
+        <div className="rounded-xl border border-[#A5B4FC] bg-[#12151C] p-2.5 text-xs text-[#F3F4F6] dark:bg-[#191D26] dark:text-[#12151C]">
           {feedback}
         </div>
       )}
@@ -1128,9 +1155,9 @@ function TaxonomyAdminSection() {
             if (!domainName.trim()) return;
             addDomainMut.mutate({ name: domainName.trim() });
           }}
-          className="space-y-2 rounded-xl border border-[#D8C9BE] p-3.5 bg-[#F8F3EE]/40 dark:border-[#423a35] dark:bg-[#302a26]/40"
+          className="space-y-2 rounded-xl border border-[rgba(255,255,255,0.08)] p-3.5 bg-[#12151C]/40 dark:border-[rgba(255,255,255,0.1)] dark:bg-[#191D26]/40"
         >
-          <label htmlFor="new-domain" className="block font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+          <label htmlFor="new-domain" className="block font-bold text-[#F3F4F6] dark:text-[#12151C]">
             Add New Master Domain
           </label>
           <div className="flex gap-2">
@@ -1140,12 +1167,12 @@ function TaxonomyAdminSection() {
               value={domainName}
               onChange={(e) => setDomainName(e.target.value)}
               placeholder="e.g. Edge AI &amp; Robotics"
-              className="w-full rounded-lg border border-[#D8C9BE] px-2.5 py-1.5 text-[#332C2A] dark:border-[#423a35] dark:bg-[#26211e] dark:text-[#F8F3EE]"
+              className="w-full rounded-lg border border-[rgba(255,255,255,0.08)] px-2.5 py-1.5 text-[#F3F4F6] dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] dark:text-[#12151C]"
             />
             <button
               type="submit"
               disabled={addDomainMut.isPending}
-              className="shrink-0 rounded-lg bg-[#C77D57] px-3 py-1.5 font-semibold text-white hover:opacity-90 disabled:opacity-50"
+              className="shrink-0 rounded-lg bg-[#6366F1] px-3 py-1.5 font-semibold text-white hover:opacity-90 disabled:opacity-50"
             >
               Add Domain
             </button>
@@ -1158,9 +1185,9 @@ function TaxonomyAdminSection() {
             if (!roleDomainId || !roleName.trim()) return;
             addRoleMut.mutate({ domain_id: Number(roleDomainId), name: roleName.trim() });
           }}
-          className="space-y-2 rounded-xl border border-[#D8C9BE] p-3.5 bg-[#F8F3EE]/40 dark:border-[#423a35] dark:bg-[#302a26]/40"
+          className="space-y-2 rounded-xl border border-[rgba(255,255,255,0.08)] p-3.5 bg-[#12151C]/40 dark:border-[rgba(255,255,255,0.1)] dark:bg-[#191D26]/40"
         >
-          <label htmlFor="new-role-domain" className="block font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+          <label htmlFor="new-role-domain" className="block font-bold text-[#F3F4F6] dark:text-[#12151C]">
             Add New Role to Domain
           </label>
           <div className="flex gap-2">
@@ -1168,7 +1195,7 @@ function TaxonomyAdminSection() {
               id="new-role-domain"
               value={roleDomainId}
               onChange={(e) => setRoleDomainId(e.target.value)}
-              className="rounded-lg border border-[#D8C9BE] px-2.5 py-1.5 text-[#332C2A] dark:border-[#423a35] dark:bg-[#26211e] dark:text-[#F8F3EE]"
+              className="rounded-lg border border-[rgba(255,255,255,0.08)] px-2.5 py-1.5 text-[#F3F4F6] dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] dark:text-[#12151C]"
             >
               <option value="">Select Domain…</option>
               {allDomains.map((d) => (
@@ -1183,12 +1210,12 @@ function TaxonomyAdminSection() {
               value={roleName}
               onChange={(e) => setRoleName(e.target.value)}
               placeholder="e.g. Robotics Vision Engineer"
-              className="w-full rounded-lg border border-[#D8C9BE] px-2.5 py-1.5 text-[#332C2A] dark:border-[#423a35] dark:bg-[#26211e] dark:text-[#F8F3EE]"
+              className="w-full rounded-lg border border-[rgba(255,255,255,0.08)] px-2.5 py-1.5 text-[#F3F4F6] dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] dark:text-[#12151C]"
             />
             <button
               type="submit"
               disabled={addRoleMut.isPending || !roleDomainId}
-              className="shrink-0 rounded-lg bg-[#332C2A] px-3 py-1.5 font-semibold text-[#F8F3EE] hover:bg-black disabled:opacity-50"
+              className="shrink-0 rounded-lg bg-[#F3F4F6] px-3 py-1.5 font-semibold text-[#12151C] hover:bg-black disabled:opacity-50"
             >
               Add Role
             </button>
@@ -1204,11 +1231,11 @@ function TaxonomyAdminSection() {
           filteredDomains.map((dom) => (
             <details
               key={dom.id}
-              className="group rounded-xl border border-[#D8C9BE]/70 bg-white p-3.5 text-xs open:border-[#E6BE8A] transition dark:border-[#423a35] dark:bg-[#26211e]"
+              className="group rounded-xl border border-[rgba(255,255,255,0.08)]/70 bg-white p-3.5 text-xs open:border-[#A5B4FC] transition dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]"
             >
-              <summary className="flex cursor-pointer items-center justify-between font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+              <summary className="flex cursor-pointer items-center justify-between font-bold text-[#F3F4F6] dark:text-[#12151C]">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-md bg-[#E6BE8A]/30 px-2 py-0.5 text-[10px] text-[#332C2A] dark:text-[#E6BE8A]">
+                  <span className="rounded-md bg-[#A5B4FC]/30 px-2 py-0.5 text-[10px] text-[#F3F4F6] dark:text-[#A5B4FC]">
                     Domain #{dom.id}
                   </span>
                   <span>{dom.name}</span>
@@ -1216,16 +1243,16 @@ function TaxonomyAdminSection() {
                     ({dom.roles?.length ?? 0} roles)
                   </span>
                 </div>
-                <span className="text-[#C77D57] group-open:rotate-180 transition-transform">▼</span>
+                <span className="text-[#6366F1] group-open:rotate-180 transition-transform">▼</span>
               </summary>
-              <div className="mt-3 pl-4 border-l-2 border-[#E6BE8A]/50 space-y-2">
+              <div className="mt-3 pl-4 border-l-2 border-[#A5B4FC]/50 space-y-2">
                 {dom.roles?.length === 0 ? (
                   <p className="text-slate-400">No roles mapped to this domain yet.</p>
                 ) : (
                   dom.roles?.map((r) => (
                     <div
                       key={r.id}
-                      className="flex items-center justify-between py-1 border-b border-[#D8C9BE]/20 last:border-none"
+                      className="flex items-center justify-between py-1 border-b border-[rgba(255,255,255,0.08)]/20 last:border-none"
                     >
                       <span className="font-semibold text-slate-800 dark:text-zinc-200">{r.name}</span>
                       <span className="text-[10px] text-slate-400">
@@ -1287,27 +1314,27 @@ function OrganizationManagementSection() {
   });
 
   return (
-    <section className="rounded-2xl border border-[#D8C9BE] bg-white p-6 shadow-sm dark:border-[#423a35] dark:bg-[#26211e] space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#D8C9BE]/60 pb-4 dark:border-[#423a35]">
+    <section className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-6 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[rgba(255,255,255,0.08)]/60 pb-4 dark:border-[rgba(255,255,255,0.1)]">
         <div>
-          <h2 className="text-base font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+          <h2 className="text-base font-bold text-[#F3F4F6] dark:text-[#12151C]">
             Enterprise Tenant Setup &amp; Governance Issue Tracking
           </h2>
-          <p className="mt-1 text-xs text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+          <p className="mt-1 text-xs text-[#F3F4F6]/70 dark:text-[#12151C]/70">
             Log, track, and remediate organization setup errors, mapping disputes, or data discrepancies across tenants.
           </p>
         </div>
 
         {/* Company Filter Dropdown */}
         <div className="flex items-center gap-2">
-          <label htmlFor="company-issue-filter" className="text-xs font-semibold text-[#332C2A] dark:text-[#F8F3EE]">
+          <label htmlFor="company-issue-filter" className="text-xs font-semibold text-[#F3F4F6] dark:text-[#12151C]">
             Filter Tenant:
           </label>
           <select
             id="company-issue-filter"
             value={selectedCompanyId}
             onChange={(e) => setSelectedCompanyId(e.target.value)}
-            className="rounded-xl border border-[#D8C9BE] bg-white px-2.5 py-1 text-xs text-[#332C2A] focus:border-[#C77D57] focus:outline-none dark:border-[#423a35] dark:bg-[#302a26] dark:text-[#F8F3EE]"
+            className="rounded-xl border border-[rgba(255,255,255,0.08)] bg-white px-2.5 py-1 text-xs text-[#F3F4F6] focus:border-[#6366F1] focus:outline-none dark:border-[rgba(255,255,255,0.1)] dark:bg-[#191D26] dark:text-[#12151C]"
           >
             <option value="">All Enterprises ({companies.length})</option>
             {companies.map((c: any) => (
@@ -1338,15 +1365,15 @@ function OrganizationManagementSection() {
             priority: newPriority,
           });
         }}
-        className="rounded-xl border border-[#D8C9BE] bg-[#F8F3EE]/40 p-4 space-y-3 text-xs dark:border-[#423a35] dark:bg-[#302a26]/40"
+        className="rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#12151C]/40 p-4 space-y-3 text-xs dark:border-[rgba(255,255,255,0.1)] dark:bg-[#191D26]/40"
       >
-        <span className="font-bold text-[#332C2A] dark:text-[#F8F3EE] flex items-center gap-1.5">
-          <AlertCircle className="h-4 w-4 text-[#C77D57]" />
+        <span className="font-bold text-[#F3F4F6] dark:text-[#12151C] flex items-center gap-1.5">
+          <AlertCircle className="h-4 w-4 text-[#6366F1]" />
           Record New Organization Issue or Mapping Discrepancy
         </span>
 
         {submitFeedback && (
-          <div className="rounded-lg border border-[#E6BE8A] bg-white p-2 text-xs text-[#332C2A] dark:bg-[#26211e] dark:text-[#F8F3EE]">
+          <div className="rounded-lg border border-[#A5B4FC] bg-white p-2 text-xs text-[#F3F4F6] dark:bg-[#12151C] dark:text-[#12151C]">
             {submitFeedback}
           </div>
         )}
@@ -1357,12 +1384,12 @@ function OrganizationManagementSection() {
             placeholder="Issue summary (e.g. Unmapped FinTech role in Risk Dept)"
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
-            className="sm:col-span-2 rounded-lg border border-[#D8C9BE] px-3 py-1.5 text-[#332C2A] dark:border-[#423a35] dark:bg-[#26211e] dark:text-[#F8F3EE]"
+            className="sm:col-span-2 rounded-lg border border-[rgba(255,255,255,0.08)] px-3 py-1.5 text-[#F3F4F6] dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] dark:text-[#12151C]"
           />
           <select
             value={newPriority}
             onChange={(e) => setNewPriority(e.target.value as any)}
-            className="rounded-lg border border-[#D8C9BE] px-3 py-1.5 text-[#332C2A] dark:border-[#423a35] dark:bg-[#26211e] dark:text-[#F8F3EE]"
+            className="rounded-lg border border-[rgba(255,255,255,0.08)] px-3 py-1.5 text-[#F3F4F6] dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] dark:text-[#12151C]"
           >
             <option value="low">Priority: Low</option>
             <option value="medium">Priority: Medium</option>
@@ -1376,14 +1403,14 @@ function OrganizationManagementSection() {
           placeholder="Detailed notes, steps to reproduce, or requested taxonomy remediation…"
           value={newDesc}
           onChange={(e) => setNewDesc(e.target.value)}
-          className="w-full rounded-lg border border-[#D8C9BE] p-2.5 text-[#332C2A] dark:border-[#423a35] dark:bg-[#26211e] dark:text-[#F8F3EE]"
+          className="w-full rounded-lg border border-[rgba(255,255,255,0.08)] p-2.5 text-[#F3F4F6] dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] dark:text-[#12151C]"
         />
 
         <div className="flex justify-end">
           <button
             type="submit"
             disabled={createIssueMut.isPending}
-            className="rounded-lg bg-[#C77D57] px-4 py-1.5 font-semibold text-white shadow-sm hover:opacity-95 disabled:opacity-50"
+            className="rounded-lg bg-[#6366F1] px-4 py-1.5 font-semibold text-white shadow-sm hover:opacity-95 disabled:opacity-50"
           >
             {createIssueMut.isPending ? "Submitting…" : "Log Issue"}
           </button>
@@ -1397,8 +1424,8 @@ function OrganizationManagementSection() {
         ) : issues.length === 0 ? (
           <p className="text-slate-500 py-3 text-center">No open organization issues found.</p>
         ) : (
-          <table className="min-w-full divide-y divide-[#D8C9BE]/60 text-left dark:divide-[#423a35]">
-            <thead className="bg-[#F8F3EE] font-semibold text-[#332C2A] dark:bg-[#302a26] dark:text-[#F8F3EE]">
+          <table className="min-w-full divide-y divide-[rgba(255,255,255,0.08)]/60 text-left dark:divide-[rgba(255,255,255,0.1)]">
+            <thead className="bg-[#12151C] font-semibold text-[#F3F4F6] dark:bg-[#191D26] dark:text-[#12151C]">
               <tr>
                 <th className="px-3.5 py-2.5">ID</th>
                 <th className="px-3.5 py-2.5">Tenant</th>
@@ -1408,9 +1435,9 @@ function OrganizationManagementSection() {
                 <th className="px-3.5 py-2.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#D8C9BE]/40 dark:divide-[#423a35]">
+            <tbody className="divide-y divide-[rgba(255,255,255,0.08)]/40 dark:divide-[rgba(255,255,255,0.1)]">
               {issues.map((iss: any) => (
-                <tr key={iss.id} className="hover:bg-[#F8F3EE]/30">
+                <tr key={iss.id} className="hover:bg-[#12151C]/30">
                   <td className="px-3.5 py-2.5 font-mono text-slate-500">#{iss.id}</td>
                   <td className="px-3.5 py-2.5 font-semibold text-slate-900 dark:text-zinc-100">
                     {iss.company_id}

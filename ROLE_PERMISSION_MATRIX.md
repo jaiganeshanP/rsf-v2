@@ -68,3 +68,7 @@ CONSTRAINT ck_users_role CHECK (
    Executive and Analyst accounts are explicitly stripped of write/mutate permissions (`mapping:propose`, `mapping:approve`, `data_mgmt:write`, `org:manage`). They possess read-only access to intelligence and the ability to simulate non-destructive planning scenarios.
 4. **Fresher Permissive Browsing:**  
    Fresher users (including unauthenticated guests and newly registered employees without an HR-assigned `employee_id`) are granted read access to public/published roles, skills, and diagnostic assessments without triggering 403 blocks.
+
+## 30 November 2026 scoped regression evidence
+
+The seeded platform administrator completed both Framework Change Management browser workflows. The tests verified tenant-scoped import history, wrong-tenant input rejection, pending state before publication and authorized visibility after publication. The framework generator browser retest verified authorized access to a curated draft and an approved knowledge-base framework using their returned IDs.

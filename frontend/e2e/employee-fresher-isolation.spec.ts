@@ -3,25 +3,32 @@ import { test, expect } from "@playwright/test";
 test.describe("Employee Fresher Isolation Suite", () => {
   test("Organization employee NEVER enters fresher journey under any circumstance", async ({ page }) => {
     // 1. Direct login as organization employee
-    await page.goto("http://localhost:3000/login");
+    await page.goto("/login");
     await page.getByLabel("Email address").fill("employee@finedge.demo");
     await page.getByLabel("Password").fill("demo1234");
     await page.getByRole("button", { name: "Sign in", exact: true }).click();
     await page.waitForURL("**/welcome");
 
     // Verify employee identity
-    await expect(page.getByRole("complementary", { name: "Application sidebar" }).getByText("FinEdge Employee (Demo)")).toBeVisible();
+    const token = await page.evaluate(() => localStorage.getItem("rsf_access_token"));
+    const identity = await page.request.get("/api/v1/auth/me", { headers: { Authorization: `Bearer ${token}` } });
+    expect(identity.ok()).toBeTruthy();
+    const employee = await identity.json();
+    expect(employee).toMatchObject({ email: "employee@finedge.demo", role: "employee", company_id: "C001" });
+    expect(employee.full_name).toBeTruthy();
+    await expect(page.getByRole("complementary", { name: "Application sidebar" })
+      .getByText(employee.full_name, { exact: true })).toBeVisible();
     await expect(page.getByText("Your career journey starts with your next skill.")).not.toBeVisible();
     await expect(page.locator("[data-testid='toggle-fresher-journey']")).toHaveCount(0);
     await expect(page.locator("text=Fresher Journey")).toHaveCount(0);
 
     // 2. Direct fresher URL access attempt while logged in as employee
-    await page.goto("http://localhost:3000/welcome?persona=fresher");
+    await page.goto("/welcome?persona=fresher");
     await page.waitForLoadState("networkidle");
     await expect(page.locator("[data-testid='toggle-fresher-journey']")).toHaveCount(0);
     await expect(page.locator("text=Fresher Journey")).toHaveCount(0);
 
-    await page.goto("http://localhost:3000/welcome?journey=fresher");
+    await page.goto("/welcome?journey=fresher");
     await page.waitForLoadState("networkidle");
     await expect(page.locator("[data-testid='toggle-fresher-journey']")).toHaveCount(0);
     await expect(page.locator("text=Fresher Journey")).toHaveCount(0);

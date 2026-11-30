@@ -64,3 +64,13 @@
 | `/api/v1/mobility/compare` | GET | Authenticated User | `source_role_id`, `target_role_id` | `RoleComparisonMetricsOut` | None (Read-only) | **HTTP 200 OK** |
 | `/api/v1/mobility/aspirations` | POST | `employee` | `target_role_id`, `shared: bool`| `AspirationOut` | `INSERT employee_career_aspirations` | **HTTP 200 OK** |
 | `/api/v1/admin/health` | GET | `super_admin`, `platform_admin`| None | `SystemHealthOut` | None (Read-only) | **HTTP 200 OK** |
+
+## 30 November 2026 local API integration evidence
+
+| Integration | Local evidence | Remaining gate |
+|---|---|---|
+| FastAPI / Next.js | PostgreSQL health reported connected at the API and through the Next.js proxy. CORS approved the configured loopback UI origin. | Managed hosting remains deferred. |
+| Ollama / frameworks | HTTP 200 for a validated draft, stored canonical and Pixel IDs, and PostgreSQL reuse on repeated input. | Live cloud fallback after provider rate limit. |
+| Pixel Courses | Authenticated Python skill request returned HTTP 200 and nine records from the configured provider. Separate browser evidence confirmed the authorized mapped-courses route and honest empty state. | End-to-end live roadmap synchronization. |
+| SMTP | Missing-host failure stopped retries in the isolated environment. | Company SMTP delivery. |
+| Redis | Health reported unconfigured without taking down the main API. | Live queue and broker integration. |

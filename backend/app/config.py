@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -53,10 +54,13 @@ class Settings(BaseSettings):
     ai_fallback_base_url: str = ""
     ai_fallback_model: str = ""
     ai_fallback_api_key: str = ""
-    ai_fallback_timeout_seconds: float = 60.0
-    ai_timeout_seconds: float = 90.0
-    ai_max_retries: int = 3
-    ai_max_tokens: int = 4096
+    ai_fallback_timeout_seconds: float = Field(default=60.0, gt=0, allow_inf_nan=False)
+    ai_timeout_seconds: float = Field(default=90.0, gt=0, allow_inf_nan=False)
+    ai_max_retries: int = Field(default=3, ge=1)
+    ai_fallback_max_retries: int | None = Field(default=None, ge=1)
+    ai_circuit_breaker_failure_threshold: int = Field(default=3, ge=1)
+    ai_circuit_breaker_recovery_seconds: float = Field(default=60.0, gt=0, allow_inf_nan=False)
+    ai_max_tokens: int = Field(default=4096, ge=1)
 
     # Global Collection & Crawler Engine
     redis_url: str = "redis://localhost:6379/0"
@@ -80,6 +84,15 @@ class Settings(BaseSettings):
     email_max_retries: int = 3
     reset_token_expire_minutes: int = 20
 
+    # Pixel Courses API Configuration
+    courses_api_base: str = Field(default="https://courses-api.pixeldemo.in/api/v1", alias="COURSES_API_BASE")
+    courses_client_id: str = Field(default="", alias="COURSES_CLIENT_ID")
+    courses_api_key: str = Field(default="", alias="COURSES_API_KEY")
+    courses_origin: str = Field(default="http://127.0.0.1:8000", alias="COURSES_ORIGIN")
+    courses_timeout_seconds: float = Field(default=15.0, alias="COURSES_TIMEOUT_SECONDS")
+    courses_max_retries: int = Field(default=3, alias="COURSES_MAX_RETRIES")
+    courses_max_batch_size: int = Field(default=500, alias="COURSES_MAX_BATCH_SIZE")
+
     model_config = SettingsConfigDict(
         env_file=(
             str(_ROOT_DIR / ".env"),
@@ -87,6 +100,7 @@ class Settings(BaseSettings):
         ),
         env_file_encoding="utf-8",
         extra="ignore",
+        hide_input_in_errors=True,
     )
 
     @property

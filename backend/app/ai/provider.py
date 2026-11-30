@@ -3,8 +3,11 @@ from __future__ import annotations
 import json
 import logging
 import re
+import ssl
 import time
 from abc import ABC, abstractmethod
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
@@ -15,6 +18,26 @@ from urllib.parse import urlsplit
 from app.ai.errors import GenerationError
 
 logger = logging.getLogger(__name__)
+_chat_response: ContextVar[dict[str, Any] | None] = ContextVar("chat_response", default=None)
+_chat_usage: ContextVar[dict[str, int] | None] = ContextVar("chat_usage", default=None)
+_usage_events: ContextVar[list[dict[str, Any]] | None] = ContextVar("usage_events", default=None)
+
+
+@contextmanager
+def capture_ai_usage():
+    events: list[dict[str, Any]] = []
+    token = _usage_events.set(events)
+    try:
+        yield events
+    finally:
+        _usage_events.reset(token)
+
+
+def _record_usage(provider: str, model: str, usage: dict[str, int]) -> None:
+    _chat_usage.set(usage)
+    events = _usage_events.get()
+    if events is not None:
+        events.append({"provider": provider, "model": model, **usage})
 
 from app.config import get_settings
 from app.services.universal_taxonomy import UNIVERSAL_ROLE_TEMPLATES
@@ -158,6 +181,7 @@ class RoleGenerationInput:
     reference_frameworks: tuple[dict[str, Any], ...] = ()
     allow_unverified_proposals: bool = False
     tenant_id: str | None = None
+    cache_provider_result: bool = True
 
 
 @dataclass(frozen=True)
@@ -186,6 +210,7 @@ class RoleGenerationOutput:
     role_description: str = ""
     responsibilities: tuple[dict[str, Any], ...] = ()
     aliases: tuple[str, ...] = ()
+    occupation_rejected: bool = False
 
 
 class LLMProvider(ABC):
@@ -1754,10 +1779,21 @@ class OpenAICompatibleLLMProvider(LLMProvider):
         self.max_retries = max_retries
         self.max_tokens = max_tokens
         self._fallback_provider = StubLLMProvider()
+        self._allow_study_rules_fallback = True
 
     @property
     def is_local(self) -> bool:
         return urlsplit(self.base_url).hostname in ("localhost", "127.0.0.1", "::1")
+
+    def _post_chat(self, url: str, headers: dict[str, str], payload: dict[str, Any]) -> httpx.Response:
+        if self.is_local and urlsplit(url).scheme == "http":
+            # Plain loopback HTTP needs neither proxy routing nor TLS key logging.
+            # HTTPX still requires a verification-enabled context for its transport.
+            return httpx.post(
+                url, headers=headers, json=payload, timeout=self.timeout,
+                trust_env=False, verify=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT),
+            )
+        return httpx.post(url, headers=headers, json=payload, timeout=self.timeout)
 
     def _call_chat_completions(self, system_prompt: str, user_prompt: str) -> dict[str, Any]:
         url = f"{self.base_url}/chat/completions"
@@ -1793,13 +1829,29 @@ class OpenAICompatibleLLMProvider(LLMProvider):
         last_exc: Exception | None = None
         for attempt in range(self.max_retries):
             try:
-                resp = httpx.post(url, headers=headers, json=payload, timeout=self.timeout)
-                if resp.status_code in (402, 404) and "openrouter.ai" in self.base_url and payload.get("model") != "openrouter/free":
+                resp = self._post_chat(url, headers, payload)
+                if (attempt + 1 < self.max_retries and resp.status_code in (402, 404)
+                        and urlsplit(self.base_url).hostname == "openrouter.ai" and payload["model"] != "openrouter/free"):
                     logger.info("OpenRouter returned %s for %s; retrying with openrouter/free", resp.status_code, payload.get("model"))
                     payload["model"] = "openrouter/free"
-                    resp = httpx.post(url, headers=headers, json=payload, timeout=self.timeout)
+                    continue
                 resp.raise_for_status()
-                msg = resp.json()["choices"][0]["message"]
+                data = resp.json()
+                usage = data.get("usage") or {}
+                reported_cost = usage.get("cost")
+                _chat_response.set({
+                    "model": data.get("model") or payload["model"],
+                    "reported_cost": reported_cost if type(reported_cost) in (int, float) and 0 <= reported_cost < float("inf") else None,
+                })
+                if isinstance(usage.get("prompt_tokens"), int) and isinstance(usage.get("completion_tokens"), int):
+                    input_tokens = usage["prompt_tokens"]
+                    output_tokens = usage["completion_tokens"]
+                    _record_usage(getattr(self, "provider_name", "openai-compatible"), data.get("model") or payload["model"], {
+                        "input_tokens": input_tokens,
+                        "output_tokens": output_tokens,
+                        "total_tokens": usage.get("total_tokens") or input_tokens + output_tokens,
+                    })
+                msg = data["choices"][0]["message"]
                 content = msg.get("content") or ""
                 return _clean_and_parse_json(content)
             except Exception as e:
@@ -1826,10 +1878,7 @@ class OpenAICompatibleLLMProvider(LLMProvider):
             "max_tokens": 16,
             "reasoning": {"enabled": False},
         }
-        resp = httpx.post(url, headers=headers, json=payload, timeout=self.timeout)
-        if resp.status_code in (402, 404) and "openrouter.ai" in self.base_url and payload.get("model") != "openrouter/free":
-            payload["model"] = "openrouter/free"
-            resp = httpx.post(url, headers=headers, json=payload, timeout=self.timeout)
+        resp = self._post_chat(url, headers, payload)
         resp.raise_for_status()
         data = resp.json()
         return {
@@ -1848,7 +1897,7 @@ class OpenAICompatibleLLMProvider(LLMProvider):
             latency_ms = round((time.perf_counter() - t0) * 1000, 2)
             return {
                 "reachable": True,
-                "inference_verified": True,
+                "inference_verified": bool((auth_res.get("response_sample") or "").strip()),
                 "latency_ms": latency_ms,
                 "provider": getattr(self, "provider_name", "openai-compatible"),
                 "model": auth_res.get("model", self.model),
@@ -1857,7 +1906,7 @@ class OpenAICompatibleLLMProvider(LLMProvider):
         except Exception as exc:
             latency_ms = round((time.perf_counter() - t0) * 1000, 2)
             return {
-                "reachable": False,
+                "reachable": isinstance(exc, httpx.HTTPStatusError),
                 "inference_verified": False,
                 "latency_ms": latency_ms,
                 "provider": getattr(self, "provider_name", "openai-compatible"),
@@ -1900,22 +1949,18 @@ class OpenAICompatibleLLMProvider(LLMProvider):
             "Never invent companies, job postings, counts, percentages, trend ratios, confidence scores, or approvals."
         )
         if self.is_local:
-            if payload.evidence_skills:
-                ev_count = max(1, 5 - len(payload.evidence_skills))
-                evidence_str = f" The skills array must contain exactly 5 skill items in total (include {', '.join(payload.evidence_skills)} plus {ev_count} additional role-specific skills)."
-            else:
-                evidence_str = " Return exactly 5 skill objects."
             system_prompt = (
                 "Classify the input job_role by meaning. A new or uncommon job title is valid when it describes recognisable work. "
                 "The title can be valid without a catalog match or evidence. Reject gibberish, non-job concepts, and meaningless titles. "
                 'Return one JSON object: {"is_valid_occupation":true,"canonical_role":"...","domain":"...","industry":"...","skills":[{"skill_name":"...","skill_category":"...","definition":"...","required_proficiency":3}]}. '
-                "Return exactly 5 skill objects with specific domain-relevant technical names (never generic soft skills like Communication, Teamwork, or Leadership). "
-                f"{evidence_str} Each definition must be 6 to 12 words. "
+                "Cover the occupation's responsibilities with distinct, domain-relevant competencies. Avoid generic soft skills. "
+                "Generate between 5 and 7 distinct core competencies in the skills list. "
+                "Keep each definition concise. "
                 "required_proficiency must be an integer 1..5 (1 Awareness, 2 Foundational, 3 Competent, 4 Advanced, 5 Expert) matching seniority. "
                 "Use evidence_skills when present. References supply terminology only. Without evidence, propose skills only if allow_unverified_proposals=true. "
                 "All proposals need human review. Never assert sources, citations, counts, percentages, or approvals. "
                 "For a valid role use is_valid_occupation=true and keep the requested title. "
-                "For an invalid role use is_valid_occupation=false and skills:[]. Keep JSON under 512 tokens."
+                "For an invalid role use is_valid_occupation=false and skills:[]."
             )
         if self.is_local:
             role_title = payload.job_role
@@ -1954,6 +1999,7 @@ class OpenAICompatibleLLMProvider(LLMProvider):
                 }
             )
 
+        unverified_local_draft = self.is_local and payload.allow_unverified_proposals and not payload.evidence_skills
         try:
             if getattr(self, "provider_name", "") in ("local_gguf", "llama_cpp", "auto", "ollama"):
                 self._active_json_schema = {
@@ -1965,6 +2011,7 @@ class OpenAICompatibleLLMProvider(LLMProvider):
                         "industry": {"type": "string"},
                         "skills": {
                             "type": "array",
+                            **({"maxItems": 7} if unverified_local_draft else {}),
                             "items": {
                                 "type": "object",
                                 "properties": {
@@ -1979,9 +2026,16 @@ class OpenAICompatibleLLMProvider(LLMProvider):
                     },
                     "required": ["is_valid_occupation", "canonical_role", "domain", "industry", "skills"],
                 }
+            started = time.perf_counter()
+            usage_context = _chat_usage.set(None)
+            response_context = _chat_response.set(None)
             try:
                 raw_parsed = self._call_chat_completions(system_prompt, user_prompt)
+                token_usage = _chat_usage.get()
+                response_metadata = _chat_response.get() or {}
             finally:
+                _chat_usage.reset(usage_context)
+                _chat_response.reset(response_context)
                 self._active_json_schema = None
             if isinstance(raw_parsed, list) and len(raw_parsed) == 1 and isinstance(raw_parsed[0], dict):
                 raw_parsed = raw_parsed[0]
@@ -2022,12 +2076,18 @@ class OpenAICompatibleLLMProvider(LLMProvider):
                     model_name=self.model,
                     assumptions=[],
                     skills=[],
+                    occupation_rejected=True,
                 )
 
-            if self.is_local and framework_model.skills and not 5 <= len(framework_model.skills) <= 7:
-                raise ValueError("Local draft requires 5 to 7 competencies")
-            if self.is_local and framework_model.skills and len(framework_model.skills) > 7:
-                framework_model.skills = framework_model.skills[:7]
+            if unverified_local_draft:
+                from app.services.validator import normalize_skill_name
+                distinct_skills = {}
+                for skill in framework_model.skills:
+                    distinct_skills.setdefault(normalize_skill_name(skill.skill_name).casefold(), skill)
+                framework_model.skills = list(distinct_skills.values())[:7]
+
+            if self.is_local and 0 < len(framework_model.skills) < 5:
+                raise ValueError("Local draft requires at least five distinct competencies")
 
             if self.is_local and payload.evidence_skills and framework_model.skills:
                 from app.services.validator import normalize_skill_name
@@ -2035,8 +2095,6 @@ class OpenAICompatibleLLMProvider(LLMProvider):
                 for ev_name in payload.evidence_skills:
                     ev_norm = normalize_skill_name(ev_name).casefold()
                     if ev_norm not in existing_norms:
-                        if len(framework_model.skills) >= 7:
-                            framework_model.skills.pop()
                         framework_model.skills.append(LLMSkillItemSchema(
                             skill_name=ev_name,
                             skill_category="Tools" if any(w in ev_name.lower() for w in ("excel", "power", "bi", "tableau", "software", "tool")) else "Technical Methods",
@@ -2076,10 +2134,23 @@ class OpenAICompatibleLLMProvider(LLMProvider):
                 canonical_role=framework_model.canonical_role.strip() or payload.job_role.strip(),
                 domain=payload.domain or framework_model.domain.strip() or "General Operations",
                 industry=payload.industry or framework_model.industry.strip() or "Cross-Industry",
-                provider_name="openai-compatible",
-                model_name=self.model,
+                provider_name=getattr(self, "provider_name", "openai-compatible"),
+                model_name=response_metadata.get("model") or self.model,
                 assumptions=["AI-assisted competency proposals require HR/Admin review; no external evidence claims were accepted from the model."],
                 skills=proposals,
+                provenance={
+                    "provider": getattr(self, "provider_name", "openai-compatible"),
+                    "model": response_metadata.get("model") or self.model,
+                    "token_usage": token_usage or {},
+                    "reported_cost": response_metadata.get("reported_cost"),
+                    "estimated_cost_usd": _framework_cost(
+                        getattr(self, "provider_name", "openai-compatible"),
+                        response_metadata.get("model") or self.model,
+                        token_usage or {},
+                        response_metadata.get("reported_cost"),
+                    ),
+                    "latency_ms": round((time.perf_counter() - started) * 1000, 2),
+                },
                 role_description=getattr(framework_model, "role_description", "").strip(),
                 responsibilities=tuple(norm_resps),
                 aliases=tuple(getattr(framework_model, "aliases", ())),
@@ -2100,7 +2171,7 @@ class OpenAICompatibleLLMProvider(LLMProvider):
                 }.get(sc, ("ai_unavailable", f"AI provider failed with HTTP {sc}. Retry or submit a framework for manual HR/Admin review."))
                 raise GenerationError(code, detail) from exc
             if isinstance(exc, httpx.TimeoutException):
-                raise GenerationError("ai_unavailable", f"AI provider timed out after {self.timeout}s. Retry or submit a framework for manual HR/Admin review.") from exc
+                raise GenerationError("ai_unavailable", f"AI provider unavailable: timed out after {self.timeout}s. Retry or submit a framework for manual HR/Admin review.") from exc
             if isinstance(exc, httpx.ConnectError):
                 raise GenerationError("ai_unavailable", "AI provider unavailable: configured service is unreachable. Retry or submit a framework for manual HR/Admin review.") from exc
             if isinstance(exc, (ValueError, ValidationError, KeyError, IndexError, TypeError)):
@@ -2130,9 +2201,11 @@ class OpenAICompatibleLLMProvider(LLMProvider):
             if recs:
                 return recs
         except Exception as exc:
-            logger.warning("AI study recommendations failed (%s); falling back to stub", exc)
+            logger.warning("AI study recommendations failed (%s)", type(exc).__name__)
 
-        return self._fallback_provider.generate_study_recommendations(employee_name, target_role, gaps)
+        if self._allow_study_rules_fallback:
+            return self._fallback_provider.generate_study_recommendations(employee_name, target_role, gaps)
+        return []
 
 
 _MODEL_COST_PER_1M_TOKENS: dict[str, tuple[float, float]] = {
@@ -2159,34 +2232,49 @@ class CircuitBreaker:
         self._lock = threading.Lock()
         self._failures: dict[str, int] = {}
         self._opened_at: dict[str, float] = {}
+        self._recovery_in_progress: set[str] = set()
 
     def allow_request(self, key: str) -> bool:
         with self._lock:
             opened = self._opened_at.get(key)
             if opened is None:
                 return True
-            if time.monotonic() - opened >= self.recovery_timeout_seconds:
+            if time.monotonic() - opened >= self.recovery_timeout_seconds and key not in self._recovery_in_progress:
+                self._recovery_in_progress.add(key)
                 return True
             return False
 
     def record_success(self, key: str) -> None:
         with self._lock:
+            self._recovery_in_progress.discard(key)
             self._failures.pop(key, None)
             self._opened_at.pop(key, None)
 
     def record_failure(self, key: str) -> None:
         with self._lock:
+            self._recovery_in_progress.discard(key)
             count = self._failures.get(key, 0) + 1
             self._failures[key] = count
             if count >= self.failure_threshold:
                 self._opened_at[key] = time.monotonic()
+
+    def state(self, key: str) -> str:
+        with self._lock:
+            opened = self._opened_at.get(key)
+            if opened is None:
+                return "CLOSED"
+            if time.monotonic() - opened >= self.recovery_timeout_seconds:
+                return "HALF_OPEN"
+            return "OPEN"
 
     def reset(self, key: str | None = None) -> None:
         with self._lock:
             if key is None:
                 self._failures.clear()
                 self._opened_at.clear()
+                self._recovery_in_progress.clear()
             else:
+                self._recovery_in_progress.discard(key)
                 self._failures.pop(key, None)
                 self._opened_at.pop(key, None)
 
@@ -2218,6 +2306,8 @@ class TenantAICache:
                 "seniority": (payload.seniority or "").strip().lower(),
                 "tech_stacks": sorted(s.strip().lower() for s in payload.tech_stacks),
                 "evidence_skills": sorted(s.strip().lower() for s in payload.evidence_skills),
+                "reference_frameworks": payload.reference_frameworks,
+                "allow_unverified_proposals": payload.allow_unverified_proposals,
             },
             sort_keys=True,
         )
@@ -2247,15 +2337,46 @@ class TenantAICache:
             self._store.clear()
 
 
-_GLOBAL_CIRCUIT_BREAKER = CircuitBreaker()
+_GLOBAL_CIRCUIT_BREAKER = CircuitBreaker(
+    failure_threshold=get_settings().ai_circuit_breaker_failure_threshold,
+    recovery_timeout_seconds=get_settings().ai_circuit_breaker_recovery_seconds,
+)
+
+
+def framework_circuit_breaker_state() -> str:
+    cfg = resolve_ai_config()
+    key = f"{cfg['provider']}:{cfg['base_url']}"
+    return _GLOBAL_CIRCUIT_BREAKER.state(key)
+
+
+def _framework_cost(name: str, model: str, usage: dict[str, int], reported: float | None) -> float | None:
+    if reported is not None:
+        return reported
+    if name in ("ollama", "local", "localai", "local_gguf", "llama_cpp") or model.endswith(":free") or model == "openrouter/free":
+        return 0.0
+    if model.lower() in _MODEL_COST_PER_1M_TOKENS and "input_tokens" in usage and "output_tokens" in usage:
+        return estimate_token_cost_usd(model, usage["input_tokens"], usage["output_tokens"])
+    return None
+
+
+def _framework_usage(provider: OpenAICompatibleLLMProvider, name: str, output: RoleGenerationOutput, started: float) -> dict[str, Any]:
+    provenance = output.provenance or {}
+    model = getattr(provider, "_last_model_used", None) or output.model_name or provider.model
+    usage = provenance.get("token_usage") or getattr(provider, "_last_usage", None) or {}
+    cost = _framework_cost(name, model, usage, provenance.get("reported_cost"))
+    return {
+        "model": model,
+        "token_usage": usage,
+        "latency_ms": round((time.perf_counter() - started) * 1000, 2),
+        "estimated_cost_usd": cost,
+    }
 _GLOBAL_AI_CACHE = TenantAICache()
 
 
 def clear_global_ai_cache() -> None:
     """Clear the tenant AI response cache."""
     _GLOBAL_AI_CACHE.clear()
-    _GLOBAL_CIRCUIT_BREAKER._failures.clear()
-    _GLOBAL_CIRCUIT_BREAKER._opened_at.clear()
+    _GLOBAL_CIRCUIT_BREAKER.reset()
 
 
 class OpenAIResponsesLLMProvider(OpenAICompatibleLLMProvider):
@@ -2355,6 +2476,8 @@ class OpenAIResponsesLLMProvider(OpenAICompatibleLLMProvider):
                     "output_tokens": out_tok,
                     "total_tokens": tot_tok,
                 }
+                if isinstance(usage.get("input_tokens"), int) and isinstance(usage.get("output_tokens"), int):
+                    _record_usage(getattr(self, "provider_name", "openai"), data.get("model") or active_model, self._last_usage)
                 self._last_cost_usd = estimate_token_cost_usd(active_model, in_tok, out_tok)
 
                 content = data.get("output_text") or ""
@@ -2398,6 +2521,9 @@ class ResilientLLMProvider(OpenAICompatibleLLMProvider):
         self.fallback = fallback
         self.primary_name = primary_name
         self.fallback_name = fallback_name
+        for provider in (primary, fallback):
+            if isinstance(provider, OpenAICompatibleLLMProvider):
+                provider._allow_study_rules_fallback = False
 
     @property
     def is_local(self) -> bool:
@@ -2407,6 +2533,10 @@ class ResilientLLMProvider(OpenAICompatibleLLMProvider):
         self, payload: RoleGenerationInput
     ) -> RoleGenerationOutput:
         from app.ai.errors import GenerationError
+
+        plausible, reason = is_plausible_role_title(payload.job_role)
+        if not plausible:
+            raise GenerationError("unknown_role", reason, 422)
 
         # Guardrail: payload must contain only authorized occupational inputs; never employee PII
         sanitized_payload = RoleGenerationInput(
@@ -2428,7 +2558,7 @@ class ResilientLLMProvider(OpenAICompatibleLLMProvider):
             self.primary.model,
             sanitized_payload,
         )
-        cached = _GLOBAL_AI_CACHE.get(cache_key)
+        cached = _GLOBAL_AI_CACHE.get(cache_key) if payload.cache_provider_result else None
         if cached is not None:
             return cached
 
@@ -2440,15 +2570,20 @@ class ResilientLLMProvider(OpenAICompatibleLLMProvider):
                     "circuit_breaker_open",
                     f"AI provider ({self.primary_name}) circuit breaker is open due to repeated failures.",
                 )
+            started = time.perf_counter()
             out = self.primary.generate_role_framework(sanitized_payload)
-            if not out.skills or len(out.skills) < 5:
+            if getattr(out, "occupation_rejected", False) is True:
+                _GLOBAL_CIRCUIT_BREAKER.record_success(cb_key)
+                return out
+            if len(out.skills) < 5:
                 raise GenerationError(
                     "insufficient_output",
-                    f"Primary AI provider ({self.primary_name}) returned insufficient competencies ({len(out.skills) if out.skills else 0} < 5).",
+                    f"Primary AI provider ({self.primary_name}) returned fewer than five competencies.",
                     502,
                 )
             _GLOBAL_CIRCUIT_BREAKER.record_success(cb_key)
-            used_model = getattr(self.primary, "_last_model_used", None) or self.primary.model
+            metrics = _framework_usage(self.primary, self.primary_name, out, started)
+            used_model = metrics["model"]
             provenance = {
                 "provider": self.primary_name,
                 "model": used_model,
@@ -2458,9 +2593,7 @@ class ResilientLLMProvider(OpenAICompatibleLLMProvider):
                 "fallback_reason": None,
                 "organization_scope": getattr(payload, "company_id", None) or getattr(payload, "organization_scope", None),
                 "validation_status": "Needs Review",
-                "token_usage": getattr(self.primary, "_last_usage", None) or {},
-                "latency_ms": getattr(self.primary, "_last_latency_ms", 0.0),
-                "estimated_cost_usd": getattr(self.primary, "_last_cost_usd", 0.0),
+                **metrics,
                 "validation_results": {
                     "skills_count": len(out.skills),
                     "status": "success",
@@ -2479,20 +2612,32 @@ class ResilientLLMProvider(OpenAICompatibleLLMProvider):
                 responsibilities=getattr(out, "responsibilities", ()),
                 aliases=getattr(out, "aliases", ()),
             )
-            _GLOBAL_AI_CACHE.set(cache_key, result)
+            if payload.cache_provider_result:
+                _GLOBAL_AI_CACHE.set(cache_key, result)
             return result
         except Exception as exc:
             primary_error = exc
             if not isinstance(exc, GenerationError) or exc.code != "circuit_breaker_open":
                 _GLOBAL_CIRCUIT_BREAKER.record_failure(cb_key)
-            logger.warning("Primary AI provider (%s) failed (%s: %s)", self.primary_name, type(exc).__name__, exc)
+            logger.warning("Primary AI provider (%s) failed (%s)", self.primary_name, type(exc).__name__)
 
-            if self.fallback is not None and isinstance(exc, (GenerationError, httpx.ConnectError, httpx.TimeoutException, Exception)):
+            if self.fallback is not None:
                 logger.info("Attempting configured fallback AI provider (%s)", self.fallback_name)
+                fallback_key = f"{self.fallback_name}:{self.fallback.base_url}"
                 try:
+                    if not _GLOBAL_CIRCUIT_BREAKER.allow_request(fallback_key):
+                        raise GenerationError("circuit_breaker_open", "Fallback AI provider circuit breaker is open.")
+                    started = time.perf_counter()
                     out = self.fallback.generate_role_framework(sanitized_payload)
-                    used_fb_model = getattr(self.fallback, "_last_model_used", None) or self.fallback.model
-                    fb_reason = str(getattr(primary_error, "detail", primary_error) if primary_error else "Primary provider failed")
+                    if getattr(out, "occupation_rejected", False) is True:
+                        _GLOBAL_CIRCUIT_BREAKER.record_success(fallback_key)
+                        return out
+                    if len(out.skills) < 5:
+                        raise GenerationError("insufficient_output", "Fallback provider returned fewer than five competencies.", 502)
+                    _GLOBAL_CIRCUIT_BREAKER.record_success(fallback_key)
+                    metrics = _framework_usage(self.fallback, self.fallback_name, out, started)
+                    used_fb_model = metrics["model"]
+                    fb_reason = getattr(primary_error, "code", type(primary_error).__name__)
                     provenance = {
                         "provider": self.fallback_name,
                         "model": used_fb_model,
@@ -2507,9 +2652,7 @@ class ResilientLLMProvider(OpenAICompatibleLLMProvider):
                             "skills_count": len(out.skills),
                             "status": "fallback_success",
                         },
-                        "token_usage": getattr(self.fallback, "_last_usage", None) or {},
-                        "latency_ms": getattr(self.fallback, "_last_latency_ms", 0.0),
-                        "estimated_cost_usd": getattr(self.fallback, "_last_cost_usd", 0.0),
+                        **metrics,
                     }
                     result = RoleGenerationOutput(
                         canonical_role=out.canonical_role,
@@ -2524,10 +2667,13 @@ class ResilientLLMProvider(OpenAICompatibleLLMProvider):
                         responsibilities=getattr(out, "responsibilities", ()),
                         aliases=getattr(out, "aliases", ()),
                     )
-                    _GLOBAL_AI_CACHE.set(cache_key, result)
+                    if payload.cache_provider_result:
+                        _GLOBAL_AI_CACHE.set(cache_key, result)
                     return result
                 except Exception as fb_exc:
-                    logger.error("Fallback AI provider (%s) also failed: %s", self.fallback_name, fb_exc)
+                    if not isinstance(fb_exc, GenerationError) or fb_exc.code != "circuit_breaker_open":
+                        _GLOBAL_CIRCUIT_BREAKER.record_failure(fallback_key)
+                    logger.error("Fallback AI provider (%s) failed (%s)", self.fallback_name, type(fb_exc).__name__)
                     raise GenerationError(
                         "ai_unavailable",
                         "AI provider unavailable: configured services are unreachable. Retry or submit a framework for manual HR/Admin review."
@@ -2538,18 +2684,15 @@ class ResilientLLMProvider(OpenAICompatibleLLMProvider):
     def generate_study_recommendations(
         self, employee_name: str, target_role: str, gaps: list[dict[str, Any]]
     ) -> list[dict[str, Any]]:
-        # Minimize PII sent to external cloud providers
-        safe_name = employee_name if self.is_local else "Employee"
-        try:
-            return self.primary.generate_study_recommendations(safe_name, target_role, gaps)
-        except Exception:
-            if self.fallback:
+        for provider in (self.primary, self.fallback):
+            if provider is not None:
                 try:
-                    fb_name = employee_name if getattr(self.fallback, "is_local", False) else "Employee"
-                    return self.fallback.generate_study_recommendations(fb_name, target_role, gaps)
+                    recommendations = provider.generate_study_recommendations("Employee", target_role, gaps)
                 except Exception:
-                    pass
-            return self._fallback_provider.generate_study_recommendations(safe_name, target_role, gaps)
+                    continue
+                if recommendations:
+                    return recommendations
+        return self._fallback_provider.generate_study_recommendations("Employee", target_role, gaps)
 
     def test_health(self) -> dict[str, Any]:
         p_health = self.primary.test_service_availability() if hasattr(self.primary, "test_service_availability") else {"reachable": False, "inference_verified": False}
@@ -2577,10 +2720,10 @@ def resolve_fallback_ai_config() -> dict[str, Any] | None:
         or (getattr(settings, "fallback_provider", None) or "").strip()
     ).lower()
 
-    if not fallback_provider:
+    if not fallback_provider and resolve_ai_config()["provider"] not in ("openrouter", "gemini"):
         # Check if openrouter is configured as implicit fallback
         fb_key = (getattr(settings, "openrouter_api_key", None) or "").strip()
-        if fb_key and fb_key != "your-openrouter-api-key-here":
+        if has_provider_credentials(fb_key):
             fallback_provider = "openrouter"
 
     if not fallback_provider:
@@ -2614,7 +2757,7 @@ def resolve_fallback_ai_config() -> dict[str, Any] | None:
             "base_url": base_url.rstrip("/"),
             "model": model,
             "timeout": timeout,
-            "max_retries": 1,
+            "max_retries": getattr(settings, "ai_fallback_max_retries", None) or 1,
             "max_tokens": min(max_tokens, 512) if max_tokens > 512 else max_tokens,
         }
 
@@ -2631,8 +2774,12 @@ def resolve_fallback_ai_config() -> dict[str, Any] | None:
         model = (
             (getattr(settings, "ai_fallback_model", None) or "").strip()
             or (getattr(settings, "openrouter_model", None) or "").strip()
-            or "google/gemini-2.5-flash"
+            or "openrouter/free"
         )
+        if urlsplit(base_url).hostname == "openrouter.ai" and not (
+            model == "openrouter/free" or model.endswith(":free")
+        ):
+            raise RuntimeError("OpenRouter fallback requires a free model ID or openrouter/free.")
         timeout = float(getattr(settings, "ai_fallback_timeout_seconds", 45.0))
         max_tokens = int(getattr(settings, "ai_max_tokens", 4096))
         return {
@@ -2641,7 +2788,7 @@ def resolve_fallback_ai_config() -> dict[str, Any] | None:
             "base_url": base_url.rstrip("/"),
             "model": model,
             "timeout": timeout,
-            "max_retries": 2,
+            "max_retries": getattr(settings, "ai_fallback_max_retries", None) or 2,
             "max_tokens": max_tokens,
         }
     elif fallback_provider in ("openai", "openai_compatible"):
@@ -2667,7 +2814,7 @@ def resolve_fallback_ai_config() -> dict[str, Any] | None:
             "base_url": base_url.rstrip("/"),
             "model": model,
             "timeout": timeout,
-            "max_retries": 2,
+            "max_retries": getattr(settings, "ai_fallback_max_retries", None) or 2,
             "max_tokens": max_tokens,
         }
     return None
@@ -2742,7 +2889,7 @@ def resolve_ai_config() -> dict[str, Any]:
         model = (settings.ollama_model or settings.ai_model or settings.openai_model) if dedicated else (settings.ai_model or settings.ollama_model or settings.openai_model)
         timeout = float(settings.ai_timeout_seconds)
         max_tokens = (
-            (int(settings.ai_max_tokens) if (getattr(settings, "ai_max_tokens", None) and int(settings.ai_max_tokens) != 4096) else 512)
+            int(settings.ai_max_tokens)
             if dedicated
             else (int(settings.ai_max_tokens) if getattr(settings, "ai_max_tokens", None) else 1024)
         )
@@ -2774,16 +2921,59 @@ def resolve_ai_config() -> dict[str, Any]:
         "complex_model": (getattr(settings, "openai_complex_model", None) or "gpt-6.1-terra").strip(),
         "use_responses_api": bool(getattr(settings, "openai_use_responses_api", True)),
         "timeout": timeout,
-        "max_retries": 1 if provider_name in ("local_gguf", "llama_cpp", "auto", "ollama", "local", "localai") else int(getattr(settings, "ai_max_retries", 2)),
+        "max_retries": (
+            1 if provider_name in _LOCAL_PROVIDERS
+            else settings.ai_max_retries
+        ),
         "max_tokens": max_tokens,
     }
+
+
+_LOCAL_PROVIDERS = ("local_gguf", "llama_cpp", "auto", "ollama", "local", "localai", "vllm")
+_OFFLINE_PROVIDERS = ("stub", "offline", "none")
+_LIVE_PROVIDERS = _LOCAL_PROVIDERS + ("openai", "openai_compatible", "groq", "openrouter", "gemini")
+
+
+def has_provider_credentials(api_key: str) -> bool:
+    return bool(api_key and api_key not in (
+        "sk-dummy", "your-openrouter-api-key-here", "your-openai-api-key-here", "ollama-local", "local-gguf",
+    ))
+
+
+def validate_ai_configuration() -> None:
+    settings = get_settings()
+    primary = resolve_ai_config()
+    if primary["provider"] in _OFFLINE_PROVIDERS:
+        return
+    if primary["provider"] not in _LIVE_PROVIDERS:
+        raise RuntimeError("AI_PROVIDER or LLM_PROVIDER selects an unsupported provider.")
+    fallback = resolve_fallback_ai_config()
+    selection = settings.ai_fallback_provider.strip().lower()
+    if selection not in ("", "off", "none", "disabled") and fallback is None:
+        raise RuntimeError("AI_FALLBACK_PROVIDER selects an unsupported provider.")
+    for label, cfg in (("Primary AI provider", primary), ("Fallback AI provider", fallback)):
+        if cfg is None:
+            continue
+        try:
+            url = urlsplit(cfg["base_url"])
+            port = url.port
+        except ValueError:
+            raise RuntimeError(f"{label} has an invalid base URL.") from None
+        if (url.scheme not in ("http", "https") or not url.hostname or
+                url.username is not None or url.password is not None or url.query or url.fragment or port == 0):
+            raise RuntimeError(f"{label} has an invalid base URL.")
+        if not cfg["model"].strip():
+            raise RuntimeError(f"{label} requires a model.")
+        local = cfg["provider"] in _LOCAL_PROVIDERS or url.hostname in ("localhost", "127.0.0.1", "::1")
+        if not local and not has_provider_credentials(cfg["api_key"]):
+            raise RuntimeError(f"{label} requires an API key.")
 
 
 def get_llm_provider() -> LLMProvider:
     cfg = resolve_ai_config()
     provider_name = cfg["provider"]
 
-    if provider_name in ("openai", "openai_compatible", "vllm", "local_gguf", "llama_cpp", "auto", "ollama", "local", "localai", "groq", "openrouter", "gemini"):
+    if provider_name in _LIVE_PROVIDERS:
         api_key = cfg["api_key"]
         if provider_name == "openai" and cfg.get("use_responses_api", True):
             primary: OpenAICompatibleLLMProvider = OpenAIResponsesLLMProvider(
@@ -2811,7 +3001,7 @@ def get_llm_provider() -> LLMProvider:
         if fallback_cfg and (fallback_cfg["provider"] != provider_name or fallback_cfg["base_url"] != cfg["base_url"]):
             fb_key = fallback_cfg["api_key"]
             is_local_fb = fallback_cfg["provider"] in ("local_gguf", "llama_cpp", "ollama", "local")
-            if is_local_fb or (fb_key and fb_key not in ("sk-dummy", "your-openrouter-api-key-here", "your-openai-api-key-here", "ollama-local")):
+            if is_local_fb or has_provider_credentials(fb_key):
                 fallback = OpenAICompatibleLLMProvider(
                     api_key=fb_key,
                     base_url=fallback_cfg["base_url"],

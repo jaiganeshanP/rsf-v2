@@ -143,7 +143,7 @@ export default function FrameworkManagementPage() {
       <header className="flex flex-wrap items-end justify-between gap-4 rounded-2xl bg-slate-950 px-6 py-7 text-white sm:px-8">
         <div>
           <h1 className="flex items-center gap-3 text-2xl font-bold tracking-tight sm:text-3xl">
-            <FileSpreadsheet className="shrink-0 text-indigo-300" aria-hidden="true" /> Framework Management
+            <FileSpreadsheet className="shrink-0 text-indigo-300" aria-hidden="true" /> Framework Change Management
           </h1>
           <p className="mt-2 text-sm text-slate-300">Import role and skill requirements from CSV or Excel and submit them for publication review.</p>
         </div>

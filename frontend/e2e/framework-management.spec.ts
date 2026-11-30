@@ -11,9 +11,9 @@ test("platform administrator imports and publishes a scoped framework in Postgre
   await page.getByLabel("Email address").fill(email!);
   await page.getByLabel("Password", { exact: true }).fill(password!);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await page.getByRole("link", { name: "Framework Management", exact: true }).click();
+  await page.getByRole("navigation").getByRole("link", { name: "Framework Management", exact: true }).click();
   await expect(page).toHaveURL(/\/framework-management$/);
-  await expect(page.getByRole("heading", { name: "Framework Management" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Framework Change Management", exact: true })).toBeVisible();
   await page.getByLabel("Import layout").selectOption("role_skill_mappings");
   await page.getByLabel("Organisation", { exact: true }).selectOption("C001");
 
@@ -116,7 +116,7 @@ test("complete company framework persists across refresh and appears in role and
     "Verifies closure independently", "Handles complex findings", "Defines verification standards",
     "Identify the governing evidence; Compare outcomes with the expected closure",
   ].join(",");
-  const header = "department,role_name,role_id,job_family,career_level,responsibility,skill_name,skill_id,skill_category,skill_type,skill_definition,required_proficiency,requirement_type,importance,pixel_id,l1,l2,l3,l4,l5,assessment_criteria";
+  const header = "department,role_name,role_id,job_family,career_level,responsibility,skill_name,skill_id,skill_category,skill_type,skill_definition,required_proficiency,requirement_type,importance,pixel_id,level_1,level_2,level_3,level_4,level_5,assessment_criteria";
   const dataTransfer = await page.evaluateHandle(({ content, name }) => {
     const transfer = new DataTransfer();
     transfer.items.add(new File([content], name, { type: "text/csv" }));

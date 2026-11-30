@@ -7,7 +7,7 @@ import csv
 import io
 import uuid
 from datetime import date, datetime, timedelta
-from typing import Any, List, Optional
+from typing import Any, List, Literal, Optional
 from pydantic import BaseModel, Field
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.responses import Response
@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.auth import get_current_user
-from app.models import User, WorkforcePlan, WorkforcePlanRole, RoleSkillMapping, Employee, EmployeeResignation, JobRole, Department
+from app.models import DataChangeHistory, UserNotification, User, WorkforcePlan, WorkforcePlanRole, RoleSkillMapping, Employee, EmployeeResignation, JobRole, Department
 from app.schemas import (
     WorkforcePlanCreate,
     WorkforcePlanDetail,
@@ -42,6 +42,10 @@ from app.services.workforce_planning_engine import (
     list_company_plans,
 )
 from app.services.succession_decision_engine import evaluate_role_succession
+from app.services.career_mobility_engine import (
+    calculate_employee_readiness, create_career_move_proposal, create_learning_plan_from_readiness_gaps,
+)
+from app.services.learning_engine import generate_daily_tasks
 from app.services.workforce_allocation_engine import (
     IntelligentAllocationRequest,
     IntelligentAllocationResult,
@@ -57,10 +61,7 @@ def _resolve_company_id(requested_company_id: Optional[str], current_user: User)
             status_code=status.HTTP_403_FORBIDDEN,
             detail="HR or administrator permission required for workforce planning",
         )
-    if (current_user.role in ("executive", "analyst") and current_user.company_id
-            and requested_company_id and requested_company_id != current_user.company_id):
-        raise HTTPException(status_code=403, detail="Cannot access workforce planning for this company")
-    if current_user.role in ("super_admin", "platform_admin", "executive", "analyst"):
+    if current_user.role in ("super_admin", "platform_admin"):
         company_id = requested_company_id or current_user.company_id or "C001"
         return company_id
     if not current_user.company_id or (requested_company_id and requested_company_id != current_user.company_id):
@@ -115,21 +116,6 @@ def create_plan(
     except ValueError as e:
         db.rollback()
         raise HTTPException(status_code=400, detail=str(e))
-
-
-@router.get("/plans/{plan_id}", response_model=WorkforcePlanDetail)
-def get_plan(
-    plan_id: str,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-):
-    """Get full details of a workforce plan including role demand and skill shortfall."""
-    _check_plan_access(db, plan_id, current_user)
-    try:
-        plan = get_workforce_plan_detail(db, plan_id)
-        return plan
-    except ValueError as e:
-        raise HTTPException(status_code=404, detail=str(e))
 
 
 @router.post("/plans/{plan_id}/calculate", response_model=WorkforcePlanDetail)
@@ -214,6 +200,89 @@ def approve_plan(
 
 class DuplicatePlanPayload(BaseModel):
     new_name: Optional[str] = Field(None, min_length=1, max_length=160)
+
+
+class PlanExecutionRequest(BaseModel):
+    employee_id: str
+    action: Literal["reskill", "redeploy"]
+
+
+@router.post("/plans/{plan_id}/roles/{role_id}/actions")
+def execute_workforce_plan_action(
+    plan_id: str,
+    role_id: str,
+    payload: PlanExecutionRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> dict[str, str]:
+    """Start an authorized development plan or governed move from an approved workforce scenario."""
+    if current_user.role not in ("super_admin", "platform_admin", "org_admin", "hr_admin"):
+        raise HTTPException(403, "HR or administrator permission required to execute plan actions")
+    _check_plan_access(db, plan_id, current_user, lock=True)
+    plan = db.get(WorkforcePlan, plan_id)
+    if plan.status != "Approved":
+        raise HTTPException(409, "Approve the plan before starting workforce actions")
+    line = db.scalar(select(WorkforcePlanRole).where(
+        WorkforcePlanRole.plan_id == plan_id, WorkforcePlanRole.role_id == role_id,
+    ))
+    employee = db.scalar(select(Employee).where(
+        Employee.id == payload.employee_id, Employee.company_id == plan.company_id,
+    ).with_for_update())
+    role = db.get(JobRole, role_id)
+    if not line or not employee or not role or role.company_id != plan.company_id:
+        raise HTTPException(404, "Employee or role not found in the approved plan organisation")
+
+    event_type = f"workforce_{payload.action}"
+    evidence = DataChangeHistory.after_json
+    prior = db.scalar(select(DataChangeHistory).where(
+        DataChangeHistory.entity_table == "workforce_plans", DataChangeHistory.entity_id == plan_id,
+        DataChangeHistory.change_type == event_type,
+        evidence["employee_id"].as_string() == employee.id,
+        evidence["role_id"].as_string() == role.id,
+    ).order_by(DataChangeHistory.id.desc()))
+    if prior is not None and prior.after_json:
+        return {"action": payload.action, "record_id": prior.after_json["record_id"]}
+
+    readiness = calculate_employee_readiness(db, employee.id, role.id)
+    if not readiness.target_skills_count:
+        raise HTTPException(409, "Publish role competencies before starting a workforce action")
+    if payload.action == "reskill":
+        if all(skill.is_met for skill in readiness.skills):
+            raise HTTPException(409, "No competency gaps remain for this role")
+        development = create_learning_plan_from_readiness_gaps(
+            db, employee.id, role.id, current_user.id, "SECONDARY", readiness=readiness,
+            commit=False, plan_type="workforce_reskilling",
+        )
+        generate_daily_tasks(db, development.id, days_ahead=7)
+        record_id = development.plan_uid
+        title = "Workforce reskilling plan assigned"
+        route = "/me/learning"
+    else:
+        if line.net_positions_to_fill <= 0 or employee.role_id == role.id:
+            raise HTTPException(409, "Redeployment requires an open position and a different current role")
+        decision = create_career_move_proposal(
+            db, employee, role, current_user.id, notes=f"Redeployment from approved workforce plan {plan.name}",
+            readiness=readiness, reuse_active=True,
+        )
+        record_id = decision.id
+        title = "Workforce redeployment proposed"
+        route = "/me/career"
+    db.add(DataChangeHistory(
+        entity_table="workforce_plans", entity_id=plan_id, change_type=event_type,
+        actor_user_id=current_user.id, after_json={
+            "company_id": plan.company_id, "employee_id": employee.id,
+            "role_id": role.id, "record_id": record_id, "plan_version": plan.version,
+        },
+    ))
+    for user_id in db.scalars(select(User.id).where(
+        User.employee_id == employee.id, User.company_id == plan.company_id, User.is_active.is_(True),
+    )):
+        db.add(UserNotification(
+            user_id=user_id, tenant_id=plan.company_id, category="WORKFORCE_PLAN",
+            title=title, message=f"{title} for {role.job_title}.", action_url=route,
+        ))
+    db.commit()
+    return {"action": payload.action, "record_id": record_id}
 
 
 @router.post("/plans/{plan_id}/duplicate", response_model=WorkforcePlanDetail)
@@ -344,6 +413,20 @@ def compare_plans(
     )
 
 
+@router.get("/plans/{plan_id}", response_model=WorkforcePlanDetail)
+def get_plan(
+    plan_id: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Get full details of a workforce plan including role demand and skill shortfall."""
+    _check_plan_access(db, plan_id, current_user)
+    try:
+        return get_workforce_plan_detail(db, plan_id)
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+
 @router.get("/plans/{plan_id}/export/csv")
 def export_plan_csv(
     plan_id: str,
@@ -385,22 +468,33 @@ def export_plan_csv(
     )
 
 
+def _plan_skill_trends(db: Session, plan: WorkforcePlanDetail) -> dict[str, str]:
+    mappings = db.execute(select(RoleSkillMapping.skill_id, RoleSkillMapping.skill_trend).where(
+        RoleSkillMapping.company_id == plan.company_id,
+        RoleSkillMapping.role_id.in_([role.role_id for role in plan.roles]),
+        RoleSkillMapping.lifecycle_status == "Active",
+        RoleSkillMapping.approval_status == "Published",
+    ).order_by(RoleSkillMapping.pixel_id))
+    trends: dict[str, str] = {}
+    for skill_id, trend in mappings:
+        trends.setdefault(skill_id, trend)
+    return trends
+
+
 @router.post("/plans/{plan_id}/suggest")
 def suggest_plan_growth_adjustments(
     plan_id: str,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
-    """AI and heuristic-driven skill growth adjustments with explainable narratives (WP-08, Section 21.7)."""
+    """Suggest deterministic growth adjustments using the plan's published requirements."""
     _check_plan_access(db, plan_id, current_user)
     plan = get_workforce_plan_detail(db, plan_id)
 
+    trends = _plan_skill_trends(db, plan)
     adjustments = []
     for s in plan.skills:
-        mapping = db.execute(
-            select(RoleSkillMapping).where(RoleSkillMapping.skill_id == s.skill_id)
-        ).scalars().first()
-        trend = mapping.skill_trend if mapping else "Current"
+        trend = trends.get(s.skill_id, "Unknown")
 
         if trend == "Emerging":
             suggested = 0.20
@@ -408,9 +502,12 @@ def suggest_plan_growth_adjustments(
         elif trend == "Declining":
             suggested = -0.15
             exp = f"{s.skill_name} is classified as Declining. Recommend -15% demand reduction."
-        else:
+        elif trend == "Current":
             suggested = 0.05
             exp = f"{s.skill_name} is an actively utilized core skill. Recommend steady baseline +5% growth."
+        else:
+            suggested = s.growth_adjustment
+            exp = f"No applicable published trend was found for {s.skill_name}. Keep the current adjustment."
 
         adjustments.append({
             "skill_id": s.skill_id,
@@ -418,7 +515,7 @@ def suggest_plan_growth_adjustments(
             "current_growth_adjustment": s.growth_adjustment,
             "suggested_growth_adjustment": suggested,
             "trend": trend,
-            "confidence": 0.88,
+            "confidence": None,
             "explanation": exp,
         })
 
@@ -426,8 +523,8 @@ def suggest_plan_growth_adjustments(
         "plan_id": plan_id,
         "planning_horizon_months": plan.planning_horizon_months,
         "suggested_adjustments": adjustments,
-        "ai_narrative": f"Predictive workforce intelligence indicates expanding requirement for emerging cloud and analytics capabilities across the {plan.planning_horizon_months}-month horizon. Reallocating headcount from legacy competencies will mitigate skill deficits.",
-        "model_version": "RSF-Explainable-AI-v3",
+        "ai_narrative": f"Reviewed {len(adjustments)} plan skills using published role trends for the {plan.planning_horizon_months}-month scenario.",
+        "model_version": "workforce-growth-rules-v1",
     }
 
 
@@ -441,26 +538,28 @@ def apply_trends_to_plan(
     _check_plan_access(db, plan_id, current_user, lock=True)
     plan = get_workforce_plan_detail(db, plan_id)
 
-    updated_count = 0
-    for s in plan.skills:
-        mapping = db.execute(
-            select(RoleSkillMapping).where(RoleSkillMapping.skill_id == s.skill_id)
-        ).scalars().first()
-        trend = mapping.skill_trend if mapping else "Current"
-        if trend == "Emerging":
-            s.growth_adjustment = 0.20
-            updated_count += 1
-        elif trend == "Declining":
-            s.growth_adjustment = -0.15
-            updated_count += 1
-
-    db.commit()
-    calculate_workforce_plan(db, plan_id)
+    adjustments = {"Emerging": 0.20, "Declining": -0.15}
+    trends = _plan_skill_trends(db, plan)
+    updates = []
+    for skill in plan.skills:
+        trend = trends.get(skill.skill_id)
+        if trend in adjustments:
+            updates.append(WorkforcePlanSkillUpdate(
+                skill_id=skill.skill_id,
+                growth_adjustment=adjustments[trend],
+                growth_adjustment_source="Published framework trend",
+            ))
+    try:
+        update_plan_skills(db, plan_id, updates)
+        db.commit()
+    except ValueError as exc:
+        db.rollback()
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     return {
         "status": "success",
         "plan_id": plan_id,
-        "updated_skills_count": updated_count,
-        "message": f"Applied trend adjustments to {updated_count} skills and recalculated workforce plan deficits.",
+        "updated_skills_count": len(updates),
+        "message": f"Applied trend adjustments to {len(updates)} skills and recalculated workforce plan deficits.",
     }
 
 
@@ -472,13 +571,20 @@ def list_company_employees(
 ):
     """List employees in the organization for resignation recording and succession simulation."""
     target_company = _resolve_company_id(company_id, current_user)
-    employees = db.execute(
+    if current_user.role in ("executive", "analyst"):
+        raise HTTPException(403, "Individual employee records require workforce administration or management access")
+    query = (
         select(Employee, JobRole, Department)
         .outerjoin(JobRole, JobRole.id == Employee.role_id)
         .outerjoin(Department, Department.id == Employee.department_id)
         .where(Employee.company_id == target_company)
         .order_by(Employee.full_name)
-    ).all()
+    )
+    if current_user.role == "manager":
+        if not current_user.employee_id:
+            raise HTTPException(403, "An assigned employee profile is required")
+        query = query.where(Employee.manager_id == current_user.employee_id)
+    employees = db.execute(query).all()
     return [
         {
             "id": emp.id,

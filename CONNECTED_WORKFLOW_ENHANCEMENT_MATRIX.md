@@ -119,3 +119,11 @@ flowchart TD
 
 6. **Client-Side Suspense Wrapping:**
    - In Next.js App Router, all client components consuming `useSearchParams()` are strictly wrapped in React `<Suspense>` boundaries to guarantee zero CSR bailout build errors and fast static page generation.
+
+## 30 November 2026 connected regression evidence
+
+The completed supervised run passed all four Connected Business Journey tests. Both Framework Change Management tests subsequently passed on disposable PostgreSQL, including publication, reload, role visibility and skill proficiency metadata. A later full-browser attempt exposed a fresh-fixture gap in the governed IJP-demand journey. That journey remains open for clean rerun confirmation.
+
+## 30 November 2026 local runtime follow-up
+
+The live Ollama request generated a validated Needs Review draft through the frontend proxy. The second matching request reused the PostgreSQL record. The Pixel Courses browser check exercised the skill-details action and authorized mapping lookup. A direct provider read verified authenticated access, with live roadmap synchronization still open.

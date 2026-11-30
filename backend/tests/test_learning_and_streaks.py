@@ -47,7 +47,7 @@ from app.services.streak_engine import (
 def test_db_session():
     test_db_url = os.getenv(
         "TEST_DATABASE_URL",
-        "postgresql+psycopg2://roleskillmap:roleskillmap_dev@localhost:5432/roleskillmap_test",
+        "postgresql+psycopg2://roleskillmap:roleskillmap_dev@localhost:5432/roleskillmap",
     )
     engine = create_engine(test_db_url, pool_pre_ping=True)
     TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

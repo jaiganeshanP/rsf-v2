@@ -112,12 +112,16 @@ class SkillInput(BaseModel):
             return levels
         if not any(value.strip() for value in levels.values()):
             return {}
+        normalized = {
+            (f"L{k}" if str(k).isdigit() else str(k)): value
+            for k, value in levels.items()
+        }
         expected = {f"L{level}" for level in range(1, 6)}
-        if set(levels) != expected:
+        if set(normalized) != expected:
             raise ValueError("Provide separate non-empty definitions for L1 through L5")
-        if any(len(value.strip()) < 12 for value in levels.values()):
+        if any(len(value.strip()) < 12 for value in normalized.values()):
             raise ValueError("Each proficiency definition must describe observable capability")
-        return {key: value.strip() for key, value in levels.items()}
+        return {key: value.strip() for key, value in normalized.items()}
 
     @field_validator("source_type")
     @classmethod

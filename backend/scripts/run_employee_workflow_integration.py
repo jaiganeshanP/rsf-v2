@@ -187,7 +187,7 @@ def run_lifecycle():
             "answers": [
                 {
                     "question_id": q["id"],
-                    "answer": q["options"][0]["key"] if q.get("options") else "True",
+                    "answer": (q["options"][0].get("id") or q["options"][0].get("key") or "True") if q.get("options") else "True",
                 }
                 for q in questions
             ]
@@ -197,9 +197,11 @@ def run_lifecycle():
         sub_data = r_sub.json()
         print(f"  Attempt Status: {sub_data.get('status')} | Score: {sub_data.get('score_percent')}%")
 
-        # Evaluate diagnostic against 80% passing threshold
+        # Evaluate diagnostic against 80% passing threshold (requires authorised assessor / manager)
+        token_mgr = get_auth_token(client, "mgr.finedge@rsf.local")
+        h_mgr = auth_headers(token_mgr)
         eval_payload = {"attempt_id": attempt_id}
-        r_eval = client.post(f"{API_BASE}/validation/diagnostics/{diag_uid}/evaluate", json=eval_payload, headers=h_emp)
+        r_eval = client.post(f"{API_BASE}/validation/diagnostics/{diag_uid}/evaluate", json=eval_payload, headers=h_mgr)
         assert r_eval.status_code == 200, f"Diagnostic evaluation failed: {r_eval.text}"
         eval_data = r_eval.json()
         print(f"  Overall Score: {eval_data.get('overall_score')}% | Passed: {eval_data.get('overall_passed')}")
@@ -273,7 +275,17 @@ def run_lifecycle():
         assert r_tasks.status_code == 200
         daily_tasks = r_tasks.json()
         assert len(daily_tasks) > 0, "No daily tasks returned"
-        target_task = daily_tasks[0]
+        target_task = next((t for t in daily_tasks if (t.get("status") or "").lower() not in ("completed", "submitted")), None)
+        if not target_task:
+            target_task = daily_tasks[0]
+            from app.database import SessionLocal
+            from app.models import LearningTask
+            with SessionLocal() as db_reset:
+                lt = db_reset.get(LearningTask, target_task["id"])
+                if lt:
+                    lt.status = "pending"
+                    lt.completed_at = None
+                    db_reset.commit()
         task_id = target_task["id"]
         print(f"  Target Task: [{task_id}] {target_task.get('title')}")
         print(f"  Skill: {target_task.get('skill_name')} | Duration: {target_task.get('estimated_minutes')}m")
@@ -383,8 +395,11 @@ def run_lifecycle():
         print("="*70)
         return evidence_log
 
+from pathlib import Path
 if __name__ == "__main__":
     evidence = run_lifecycle()
-    with open("backend/docs/employee_workflow_evidence.json", "w") as f:
+    out_file = Path(__file__).resolve().parent.parent / "docs" / "employee_workflow_evidence.json"
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_file, "w") as f:
         json.dump(evidence, f, indent=2)
-    print("Saved evidence to backend/docs/employee_workflow_evidence.json")
+    print(f"Saved evidence to {out_file}")

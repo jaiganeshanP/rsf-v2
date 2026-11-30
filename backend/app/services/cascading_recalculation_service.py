@@ -8,6 +8,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime, timezone
 from typing import Any
+from fastapi import HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -22,8 +23,11 @@ from app.models import (
     LearningPlanItem,
     RoleSkillMapping,
     Skill,
+    SkillLibraryMetadata,
     User,
+    UserNotification,
 )
+from app.services.proficiency_records import latest_verified_by_skill
 
 
 def publish_framework(
@@ -38,16 +42,28 @@ def publish_framework(
     """
     from app.services.framework_diff_engine import _resolve_framework_context
 
-    resolved_pixel, role_id, published_rows, current_version = _resolve_framework_context(db, pixel_id)
-    new_version = current_version + 1
+    resolved_pixel, role_id, _, current_version = _resolve_framework_context(db, pixel_id, user)
+    role = db.scalar(select(JobRole).where(JobRole.id == role_id).with_for_update()) if role_id else None
+    if not role:
+        raise HTTPException(409, "A governed organisation role is required for publication")
+    snapshot_version = db.scalar(select(func.max(FrameworkVersionSnapshot.version)).where(
+        FrameworkVersionSnapshot.role_id == role.id, FrameworkVersionSnapshot.company_id == role.company_id,
+    ))
+    new_version = max(current_version, snapshot_version or 1) + 1
 
     # Apply any pending draft if exists
     draft = db.execute(
         select(FrameworkDraft).where(
-            FrameworkDraft.pixel_id == pixel_id,
+            FrameworkDraft.pixel_id.in_((pixel_id, resolved_pixel)),
             FrameworkDraft.status == "DRAFT",
-        )
+        ).order_by(FrameworkDraft.updated_at.desc(), FrameworkDraft.id).with_for_update()
     ).scalars().first()
+    if draft is None:
+        raise HTTPException(409, "No pending draft is available to publish")
+    if draft.company_id and draft.company_id != role.company_id:
+        raise HTTPException(404, "Framework not found")
+    if user and draft.author_id == user.id:
+        raise HTTPException(403, "A different authorized reviewer must publish this draft")
 
     if draft and role_id:
         draft_payload = draft.draft_payload or {}
@@ -61,6 +77,7 @@ def publish_framework(
                         RoleSkillMapping.role_id == role_id,
                         RoleSkillMapping.skill_id == skill_id,
                         RoleSkillMapping.lifecycle_status == "Active",
+                        RoleSkillMapping.approval_status == "Published",
                     )
                 ).scalars().first()
                 if mapping:
@@ -73,15 +90,11 @@ def publish_framework(
             skill_name = add_item.get("skill_name")
             new_prof = int(add_item.get("required_proficiency", 3))
             if skill_name and not skill_id:
-                # Find or create skill
                 s_obj = db.execute(select(Skill).where(Skill.name == skill_name)).scalars().first()
-                if not s_obj:
-                    skill_id = f"S{uuid.uuid4().hex[:6].upper()}"
-                    s_obj = Skill(id=skill_id, name=skill_name, category="Technical", definition=f"Core {skill_name}")
-                    db.add(s_obj)
-                    db.flush()
-                else:
-                    skill_id = s_obj.id
+                skill_id = s_obj.id if s_obj else None
+            metadata = db.get(SkillLibraryMetadata, skill_id) if skill_id else None
+            if not skill_id or not db.get(Skill, skill_id) or (metadata and metadata.company_id not in (None, role.company_id)):
+                raise HTTPException(422, "Register and approve the canonical skill before publication")
 
             if skill_id:
                 existing_map = db.execute(
@@ -90,20 +103,24 @@ def publish_framework(
                         RoleSkillMapping.skill_id == skill_id,
                     )
                 ).scalars().first()
-                role_obj = db.get(JobRole, role_id)
-                if not existing_map and role_obj:
+                if not existing_map:
                     new_map = RoleSkillMapping(
                         pixel_id=f"PX-{role_id}-{skill_id}",
-                        company_id=role_obj.company_id,
-                        department_id=role_obj.department_id,
+                        company_id=role.company_id,
+                        department_id=role.department_id,
                         role_id=role_id,
                         skill_id=skill_id,
-                        industry=role_obj.company.industry if role_obj.company else "Technology",
+                        industry=role.industry,
                         required_level=new_prof,
                         requirement_type="Mandatory",
                         importance="High",
                         lifecycle_status="Active",
+                        approval_status="Published",
                         skill_trend="Current",
+                        demand_direction="Stable",
+                        observation_period="Framework publication",
+                        trend_rationale="Published role requirement",
+                        confidence_score=0,
                         version_id=1,
                     )
                     db.add(new_map)
@@ -122,6 +139,7 @@ def publish_framework(
                         RoleSkillMapping.role_id == role_id,
                         RoleSkillMapping.skill_id == skill_id,
                         RoleSkillMapping.lifecycle_status == "Active",
+                        RoleSkillMapping.approval_status == "Published",
                     )
                 ).scalars().first()
                 if mapping:
@@ -132,6 +150,7 @@ def publish_framework(
         draft.status = "PUBLISHED"
         draft.updated_at = datetime.now(timezone.utc)
 
+    db.flush()
     # Refresh active mappings to build immutable snapshot
     mappings_snapshot = []
     if role_id:
@@ -139,6 +158,7 @@ def publish_framework(
             select(RoleSkillMapping).where(
                 RoleSkillMapping.role_id == role_id,
                 RoleSkillMapping.lifecycle_status == "Active",
+                RoleSkillMapping.approval_status == "Published",
             )
         ).scalars().all()
         for m in active_maps:
@@ -148,6 +168,7 @@ def publish_framework(
                 "skill_id": m.skill_id,
                 "skill_name": s.name if s else m.skill_id,
                 "required_level": m.required_level,
+                "required_proficiency": m.required_level,
                 "requirement_type": m.requirement_type,
                 "importance": m.importance,
                 "skill_trend": m.skill_trend,
@@ -167,7 +188,6 @@ def publish_framework(
         author_id=user.id if user else None,
     )
     db.add(fw_snapshot)
-    db.commit()
 
     # Cascade recalculation for affected employees
     recalc_results = recalculate_role_gaps_and_plans(
@@ -175,11 +195,25 @@ def publish_framework(
         role_id=role_id or pixel_id,
         new_version=new_version,
         batch_size=batch_size,
+        commit=False,
     )
+    recipients = db.scalars(select(User.id).join(Employee, Employee.id == User.employee_id).where(
+        Employee.role_id == role.id, Employee.company_id == role.company_id,
+        User.company_id == role.company_id, User.is_active.is_(True),
+    )).all()
+    for user_id in recipients:
+        db.add(UserNotification(
+            user_id=user_id, tenant_id=role.company_id, category="FRAMEWORK_PUBLISHED",
+            title=f"Framework updated for {role.job_title}",
+            message="Published requirements are available in your skill profile.",
+            action_url="/me/skills/journey",
+        ))
+    db.commit()
 
     return {
         "status": "PUBLISHED",
         "pixel_id": pixel_id,
+        "role_id": role.id,
         "version": new_version,
         "snapshot_uid": snapshot_uid,
         "published_mappings_count": len(mappings_snapshot),
@@ -192,6 +226,8 @@ def recalculate_role_gaps_and_plans(
     role_id: str,
     new_version: int,
     batch_size: int = 50,
+    *,
+    commit: bool = True,
 ) -> dict[str, Any]:
     """Identify active employees assigned to role_id and re-compute skill gaps and learning plan items."""
     # 1. Fetch active employees
@@ -208,6 +244,7 @@ def recalculate_role_gaps_and_plans(
         select(RoleSkillMapping).where(
             RoleSkillMapping.role_id == role_id,
             RoleSkillMapping.lifecycle_status == "Active",
+            RoleSkillMapping.approval_status == "Published",
         )
     ).scalars().all()
 
@@ -223,6 +260,8 @@ def recalculate_role_gaps_and_plans(
                 select(LearningPlan).where(
                     LearningPlan.employee_id == emp.id,
                     LearningPlan.status == "in_progress",
+                    LearningPlan.company_id == emp.company_id,
+                    LearningPlan.target_role_id == role_id,
                 )
             ).scalars().first()
 
@@ -230,21 +269,12 @@ def recalculate_role_gaps_and_plans(
                 continue
 
             # Check each required skill against validated assessments
+            verified_levels = latest_verified_by_skill(db.scalars(select(EmployeeSkillAssessment).where(
+                EmployeeSkillAssessment.employee_id == emp.id,
+                EmployeeSkillAssessment.company_id == emp.company_id,
+            )), company_id=emp.company_id)
             for skill_id, req in active_reqs.items():
-                latest_validated = (
-                    db.execute(
-                        select(EmployeeSkillAssessment)
-                        .where(
-                            EmployeeSkillAssessment.employee_id == emp.id,
-                            EmployeeSkillAssessment.skill_id == skill_id,
-                            EmployeeSkillAssessment.provenance == "Validated",
-                        )
-                        .order_by(EmployeeSkillAssessment.assessed_level.desc())
-                    )
-                    .scalars()
-                    .first()
-                )
-
+                latest_validated = verified_levels.get(skill_id)
                 validated_level = latest_validated.assessed_level if latest_validated else 0
                 gap = max(0, req.required_level - validated_level)
 
@@ -287,7 +317,10 @@ def recalculate_role_gaps_and_plans(
                         plan_item.status = "completed"
                         tasks_created_or_updated += 1
 
-        db.commit()
+        if commit:
+            db.commit()
+        else:
+            db.flush()
 
     return {
         "role_id": role_id,

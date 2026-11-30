@@ -45,19 +45,23 @@ def client():
 
 
 # ---------------------------------------------------------------------------
-# Phase 2: Local Qwen2.5 1.5B GGUF Integration
+# Phase 2: Local Ollama Qwen2.5 1.5B Integration
 # ---------------------------------------------------------------------------
 
+@pytest.mark.skipif(
+    os.environ.get("AI_PROVIDER", "").lower() == "stub",
+    reason="Live-provider health is intentionally excluded from deterministic regression",
+)
 def test_phase2_local_qwen_diagnostic_and_health(client: TestClient):
     cfg = resolve_ai_config()
-    assert cfg["provider"] == "local_gguf"
+    assert cfg["provider"] == "ollama"
     assert cfg["model"] == "qwen2.5:1.5b"
-    assert cfg["base_url"] == get_settings().local_gguf_base_url
+    assert cfg["base_url"] == get_settings().ollama_base_url.rstrip("/")
 
     diag = client.get("/api/v1/ai/diagnostic")
     assert diag.status_code == 200
     d_json = diag.json()
-    assert d_json["provider"] == "local_gguf"
+    assert d_json["provider"] == "ollama"
     assert d_json["model"] == "qwen2.5:1.5b"
     assert d_json["credentials_present"] is True
 
@@ -86,8 +90,12 @@ def test_phase2_timeout_never_fabricates_framework():
     assert exc.value.status_code == 503
 
 
+@pytest.mark.skipif(
+    os.environ.get("AI_PROVIDER", "").lower() == "stub",
+    reason="Live-provider generation is verified separately with the configured Ollama runtime",
+)
 def test_phase2_live_qwen_unknown_role_generation_and_invalid_role_rejection(client: TestClient):
-    # Valid unknown role triggers real Qwen2.5 GGUF draft generation
+    # Valid unknown role triggers real Ollama Qwen2.5 draft generation
     resp = client.post(
         "/api/v1/frameworks/generate",
         json={"job_role": "Quantum Cloud Governance Architect", "geography": "Global"},
@@ -148,7 +156,10 @@ def test_phase3_ambiguity_unknown_and_invalid_states(db: Session):
         assert r["is_ambiguous"] is True
         assert len(r["candidates"]) >= 2
 
-    alpha_tag = "".join(chr(65 + (int(c, 16) % 26)) for c in uuid4().hex[:5])
+    # Use alternating consonant-vowel tokens so synthetic role passes phonotactic plausibility checks
+    vowels = "aeiou"
+    consonants = "bcdfghjklmnprstvwz"
+    alpha_tag = "".join(consonants[int(c, 16) % len(consonants)] + vowels[int(c, 16) % len(vowels)] for c in uuid4().hex[:3]).capitalize()
     unique_uncached_role = f"Quantum Photonic Lattice Architect {alpha_tag}"
     unknown_valid = search_roles_expanded(db, q=unique_uncached_role)
     assert unknown_valid["results"] == []

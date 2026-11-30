@@ -261,7 +261,7 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
             <ChevronRight size={14} />
             <span className="font-mono text-xs">{role.id}</span>
           </div>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#F3F4F6] flex items-center gap-2">
             {role.title}
             <span
               className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
@@ -330,24 +330,24 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
 
       {/* Role Profile Details */}
       <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 space-y-4">
-        <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">Role Specifications</h2>
+        <h2 className="text-base font-bold text-[#F3F4F6]">Role Specifications</h2>
 
         <div className="grid gap-4 md:grid-cols-3 text-xs">
           <div>
             <span className="font-semibold text-slate-500">Department:</span>
-            <p className="text-sm font-medium text-slate-800 dark:text-slate-200">{role.department}</p>
+            <p className="text-sm font-medium text-[#F3F4F6]">{role.department}</p>
           </div>
           <div>
             <span className="font-semibold text-slate-500">Job Family:</span>
-            <p className="text-sm font-medium text-slate-800 dark:text-slate-200">{role.job_family}</p>
+            <p className="text-sm font-medium text-[#F3F4F6]">{role.job_family}</p>
           </div>
           <div>
             <span className="font-semibold text-slate-500">Career Level:</span>
-            <p className="text-sm font-medium text-slate-800 dark:text-slate-200">{role.career_level}</p>
+            <p className="text-sm font-medium text-[#F3F4F6]">{role.career_level}</p>
           </div>
           <div>
             <span className="font-semibold text-slate-500">Next Review Date:</span>
-            <p className="text-sm font-medium text-slate-800 dark:text-slate-200">{role.next_review_date}</p>
+            <p className="text-sm font-medium text-[#F3F4F6]">{role.next_review_date}</p>
           </div>
           <div className="md:col-span-2">
             <span className="font-semibold text-slate-500">Alternative Titles / Aliases:</span>
@@ -367,12 +367,12 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
         <div className="border-t border-slate-100 pt-4 dark:border-slate-800 space-y-3 text-sm">
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Mission Summary</h3>
-            <p className="mt-1 text-slate-700 dark:text-slate-300">{role.summary}</p>
+            <p className="mt-1 text-[#9CA3AF]">{role.summary}</p>
           </div>
 
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Key Responsibilities</h3>
-            <ul className="mt-1 list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+            <ul className="mt-1 list-disc pl-5 space-y-1 text-[#9CA3AF]">
               {role.responsibilities.map((r, i) => (
                 <li key={i}>{r}</li>
               ))}
@@ -381,7 +381,7 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
 
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Expected Outcomes</h3>
-            <ul className="mt-1 list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+            <ul className="mt-1 list-disc pl-5 space-y-1 text-[#9CA3AF]">
               {role.outcomes.map((o, i) => (
                 <li key={i}>{o}</li>
               ))}
@@ -394,7 +394,7 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
       <div className="rounded-xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900 overflow-hidden">
         <div className="border-b border-slate-200 p-4 dark:border-slate-800 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-slate-50/50 dark:bg-slate-900/50">
           <div>
-            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+            <h2 className="text-base font-bold text-[#F3F4F6]">
               Required Skill Framework ({activeMappings.length} Active{archivedMappings.length > 0 && ` · +${archivedMappings.length} archived`})
             </h2>
             <p className="text-xs text-slate-500">Every mapping maintains an immutable source Pixel ID and audit history.</p>
@@ -448,7 +448,7 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
                     {map.pixel_id}
                   </td>
                   <td className="px-4 py-3">
-                    <p className="font-semibold text-slate-900 dark:text-slate-100">{map.skill_name}</p>
+                    <p className="font-semibold text-[#F3F4F6]">{map.skill_name}</p>
                     <span className="text-[11px] text-slate-400">{map.category}</span>
                   </td>
                   <td className="px-4 py-3">
@@ -537,12 +537,12 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
       {showAddSkillModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
           <div className="w-full max-w-lg rounded-xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Add Skill to Role Framework</h3>
+            <h3 className="text-lg font-bold text-[#F3F4F6]">Add Skill to Role Framework</h3>
             <p className="text-xs text-slate-500 mt-0.5">Map a verified skill competency to {role.title}.</p>
 
             <div className="mt-4 space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Skill Name (Searchable) *
                 </label>
                 <input
@@ -557,7 +557,7 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                     Required Level (1–5)
                   </label>
                   <select
@@ -574,7 +574,7 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                     Requirement Type
                   </label>
                   <select
@@ -593,7 +593,7 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                     Importance
                   </label>
                   <select
@@ -609,7 +609,7 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                     Market Trend
                   </label>
                   <select
@@ -625,7 +625,7 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Why this role needs it
                 </label>
                 <input
@@ -638,7 +638,7 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Reason for Change
                 </label>
                 <input
@@ -684,7 +684,7 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
       {showArchiveModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+            <h3 className="text-lg font-bold text-[#F3F4F6] flex items-center gap-2">
               <Archive size={18} className="text-rose-600" /> Archive Skill Mapping ({showArchiveModal.pixel_id})
             </h3>
             <p className="mt-1 text-xs text-slate-500">
@@ -693,7 +693,7 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
 
             <div className="mt-4 space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Reason Category (Required)
                 </label>
                 <select
@@ -709,7 +709,7 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
                   Free-text Reason *
                 </label>
                 <textarea

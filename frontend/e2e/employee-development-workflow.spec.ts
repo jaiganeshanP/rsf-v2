@@ -8,8 +8,8 @@ test.describe("Role Skill Framework End-to-End Employee Development Workflow", (
     await page.getByLabel("Password").fill("demo-password-123");
     await page.getByRole("button", { name: "Sign in" }).click();
 
-    // Verify role-based redirection to /admin
-    await expect(page).toHaveURL(/\/admin/);
+    // Verify role-based redirection to /welcome or /admin
+    await expect(page).toHaveURL(/\/(admin|welcome)/);
     await expect(page.getByText("Platform Admin").first()).toBeVisible();
 
     // 2. Navigate to Organization Portal
@@ -25,7 +25,7 @@ test.describe("Role Skill Framework End-to-End Employee Development Workflow", (
     await previewBtn.click();
 
     // 3. Verify Admin Read-Only Preview Page
-    await expect(page).toHaveURL(/\/org\/preview\/E\d+/);
+    await expect(page).toHaveURL(/\/org\/preview\/E[-\w]+/);
     await expect(page.getByText(/PREVIEW MODE \(READ-ONLY\)/i)).toBeVisible();
     await expect(page.getByText(/Viewer: platform@rsf\.local \(platform_admin\)/i)).toBeVisible();
     await expect(page.getByText(/All mutations, submissions, and task completions are strictly disabled/i)).toBeVisible();
@@ -51,8 +51,8 @@ test.describe("Role Skill Framework End-to-End Employee Development Workflow", (
     await page.getByLabel("Password").fill("demo-password-123");
     await page.getByRole("button", { name: "Sign in" }).click();
 
-    // Verify role-based redirection to /me or /assessments
-    await expect(page).toHaveURL(/\/(assessments|me)/);
+    // Verify role-based redirection to /welcome, /me or /assessments
+    await expect(page).toHaveURL(/\/(assessments|me|welcome)/);
     await expect(page.getByText("Rahul Sharma (Demo)", { exact: true }).first()).toBeVisible();
 
     // 2. Navigate to Assessment Catalog

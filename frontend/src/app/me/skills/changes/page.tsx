@@ -48,14 +48,14 @@ export default function FrameworkChangesPage() {
         <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
           <Link href="/me" className="hover:text-indigo-600">My Dashboard</Link>
           <ChevronRight className="h-3 w-3" />
-          <span className="text-slate-800 dark:text-zinc-200">Role Changes</span>
+          <span className="text-[#F3F4F6]">Role Changes</span>
         </div>
         <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
+            <h1 className="text-2xl font-bold tracking-tight text-[#F3F4F6]">
               Framework Change Intelligence
             </h1>
-            <p className="text-sm text-slate-500 dark:text-zinc-400">
+            <p className="text-sm text-[#9CA3AF]">
               Review new expectations, proficiency baseline increases, and evolving competencies published for your role.
             </p>
           </div>
@@ -78,7 +78,7 @@ export default function FrameworkChangesPage() {
             </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Current Assigned Role</p>
-              <h2 className="text-base font-bold text-slate-900 dark:text-zinc-100">
+              <h2 className="text-base font-bold text-[#F3F4F6]">
                 {changesData?.role_title || "Engineering Role"} ({changesData?.role_id})
               </h2>
             </div>
@@ -105,7 +105,7 @@ export default function FrameworkChangesPage() {
           </div>
           <div className="rounded-lg bg-slate-50 p-3 dark:bg-zinc-800/50">
             <p className="text-[11px] text-slate-500">Total Tracked Skills</p>
-            <p className="text-lg font-bold text-slate-800 dark:text-zinc-200">{changes.length}</p>
+            <p className="text-lg font-bold text-[#F3F4F6]">{changes.length}</p>
           </div>
           <div className="rounded-lg bg-slate-50 p-3 dark:bg-zinc-800/50">
             <p className="text-[11px] text-slate-500">Framework Status</p>
@@ -116,14 +116,14 @@ export default function FrameworkChangesPage() {
 
       {/* Changes Feed */}
       <div className="space-y-4">
-        <h2 className="text-sm font-bold text-slate-900 dark:text-zinc-100">
+        <h2 className="text-sm font-bold text-[#F3F4F6]">
           Role Expectation Breakdown
         </h2>
 
         {changes.length === 0 ? (
           <div className="rounded-xl border border-dashed border-slate-200 bg-white p-8 text-center dark:border-zinc-800 dark:bg-zinc-900">
             <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-500" />
-            <p className="mt-2 text-sm font-semibold text-slate-800 dark:text-zinc-200">No framework changes pending</p>
+            <p className="mt-2 text-sm font-semibold text-[#F3F4F6]">No framework changes pending</p>
             <p className="text-xs text-slate-500">Your role framework is aligned with current published requirements.</p>
           </div>
         ) : (
@@ -139,14 +139,14 @@ export default function FrameworkChangesPage() {
                     ? "border-amber-300 bg-amber-50/20 dark:border-amber-900/50"
                     : isIncreased
                     ? "border-rose-300 bg-rose-50/20 dark:border-rose-900/50"
-                    : "border-slate-200 dark:border-zinc-800"
+                    : "border-white/10"
                 }`}
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-xs font-bold text-slate-400">{item.skill_id}</span>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-zinc-100">{item.skill_name}</h3>
+                      <h3 className="text-base font-bold text-[#F3F4F6]">{item.skill_name}</h3>
                       {isNew && (
                         <span className="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
                           NEW REQUIREMENT
@@ -158,10 +158,10 @@ export default function FrameworkChangesPage() {
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 text-xs text-slate-600 dark:text-zinc-400">
-                      Required by framework: <span className="font-semibold text-slate-800 dark:text-zinc-200">Level {item.required_level}</span>
+                    <p className="mt-1 text-xs text-[#9CA3AF]">
+                      Required by framework: <span className="font-semibold text-[#F3F4F6]">Level {item.required_level}</span>
                       {" "}&bull;{" "}
-                      Current validated level: <span className="font-semibold text-slate-800 dark:text-zinc-200">Level {item.actual_validated_level}</span>
+                      Current validated level: <span className="font-semibold text-[#F3F4F6]">Level {item.actual_validated_level}</span>
                     </p>
                   </div>
 

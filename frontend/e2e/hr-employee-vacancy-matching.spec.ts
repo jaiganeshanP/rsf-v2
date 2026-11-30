@@ -173,7 +173,7 @@ test.describe("HR Employee-to-Internal-Vacancy Matching Workflow", () => {
     await page.setViewportSize({ width: 1440, height: 960 });
     await loginAs(page, "employee@finedge.demo", "demo1234");
     await page.goto("/mobility");
-    await expect(page.getByText("Career Mobility Hub")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Career Mobility Hub", exact: true })).toBeVisible();
     await expect(page.getByText("My Career Options")).toBeVisible();
     await expect(page.getByRole("button", { name: "Path Comparator" })).toBeVisible();
   });

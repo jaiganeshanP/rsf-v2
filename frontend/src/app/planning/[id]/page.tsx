@@ -169,7 +169,7 @@ export default function WorkforcePlanDetailPage({ params }: { params: Promise<{ 
             <ChevronRight size={14} />
             <span className="font-mono text-xs">{id}</span>
           </div>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#F3F4F6] flex items-center gap-2">
             <LineChart className="text-indigo-600 dark:text-indigo-400" /> {planName}
           </h1>
         </div>
@@ -206,7 +206,7 @@ export default function WorkforcePlanDetailPage({ params }: { params: Promise<{ 
       {/* Plan Settings Card */}
       <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 grid gap-4 sm:grid-cols-3">
         <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+          <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
             Plan Title
           </label>
           <input
@@ -217,7 +217,7 @@ export default function WorkforcePlanDetailPage({ params }: { params: Promise<{ 
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+          <label className="block text-xs font-semibold text-[#9CA3AF] mb-1">
             Planning Horizon (Months)
           </label>
           <select
@@ -241,7 +241,7 @@ export default function WorkforcePlanDetailPage({ params }: { params: Promise<{ 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <span className="text-xs text-slate-500 font-medium">Current Headcount</span>
-          <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">{totalCurrent}</p>
+          <p className="mt-1 text-2xl font-bold text-[#F3F4F6]">{totalCurrent}</p>
           <span className="text-[11px] text-slate-400">Baseline active staff</span>
         </div>
 
@@ -259,7 +259,7 @@ export default function WorkforcePlanDetailPage({ params }: { params: Promise<{ 
 
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <span className="text-xs text-slate-500 font-medium">Net Positions to Fill</span>
-          <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">{totalNet}</p>
+          <p className="mt-1 text-2xl font-bold text-[#F3F4F6]">{totalNet}</p>
           <span className="text-[11px] text-indigo-600 font-medium">Growth + backfills</span>
         </div>
 
@@ -273,7 +273,7 @@ export default function WorkforcePlanDetailPage({ params }: { params: Promise<{ 
       {/* Roles Breakdown Table */}
       <div className="rounded-xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900 overflow-hidden">
         <div className="border-b border-slate-200 p-4 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">Role Headcount & Attrition Modeling</h2>
+          <h2 className="text-base font-bold text-[#F3F4F6]">Role Headcount & Attrition Modeling</h2>
         </div>
 
         <div className="overflow-x-auto">
@@ -293,10 +293,10 @@ export default function WorkforcePlanDetailPage({ params }: { params: Promise<{ 
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {calculatedRows.map((r) => (
                 <tr key={r.role_id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
-                  <td className="px-4 py-3 font-semibold text-slate-900 dark:text-slate-100">
+                  <td className="px-4 py-3 font-semibold text-[#F3F4F6]">
                     {r.role_title} <span className="font-mono text-xs text-slate-400 font-normal">({r.role_id})</span>
                   </td>
-                  <td className="px-4 py-3 font-medium text-slate-700 dark:text-slate-300">
+                  <td className="px-4 py-3 font-medium text-[#9CA3AF]">
                     <input
                       type="number"
                       min={0}
@@ -305,7 +305,7 @@ export default function WorkforcePlanDetailPage({ params }: { params: Promise<{ 
                       className="w-16 rounded border border-slate-300 p-1 text-xs dark:border-slate-700 dark:bg-slate-800"
                     />
                   </td>
-                  <td className="px-4 py-3 font-medium text-slate-700 dark:text-slate-300">
+                  <td className="px-4 py-3 font-medium text-[#9CA3AF]">
                     <input
                       type="number"
                       min={0}
@@ -314,7 +314,7 @@ export default function WorkforcePlanDetailPage({ params }: { params: Promise<{ 
                       className="w-16 rounded border border-slate-300 p-1 text-xs dark:border-slate-700 dark:bg-slate-800"
                     />
                   </td>
-                  <td className="px-4 py-3 font-medium text-slate-700 dark:text-slate-300">
+                  <td className="px-4 py-3 font-medium text-[#9CA3AF]">
                     <div className="flex items-center gap-1">
                       <input
                         type="number"
@@ -328,7 +328,7 @@ export default function WorkforcePlanDetailPage({ params }: { params: Promise<{ 
                     </div>
                   </td>
                   <td className="px-4 py-3 font-semibold text-amber-600">{r.expectedExits}</td>
-                  <td className="px-4 py-3 font-bold text-slate-900 dark:text-slate-100">{r.netPositions}</td>
+                  <td className="px-4 py-3 font-bold text-[#F3F4F6]">{r.netPositions}</td>
                   <td className="px-4 py-3 text-emerald-600 font-semibold">{r.internalFills}</td>
                   <td className="px-4 py-3 text-right font-bold text-rose-600">{r.externalHires}</td>
                 </tr>

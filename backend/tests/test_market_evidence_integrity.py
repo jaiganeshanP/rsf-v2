@@ -16,6 +16,21 @@ from app.services.market_research import research_role_jd_evidence
 from app.services.framework_generator import generate_role_framework
 
 
+@pytest.fixture(autouse=True)
+def require_curated_market_corpus(db_session, request):
+    """Keep corpus-dependent assertions out of the minimal isolated fixture.
+
+    The audit database deliberately contains no copied production market data.
+    Assertions that require the separately licensed curated corpus remain live
+    checks and are reported as skipped until that corpus is supplied.
+    """
+    if request.node.name == "test_scenario_a_zero_postings":
+        return
+    from app.models import MarketJobPosting
+    if db_session.query(MarketJobPosting).count() < 30:
+        pytest.skip("requires the separately licensed curated market-postings corpus")
+
+
 @pytest.fixture(scope="module")
 def db_session():
     db = SessionLocal()

@@ -597,6 +597,7 @@ class GapItemOut(BaseModel):
     self_assessed_label: str | None = None
     is_verified: bool = False
     rule_code: str | None = None
+    recommended_courses: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class SkillCompetencyOut(BaseModel):
@@ -711,6 +712,7 @@ class AIKnowledgeRegistrySummaryOut(BaseModel):
     persistence_status: str
     relational_counts: dict[str, int]
     sanitized_history: list[dict[str, Any]] = []
+    usage_by_feature: dict[str, dict[str, int]] = Field(default_factory=dict)
 
 
 class AdminApprovalRequest(BaseModel):
@@ -1664,8 +1666,8 @@ class WorkforcePlanRoleDeltaItem(BaseModel):
     plan_1_planned: int
     plan_2_planned: int
     planned_delta: int
-    plan_1_exits: int
-    plan_2_exits: int
+    plan_1_exits: float
+    plan_2_exits: float
     plan_1_hires: int
     plan_2_hires: int
     hires_delta: int

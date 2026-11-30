@@ -13,6 +13,7 @@ import { api, ApiError, getAuthToken, setAuthToken, type UserOut } from "./api";
 
 interface AuthContextValue {
   user: UserOut | null;
+  tourLoginUserId: number | null;
   isLoading: boolean;
   signup: (email: string, fullName: string, password: string, organisation?: {company_name:string;industry:string;industry_domain:string}) => Promise<UserOut>;
   login: (email: string, password: string) => Promise<UserOut>;
@@ -25,6 +26,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserOut | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [tourLoginUserId, setTourLoginUserId] = useState<number | null>(null);
   const queryClient = useQueryClient();
 
   useEffect(() => {
@@ -64,6 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(
     async (email: string, password: string) => {
       const res = await api.login({ email, password });
+      setTourLoginUserId(res.user.id);
       setAuthToken(res.access_token);
       setUser(res.user);
       await queryClient.invalidateQueries();
@@ -82,6 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     setAuthToken(null);
     setUser(null);
+    setTourLoginUserId(null);
     try {
       localStorage.removeItem("rsf_fresher_journey");
     } catch {
@@ -96,7 +100,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, signup, login, logout, hasPermission }}>
+    <AuthContext.Provider value={{ user, tourLoginUserId, isLoading, signup, login, logout, hasPermission }}>
       {children}
     </AuthContext.Provider>
   );

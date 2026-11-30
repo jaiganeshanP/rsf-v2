@@ -27,17 +27,23 @@ from sqlalchemy.orm import Session
 from app.auth import get_current_user, get_scoped_company_id
 from app.database import get_db
 from app.models import (
+    DataChangeHistory,
     Employee,
+    EmployeeSkillAssessment,
     JobRole,
     LearningPlan,
     LearningPlanItem,
     LearningTask,
+    RoleSkillMapping,
     Skill,
+    SkillLibraryMetadata,
     User,
     UserNotification,
 )
 from app.routers.me_skills import _get_current_employee
 from app.services.streak_engine import record_learning_activity
+from app.services.learning_engine import record_task_completion
+from app.services.proficiency_records import latest_verified_by_skill
 
 logger = logging.getLogger(__name__)
 
@@ -261,11 +267,13 @@ def submit_learning_task(
 ) -> dict[str, Any]:
     """Submit learning task for manager review with evidence notes."""
     emp = _get_current_employee(current_user, db)
-    task = db.get(LearningTask, task_id)
+    task = db.get(LearningTask, task_id, with_for_update=True)
     if not task:
         raise HTTPException(status_code=404, detail="Task not found.")
     if task.employee_id != emp.id:
         raise HTTPException(status_code=403, detail="Access denied: not your task.")
+    if task.status in ("submitted", "completed"):
+        raise HTTPException(409, "This task has already been submitted or completed")
 
     now = datetime.now(timezone.utc)
     task.status = "submitted"
@@ -277,7 +285,10 @@ def submit_learning_task(
 
     # Notify manager if assigned
     if emp.manager_id:
-        mgr_user = db.execute(select(User).where(User.employee_id == emp.manager_id)).scalars().first()
+        mgr_user = db.scalar(select(User).where(
+            User.employee_id == emp.manager_id, User.company_id == emp.company_id,
+            User.role == "manager", User.is_active.is_(True),
+        ))
         if mgr_user:
             db.add(UserNotification(
                 user_id=mgr_user.id,
@@ -373,7 +384,7 @@ def create_manager_team_task(
     if current_user.role not in ("manager", "hr_admin", "org_admin", "platform_admin", "super_admin"):
         raise HTTPException(status_code=403, detail="Managerial permissions required.")
 
-    emp = db.get(Employee, payload.employee_id)
+    emp = db.scalar(select(Employee).where(Employee.id == payload.employee_id).with_for_update())
     if not emp:
         raise HTTPException(status_code=404, detail=f"Employee '{payload.employee_id}' not found.")
 
@@ -383,11 +394,20 @@ def create_manager_team_task(
 
     if current_user.role == "manager" and emp.manager_id != current_user.employee_id:
         raise HTTPException(status_code=403, detail="You may only assign tasks to your direct team members.")
+    skill = db.get(Skill, payload.skill_id)
+    metadata = db.get(SkillLibraryMetadata, payload.skill_id)
+    if not skill or (metadata and metadata.company_id not in (None, emp.company_id)):
+        raise HTTPException(404, "Skill not found in the employee's organisation")
+    assigned_role = db.get(JobRole, emp.role_id)
+    if not assigned_role or assigned_role.company_id != emp.company_id:
+        raise HTTPException(409, "The employee needs a current role assignment")
 
     # Find or create a learning plan for employee
     plan = db.execute(
         select(LearningPlan).where(
             LearningPlan.employee_id == emp.id,
+            LearningPlan.target_role_id == assigned_role.id,
+            LearningPlan.plan_type == "manager_assigned",
             LearningPlan.status == "active",
         )
     ).scalars().first()
@@ -398,11 +418,11 @@ def create_manager_team_task(
             company_id=emp.company_id,
             employee_id=emp.id,
             title=f"Development Plan - {emp.full_name}",
-            target_role_id=emp.role_id or "R004",
-            target_role_title="Backend Developer",
+            target_role_id=assigned_role.id,
+            target_role_title=assigned_role.job_title,
             plan_type="manager_assigned",
             status="active",
-            is_active_primary=True,
+            is_active_primary=False,
             target_completion_date=payload.due_date,
         )
         db.add(plan)
@@ -417,15 +437,27 @@ def create_manager_team_task(
     ).scalars().first()
 
     if not item:
+        assessments = db.scalars(select(EmployeeSkillAssessment).where(
+            EmployeeSkillAssessment.employee_id == emp.id,
+            EmployeeSkillAssessment.skill_id == skill.id,
+        ))
+        verified = latest_verified_by_skill(assessments, company_id=emp.company_id).get(skill.id)
+        current_level = verified.assessed_level if verified else 0
+        required_level = db.scalar(select(func.max(RoleSkillMapping.required_level)).where(
+            RoleSkillMapping.company_id == emp.company_id, RoleSkillMapping.role_id == assigned_role.id,
+            RoleSkillMapping.skill_id == skill.id, RoleSkillMapping.lifecycle_status == "Active",
+            RoleSkillMapping.approval_status == "Published",
+        ))
+        target_level = required_level if required_level is not None else current_level
         item = LearningPlanItem(
             plan_id=plan.id,
             skill_id=payload.skill_id,
-            skill_name=payload.skill_id,
+            skill_name=skill.name,
             stage="foundation",
             priority_order=1,
-            gap=1,
-            current_level=1,
-            target_level=3,
+            gap=max(0, target_level - current_level),
+            current_level=current_level,
+            target_level=target_level,
             estimated_hours=round(payload.estimated_minutes / 60.0, 1),
             status="in_progress",
         )
@@ -486,7 +518,7 @@ def update_manager_team_task(
     if current_user.role not in ("manager", "hr_admin", "org_admin", "platform_admin", "super_admin"):
         raise HTTPException(status_code=403, detail="Managerial permissions required.")
 
-    task = db.get(LearningTask, task_id)
+    task = db.get(LearningTask, task_id, with_for_update=True)
     if not task:
         raise HTTPException(status_code=404, detail="Task not found.")
 
@@ -501,7 +533,9 @@ def update_manager_team_task(
     if current_user.role == "manager" and emp.manager_id != current_user.employee_id:
         raise HTTPException(status_code=403, detail="You may only update tasks for your direct team.")
 
-    emp_user = db.execute(select(User).where(User.employee_id == emp.id)).scalars().first()
+    emp_user = db.scalar(select(User).where(
+        User.employee_id == emp.id, User.company_id == emp.company_id, User.is_active.is_(True),
+    ))
 
     # Deadline extension
     if payload.due_date:
@@ -522,10 +556,14 @@ def update_manager_team_task(
         task.priority = payload.priority
 
     if payload.review_status:
+        if task.status == "completed" and payload.review_status == "approved":
+            db.commit()
+            return {"id": task.id, "status": task.status, "due_date": task.due_date.isoformat(), "review_status": task.review_status}
+        if task.status != "submitted":
+            raise HTTPException(409, "The employee must submit this task before it can be reviewed")
         task.review_status = payload.review_status
         if payload.review_status == "approved":
-            task.status = "completed"
-            task.completed_at = datetime.now(timezone.utc)
+            record_task_completion(db, task, task.actual_minutes_spent, payload.manager_feedback)
             if emp_user:
                 db.add(UserNotification(
                     user_id=emp_user.id,
@@ -546,6 +584,14 @@ def update_manager_team_task(
                     message=f"Please revise your submission. Feedback: {payload.manager_feedback or 'See comments.'}",
                     action_url="/me/learning",
                 ))
+        else:
+            task.status = "rejected"
+        db.add(DataChangeHistory(
+            entity_table="learning_tasks", entity_id=task.task_uid, change_type="task_review",
+            actor_user_id=current_user.id, before_json={"status": "submitted"},
+            after_json={"status": task.status, "review_status": task.review_status, "company_id": emp.company_id},
+            reason=payload.manager_feedback,
+        ))
 
     db.commit()
     db.refresh(task)

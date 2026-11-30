@@ -199,6 +199,13 @@ def _build_mock_openrouter_output(role_name: str) -> RoleGenerationOutput:
         model_name="google/gemini-2.5-flash",
         assumptions=["OpenRouter generated framework with structured relational persistence."],
         skills=skills,
+        provenance={
+            "provider": "openrouter",
+            "model": "google/gemini-2.5-flash",
+            "fallback_used": True,
+            "fallback_reason": "Primary AI provider (ollama) returned insufficient competencies (2 < 5).",
+            "inference_status": "live_fallback",
+        },
         responsibilities=(
             {"responsibility": f"Define architectural paradigms for {role_name} deployments.", "importance": "Mandatory"},
             {"responsibility": f"Supervise safety-critical runtime boundaries and automated failover.", "importance": "Mandatory"},
@@ -388,6 +395,22 @@ def test_mandatory_14_step_openrouter_persistence_and_retrieval(auth_headers, su
         # 5 skills * 5 levels (L1-L5) = 25 level competencies
         assert slc_count >= 25, f"Expected at least 25 level competencies across L1-L5, found {slc_count}"
 
+        # Assert L1-L5 competencies are specific to each skill and role rather than generic repeated descriptions
+        sample_slc = db.execute(
+            text(
+                "SELECT slc.level, s.name as skill_name, slc.expected_performance, slc.assessment_criteria "
+                "FROM skill_level_competencies slc "
+                "JOIN skills s ON s.id = slc.skill_id "
+                "WHERE slc.skill_id = :sid "
+                "ORDER BY slc.level ASC"
+            ),
+            {"sid": skill_ids[0]},
+        ).mappings().all()
+        assert len(sample_slc) == 5
+        for slc_item in sample_slc:
+            assert slc_item["skill_name"].lower() in slc_item["expected_performance"].lower(), "Performance descriptor must be specific to skill"
+            assert any(slc_item["skill_name"].lower() in c.lower() for c in slc_item["assessment_criteria"]), "Assessment criteria must be specific to skill"
+
         # 7d. Check learning_resources table (learning roadmaps)
         lr_count = db.execute(
             text(
@@ -397,6 +420,16 @@ def test_mandatory_14_step_openrouter_persistence_and_retrieval(auth_headers, su
             {"sids": skill_ids},
         ).scalar()
         assert lr_count >= 5, f"Expected at least 5 learning roadmap resources, found {lr_count}"
+
+        # Assert unverified AI resources are clearly distinguished without fabricated URLs
+        sample_lr = db.execute(
+            text("SELECT resource_uid, title, provider, is_official, url FROM learning_resources WHERE skill_id = ANY(:sids)"),
+            {"sids": skill_ids},
+        ).mappings().all()
+        for lr_item in sample_lr:
+            assert lr_item["provider"] in ("AI Suggested (Unverified)", "AI Curated Learning")
+            assert lr_item["url"] is None or not str(lr_item["url"]).startswith("http://fake"), "Must never fabricate accessible URLs"
+            assert lr_item["is_official"] is False or lr_item["provider"] != "AI Suggested (Unverified)"
 
         # 7e. Check role_abbreviation_mappings, role_aliases, and role_seniority tables
         abbrev_row = db.execute(
@@ -625,3 +658,224 @@ def test_transaction_rollback_on_persistence_failure(superadmin_user):
         # Verify no records were persisted
         fw = db.query(GeneratedFramework).filter(GeneratedFramework.role_name == test_role).first()
         assert fw is None, "Failed persistence must roll back cleanly; no framework record should exist"
+
+
+def test_live_ollama_qwen_connectivity():
+    """Requirement 1: Verify actual live Ollama connectivity using the configured installed Qwen model."""
+    import urllib.request
+    import json
+
+    # Probe live Ollama tags
+    try:
+        req = urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=5)
+        tags = json.loads(req.read().decode())
+        installed_models = [m.get("name") for m in tags.get("models", [])]
+        assert any("qwen" in m.lower() for m in installed_models), f"Qwen model must be installed in Ollama. Found: {installed_models}"
+
+        # Test live minimal inference
+        gen_req = urllib.request.Request(
+            "http://127.0.0.1:11434/api/generate",
+            data=json.dumps({
+                "model": "qwen2.5:1.5b",
+                "prompt": "Respond with only PONG",
+                "stream": False,
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+        gen_resp = urllib.request.urlopen(gen_req, timeout=15)
+        gen_data = json.loads(gen_resp.read().decode())
+        resp_text = gen_data.get("response", "").strip()
+        assert len(resp_text) > 0, "Live Ollama model must return response"
+    except Exception as exc:
+        pytest.skip(f"Live Ollama not available on this test host: {exc}")
+
+
+def test_live_ollama_structured_framework_generation_and_persistence(superadmin_user):
+    """Requirement 1 & 3: Verify actual structured framework generation and PostgreSQL persistence via live Ollama Qwen model."""
+    import urllib.request
+    try:
+        urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=3)
+    except Exception as exc:
+        pytest.skip(f"Live Ollama daemon not running: {exc}")
+
+    test_role = "Embedded Systems Rust Engineer"
+    live_prov = OpenAICompatibleLLMProvider(
+        api_key="ollama-local",
+        base_url="http://127.0.0.1:11434/v1",
+        model="qwen2.5:1.5b",
+        timeout=90.0,
+    )
+    live_prov.provider_name = "ollama"
+
+    with SessionLocal() as db:
+        res = generate_role_framework(
+            db,
+            job_role=test_role,
+            domain="Engineering",
+            industry="Hardware & Embedded Systems",
+            llm_provider=live_prov,
+            require_ai=True,
+            created_by_user_id=superadmin_user.id,
+            regenerate=True,
+        )
+        assert res is not None
+        pixel_id = res.get("framework_pixel_id")
+        assert pixel_id is not None
+        assert len(res.get("framework", [])) >= 5
+        provenance = res.get("provenance", {})
+        assert provenance.get("provider_calls")
+        first_call = provenance["provider_calls"][0]
+        assert first_call["provider"] == "ollama"
+        assert "qwen" in first_call["model"]
+        assert provenance["token_usage"]["total_tokens"] > 0
+
+        # Verify DB persistence directly
+        gf = db.query(GeneratedFramework).filter(GeneratedFramework.pixel_id == pixel_id).first()
+        assert gf is not None
+        assert gf.role_name == test_role
+        vrs_count = db.query(ValidatedRoleSkill).filter(ValidatedRoleSkill.framework_pixel_id == pixel_id).count()
+        assert vrs_count >= 5
+        slc_count = (
+            db.query(SkillLevelCompetency)
+            .join(ValidatedRoleSkill, SkillLevelCompetency.skill_id == ValidatedRoleSkill.skill_id)
+            .filter(ValidatedRoleSkill.framework_pixel_id == pixel_id)
+            .count()
+        )
+        assert slc_count == vrs_count * 5
+
+
+
+def test_process_restart_preserves_postgresql_retrieval(superadmin_user):
+    """Requirement 4: Perform an actual backend process restart, not merely cache clearing, and confirm persisted frameworks remain retrievable."""
+    import subprocess
+    import sys
+    import os
+
+    test_role = f"Subprocess Restart Verification Role {int(time.time())}"
+    mock_provider = MagicMock(spec=OpenAICompatibleLLMProvider)
+    mock_provider.provider_name = "openrouter"
+    mock_provider.model = "google/gemini-2.5-flash"
+    mock_provider.base_url = "https://openrouter.ai/api/v1"
+    mock_provider.api_key = "sk-test"
+    mock_provider.is_local = False
+    mock_provider.generate_role_framework.return_value = _build_mock_openrouter_output(test_role)
+
+    # 1. Generate and persist in current process
+    with SessionLocal() as db:
+        res = generate_role_framework(
+            db,
+            job_role=test_role,
+            domain="Engineering",
+            industry="Autonomous Technologies",
+            llm_provider=mock_provider,
+            created_by_user_id=superadmin_user.id,
+            regenerate=True,
+        )
+        px_id = res.get("framework_pixel_id") or res.get("pixel_id")
+        assert px_id is not None
+
+    # 2. Query in a completely separate newly spawned OS process (cold memory, zero cached globals)
+    backend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    query_code = f"""
+import sys, os
+sys.path.insert(0, r'{backend_dir}')
+from app.database import SessionLocal
+from app.models import GeneratedFramework
+with SessionLocal() as db:
+    fw = db.query(GeneratedFramework).filter(GeneratedFramework.pixel_id == '{px_id}').first()
+    assert fw is not None, 'Framework must exist in separate process'
+    assert fw.role_name == '{test_role}'
+    prov = fw.response_json.get('provenance', {{}})
+    assert prov.get('provider') == 'openrouter'
+    print('PROCESS_RESTART_SUCCESS')
+"""
+    cmd = [sys.executable, "-c", query_code]
+    env = dict(os.environ, PYTHONPATH=backend_dir)
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=True, cwd=backend_dir, env=env)
+    assert "PROCESS_RESTART_SUCCESS" in proc.stdout
+
+
+def test_pixel_id_and_relational_linkage_reconciliation(superadmin_user):
+    """Requirement 6: Reconcile framework Pixel IDs and relational skill mappings."""
+    test_role = f"Pixel Reconciliation Role {int(time.time())}"
+    mock_provider = MagicMock(spec=OpenAICompatibleLLMProvider)
+    mock_provider.provider_name = "openrouter"
+    mock_provider.model = "google/gemini-2.5-flash"
+    mock_provider.base_url = "https://openrouter.ai/api/v1"
+    mock_provider.api_key = "sk-test"
+    mock_provider.is_local = False
+    mock_provider.generate_role_framework.return_value = _build_mock_openrouter_output(test_role)
+
+    with SessionLocal() as db:
+        res = generate_role_framework(
+            db,
+            job_role=test_role,
+            domain="Engineering",
+            industry="Autonomous Technologies",
+            llm_provider=mock_provider,
+            created_by_user_id=superadmin_user.id,
+            regenerate=True,
+        )
+        fw_pixel_id = res["framework_pixel_id"]
+
+        # Reconcile generated_frameworks
+        gf = db.query(GeneratedFramework).filter(GeneratedFramework.pixel_id == fw_pixel_id).first()
+        assert gf is not None
+
+        # Reconcile validated_role_skills linkage
+        skills_mappings = db.query(ValidatedRoleSkill).filter(ValidatedRoleSkill.framework_pixel_id == fw_pixel_id).all()
+        assert len(skills_mappings) == 5
+        for mapping in skills_mappings:
+            assert mapping.framework_pixel_id == gf.pixel_id
+            assert mapping.pixel_id.startswith("TEMP-PX-") or mapping.pixel_id.startswith("PX-")
+            # Verify parent skill exists
+            parent_skill = db.get(Skill, mapping.skill_id)
+            assert parent_skill is not None
+
+        # Reconcile framework_drafts linkage
+        draft = db.query(FrameworkDraft).filter(FrameworkDraft.pixel_id == fw_pixel_id).first()
+        assert draft is not None
+        assert draft.draft_payload["framework_pixel_id"] == fw_pixel_id
+
+
+def test_approved_openrouter_framework_available_to_downstream_modules(superadmin_user, auth_headers):
+    """Requirement 16: Verify approved AI-generated frameworks become available to downstream modules."""
+    test_role = f"Downstream Consumer Specialist {int(time.time())}"
+    mock_provider = MagicMock(spec=OpenAICompatibleLLMProvider)
+    mock_provider.provider_name = "openrouter"
+    mock_provider.model = "google/gemini-2.5-flash"
+    mock_provider.base_url = "https://openrouter.ai/api/v1"
+    mock_provider.api_key = "sk-test"
+    mock_provider.is_local = False
+    mock_provider.generate_role_framework.return_value = _build_mock_openrouter_output(test_role)
+
+    client = TestClient(app)
+
+    # 1. Generate & Persist
+    with SessionLocal() as db:
+        res = generate_role_framework(
+            db,
+            job_role=test_role,
+            domain="Engineering",
+            industry="Autonomous Technologies",
+            llm_provider=mock_provider,
+            created_by_user_id=superadmin_user.id,
+            regenerate=True,
+        )
+        pixel_id = res["framework_pixel_id"]
+
+    # 2. Approve via Maker-Checker workflow
+    dec_resp = client.post(
+        f"/api/v1/admin/frameworks/{pixel_id}/decision",
+        headers=auth_headers,
+        json={"decision": "Approved", "decision_note": "Approved for downstream consumption."},
+    )
+    assert dec_resp.status_code == 200
+
+    # 3. Query downstream role retrieval
+    get_resp = client.get(f"/api/v1/frameworks/{pixel_id}", headers=auth_headers)
+    assert get_resp.status_code == 200
+    fw_detail = get_resp.json()
+    assert fw_detail["status"] == "ok"
+    assert len(fw_detail["framework"]) == 5
+    assert fw_detail["framework"][0]["validation_status"] == "Approved"

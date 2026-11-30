@@ -197,7 +197,21 @@ def test_permission_classification_and_compliance_enforcement(client_and_db):
     assert perm3.permission_status == "BLOCKED"
 
 
-def test_end_to_end_live_http_crawl_quality_score_and_self_healing(client_and_db):
+def test_end_to_end_live_http_crawl_quality_score_and_self_healing(client_and_db, monkeypatch):
+    import ssl
+    import httpx
+
+    # This test starts a real plain HTTP loopback server. Its client does not
+    # depend on the runner's HTTPS proxy or TLS key-log file.
+    original_client = httpx.Client
+
+    def local_fixture_client(*args, **kwargs):
+        return original_client(
+            *args, **kwargs, trust_env=False,
+            verify=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT),
+        )
+
+    monkeypatch.setattr(httpx, "Client", local_fixture_client)
     client, db = client_and_db
     seed_global_sources_registry(db, target_min_sources=60)
     headers = _auth_headers(client)

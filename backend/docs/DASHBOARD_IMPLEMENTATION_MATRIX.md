@@ -29,3 +29,6 @@ This matrix documents the verification of all 9 enterprise personas within the R
 5. **Maker-Checker Dual Authorization**: Self-approval is strictly forbidden at API level; creators cannot approve their own submissions.
 6. **Multi-Tenant Isolation**: Tenant `C001` (FinEdge), `C002` (HealthPulse), and `C003` (RetailNext) cannot access or view data across boundaries. Platform tenant creation is restricted exclusively to `platform_admin` and `super_admin`.
 
+## 30 November 2026 closure evidence
+
+The 131-test supervised checkpoint passed the nine individual persona checks, the six Greeting Helper checks and the three Header Streak removal checks. The 134-test follow-up browser run had dashboard and workforce failures, so the checkpoint evidence does not establish clean regression across all dashboard routes.

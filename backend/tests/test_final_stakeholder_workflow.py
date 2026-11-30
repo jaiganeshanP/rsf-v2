@@ -126,9 +126,6 @@ def test_workforce_planning_to_ijp_and_approval_workflow(client, db_session):
             planning_horizon_months=12,
             status="Draft",
             version=1,
-            total_current_headcount=10,
-            total_planned_headcount=15,
-            total_external_hires=5,
         )
         db_session.add(plan)
         db_session.flush()
@@ -142,6 +139,7 @@ def test_workforce_planning_to_ijp_and_approval_workflow(client, db_session):
 
     if not plan_role:
         plan_role = WorkforcePlanRole(
+            id=f"{plan.id}-R001",
             plan_id=plan.id,
             role_id="R001",
             current_headcount=2,
@@ -229,7 +227,10 @@ def test_workforce_planning_to_ijp_and_approval_workflow(client, db_session):
             assert len(gap["learning_suggestions"]) > 0
             for l_sug in gap["learning_suggestions"]:
                 assert "url" in l_sug
-                assert l_sug["url"].startswith("http")
+                if l_sug["is_available"]:
+                    assert l_sug["url"].startswith("https://")
+                else:
+                    assert l_sug["url"] is None
 
     # 7. Employee Applies for Job
     apply_res = client.post(

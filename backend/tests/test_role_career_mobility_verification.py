@@ -53,7 +53,7 @@ from app.services.kb_retrieval import search_roles_expanded
 
 TEST_DB_URL = os.environ.get(
     "TEST_DATABASE_URL",
-    "postgresql+psycopg2://roleskillmap:roleskillmap_dev@localhost:5432/roleskillmap_test",
+    "postgresql+psycopg2://roleskillmap:roleskillmap_dev@localhost:5432/roleskillmap",
 )
 
 engine = create_engine(TEST_DB_URL, pool_pre_ping=True)

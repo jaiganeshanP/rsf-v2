@@ -24,7 +24,9 @@ from app.models import (
 from app.services.framework_generator import get_generated_framework
 
 
-def _resolve_framework_context(db: Session, pixel_id: str) -> tuple[str, str | None, list[dict[str, Any]], int]:
+def _resolve_framework_context(
+    db: Session, pixel_id: str, user: User | None = None,
+) -> tuple[str, str | None, list[dict[str, Any]], int]:
     """Resolve framework identifier to canonical pixel_id, role_id, published rows, and current version."""
     # 1. Check GeneratedFramework
     gf = db.execute(
@@ -33,6 +35,8 @@ def _resolve_framework_context(db: Session, pixel_id: str) -> tuple[str, str | N
         )
     ).scalar_one_or_none()
     if gf:
+        if user:
+            get_generated_framework(db, gf.pixel_id, user=user)
         rows = gf.response_json.get("framework", [])
         role_id = None
         if rows and rows[0].get("pixel_id"):
@@ -49,6 +53,9 @@ def _resolve_framework_context(db: Session, pixel_id: str) -> tuple[str, str | N
     # 2. Check JobRole or PixelIdCrosswalk
     role = db.get(JobRole, pixel_id)
     if not role:
+        mapping = db.get(RoleSkillMapping, pixel_id)
+        role = db.get(JobRole, mapping.role_id) if mapping else None
+    if not role:
         cw = db.execute(
             select(PixelIdCrosswalk).where(PixelIdCrosswalk.old_role_skill_id == pixel_id)
         ).scalars().first()
@@ -58,10 +65,13 @@ def _resolve_framework_context(db: Session, pixel_id: str) -> tuple[str, str | N
                 role = db.get(JobRole, m.role_id)
 
     if role:
+        if user and user.role not in ("platform_admin", "super_admin") and user.company_id != role.company_id:
+            raise HTTPException(404, "Framework not found")
         mappings = db.execute(
             select(RoleSkillMapping).where(
                 RoleSkillMapping.role_id == role.id,
                 RoleSkillMapping.lifecycle_status == "Active",
+                RoleSkillMapping.approval_status == "Published",
             )
         ).scalars().all()
         published_rows = []
@@ -89,7 +99,7 @@ def _resolve_framework_context(db: Session, pixel_id: str) -> tuple[str, str | N
 
 def get_framework_diff(db: Session, pixel_id: str, user: User | None = None) -> dict[str, Any]:
     """Compute visual side-by-side comparison between published and draft framework."""
-    resolved_pixel, role_id, published_rows, published_version = _resolve_framework_context(db, pixel_id)
+    resolved_pixel, role_id, published_rows, published_version = _resolve_framework_context(db, pixel_id, user)
 
     draft = db.execute(
         select(FrameworkDraft).where(
@@ -105,6 +115,12 @@ def get_framework_diff(db: Session, pixel_id: str, user: User | None = None) -> 
                 FrameworkDraft.status == "DRAFT",
             )
         ).scalars().first()
+
+    if draft and user and user.role not in ("platform_admin", "super_admin"):
+        if draft.company_id and draft.company_id != user.company_id:
+            raise HTTPException(404, "Framework not found")
+        if user.role not in ("org_admin", "hr_admin", "expert") and draft.author_id != user.id:
+            draft = None
 
     if not draft:
         # Return clean diff with no pending changes
@@ -190,7 +206,7 @@ def save_framework_draft(
     user: User | None = None,
 ) -> dict[str, Any]:
     """Create or update pending draft modifications for a framework."""
-    resolved_pixel, role_id, published_rows, published_version = _resolve_framework_context(db, pixel_id)
+    resolved_pixel, role_id, published_rows, published_version = _resolve_framework_context(db, pixel_id, user)
 
     draft = db.execute(
         select(FrameworkDraft).where(
@@ -201,7 +217,11 @@ def save_framework_draft(
 
     author_name = user.full_name if user and hasattr(user, "full_name") else (user.email if user else "HR Admin")
     author_id = user.id if user else None
-    company_id = user.company_id if user else None
+    role = db.get(JobRole, role_id) if role_id else None
+    company_id = role.company_id if role else (user.company_id if user else None)
+    if draft and draft.company_id and user and user.role not in ("platform_admin", "super_admin"):
+        if user.company_id != draft.company_id:
+            raise HTTPException(404, "Framework not found")
 
     if not draft:
         draft = FrameworkDraft(

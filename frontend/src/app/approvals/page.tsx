@@ -36,7 +36,7 @@ export default function ApprovalsPage() {
     <main className="mx-auto max-w-5xl space-y-6">
       <header>
         <h1 className="text-2xl font-bold tracking-tight">Platform Governance</h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">Open the review queue for the proposal you need to decide.</p>
+        <p className="mt-1 text-sm text-[#9CA3AF]">Open the review queue for the proposal you need to decide.</p>
       </header>
       {workspaces.length === 0 ? (
         <p role="status" className="rounded-xl border p-5 text-sm">No review workspaces are available for this account.</p>
@@ -49,7 +49,7 @@ export default function ApprovalsPage() {
                 <h2 className="mt-3 flex items-center justify-between gap-2 font-semibold">
                   {title}<ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-300" />
                 </h2>
-                <p className="mt-2 text-sm text-slate-600 dark:text-zinc-400">{description}</p>
+                <p className="mt-2 text-sm text-[#9CA3AF]">{description}</p>
               </Link>
             </li>
           ))}

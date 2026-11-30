@@ -64,6 +64,58 @@ CAREER_LEVEL_RANKS: dict[str, int] = {
 }
 
 
+def create_career_move_proposal(
+    db: Session,
+    employee: Employee,
+    target: JobRole,
+    actor_user_id: int,
+    *,
+    effective_date: date | None = None,
+    notes: str | None = None,
+    readiness: EmployeeReadinessOut | None = None,
+    reuse_active: bool = False,
+) -> CareerMoveDecision:
+    source = db.get(JobRole, employee.role_id)
+    if source is None or source.company_id != employee.company_id or target.company_id != employee.company_id:
+        raise ValueError("The current and target roles must belong to the employee's organisation")
+    if reuse_active:
+        db.execute(select(Employee.id).where(Employee.id == employee.id).with_for_update())
+        existing = db.scalar(select(CareerMoveDecision).where(
+            CareerMoveDecision.employee_id == employee.id, CareerMoveDecision.company_id == employee.company_id,
+            CareerMoveDecision.from_role_id == source.id, CareerMoveDecision.to_role_id == target.id,
+            CareerMoveDecision.decision_status.in_(("PROPOSED", "MANAGER_RECOMMENDED")),
+        ).order_by(CareerMoveDecision.created_at.desc(), CareerMoveDecision.id))
+        if existing is not None:
+            return existing
+    if readiness is None:
+        readiness = calculate_employee_readiness(db, employee.id, target.id)
+    source_rank = CAREER_LEVEL_RANKS.get(source.career_level.lower().strip(), 3)
+    target_rank = CAREER_LEVEL_RANKS.get(target.career_level.lower().strip(), 3)
+    path_id = db.scalar(select(CareerPath.id).where(
+        CareerPath.company_id == employee.company_id,
+        CareerPath.from_role_id == source.id,
+        CareerPath.to_role_id == target.id,
+        CareerPath.status == "Published",
+    ).order_by(CareerPath.id))
+    decision = CareerMoveDecision(
+        id=f"CMD-{uuid.uuid4().hex[:16].upper()}",
+        company_id=employee.company_id,
+        employee_id=employee.id,
+        from_role_id=source.id,
+        to_role_id=target.id,
+        career_path_id=path_id,
+        decision_status="PROPOSED",
+        is_skip_level_or_track_change=target_rank - source_rank >= 2 or source.job_family != target.job_family,
+        proposed_by_user_id=actor_user_id,
+        readiness_percentage=readiness.share_met_percent,
+        readiness_band=readiness.readiness_band,
+        effective_date=effective_date,
+        notes=notes,
+    )
+    db.add(decision)
+    return decision
+
+
 def get_or_create_mobility_settings(
     db: Session, company_id: str, *, persist_defaults: bool = True,
 ) -> CompanyMobilitySettings:
@@ -499,16 +551,21 @@ def create_learning_plan_from_readiness_gaps(
     target_role_id: str,
     user_id: int | None = None,
     aspiration_type: str = "PRIMARY",
+    *,
+    readiness: EmployeeReadinessOut | None = None,
+    commit: bool = True,
+    plan_type: str = "role_elevation",
 ) -> LearningPlan:
     """Send target role skill gaps to Development Planning (Module 11) (CM-15).
 
     Isolates PRIMARY vs SECONDARY aspiration plans and avoids destructive overwrites.
     """
-    readiness = calculate_employee_readiness(db, employee_id, target_role_id)
+    if readiness is None:
+        readiness = calculate_employee_readiness(db, employee_id, target_role_id)
     target_role = db.execute(select(JobRole).where(JobRole.id == target_role_id)).scalar_one_or_none()
     employee = db.execute(select(Employee).where(Employee.id == employee_id)).scalar_one_or_none()
 
-    if not target_role or not employee:
+    if not target_role or not employee or target_role.company_id != employee.company_id:
         raise ValueError(f"Role {target_role_id} or Employee {employee_id} not found")
 
     gap_skills = [
@@ -536,6 +593,7 @@ def create_learning_plan_from_readiness_gaps(
         select(LearningPlan).where(
             LearningPlan.employee_id == employee_id,
             LearningPlan.target_role_id == target_role_id,
+            LearningPlan.plan_type == plan_type,
             LearningPlan.status.in_(["in_progress", "draft"]),
         )
     ).scalars().first()
@@ -593,7 +651,7 @@ def create_learning_plan_from_readiness_gaps(
             company_id=employee.company_id,
             employee_id=employee_id,
             title=f"Career Mobility Plan: {target_role.job_title}",
-            plan_type="role_elevation",
+            plan_type=plan_type,
             target_role_id=target_role_id,
             target_role_title=target_role.job_title,
             status="in_progress",
@@ -627,8 +685,11 @@ def create_learning_plan_from_readiness_gaps(
             )
             db.add(item)
 
-    db.commit()
-    db.refresh(plan)
+    if commit:
+        db.commit()
+        db.refresh(plan)
+    else:
+        db.flush()
     return plan
 
 

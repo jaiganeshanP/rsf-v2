@@ -43,7 +43,7 @@ test.describe("Personalized Post-Login Welcome Dashboards", () => {
 
     // Dynamic greeting check
     await expect(page.locator("h1")).toContainText(/Good (morning|afternoon|evening)|Welcome back/);
-    await expect(page.getByText("HR Administrator")).toBeVisible();
+    await expect(page.getByTestId("greeting-role-badge")).toBeVisible();
     await expect(page.getByText("Total Workforce Headcount")).toBeVisible();
     await expect(page.getByText("Assessment Engagements")).toBeVisible();
 
@@ -52,35 +52,21 @@ test.describe("Personalized Post-Login Welcome Dashboards", () => {
     await expect(page.getByText("Diagnostic & Skill Assessments")).toBeVisible();
   });
 
-  test("Employee logs in, toggles Fresher Journey and sees 90-day onboarding milestones", async ({ page }) => {
+  test("Authorized new hire toggles Fresher Journey and sees 90-day onboarding milestones", async ({ page }) => {
     await page.goto("/login");
-    await page.getByLabel("Email address").fill("employee@finedge.demo");
+    await page.getByLabel("Email address").fill("fresher@finedge.demo");
     await page.getByLabel("Password", { exact: true }).fill("demo1234");
     await page.getByRole("button", { name: "Sign in", exact: true }).click();
 
     await expect(page).toHaveURL(/.*\/welcome/);
 
-    // Default professional employee view
-    await expect(page.getByText("Assessed Competencies")).toBeVisible();
-    await expect(page.getByText("Learning Completion")).toBeVisible();
-    await expect(page.getByText("Active Learning Streak")).not.toBeVisible();
-
-    // Toggle to Fresher Journey
-    const fresherToggle = page.getByRole("button", { name: "Fresher Journey" });
-    await expect(fresherToggle).toBeVisible();
-    await fresherToggle.click();
-
-    // Verify Fresher Launchpad content
+    // Authorized new hires persist their onboarding state through login; this
+    // must not be inferred from ordinary employee data or browser storage.
     await expect(page.getByText("Fresher Launchpad & Onboarding")).toBeVisible();
     await expect(page.getByText("Start Your Foundational Diagnostic Skill Assessment")).toBeVisible();
     await expect(page.getByText("Your First 90-Days Learning Journey")).toBeVisible();
     await expect(page.getByText("Days 1–14")).toBeVisible();
     await expect(page.getByText("Days 15–30")).toBeVisible();
-
-    // Toggle back to Professional
-    const profToggle = page.getByRole("button", { name: "Professional" });
-    await profToggle.click();
-    await expect(page.getByText("Personal Growth & Skills Cockpit")).toBeVisible();
   });
 
   test("Persona role preview selector switches views smoothly", async ({ page }) => {

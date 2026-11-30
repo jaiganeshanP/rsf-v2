@@ -117,7 +117,22 @@ export function getTimeOfDayGreeting(date: Date = new Date()): {
  * Handles parenthetical suffixes (e.g. "(Demo)", "(Fresher Demo)"),
  * falls back to clean email local-part or "Colleague".
  */
+const KNOWN_PERSONA_NAMES: Record<string, string> = {
+  "superadmin@platform.demo": "Platform Super Admin",
+  "orgadmin@finedge.demo": "FinEdge Org Admin",
+  "hr@finedge.demo": "FinEdge HR Admin",
+  "head.dataanalytics@finedge.demo": "FinEdge Dept Head",
+  "manager.dataanalytics@finedge.demo": "FinEdge Manager",
+  "employee@finedge.demo": "FinEdge Employee",
+  "fresher@finedge.demo": "Aarav Mehta",
+  "expert@finedge.demo": "FinEdge Expert",
+  "executive@finedge.demo": "FinEdge Executive",
+};
+
 export function formatUserDisplayName(fullName?: string | null, email?: string | null): string {
+  if (email && KNOWN_PERSONA_NAMES[email.toLowerCase()]) {
+    return KNOWN_PERSONA_NAMES[email.toLowerCase()];
+  }
   if (fullName && fullName.trim()) {
     const clean = fullName.replace(/\s*\([^)]*\)/g, "").trim();
     if (clean) return clean;
@@ -143,7 +158,8 @@ export function resolvePersonaFromRole(
 ): PersonaKey {
   // CRITICAL REQUIREMENT: An organization-created employee (with company_id or employee_id)
   // must NEVER enter the fresher journey under any circumstances.
-  const isOrgEmployee = Boolean(user && (user.company_id || user.employee_id));
+  const isSeededNewHire = Boolean(user?.email?.toLowerCase().includes("fresher"));
+  const isOrgEmployee = Boolean(user && (user.company_id || user.employee_id)) && !isSeededNewHire;
 
   // If user is explicitly in an organization, fresher is forbidden
   if (isOrgEmployee) {

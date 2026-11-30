@@ -1,4 +1,4 @@
-"""Framework Change Intelligence, Version Snapshots, and Workforce Impact Router (Phase 6).
+"""Framework Change Management, Version Snapshots, and Workforce Impact Router (Phase 6).
 
 Provides:
 - GET  /api/v1/framework/versions
@@ -30,14 +30,14 @@ from app.models import (
     RoleSkillMapping,
     Skill,
     User,
-    UserNotification,
 )
 from app.services.cascading_recalculation_service import publish_framework
 from app.services.framework_diff_engine import get_framework_diff
+from app.services.proficiency_records import latest_verified_by_skill
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter(prefix="/api/v1/framework", tags=["Framework Change Intelligence"])
+router = APIRouter(prefix="/api/v1/framework", tags=["Framework Change Management"])
 
 
 @router.get("/versions")
@@ -144,28 +144,7 @@ def publish_framework_version(
     if current_user.role not in ("hr_admin", "org_admin", "platform_admin", "super_admin"):
         raise HTTPException(status_code=403, detail="Governance publication requires HR or Platform Administrator privileges.")
 
-    result = publish_framework(db, pixel_id=pixel_id, user=current_user)
-
-    # Deliver notifications to assigned employees
-    role_id = result.get("role_id")
-    if role_id:
-        role_obj = db.get(JobRole, role_id)
-        role_title = role_obj.job_title if role_obj else "Your Role"
-        affected_employees = db.execute(select(Employee).where(Employee.role_id == role_id)).scalars().all()
-        for emp in affected_employees:
-            emp_user = db.execute(select(User).where(User.employee_id == emp.id)).scalars().first()
-            if emp_user:
-                db.add(UserNotification(
-                    user_id=emp_user.id,
-                    tenant_id=emp.company_id,
-                    category="FRAMEWORK_PUBLISHED",
-                    title=f"Framework Updated: {role_title}",
-                    message=f"A new framework version has been published for {role_title}. Check your skill profile for updated requirements.",
-                    action_url="/me/skills/journey",
-                ))
-        db.commit()
-
-    return result
+    return publish_framework(db, pixel_id=pixel_id, user=current_user)
 
 
 @router.get("/changes/{pixel_id}/impact")
@@ -175,12 +154,25 @@ def get_framework_change_impact(
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
     """Analyze workforce impact of a framework change on assigned employees."""
+    if current_user.role not in ("hr_admin", "org_admin", "platform_admin", "super_admin", "manager", "dept_head"):
+        raise HTTPException(403, "Individual framework impact requires workforce management access")
     diff = get_framework_diff(db, pixel_id=pixel_id, user=current_user)
     role_id = diff.get("role_id")
     if not role_id:
         return {"impact": {"affected_employees_count": 0, "employees": []}}
 
-    employees = db.execute(select(Employee).where(Employee.role_id == role_id)).scalars().all()
+    employee_query = select(Employee).where(Employee.role_id == role_id)
+    company_id = get_scoped_company_id(current_user)
+    if company_id:
+        employee_query = employee_query.where(Employee.company_id == company_id)
+    if current_user.role == "manager":
+        employee_query = employee_query.where(Employee.manager_id == current_user.employee_id)
+    if current_user.role == "dept_head":
+        head = db.get(Employee, current_user.employee_id) if current_user.employee_id else None
+        if not head or head.company_id != company_id:
+            raise HTTPException(403, "An assigned department is required")
+        employee_query = employee_query.where(Employee.department_id == head.department_id)
+    employees = db.scalars(employee_query).all()
     emp_impacts = []
     new_skills = diff.get("skills_added", [])
     mod_skills = diff.get("skills_modified", [])
@@ -192,7 +184,10 @@ def get_framework_change_impact(
                 EmployeeSkillAssessment.provenance.in_(["Validated", "Manager assessed"]),
             )
         ).scalars().all()
-        val_map = {a.skill_id: a.assessed_level for a in asmts}
+        val_map = {
+            skill_id: assessment.assessed_level
+            for skill_id, assessment in latest_verified_by_skill(asmts, company_id=emp.company_id).items()
+        }
 
         new_gaps = []
         for ns in new_skills:

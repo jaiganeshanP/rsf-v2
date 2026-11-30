@@ -108,3 +108,11 @@ Fully verified implementation requirements: **29/98 = 29.6%**. Verification here
 | SA-05 | A configurable table maps sample trend labels to Module 18 labels. | Not built | importer.py; test_importer.py, test_postgres_integration.py; reference-database-inventory.json and TC01/16. |
 
 Remaining nonfunctional checks: production load, disaster recovery, penetration testing, retention/deletion, accessibility audit, external-provider contracts and connector operations were not certified. Schema drift is a failed migration-integrity gate. No 100% completion claim is justified.
+
+## 30 November 2026 closure evidence
+
+FR-024 now has a passing authenticated browser check for HRMS/LMS contract discovery and organization integration status, superseding the historical “Not built” marker for those capabilities. External connector operation remains open. CM-11 has a passing browser check of published and undefined FinEdge role pairs, a passing non-blocking advisory using the real readiness API payload in a controlled aspiration, and visible development-plan actions. The broader regression gates remain open.
+
+## 30 November 2026 local runtime follow-up
+
+The framework generation requirement has new evidence for actual local inference, structured output, canonical and Pixel ID persistence, measured provider telemetry, and PostgreSQL reuse. The browser follow-up exercised the newer Pixel Courses inventory. Migration parity, live OpenRouter fallback, and the outstanding full-suite failures remain acceptance gates.

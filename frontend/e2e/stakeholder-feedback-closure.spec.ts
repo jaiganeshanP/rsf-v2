@@ -6,11 +6,12 @@ test.describe("Stakeholder Feedback Closure Verification Suite", () => {
 
   test("1. HR Role Explorer navigation, search .NET Developer & Draft workflow", async ({ page }) => {
     // Login as HR Admin
-    await page.goto("http://localhost:3000/login");
+    await page.goto("/login");
     await page.fill('input[type="email"], input[name="email"]', "hr@finedge.demo");
     await page.fill('input[type="password"], input[name="password"]', "demo1234");
     await page.click('button[type="submit"]');
     await page.waitForURL("**/welcome", { timeout: 15000 });
+    await page.getByRole("button", { name: "Skip tutorial tour", exact: true }).click();
 
     // Verify Role Explorer is present in navigation
     const roleExplorerLink = page.locator('aside a:has-text("Role Explorer"), nav a:has-text("Role Explorer")').first();
@@ -41,14 +42,23 @@ test.describe("Stakeholder Feedback Closure Verification Suite", () => {
 
   test("2. Framework Table displays Requirement Type (Mandatory vs Preferred)", async ({ page }) => {
     // Login as Super Admin or HR Admin
-    await page.goto("http://localhost:3000/login");
+    await page.goto("/login");
     await page.fill('input[type="email"], input[name="email"]', "superadmin@platform.demo");
     await page.fill('input[type="password"], input[name="password"]', "demo1234");
     await page.click('button[type="submit"]');
     await page.waitForURL("**/welcome", { timeout: 15000 });
+    await page.getByRole("button", { name: "Skip tutorial tour", exact: true }).click();
 
-    // Visit .NET Developer framework
-    await page.goto("http://localhost:3000/frameworks/TEMP-FW-75AB3C");
+    const token = await page.evaluate(() => localStorage.getItem("rsf_access_token"));
+    const response = await page.request.post("/api/v1/frameworks/generate", {
+      headers: { Authorization: `Bearer ${token}` },
+      data: { job_role: "SEO Analyst", experience_level: "Fresher" },
+    });
+    expect(response.ok(), await response.text()).toBeTruthy();
+    const framework = await response.json();
+    expect(framework.status).toBe("ok");
+    expect(framework.framework_pixel_id).toMatch(/^TEMP-FW-/);
+    await page.goto(`/frameworks/${encodeURIComponent(framework.framework_pixel_id)}`);
     await page.waitForSelector("table", { timeout: 15000 });
 
     // Verify Requirement Type column header is present
@@ -61,19 +71,20 @@ test.describe("Stakeholder Feedback Closure Verification Suite", () => {
     const preferredBadge = page.locator('td span:has-text("Preferred")').first();
     await expect(preferredBadge).toBeVisible();
 
-    await page.screenshot({ path: path.join(EVIDENCE_DIR, "stakeholder-dotnet-framework-mandatory-preferred.png"), fullPage: true });
+    await page.screenshot({ path: path.join(EVIDENCE_DIR, "stakeholder-framework-mandatory-preferred.png"), fullPage: true });
   });
 
   test("3. Career Pathway Logic & Non-Blocking CM-11 Proof", async ({ page }) => {
     // Login as Employee
-    await page.goto("http://localhost:3000/login");
+    await page.goto("/login");
     await page.fill('input[type="email"], input[name="email"]', "employee@finedge.demo");
     await page.fill('input[type="password"], input[name="password"]', "demo1234");
     await page.click('button[type="submit"]');
     await page.waitForURL("**/welcome", { timeout: 15000 });
+    await page.getByRole("button", { name: "Skip tutorial tour", exact: true }).click();
 
     // Visit Career Navigator
-    await page.goto("http://localhost:3000/mobility");
+    await page.goto("/mobility");
     await page.waitForSelector("text=Recorded Career Aspirations", { timeout: 15000 });
 
     // Verify Primary: 9.1% with Defined Path

@@ -35,7 +35,7 @@ def test_dedicated_local_resolution_ignores_stale_cloud_defaults(monkeypatch, pr
     assert config["base_url"] == "http://127.0.0.1:11434/v1"
     assert config["model"] == "qwen2.5:1.5b"
     assert config["api_key"] == "ollama-local"
-    assert config["max_tokens"] == 512
+    assert config["max_tokens"] == 4096
     assert config["max_retries"] == 1
 
 
@@ -63,7 +63,7 @@ def test_foreman_context_or_selected_id_generates_pending_draft(gen_client, monk
         context = json.loads(body["messages"][1]["content"])
         assert context["job_role"] == "Manufacturing Production Foreman"
         assert context["allow_unverified_proposals"] is True
-        assert "exactly 5" in body["messages"][0]["content"]
+        assert "Cover the occupation's responsibilities" in body["messages"][0]["content"]
         return httpx.Response(200, request=httpx.Request("POST", url), json={"choices":[{"message":{"content":json.dumps([draft()])}}]})
     monkeypatch.setattr("app.ai.provider.httpx.post", invoke)
     monkeypatch.setattr("app.services.framework_generator.get_llm_provider", lambda:p)

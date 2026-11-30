@@ -69,14 +69,14 @@ export default function SkillJourneyPage() {
         <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
           <Link href="/me" className="hover:text-indigo-600">My Dashboard</Link>
           <ChevronRight className="h-3 w-3" />
-          <span className="text-slate-800 dark:text-zinc-200">Skill Journey</span>
+          <span className="text-[#F3F4F6]">Skill Journey</span>
         </div>
         <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
+            <h1 className="text-2xl font-bold tracking-tight text-[#F3F4F6]">
               My Skill Journey
             </h1>
-            <p className="text-sm text-slate-500 dark:text-zinc-400">
+            <p className="text-sm text-[#9CA3AF]">
               Your chronological, immutable record of validated skill development and proficiency progressions.
             </p>
           </div>
@@ -183,7 +183,7 @@ export default function SkillJourneyPage() {
                   className={`group relative cursor-pointer rounded-xl border bg-white p-5 shadow-sm transition hover:border-indigo-400 hover:shadow-md dark:bg-zinc-900 ${
                     isSelected
                       ? "border-indigo-600 ring-2 ring-indigo-500/20 dark:border-indigo-500"
-                      : "border-slate-200 dark:border-zinc-800"
+                      : "border-white/10"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-4">
@@ -204,7 +204,7 @@ export default function SkillJourneyPage() {
                           </span>
                         )}
                       </div>
-                      <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+                      <p className="mt-1 text-xs text-[#9CA3AF]">
                         Required Level: <span className="font-semibold text-slate-700 dark:text-zinc-300">L{item.required_level}</span>
                       </p>
                     </div>
@@ -250,7 +250,7 @@ export default function SkillJourneyPage() {
                   </div>
 
                   {/* Evidence & Approver Details */}
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-zinc-400">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#9CA3AF]">
                     <div className="flex items-center gap-1.5">
                       <UserCheck className="h-3.5 w-3.5 text-slate-400" />
                       <span>Approved by: {item.approved_by || "Verified Manager"}</span>
@@ -278,7 +278,7 @@ export default function SkillJourneyPage() {
           <div className="sticky top-20 rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-zinc-800">
               <History className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-              <h2 className="text-sm font-bold text-slate-900 dark:text-zinc-100">
+              <h2 className="text-sm font-bold text-[#F3F4F6]">
                 Detailed Audit Log
               </h2>
             </div>
@@ -298,7 +298,7 @@ export default function SkillJourneyPage() {
                       skillHistory.history.map((record: any, i: number) => (
                         <div key={record.id || i} className="relative pl-5 border-l-2 border-indigo-200 dark:border-indigo-800 pb-2">
                           <div className="absolute -left-[5px] top-1 h-2 w-2 rounded-full bg-indigo-600" />
-                          <p className="text-xs font-bold text-slate-800 dark:text-zinc-200">
+                          <p className="text-xs font-bold text-[#F3F4F6]">
                             {record.previous_level !== null ? `L${record.previous_level}` : "Unrated"} &rarr; L{record.new_level}
                           </p>
                           <p className="text-[11px] text-slate-500 mt-0.5">
@@ -318,7 +318,7 @@ export default function SkillJourneyPage() {
             ) : (
               <div className="py-12 text-center">
                 <History className="mx-auto h-8 w-8 text-slate-300 dark:text-zinc-700" />
-                <p className="mt-2 text-xs font-medium text-slate-600 dark:text-zinc-400">
+                <p className="mt-2 text-xs font-medium text-[#9CA3AF]">
                   Select any skill from the list
                 </p>
                 <p className="text-[11px] text-slate-400">

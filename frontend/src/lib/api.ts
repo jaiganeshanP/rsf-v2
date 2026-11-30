@@ -181,6 +181,7 @@ export type AssessmentHistoryPageOut = components["schemas"]["AssessmentHistoryP
 export type CreateAssessmentRequest = components["schemas"]["CreateAssessmentRequest"];
 export type AssessmentCreatedOut = components["schemas"]["AssessmentCreatedOut"];
 export interface AIKnowledgeRegistrySummaryOut {
+  usage_by_feature: Record<string, { input_tokens: number; output_tokens: number; total_tokens: number }>;
   total_records: number;
   all_sources_count: number;
   imported_count: number;
@@ -390,6 +391,7 @@ export interface CareerReadinessSkillItem {
   status: string;
   provenance?: string | null;
   evidence?: string | null;
+  recommended_courses?: PixelCourseMappingOut[];
 }
 
 export interface CareerReadinessOut {
@@ -2474,8 +2476,116 @@ export const api = {
       }),
     myApplications: () =>
       apiFetch<{ applications: any[] }>("/api/v1/internal-jobs/my-applications"),
+    postingApplications: (postingId: number) =>
+      apiFetch<{ applications: InternalJobApplicationReview[] }>(`/api/v1/internal-jobs/${postingId}/applications`),
+    decideApplication: (applicationId: number, decision: string, notes: string) =>
+      apiFetch<{ status: string; transfer_decision_id: string | null }>(
+        `/api/v1/internal-jobs/applications/${applicationId}/decision`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ decision, hr_notes: notes || null }),
+        },
+      ),
+  },
+
+  pixelCourses: {
+    getStatus: () => apiFetch<PixelCoursesStatusOut>("/api/v1/pixel-courses/status"),
+    getReels: (category?: string, limit: number = 30) => {
+      const params = new URLSearchParams();
+      if (category && category !== "all") params.set("category", category);
+      params.set("limit", limit.toString());
+      return apiFetch<PixelEducationalReelOut[]>(`/api/v1/pixel-courses/reels?${params.toString()}`);
+    },
+    getCoursesBySkill: (skillId: string) =>
+      apiFetch<PixelCourseMappingOut[]>(`/api/v1/pixel-courses/courses/by-skill/${encodeURIComponent(skillId)}`),
+    syncSkills: () =>
+      apiFetch<PixelCoursesSyncHistoryOut>("/api/v1/pixel-courses/skills/sync", {
+        method: "POST",
+      }),
+    syncReels: (categories?: string[]) => {
+      const params = new URLSearchParams();
+      if (categories && categories.length > 0) {
+        categories.forEach((c) => params.append("categories", c));
+      }
+      const qs = params.toString() ? `?${params.toString()}` : "";
+      return apiFetch<PixelCoursesSyncHistoryOut>(`/api/v1/pixel-courses/reels/sync${qs}`, {
+        method: "POST",
+      });
+    },
+    importReels: (reels: Array<{ reel_id: string; [key: string]: unknown }>) =>
+      apiFetch<PixelCoursesSyncHistoryOut>("/api/v1/pixel-courses/reels/import", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reels }),
+      }),
+    getSyncHistory: (limit: number = 50) =>
+      apiFetch<PixelCoursesSyncHistoryOut[]>(`/api/v1/pixel-courses/sync-history?limit=${limit}`),
   },
 };
+
+export interface PixelEducationalReelOut {
+  id: number;
+  reel_id: string;
+  reel_url: string;
+  category: string;
+  description?: string | null;
+  view_count?: number | null;
+  base_language?: string | null;
+}
+
+export interface PixelCourseMappingOut {
+  id: number;
+  skill_id: string;
+  skill_name: string;
+  external_course_id: string;
+  course_title: string;
+  course_url: string;
+  course_source: string;
+  course_description?: string | null;
+  difficulty_level?: string | null;
+  average_rating?: number | null;
+  duration_minutes?: number | null;
+  view_count?: number | null;
+}
+
+export interface PixelCoursesSyncHistoryOut {
+  id: number;
+  company_id?: string | null;
+  triggered_by_user_id?: number | null;
+  sync_type: string;
+  total_records: number;
+  created_count: number;
+  skipped_count: number;
+  failed_count: number;
+  status: string;
+  error_details?: string | null;
+  started_at: string;
+  completed_at?: string | null;
+}
+
+export interface PixelCoursesStatusOut {
+  is_configured: boolean;
+  base_url: string;
+  client_id_masked: string;
+  origin: string;
+  total_cached_courses: number;
+  total_cached_reels: number;
+  last_sync_at?: string | null;
+  last_sync_status?: string | null;
+  supported_reel_categories: string[];
+}
+
+export interface InternalJobApplicationReview {
+  id: number;
+  employee_name: string;
+  status: string;
+  notes: string | null;
+  hr_notes: string | null;
+  match_readiness_percent: number | null;
+  transfer_decision_id: string | null;
+  transfer_status: string | null;
+}
 
 export interface ValidatedEmployeeSkillOut {
   skill_id: string;

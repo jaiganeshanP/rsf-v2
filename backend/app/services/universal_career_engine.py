@@ -2166,15 +2166,16 @@ def calculate_universal_skill_gap(
             if name:
                 user_skill_map[name] = prof
 
-    # Parse resume text if provided
+    # A resume can suggest skills to validate, but cannot establish proficiency.
+    resume_skill_ids = set()
     if resume_text:
-        text_lower = resume_text.lower()
-        for sk in target_skills:
-            sk_name = sk.canonical_name.lower()
-            aliases = [a.lower() for a in (sk.aliases_json or [])]
-            if sk_name in text_lower or any(a in text_lower for a in aliases if len(a) > 2):
-                if sk_name not in user_skill_map:
-                    user_skill_map[sk_name] = 2  # Inferred working proficiency
+        for skill in target_skills:
+            terms = [skill.canonical_name, *(skill.aliases_json or [])]
+            if any(
+                re.search(rf"(?<!\w){re.escape(term.strip())}(?!\w)", resume_text, re.IGNORECASE)
+                for term in terms if term.strip()
+            ):
+                resume_skill_ids.add(skill.skill_uid)
 
     demonstrated = []
     missing_mandatory = []
@@ -2198,6 +2199,7 @@ def calculate_universal_skill_gap(
             "required_proficiency": sk.proficiency_level,
             "definition": sk.definition,
             "practical_task": sk.practical_task,
+            "resume_evidence_unverified": sk.skill_uid in resume_skill_ids,
         }
 
         if user_prof is not None:
@@ -2220,7 +2222,12 @@ def calculate_universal_skill_gap(
     total_req = len(target_skills)
     demonstrated_count = len(demonstrated)
     partial_count = len(elevation_needed) * 0.5
-    readiness_pct = round(((demonstrated_count + partial_count) / max(1, total_req)) * 100, 1)
+    has_declared_evidence = bool(demonstrated or elevation_needed)
+    readiness_pct = (
+        round(((demonstrated_count + partial_count) / total_req) * 100, 1)
+        if has_declared_evidence and total_req
+        else None
+    )
 
     # Experience gaps & recommendations
     experience_gaps = []
@@ -2244,8 +2251,12 @@ def calculate_universal_skill_gap(
         qualifications_needed_json=[],
         experience_gaps_json=experience_gaps,
         learning_sequence_json=learning_sequence,
-        readiness_pct=readiness_pct,
-        evidence_summary=f"Evaluated against {total_req} validated criteria for {role.canonical_name} ({target_level}).",
+        readiness_pct=readiness_pct if readiness_pct is not None else 0.0,
+        evidence_summary=(
+            f"Self-assessed estimate against {total_req} criteria for {role.canonical_name} ({target_level})."
+            if has_declared_evidence
+            else "Readiness unavailable because no proficiency evidence was supplied for the target role."
+        ),
     )
     db.add(record)
     db.commit()
@@ -2257,6 +2268,8 @@ def calculate_universal_skill_gap(
         "current_level": current_level,
         "target_level": target_level,
         "readiness_pct": readiness_pct,
+        "readiness_basis": "self_declared" if has_declared_evidence else None,
+        "resume_evidence_skill_ids": sorted(resume_skill_ids),
         "demonstrated_skills": demonstrated,
         "missing_mandatory_skills": missing_mandatory,
         "missing_preferred_skills": missing_preferred,

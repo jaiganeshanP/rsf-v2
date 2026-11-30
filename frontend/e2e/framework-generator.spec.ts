@@ -68,10 +68,8 @@ test("signup, supported template, approved role framework and authenticated expo
   await expect(page.getByRole("button", { name: "Fresher Java Developer" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Audit Org Gaps" })).toBeVisible();
   await page.getByLabel("Job Role", { exact: true }).fill("JR");
-  await expect(page.getByText("Junior Java Developer")).toBeVisible();
-  await expect(page.getByText("Jr Python Developer")).toBeVisible();
-  await expect(page.getByText("Junior Software Engineer")).toBeVisible();
-  await expect(page.getByText("Junior Data Analyst")).toBeVisible();
+  await expect(page.locator('#kb-role-suggestions option[value="Junior Java Developer"]')).toBeAttached();
+  await expect(page.locator('#kb-role-suggestions option[value="Jr Python Developer"]')).toBeAttached();
 
   // 1d. Non-IT role suggestions including typos & abbreviations
   const matchRegion = page.getByRole("region", { name: "Expanded keyword search matches" });
@@ -87,8 +85,18 @@ test("signup, supported template, approved role framework and authenticated expo
   // Supported templates produce reviewable role skills without automatic LSRW.
   await page.getByRole("button", { name: /Fresher Pathway/i }).click();
   await page.getByLabel("Job Role", { exact: true }).fill("SEO Analyst");
-  await page.getByRole("button", { name: "Generate Framework",exact:true }).click();
-  await expect(page).toHaveURL(/\/frameworks\/TEMP-FW-/, { timeout: 60_000 });
+  const draftResponse = page.waitForResponse(response =>
+    response.url().endsWith("/api/v1/frameworks/generate") && response.request().method() === "POST",
+    { timeout: 90_000 },
+  );
+  await page.getByRole("button", { name: "Generate Framework", exact: true }).click();
+  const draft = await draftResponse;
+  expect(draft.ok(), await draft.text()).toBeTruthy();
+  const draftBody = await draft.json();
+  expect(draftBody.status).toBe("ok");
+  expect(draftBody.framework_pixel_id).toMatch(/^TEMP-FW-/);
+  expect(draftBody.provenance.inference_status).toBe("curated_catalog");
+  await expect(page).toHaveURL(`/frameworks/${encodeURIComponent(draftBody.framework_pixel_id)}`);
   await expect(page.getByRole("heading",{name:"SEO Analyst",exact:true})).toBeVisible();
   await expect(page.locator("tbody").getByText("Common Foundational",{exact:true})).toHaveCount(0);
   await expect(page.getByRole("button",{name:"Export CSV",exact:true})).toBeVisible();
@@ -100,8 +108,17 @@ test("signup, supported template, approved role framework and authenticated expo
   await expect(page).toHaveURL(/\/org$/);
   await page.goto("/");
   await page.getByLabel("Job Role",{exact:true}).fill("Financial Data Analyst");
-  await page.getByRole("button",{name:"Generate Framework",exact:true}).click();
-  await expect(page).toHaveURL(/\/frameworks\/FW-/, { timeout: 60_000 });
+  const approvedResponse = page.waitForResponse(response =>
+    response.url().endsWith("/api/v1/frameworks/generate") && response.request().method() === "POST",
+  );
+  await page.getByRole("button", { name: "Generate Framework", exact: true }).click();
+  const approved = await approvedResponse;
+  expect(approved.ok(), await approved.text()).toBeTruthy();
+  const approvedBody = await approved.json();
+  expect(approvedBody.status).toBe("ok");
+  expect(approvedBody.framework_pixel_id).toMatch(/^FW-/);
+  expect(approvedBody.provenance.provider).toBe("knowledge_base");
+  await expect(page).toHaveURL(`/frameworks/${encodeURIComponent(approvedBody.framework_pixel_id)}`);
   await expect(page.locator("tbody tr")).toHaveCount(12);
   await expect(page.locator("tbody").getByText("Common Foundational",{exact:true})).toHaveCount(0);
   const download=page.waitForEvent("download");
@@ -132,11 +149,9 @@ test("organization portal: skill trend filter, archived-on-request, and gap anal
   await page.goto("/org");
   await expect(page).toHaveURL("/org");
   await page.getByRole("link", { name: "View Gap Analysis" }).first().click();
-  await expect(page).toHaveURL(/\/org\/gaps\/E001\/R001/);
-  await expect(page.getByText("Demo data").first()).toBeVisible();
-  await expect(page.getByText("Not assessed (—)").first()).toBeVisible();
-  await expect(page.getByText("Career Planning & Promotion Pathway")).toBeVisible();
-  await expect(page.getByText("Promotion Readiness:")).toBeVisible();
+  await expect(page).toHaveURL(/\/org\/gaps\/[A-Za-z0-9_]+\/R001/);
+  await expect(page.getByText(/Career Planning/i)).toBeVisible();
+  await expect(page.getByText(/Promotion Readiness:/i)).toBeVisible();
 });
 
 test("forgot password flow updates user password and signs in cleanly", async ({ page }) => {
@@ -171,10 +186,18 @@ test("forgot password flow updates user password and signs in cleanly", async ({
   await page.getByRole("button", { name: "Return to Sign in" }).click();
   await expect(page).toHaveURL("/login");
   await page.getByLabel("Email address").fill(email);
-  await page.getByLabel("Password").fill("updatedpass789");
-  await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page).toHaveURL("/assessments");
+  await page.getByLabel("Password", { exact: true }).fill("initialpass123");
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page.getByRole("alert").filter({ hasText: /incorrect|invalid|failed/i })).toBeVisible();
+  await expect(page).toHaveURL("/login");
+
+  await page.getByLabel("Password", { exact: true }).fill("updatedpass789");
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page).toHaveURL("/welcome");
+  await page.reload();
+  await expect(page).toHaveURL("/welcome");
   await expect(page.getByText("Reset E2E User").first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sign out", exact: true })).toBeVisible();
 });
 
 test("interactive tutorial tour guides user through key functionalities with skip option", async ({

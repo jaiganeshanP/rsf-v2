@@ -62,6 +62,7 @@ def rbac_env():
             "org_admin": User(email="org_admin@c001.test", full_name="Org Admin", hashed_password="pw", role="org_admin", company_id="C001"),
             # 3. HR Admin
             "hr_admin": User(email="hr_admin@c001.test", full_name="HR Admin", hashed_password="pw", role="hr_admin", company_id="C001"),
+            "hr_checker": User(email="hr_checker@c001.test", full_name="HR Checker", hashed_password="pw", role="hr_admin", company_id="C001"),
             # 4. Manager
             "manager": User(email="mgr@c001.test", full_name="Team Manager", hashed_password="pw", role="manager", company_id="C001", employee_id="EMP-MGR-001"),
             # 5. Employee
@@ -140,8 +141,10 @@ def test_rule_3_hr_admin_authorized_governance_actions(rbac_env):
     )
     assert res_draft.status_code == 200
 
-    # 4. Publish framework (HR Admin has mapping:approve)
-    res_pub = client.post(f"/api/v1/frameworks/{pixel_id}/publish", headers=hr_hdr)
+    # 4. Publish framework (HR Admin has mapping:approve, using independent reviewer under maker-checker governance)
+    hr_checker_token = create_access_token(users["hr_checker"])
+    hr_checker_hdr = {"Authorization": f"Bearer {hr_checker_token}"}
+    res_pub = client.post(f"/api/v1/frameworks/{pixel_id}/publish", headers=hr_checker_hdr)
     assert res_pub.status_code == 200
     assert res_pub.json()["status"] == "PUBLISHED"
 

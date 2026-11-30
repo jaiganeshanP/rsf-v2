@@ -65,3 +65,28 @@ flowchart TD
 - **Relational Integrity:** Foreign keys across `employees`, `job_roles`, `canonical_skills`, `employee_skill_assessments`, and `employee_skill_history`.
 - **Additive History Table:** `employee_skill_history` provides an append-only event stream ensuring historical ratings cannot be lost or destructively overwritten.
 - **ACID Transaction Safeguards:** All approvals execute in atomic transactions—simultaneously updating request state, recording the assessment, and appending to the history ledger.
+
+## Verified local framework routing, 30 November 2026
+
+```mermaid
+flowchart LR
+  Browser --> FastAPI
+  FastAPI --> Authorization
+  Authorization --> Lookup["PostgreSQL framework lookup"]
+  Lookup -->|Reusable authorized framework| Result
+  Lookup -->|Miss| Ollama["Ollama qwen2.5:1.5b"]
+  Ollama -->|Unavailable| OpenRouter["Free OpenRouter fallback"]
+  Ollama --> Validation["Structured validation"]
+  OpenRouter --> Validation
+  Validation --> Persistence["PostgreSQL draft and provenance"]
+  Persistence --> Result
+  Persistence --> Review["Review, approval and publication"]
+```
+
+Local HTTP evidence covers generation, persistence and reuse. The live cloud probe returned HTTP 429.
+
+## Hosting configuration still required
+
+Provision production PostgreSQL, Redis and SMTP during the authorized VPS stage. Replace the development JWT secret and database credentials with managed secrets, configure a separate credential-encryption key, and disable demo accounts, email testing, and reset-link disclosure. Restrict CORS to the company frontend origin. Require verified TLS for external services and keep the local Ollama endpoint private. Configure the company domain, reverse proxy, HTTPS certificates, firewall, monitoring and backup policy on the VPS.
+
+The local SMTP wire test confirmed acceptance by an isolated TCP sink. Authentication rejection and missing-host failure also passed. Company SMTP delivery and the Redis broker remain separate hosting checks. Redis backs the optional collection worker and scheduler, and the main API remains available when Redis is unconfigured.

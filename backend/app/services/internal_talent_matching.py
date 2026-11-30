@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import logging
 from typing import Any
-from sqlalchemy import select, desc
+from sqlalchemy import desc, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.models import (
@@ -175,8 +175,13 @@ def get_verified_learning_for_skill(
 ) -> list[dict[str, Any]]:
     """Retrieve verified authentic learning resources for a skill and proficiency level."""
     stmt = select(LearningResource).where(
-        (LearningResource.skill_name.ilike(f"%{skill_name}%"))
-        | (LearningResource.skill_id == skill_id if skill_id else False)
+        or_(
+            LearningResource.skill_id == skill_id if skill_id else False,
+            LearningResource.skill_id.is_(None) & (func.lower(LearningResource.skill_name) == skill_name.strip().lower()),
+        ),
+        LearningResource.is_official.is_(True),
+        LearningResource.url.startswith("https://"),
+        ~LearningResource.url.startswith("https://learn.roleskillframework.internal/unverified/"),
     ).order_by(LearningResource.is_official.desc(), desc(LearningResource.id))
 
     resources = db.execute(stmt).scalars().all()
@@ -197,22 +202,19 @@ def get_verified_learning_for_skill(
             for r in resources[:3]
         ]
 
-    # Stakeholder requirement: When no specific resource is cataloged, provide verified enterprise learning portal redirection
-    clean_name = skill_name.strip()
-    slug = clean_name.lower().replace(" ", "-").replace("/", "-")
     return [
         {
             "id": 0,
-            "title": f"Enterprise Learning Curriculum: {clean_name}",
+            "title": f"Learning resource unavailable for {skill_name}",
             "resource_type": "Course",
-            "url": f"https://learning.enterprise.demo/courses/{slug}",
-            "provider": "Curated Knowledge Academy",
+            "url": None,
+            "provider": None,
             "target_level": target_level,
-            "estimated_minutes": 90,
+            "estimated_minutes": None,
             "difficulty": "Intermediate" if target_level >= 3 else "Beginner",
-            "is_official": True,
-            "is_available": True,
-            "message": f"Curated curriculum for closing proficiency gap in {clean_name}.",
+            "is_official": False,
+            "is_available": False,
+            "message": "A verified learning resource has not been cataloged.",
         }
     ]
 

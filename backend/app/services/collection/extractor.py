@@ -6,7 +6,6 @@ import re
 from datetime import date, datetime, timezone
 from typing import Any
 
-from app.ai.provider import get_llm_provider
 from app.services.market_research import extract_skills_from_jd
 from app.services.validator import normalize_skill_name
 
@@ -83,9 +82,6 @@ def extract_structured_information(
     default_country: str | None = None,
 ) -> dict[str, Any]:
     """AI-assisted + deterministic extraction that never fabricates missing fields."""
-    settings_provider = get_llm_provider()
-    provider_name = type(settings_provider).__name__
-
     title_raw = (raw_item.get("title") or "").strip() or None
     company_raw = (raw_item.get("company") or "").strip() or None
     location_raw = (raw_item.get("location") or "").strip() or None
@@ -261,7 +257,7 @@ def extract_structured_information(
         "is_potentially_outdated": is_outdated,
         "extraction_confidence": extraction_confidence,
         "explanation": explanation,
-        "ai_provider_used": provider_name,
+        "ai_provider_used": None,
         "content_hash": content_hash,
         "collected_at": datetime.now(timezone.utc),
     }

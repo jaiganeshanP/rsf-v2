@@ -35,7 +35,7 @@ const PROFICIENCY_LEVELS_MAP: Record<number, ProficiencyDetail> = {
     pillClasses: "border-slate-300 bg-slate-100 text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200",
     activeRing: "ring-2 ring-slate-500",
     accentBg: "bg-slate-600",
-    accentText: "text-slate-700 dark:text-slate-300",
+    accentText: "text-[#9CA3AF]",
   },
   2: {
     level: 2,
@@ -116,6 +116,14 @@ function getRowProficiency(row: { required_proficiency?: number | null; required
   const clamped = Math.max(1, Math.min(5, lvl));
   const name = PROFICIENCY_LEVELS_MAP[clamped]?.name ?? "Proficiency";
   return { level: clamped, name };
+}
+
+function requirementOrder(requirement?: string | null) {
+  switch ((requirement || "Mandatory").toLowerCase()) {
+    case "mandatory": return 0;
+    case "preferred": return 1;
+    default: return 2;
+  }
 }
 
 export default function FrameworkResultPage() {
@@ -248,7 +256,7 @@ export default function FrameworkResultPage() {
         return false;
       }
       return true;
-    });
+    }).sort((left, right) => requirementOrder(left.requirement_type) - requirementOrder(right.requirement_type));
   }, [
     query.data?.framework,
     skillQuery,
@@ -350,19 +358,19 @@ export default function FrameworkResultPage() {
             <Lock className="h-5 w-5" />
           </div>
           <div className="space-y-2">
-            <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+            <h1 className="text-xl font-bold text-[#F3F4F6]">
               {pendingRole
                 ? `Sign up to view the “${pendingRole}” framework`
                 : "Sign up to view your Role Skill Framework"}
             </h1>
-            <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+            <p className="text-xs text-[#9CA3AF] leading-relaxed">
               Create a free account or sign in to view the generated competency matrix, required proficiency levels, market signals, and export tools.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
             <Link
               href={signupHref}
-              className="inline-flex items-center justify-center rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-5 py-2.5 text-sm font-bold text-[#302925] shadow-md shadow-[#E6BE8A]/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center justify-center rounded-xl bg-[#6366F1] hover:bg-[#4F46E5] px-5 py-2.5 text-sm font-bold text-[#ffffff] shadow-md shadow-[#6366F1]/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               Create account to view result
             </Link>
@@ -532,7 +540,7 @@ export default function FrameworkResultPage() {
 
       <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F3F4F6]">
             {summary.display_title || (summary.abbreviation ? `${summary.role_name} (${summary.abbreviation})` : summary.role_name)}
           </h1>
           {summary.canonical_role_id && (user?.role === "super_admin" || user?.role === "platform_admin") && (
@@ -541,7 +549,7 @@ export default function FrameworkResultPage() {
             </span>
           )}
           {summary.original_query && summary.original_query.toLowerCase() !== summary.role_name.toLowerCase() && (
-            <span className="text-xs text-slate-500 dark:text-slate-400">
+            <span className="text-xs text-[#9CA3AF]">
               (Search query: &ldquo;{summary.original_query}&rdquo;)
             </span>
           )}
@@ -554,7 +562,7 @@ export default function FrameworkResultPage() {
             </span>
           )}
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#9CA3AF]">
           {summary.canonical_role_id && (user?.role === "super_admin" || user?.role === "platform_admin") && (
             <span className="rounded-md bg-purple-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-purple-700 dark:bg-purple-950/60 dark:text-purple-300">
               Canonical ID: {summary.canonical_role_id}
@@ -599,7 +607,7 @@ export default function FrameworkResultPage() {
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <div>
-            <label htmlFor="tbl-search" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="tbl-search" className="block text-xs font-medium text-[#9CA3AF]">
               Filter Skill / Pixel ID
             </label>
             <input
@@ -613,7 +621,7 @@ export default function FrameworkResultPage() {
           </div>
 
           <div>
-            <label htmlFor="tbl-skill-type" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="tbl-skill-type" className="block text-xs font-medium text-[#9CA3AF]">
               Skill Type
             </label>
             <select
@@ -629,7 +637,7 @@ export default function FrameworkResultPage() {
           </div>
 
           <div>
-            <label htmlFor="tbl-category" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="tbl-category" className="block text-xs font-medium text-[#9CA3AF]">
               Skill Category
             </label>
             <select
@@ -648,7 +656,7 @@ export default function FrameworkResultPage() {
           </div>
 
           <div>
-            <label htmlFor="tbl-level" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="tbl-level" className="block text-xs font-medium text-[#9CA3AF]">
               Required Level
             </label>
             <select
@@ -699,7 +707,7 @@ export default function FrameworkResultPage() {
           </div>
 
           <div>
-            <label htmlFor="tbl-trend" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="tbl-trend" className="block text-xs font-medium text-[#9CA3AF]">
               Skill Trend
             </label>
             <select
@@ -718,7 +726,7 @@ export default function FrameworkResultPage() {
           </div>
 
           <div>
-            <label htmlFor="tbl-origin" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="tbl-origin" className="block text-xs font-medium text-[#9CA3AF]">
               Source
             </label>
             <select
@@ -734,7 +742,7 @@ export default function FrameworkResultPage() {
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#9CA3AF]">
           <div className="flex flex-wrap items-center gap-2">
             <span>
               Showing {filteredRows.length} of {framework.length} skills
@@ -777,15 +785,19 @@ export default function FrameworkResultPage() {
       <section className="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="border-b border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2 dark:border-slate-800">
           <div className="flex flex-wrap items-center gap-3">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-sm font-semibold text-[#F3F4F6]">
               Standardized Role Skill Framework
             </h2>
             <span className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
               {filteredRows.length} {filteredRows.length === 1 ? "skill" : "skills"}
             </span>
+            <span className="text-xs text-slate-600 dark:text-slate-300">
+              {framework.filter((row) => requirementOrder(row.requirement_type) === 0).length} mandatory ·{" "}
+              {framework.filter((row) => requirementOrder(row.requirement_type) === 1).length} preferred
+            </span>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-semibold text-slate-700 dark:text-slate-300">Proficiency Scale:</span>
+            <span className="font-semibold text-[#9CA3AF]">Proficiency Scale:</span>
             {[1, 2, 3, 4, 5].map((lvl) => {
               const info = PROFICIENCY_LEVELS_MAP[lvl];
               const isSelected = levelFilter === info.name;
@@ -827,13 +839,13 @@ export default function FrameworkResultPage() {
                         {lvl} / 5
                       </span>
                     </div>
-                    <p className="mt-1.5 text-[11px] font-semibold text-slate-900 dark:text-white leading-tight">
+                    <p className="mt-1.5 text-[11px] font-semibold text-[#F3F4F6] leading-tight">
                       {info.tagline}
                     </p>
-                    <p className="mt-1 text-[10px] leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p className="mt-1 text-[10px] leading-relaxed text-[#9CA3AF]">
                       {info.description}
                     </p>
-                    <div className="mt-2 flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 pt-1.5 border-t border-slate-100 dark:border-slate-800">
+                    <div className="mt-2 flex items-center justify-between text-[10px] text-[#9CA3AF] pt-1.5 border-t border-slate-100 dark:border-slate-800">
                       <span><strong>Autonomy:</strong> {info.autonomy}</span>
                       <span className="text-indigo-600 dark:text-indigo-400 font-semibold">Click to filter</span>
                     </div>
@@ -860,18 +872,18 @@ export default function FrameworkResultPage() {
               <h3 className="text-xs font-bold text-indigo-950 dark:text-white flex items-center gap-1.5">
                 <BookOpen className="h-4 w-4 text-indigo-600 dark:text-indigo-400" /> Role Skill Knowledge Levels &amp; Proficiency Definitions (1–5)
               </h3>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] text-[#9CA3AF]">
                 Calibrated per role seniority &amp; industry benchmarks
               </span>
             </div>
             <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5 text-xs">
               <div className="rsf-card-lift rounded-lg border border-slate-200 bg-white p-3 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-900 dark:text-white">Level 1 · Foundation</span>
+                  <span className="font-bold text-[#F3F4F6]">Level 1 · Foundation</span>
                   <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">1 / 5</span>
                 </div>
-                <p className="mt-1 text-[11px] font-semibold text-slate-700 dark:text-slate-300">Basic Conceptual Knowledge</p>
-                <p className="mt-1 text-[10px] leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-[11px] font-semibold text-[#9CA3AF]">Basic Conceptual Knowledge</p>
+                <p className="mt-1 text-[10px] leading-relaxed text-[#9CA3AF]">
                   Knows definitions, fundamental syntax, and purpose. Works under direct supervision following step-by-step guidance.
                 </p>
                 <div className="mt-2 text-[10px] text-slate-500 dark:text-slate-500 font-medium">Autonomy: Guided / Supervised</div>
@@ -883,7 +895,7 @@ export default function FrameworkResultPage() {
                   <span className="rounded bg-blue-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-blue-800 dark:bg-blue-900/60 dark:text-blue-200">2 / 5</span>
                 </div>
                 <p className="mt-1 text-[11px] font-semibold text-blue-800 dark:text-blue-300">Working Operational Knowledge</p>
-                <p className="mt-1 text-[10px] leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-[10px] leading-relaxed text-[#9CA3AF]">
                   Applies practical knowledge to execute routine tasks and standard procedures independently. Solves common errors.
                 </p>
                 <div className="mt-2 text-[10px] text-blue-600 dark:text-blue-400 font-medium">Autonomy: Guided Routine Tasks</div>
@@ -895,7 +907,7 @@ export default function FrameworkResultPage() {
                   <span className="rounded bg-emerald-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">3 / 5</span>
                 </div>
                 <p className="mt-1 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300">Full Applied Mastery (Core Standard)</p>
-                <p className="mt-1 text-[10px] leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-[10px] leading-relaxed text-[#9CA3AF]">
                   Thorough end-to-end task execution. Adapts methods to non-standard scenarios, conducts root cause diagnostics autonomously.
                 </p>
                 <div className="mt-2 text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">Autonomy: Fully Autonomous</div>
@@ -907,7 +919,7 @@ export default function FrameworkResultPage() {
                   <span className="rounded bg-indigo-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">4 / 5</span>
                 </div>
                 <p className="mt-1 text-[11px] font-semibold text-indigo-800 dark:text-indigo-300">Deep Technical &amp; Design Mastery</p>
-                <p className="mt-1 text-[10px] leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-[10px] leading-relaxed text-[#9CA3AF]">
                   Handles multi-system complexity, designs architectures, mentors junior colleagues, and optimizes workflow pipelines.
                 </p>
                 <div className="mt-2 text-[10px] text-indigo-700 dark:text-indigo-400 font-medium">Autonomy: Technical Lead / Specialist</div>
@@ -919,7 +931,7 @@ export default function FrameworkResultPage() {
                   <span className="rounded bg-purple-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-purple-800 dark:bg-purple-900/60 dark:text-purple-200">5 / 5</span>
                 </div>
                 <p className="mt-1 text-[11px] font-semibold text-purple-800 dark:text-purple-300">Authoritative Industry Expert</p>
-                <p className="mt-1 text-[10px] leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-[10px] leading-relaxed text-[#9CA3AF]">
                   Sets organizational standards, guides enterprise technology decisions, and drives industry-level innovation.
                 </p>
                 <div className="mt-2 text-[10px] text-purple-700 dark:text-purple-400 font-medium">Autonomy: Strategic Authority</div>
@@ -931,7 +943,7 @@ export default function FrameworkResultPage() {
         {/* Role Perspective Switcher: Restricts internal governance columns for employees */}
         <div className="mb-2 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/80 px-4 py-2.5 text-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-slate-700 dark:text-slate-300">Role Perspective:</span>
+            <span className="font-semibold text-[#9CA3AF]">Role Perspective:</span>
             {isEmployeeView ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2.5 py-0.5 font-bold text-blue-900 dark:bg-blue-950/80 dark:text-blue-300">
                 <span>Employee View</span>
@@ -975,7 +987,7 @@ export default function FrameworkResultPage() {
         {/* Tools vs Practices Segmentation Pills */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-indigo-100 bg-indigo-50/50 px-4 py-2 text-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-slate-700 dark:text-slate-300">Filter Classification:</span>
+            <span className="font-semibold text-[#9CA3AF]">Filter Classification:</span>
             <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 shadow-xs dark:border-slate-700 dark:bg-slate-800">
               <button
                 type="button"
@@ -1052,7 +1064,7 @@ export default function FrameworkResultPage() {
               )}
             </div>
           </div>
-          <span className="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:inline">
+          <span className="text-[11px] text-[#9CA3AF] hidden sm:inline">
             Skills separated into operational <strong className="text-blue-700 dark:text-blue-400 font-semibold">Practices</strong> and underlying <strong className="text-amber-700 dark:text-amber-400 font-semibold">Tools &amp; Utilities</strong>.
           </span>
         </div>
@@ -1160,14 +1172,14 @@ export default function FrameworkResultPage() {
                 <tr>
                   <td
                     colSpan={isEmployeeView ? 17 : hasEvidenceMetrics ? 21 : 18}
-                    className="px-4 py-12 text-center text-slate-500 dark:text-slate-400"
+                    className="px-4 py-12 text-center text-[#9CA3AF]"
                   >
                     <div className="mx-auto max-w-md space-y-3">
                       <p className="font-semibold text-slate-700 dark:text-slate-200">
                         No skills match the active table filters.
                       </p>
                       {levelFilter && (
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                        <p className="text-xs text-[#9CA3AF]">
                           Active Level Filter: <span className="font-semibold text-indigo-600 dark:text-indigo-400">{levelFilter}</span>.
                           {summary.experience_level === "Fresher" && (
                             <span> (Fresher pathways focus on Foundation L1 and Applied Proficiency L2 skills.)</span>
@@ -1225,14 +1237,14 @@ export default function FrameworkResultPage() {
                       data-skill-name={row.skill_name}
                       className="align-top transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50"
                     >
-                      <td className="px-3 py-2.5 font-mono text-[11px] text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                      <td className="px-3 py-2.5 font-mono text-[11px] text-[#9CA3AF] whitespace-nowrap">
                         {row.pixel_id}
                       </td>
-                      <td className="px-3 py-2.5 font-medium text-slate-900 dark:text-white whitespace-nowrap">
+                      <td className="px-3 py-2.5 font-medium text-[#F3F4F6] whitespace-nowrap">
                         {row.role_name}
                       </td>
-                      <td className="px-3 py-2.5 text-slate-700 dark:text-slate-300 whitespace-nowrap">{row.domain}</td>
-                      <td className="px-3 py-2.5 text-slate-700 dark:text-slate-300 whitespace-nowrap">{row.industry}</td>
+                      <td className="px-3 py-2.5 text-[#9CA3AF] whitespace-nowrap">{row.domain}</td>
+                      <td className="px-3 py-2.5 text-[#9CA3AF] whitespace-nowrap">{row.industry}</td>
                       {!isEmployeeView && (
                         <td className="px-3 py-2.5 whitespace-nowrap">
                           {row.approval_id ? (
@@ -1244,13 +1256,13 @@ export default function FrameworkResultPage() {
                           )}
                         </td>
                       )}
-                      <td className="px-3 py-2.5 font-mono text-[11px] text-slate-600 dark:text-slate-400 whitespace-nowrap cursor-help" title={`Skill ID: ${row.skill_id}`}>
+                      <td className="px-3 py-2.5 font-mono text-[11px] text-[#9CA3AF] whitespace-nowrap cursor-help" title={`Skill ID: ${row.skill_id}`}>
                         {row.skill_id}
                       </td>
                       <td className="px-3 py-2.5 whitespace-nowrap">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <span
-                            className="font-semibold text-slate-900 dark:text-white cursor-help hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                            className="font-semibold text-[#F3F4F6] cursor-help hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                             title={`Skill: ${row.skill_name}\nCategory: ${row.skill_category}\nType: ${row.skill_type ?? "Role-Specific"}\nNature: ${classified.nature}\n\nDefinition:\n${row.definition || classified.practice || "Competency requirement for " + row.role_name}`}
                           >
                             {row.skill_name}
@@ -1304,7 +1316,7 @@ export default function FrameworkResultPage() {
                           ))}
                         </div>
                       </td>
-                      <td className="px-3 py-2.5 text-xs text-slate-600 dark:text-slate-400 max-w-sm">
+                      <td className="px-3 py-2.5 text-xs text-[#9CA3AF] max-w-sm">
                         <div
                           className="line-clamp-2 cursor-help"
                           title={`Practice / Workflow Application:\n${classified.practice}`}
@@ -1313,7 +1325,7 @@ export default function FrameworkResultPage() {
                         </div>
                       </td>
                       <td
-                        className="px-3 py-2.5 text-slate-700 dark:text-slate-300 whitespace-nowrap cursor-help"
+                        className="px-3 py-2.5 text-[#9CA3AF] whitespace-nowrap cursor-help"
                         title={`Skill Category: ${row.skill_category}`}
                       >
                         {row.skill_category}
@@ -1369,7 +1381,7 @@ export default function FrameworkResultPage() {
                         const { level: lvl } = getRowProficiency(row);
                         const info = PROFICIENCY_LEVELS_MAP[lvl] || PROFICIENCY_LEVELS_MAP[1];
                         return (
-                          <div className="group/dots relative inline-flex items-center gap-2 font-mono text-xs font-bold text-slate-800 dark:text-slate-200 cursor-help">
+                          <div className="group/dots relative inline-flex items-center gap-2 font-mono text-xs font-bold text-[#F3F4F6] cursor-help">
                             <span className="text-indigo-700 dark:text-indigo-400">{lvl} / 5</span>
                             <div className="flex gap-0.5" aria-hidden="true">
                               {[1, 2, 3, 4, 5].map((blockLvl) => (
@@ -1386,14 +1398,14 @@ export default function FrameworkResultPage() {
 
                             {/* Knowledge Depth Popover on Hover */}
                             <div className="pointer-events-none absolute left-0 top-full z-50 mt-1.5 hidden group-hover/dots:block w-72 max-w-[calc(100vw-2rem)] whitespace-normal [overflow-wrap:anywhere] rounded-lg border border-slate-200 bg-white p-2.5 text-left shadow-xl dark:border-slate-700 dark:bg-slate-900 animate-in fade-in duration-150">
-                              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] font-bold text-slate-900 dark:text-white">
+                              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] font-bold text-[#F3F4F6]">
                                 <span className="min-w-0">Proficiency Score: {lvl} of 5</span>
                                 <span className={`min-w-0 ${info.accentText}`}>{info.name}</span>
                               </div>
-                              <p className="mt-1 text-[10px] text-slate-600 dark:text-slate-400">
+                              <p className="mt-1 text-[10px] text-[#9CA3AF]">
                                 {info.tagline}
                               </p>
-                              <p className="mt-1 font-mono text-[9px] text-slate-500 dark:text-slate-400">
+                              <p className="mt-1 font-mono text-[9px] text-[#9CA3AF]">
                                 Autonomy: {info.autonomy}
                               </p>
                             </div>
@@ -1402,7 +1414,7 @@ export default function FrameworkResultPage() {
                       })()}
                     </td>
                     <td
-                      className="px-3 py-2.5 text-slate-700 dark:text-slate-300 whitespace-nowrap cursor-help"
+                      className="px-3 py-2.5 text-[#9CA3AF] whitespace-nowrap cursor-help"
                       title={`Role Importance: ${row.importance ?? "Standard"}\nSignifies priority weight in competency assessment, JD matching, and hiring.`}
                     >
                       {row.importance ?? "Insufficient data"}
@@ -1424,9 +1436,9 @@ export default function FrameworkResultPage() {
                       </span>
                     </td>
                     {!isEmployeeView && (
-                      <td className="px-3 py-2.5 font-mono text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                      <td className="px-3 py-2.5 font-mono text-[#F3F4F6] whitespace-nowrap">
                         {row.trend_ratio === null || row.trend_ratio === undefined ? (
-                          <span className="text-slate-500 dark:text-slate-400 font-sans">Insufficient data</span>
+                          <span className="text-[#9CA3AF] font-sans">Insufficient data</span>
                         ) : (
                           <span
                             className="cursor-help"
@@ -1434,7 +1446,7 @@ export default function FrameworkResultPage() {
                           >
                             {row.trend_ratio}%
                             {evidence?.unique_postings ? (
-                              <span className="ml-1 font-sans text-[10px] text-slate-500 dark:text-slate-400">
+                              <span className="ml-1 font-sans text-[10px] text-[#9CA3AF]">
                                 ({row.mentions ?? 0}/{evidence.unique_postings})
                               </span>
                             ) : null}
@@ -1445,7 +1457,7 @@ export default function FrameworkResultPage() {
                     {hasEvidenceMetrics && (
                       <>
                         {!isEmployeeView && (
-                          <td className="px-3 py-2.5 font-mono text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                          <td className="px-3 py-2.5 font-mono text-[#F3F4F6] whitespace-nowrap">
                             {row.market_frequency !== null && row.market_frequency !== undefined ? (
                               <span
                                 className="cursor-help"
@@ -1453,7 +1465,7 @@ export default function FrameworkResultPage() {
                               >
                                 {row.market_frequency}%
                                 {(evidence as { total_market_postings?: number })?.total_market_postings ? (
-                                  <span className="ml-1 font-sans text-[10px] text-slate-500 dark:text-slate-400">
+                                  <span className="ml-1 font-sans text-[10px] text-[#9CA3AF]">
                                     ({row.mentions ?? 0}/
                                     {(evidence as { total_market_postings?: number }).total_market_postings}{" "}
                                     market JDs)
@@ -1466,7 +1478,7 @@ export default function FrameworkResultPage() {
                           </td>
                         )}
                         <td
-                          className="px-3 py-2.5 font-mono font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap cursor-help"
+                          className="px-3 py-2.5 font-mono font-semibold text-[#F3F4F6] whitespace-nowrap cursor-help"
                           title={`Evidence Confidence Score: ${
                             row.confidence_score !== null && row.confidence_score !== undefined
                               ? `${row.confidence_score}%`
@@ -1514,7 +1526,7 @@ export default function FrameworkResultPage() {
             <Lock className="h-3.5 w-3.5 text-blue-700 dark:text-blue-300" />
             <span>Employee Competency View Active</span>
           </div>
-          <p className="mt-1 text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-[#9CA3AF]">
             Internal governance metrics (Approval ID, Validation status, Trend Ratio, and Market JD Frequency) are restricted for standard employee profiles. Switch to HR / Admin view above to review administrative evidence and approval auditing.
           </p>
         </div>
@@ -1528,14 +1540,14 @@ export default function FrameworkResultPage() {
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h2 className="text-sm font-bold text-[#F3F4F6]">
                     Evidence Metrics &amp; Data Provenance Guide
                   </h2>
                   <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
                     Audited Provenance
                   </span>
                 </div>
-                <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+                <p className="mt-0.5 text-xs text-[#9CA3AF]">
                   Understanding the distinct sources, mathematical formulas, and business purposes of Trend Ratio, Market Frequency, and Confidence Score.
                 </p>
               </div>
@@ -1552,8 +1564,8 @@ export default function FrameworkResultPage() {
                     Volume / Prevalence
                   </span>
                 </div>
-                <p className="mt-2 text-xs text-slate-700 dark:text-slate-300">
-                  <strong className="text-slate-900 dark:text-white">What it answers:</strong> How common is this skill in real job descriptions right now?
+                <p className="mt-2 text-xs text-[#9CA3AF]">
+                  <strong className="text-[#F3F4F6]">What it answers:</strong> How common is this skill in real job descriptions right now?
                 </p>
                 <div className="mt-2 rounded bg-white/80 p-2 text-[11px] text-slate-600 dark:bg-slate-900/70 dark:text-slate-400">
                   <span className="font-semibold text-teal-700 dark:text-teal-400">Where we get it:</span> Parsed &amp; semantic-matched directly against verified JDs.
@@ -1561,7 +1573,7 @@ export default function FrameworkResultPage() {
                     Formula: (Postings mentioning skill ÷ Total verified JDs) × 100%
                   </div>
                 </div>
-                <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="mt-2 text-[11px] text-[#9CA3AF]">
                   *A skill can have high frequency (e.g. 95%) even if its growth is stable or mature.
                 </p>
               </div>
@@ -1576,8 +1588,8 @@ export default function FrameworkResultPage() {
                     Temporal Velocity
                   </span>
                 </div>
-                <p className="mt-2 text-xs text-slate-700 dark:text-slate-300">
-                  <strong className="text-slate-900 dark:text-white">What it answers:</strong> Is demand for this skill accelerating, cooling off, or emerging?
+                <p className="mt-2 text-xs text-[#9CA3AF]">
+                  <strong className="text-[#F3F4F6]">What it answers:</strong> Is demand for this skill accelerating, cooling off, or emerging?
                 </p>
                 <div className="mt-2 rounded bg-white/80 p-2 text-[11px] text-slate-600 dark:bg-slate-900/70 dark:text-slate-400">
                   <span className="font-semibold text-indigo-700 dark:text-indigo-400">Where we get it:</span> Temporal split analysis comparing Baseline Period (P1) vs Recent Window (P2).
@@ -1585,7 +1597,7 @@ export default function FrameworkResultPage() {
                     Velocity: Δ = Share(P2) - Share(P1) [Emerging, Growing, Stable, Declining]
                   </div>
                 </div>
-                <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="mt-2 text-[11px] text-[#9CA3AF]">
                   *Measures trajectory and hiring velocity over time, independent of overall volume.
                 </p>
               </div>
@@ -1600,8 +1612,8 @@ export default function FrameworkResultPage() {
                     Statistical Trust
                   </span>
                 </div>
-                <p className="mt-2 text-xs text-slate-700 dark:text-slate-300">
-                  <strong className="text-slate-900 dark:text-white">What it answers:</strong> How statistically reliable and multi-source verified is this data?
+                <p className="mt-2 text-xs text-[#9CA3AF]">
+                  <strong className="text-[#F3F4F6]">What it answers:</strong> How statistically reliable and multi-source verified is this data?
                 </p>
                 <div className="mt-2 rounded bg-white/80 p-2 text-[11px] text-slate-600 dark:bg-slate-900/70 dark:text-slate-400">
                   <span className="font-semibold text-emerald-700 dark:text-emerald-400">Where we get it:</span> 5-factor Data Quality auditor &amp; source diversity cross-check.
@@ -1609,7 +1621,7 @@ export default function FrameworkResultPage() {
                     Audit: 45% Sample Factor + 32% Frequency + 15% Multi-Source + KB Bonus
                   </div>
                 </div>
-                <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="mt-2 text-[11px] text-[#9CA3AF]">
                   *Protects against false positives from small sample sizes or single-employer bias.
                 </p>
               </div>
@@ -1634,11 +1646,11 @@ export default function FrameworkResultPage() {
       <section className="rsf-card-lift rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
               <Briefcase className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
               Connected Business Actions &amp; Workforce Execution
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-[#9CA3AF] mt-0.5">
               Execute strategic HR, talent mobility, capability, and workforce planning actions for <strong>{summary.role_name}</strong> without manual re-entry.
             </p>
           </div>
@@ -1663,10 +1675,10 @@ export default function FrameworkResultPage() {
                 </div>
                 <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <h3 className="text-xs font-semibold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
+              <h3 className="text-xs font-semibold text-[#F3F4F6] group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
                 Find Internal Talent
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+              <p className="text-[11px] text-[#9CA3AF] mt-1 line-clamp-2">
                 Search verified employee competencies and identify qualified internal candidates for {summary.role_name}.
               </p>
             </div>
@@ -1687,10 +1699,10 @@ export default function FrameworkResultPage() {
                 </div>
                 <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <h3 className="text-xs font-semibold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400">
+              <h3 className="text-xs font-semibold text-[#F3F4F6] group-hover:text-sky-600 dark:group-hover:text-sky-400">
                 Analyze Skill Gaps
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+              <p className="text-[11px] text-[#9CA3AF] mt-1 line-clamp-2">
                 Evaluate organizational readiness and pinpoint skill deficits against required framework proficiency levels.
               </p>
             </div>
@@ -1711,10 +1723,10 @@ export default function FrameworkResultPage() {
                 </div>
                 <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <h3 className="text-xs font-semibold text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400">
+              <h3 className="text-xs font-semibold text-[#F3F4F6] group-hover:text-teal-600 dark:group-hover:text-teal-400">
                 Department Capabilities
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+              <p className="text-[11px] text-[#9CA3AF] mt-1 line-clamp-2">
                 Review department-level capability radars, functional coverage, and succession depth for this role.
               </p>
             </div>
@@ -1735,10 +1747,10 @@ export default function FrameworkResultPage() {
                 </div>
                 <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <h3 className="text-xs font-semibold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400">
+              <h3 className="text-xs font-semibold text-[#F3F4F6] group-hover:text-purple-600 dark:group-hover:text-purple-400">
                 Workforce Planning
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+              <p className="text-[11px] text-[#9CA3AF] mt-1 line-clamp-2">
                 Incorporate {summary.role_name} demand rows into active workforce plans and model budget scenarios.
               </p>
             </div>
@@ -1759,10 +1771,10 @@ export default function FrameworkResultPage() {
                 </div>
                 <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <h3 className="text-xs font-semibold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400">
+              <h3 className="text-xs font-semibold text-[#F3F4F6] group-hover:text-amber-600 dark:group-hover:text-amber-400">
                 Review Skill Evolution
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+              <p className="text-[11px] text-[#9CA3AF] mt-1 line-clamp-2">
                 Track real-time market velocity signals, rising competencies, and emerging industry demands.
               </p>
             </div>
@@ -1784,10 +1796,10 @@ export default function FrameworkResultPage() {
                 </div>
                 <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <h3 className="text-xs font-semibold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
+              <h3 className="text-xs font-semibold text-[#F3F4F6] group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
                 Propose Framework Updates
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+              <p className="text-[11px] text-[#9CA3AF] mt-1 line-clamp-2">
                 Draft skill additions or proficiency adjustments with full versioning and maker-checker governance.
               </p>
             </div>
@@ -1808,10 +1820,10 @@ export default function FrameworkResultPage() {
                 </div>
                 <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <h3 className="text-xs font-semibold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
+              <h3 className="text-xs font-semibold text-[#F3F4F6] group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
                 Create Internal Job Posting
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+              <p className="text-[11px] text-[#9CA3AF] mt-1 line-clamp-2">
                 Generate governed internal vacancy requisitions backed by approved competencies when authorized demand exists.
               </p>
             </div>
@@ -1910,10 +1922,10 @@ export default function FrameworkResultPage() {
 
       {showDiffModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+          <div className="w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl dark:bg-slate-900 border border-white/10">
+            <div className="flex items-center justify-between pb-4 border-b border-white/10">
               <div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                <h3 className="text-lg font-bold text-[#F3F4F6]">
                   Published vs Draft Framework Comparison
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -2009,7 +2021,7 @@ export default function FrameworkResultPage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
               <button
                 type="button"
                 onClick={() => setShowDiffModal(false)}
@@ -2051,9 +2063,9 @@ export default function FrameworkResultPage() {
 
       {showDraftModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">Propose Draft Modification</h3>
+          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl dark:bg-slate-900 border border-white/10">
+            <div className="flex items-center justify-between pb-4 border-b border-white/10">
+              <h3 className="text-lg font-bold text-[#F3F4F6]">Propose Draft Modification</h3>
               <button
                 type="button"
                 onClick={() => setShowDraftModal(false)}
@@ -2130,7 +2142,7 @@ export default function FrameworkResultPage() {
               )}
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
               <button
                 type="button"
                 onClick={() => setShowDraftModal(false)}

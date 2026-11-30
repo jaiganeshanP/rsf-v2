@@ -146,7 +146,7 @@ export default function LibraryApprovalsPage() {
     <div className="mx-auto max-w-5xl space-y-6 p-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight text-[#F3F4F6] flex items-center gap-2">
             <BookOpen className="text-indigo-600 dark:text-indigo-400" /> Global & Organization Library Approvals
           </h1>
           <p className="text-sm text-slate-500">
@@ -203,7 +203,7 @@ export default function LibraryApprovalsPage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <label className="font-semibold text-slate-700 dark:text-slate-300">Filter:</label>
+          <label className="font-semibold text-[#9CA3AF]">Filter:</label>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
@@ -254,8 +254,8 @@ export default function LibraryApprovalsPage() {
                       {c.postings_count} posting(s) · {c.employers_count} source(s)
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{c.term}</h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 max-w-2xl">{c.proposed_definition}</p>
+                  <h3 className="text-base font-bold text-[#F3F4F6]">{c.term}</h3>
+                  <p className="text-xs text-[#9CA3AF] max-w-2xl">{c.proposed_definition}</p>
                   <p className="text-[11px] text-slate-400">
                     {c.proposed_by_name ? `Proposed by: ${c.proposed_by_name}` : "Discovered from postings"}
                     {c.reviewed_by_name ? ` · Reviewed by: ${c.reviewed_by_name}` : ""}

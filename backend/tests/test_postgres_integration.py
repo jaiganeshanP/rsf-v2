@@ -18,7 +18,7 @@ from app.main import app
 from app.models import Skill, SkillCanonicalIdentity, SkillIdentityTerm, User
 
 WORKBOOK_PATH = (
-    Path(__file__).resolve().parents[2]
+    Path(__file__).resolve().parents[1]
     / "data"
     / "Role_Skill_Framework_3_Companies_3_Domains_Readable_v3_1.xlsx"
 )
@@ -29,7 +29,7 @@ def pg_client():
     test_db_url = (
         os.getenv("TEST_DATABASE_URL")
         or os.getenv("DATABASE_URL")
-        or "postgresql+psycopg2://roleskillmap:roleskillmap_dev@localhost:5432/roleskillmap_test"
+        or "postgresql+psycopg2://roleskillmap:roleskillmap_dev@localhost:5432/roleskillmap"
     ).strip()
     if not test_db_url:
         pytest.skip("TEST_DATABASE_URL not set; skipping live PostgreSQL integration test")

@@ -68,11 +68,11 @@ function Trends({ role, userId }: { role: EvidenceRole; userId: number }) {
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 className="text-base font-bold text-slate-900 dark:text-zinc-100 flex items-center gap-2">
+            <h2 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
               <Calendar className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
               <span>Evidence Date Window</span>
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+            <p className="mt-0.5 text-xs text-[#9CA3AF]">
               Filter job market postings by historical observation window to compute period-over-period trend velocity.
             </p>
           </div>
@@ -85,7 +85,7 @@ function Trends({ role, userId }: { role: EvidenceRole; userId: number }) {
             }}
           >
             <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 dark:border-zinc-700 dark:bg-zinc-800">
-              <span className="font-semibold text-slate-500 dark:text-zinc-400">From</span>
+              <span className="font-semibold text-[#9CA3AF]">From</span>
               <input
                 className="bg-transparent font-medium text-slate-800 outline-none dark:text-zinc-200"
                 type="date"
@@ -95,7 +95,7 @@ function Trends({ role, userId }: { role: EvidenceRole; userId: number }) {
               />
             </div>
             <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 dark:border-zinc-700 dark:bg-zinc-800">
-              <span className="font-semibold text-slate-500 dark:text-zinc-400">To</span>
+              <span className="font-semibold text-[#9CA3AF]">To</span>
               <input
                 className="bg-transparent font-medium text-slate-800 outline-none dark:text-zinc-200"
                 type="date"
@@ -141,23 +141,23 @@ function Trends({ role, userId }: { role: EvidenceRole; userId: number }) {
           {/* Top KPI Metric Cards */}
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="flex items-center justify-between text-slate-500 dark:text-zinc-400">
+              <div className="flex items-center justify-between text-[#9CA3AF]">
                 <span className="text-xs font-semibold uppercase tracking-wider">Unique Postings</span>
                 <Database className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
               </div>
               <div className="mt-3 flex items-baseline gap-2">
-                <span className="text-2xl font-black text-slate-900 dark:text-zinc-100">
+                <span className="text-2xl font-black text-[#F3F4F6]">
                   {result.evidence.unique_postings.toLocaleString()}
                 </span>
                 <span className="text-xs text-slate-500">records</span>
               </div>
-              <p className="mt-1 text-[11px] text-slate-500 dark:text-zinc-400">
+              <p className="mt-1 text-[11px] text-[#9CA3AF]">
                 P1: {result.evidence.period_one_postings} · P2: {result.evidence.period_two_postings} (unique postings)
               </p>
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="flex items-center justify-between text-slate-500 dark:text-zinc-400">
+              <div className="flex items-center justify-between text-[#9CA3AF]">
                 <span className="text-xs font-semibold uppercase tracking-wider">Emerging Skills</span>
                 <Flame className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               </div>
@@ -173,7 +173,7 @@ function Trends({ role, userId }: { role: EvidenceRole; userId: number }) {
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="flex items-center justify-between text-slate-500 dark:text-zinc-400">
+              <div className="flex items-center justify-between text-[#9CA3AF]">
                 <span className="text-xs font-semibold uppercase tracking-wider">Stable Skills</span>
                 <TrendingUp className="h-4 w-4 text-blue-600 dark:text-blue-400" />
               </div>
@@ -183,13 +183,13 @@ function Trends({ role, userId }: { role: EvidenceRole; userId: number }) {
                 </span>
                 <span className="text-xs text-slate-500">mainstream</span>
               </div>
-              <p className="mt-1 text-[11px] text-slate-500 dark:text-zinc-400">
+              <p className="mt-1 text-[11px] text-[#9CA3AF]">
                 Consistent market presence
               </p>
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="flex items-center justify-between text-slate-500 dark:text-zinc-400">
+              <div className="flex items-center justify-between text-[#9CA3AF]">
                 <span className="text-xs font-semibold uppercase tracking-wider">Declining Skills</span>
                 <TrendingDown className="h-4 w-4 text-amber-500" />
               </div>
@@ -199,7 +199,7 @@ function Trends({ role, userId }: { role: EvidenceRole; userId: number }) {
                 </span>
                 <span className="text-xs text-slate-500">fading</span>
               </div>
-              <p className="mt-1 text-[11px] text-slate-500 dark:text-zinc-400">
+              <p className="mt-1 text-[11px] text-[#9CA3AF]">
                 Decreasing demand ratio
               </p>
             </div>
@@ -211,10 +211,10 @@ function Trends({ role, userId }: { role: EvidenceRole; userId: number }) {
               <div className="flex items-center gap-3">
                 <ShieldCheck className="h-5 w-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <div>
-                  <h3 aria-label="Skill evidence" className="text-xs font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">
+                  <h3 aria-label="Skill evidence" className="text-xs font-bold text-[#F3F4F6] uppercase tracking-wider">
                     Skill evidence · Authoritative Market Source Lineage
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400">
+                  <p className="text-xs text-[#9CA3AF]">
                     Observation window: <strong>{search?.get("start")}</strong> to <strong>{search?.get("end")}</strong>
                   </p>
                 </div>
@@ -235,7 +235,7 @@ function Trends({ role, userId }: { role: EvidenceRole; userId: number }) {
             </div>
 
             {result.evidence.limitations.length > 0 && (
-              <div className="mt-3 pt-3 border-t border-indigo-200/50 dark:border-zinc-800 text-[11px] text-slate-600 dark:text-zinc-400 space-y-1">
+              <div className="mt-3 pt-3 border-t border-indigo-200/50 dark:border-zinc-800 text-[11px] text-[#9CA3AF] space-y-1">
                 {result.evidence.limitations.map((lim, idx) => (
                   <p key={idx} className="flex items-center gap-1.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 shrink-0" />
@@ -288,7 +288,7 @@ function Trends({ role, userId }: { role: EvidenceRole; userId: number }) {
 
             {/* Table */}
             {filteredRows.length === 0 ? (
-              <div className="py-12 text-center text-xs text-slate-500 dark:text-zinc-400">
+              <div className="py-12 text-center text-xs text-[#9CA3AF]">
                 No skills matching the active filter or search query.
               </div>
             ) : (
@@ -313,10 +313,10 @@ function Trends({ role, userId }: { role: EvidenceRole; userId: number }) {
                           key={name}
                           className="hover:bg-slate-50/80 transition-colors dark:hover:bg-zinc-800/50"
                         >
-                          <td className="py-3 px-4 font-semibold text-slate-900 dark:text-zinc-100">
+                          <td className="py-3 px-4 font-semibold text-[#F3F4F6]">
                             {name}
                           </td>
-                          <td className="py-3 px-4 text-slate-600 dark:text-zinc-400 font-mono">
+                          <td className="py-3 px-4 text-[#9CA3AF] font-mono">
                             {row.mentions.toLocaleString()}
                           </td>
                           <td className="py-3 px-4">
@@ -339,10 +339,10 @@ function Trends({ role, userId }: { role: EvidenceRole; userId: number }) {
                               {row.skill_trend}
                             </span>
                           </td>
-                          <td className="py-3 px-4 font-mono text-slate-600 dark:text-zinc-400">
+                          <td className="py-3 px-4 font-mono text-[#9CA3AF]">
                             {percent(row.period_one_share)}
                           </td>
-                          <td className="py-3 px-4 font-mono font-medium text-slate-900 dark:text-zinc-100">
+                          <td className="py-3 px-4 font-mono font-medium text-[#F3F4F6]">
                             {percent(row.period_two_share)}
                           </td>
                           <td className="py-3 px-4 font-mono font-bold text-indigo-700 dark:text-indigo-400">
@@ -507,14 +507,14 @@ export default function FrameworkEvolutionPage() {
             <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl border border-indigo-200 dark:bg-indigo-950/50 dark:border-indigo-800/60 dark:text-indigo-400">
               <Layers className="w-6 h-6" />
             </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-zinc-100">
+            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-[#F3F4F6]">
               Framework Evolution & Trends
             </h1>
             <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-bold text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">
               Live Market Evidence
             </span>
           </div>
-          <p className="text-xs text-slate-600 dark:text-zinc-400 max-w-2xl">
+          <p className="text-xs text-[#9CA3AF] max-w-2xl">
             Audit competency demand velocity across verified external postings. Track emerging, current, and declining skills strictly from non-fabricated historical data.
           </p>
         </div>
@@ -574,7 +574,7 @@ export default function FrameworkEvolutionPage() {
       {activeTab === "signals" && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900 dark:text-zinc-100">
+            <h2 className="text-base font-bold text-[#F3F4F6]">
               Submitted Evolution Signals Awaiting Expert Verdict
             </h2>
             <span className="text-xs text-slate-400">
@@ -617,7 +617,7 @@ export default function FrameworkEvolutionPage() {
                       </span>
                     </div>
 
-                    <h3 className="text-base font-bold text-slate-900 dark:text-zinc-100">
+                    <h3 className="text-base font-bold text-[#F3F4F6]">
                       {sig.name}
                     </h3>
                     <p className="text-xs text-slate-600 dark:text-zinc-300">{sig.summary}</p>
@@ -633,7 +633,7 @@ export default function FrameworkEvolutionPage() {
                     </div>
 
                     {sig.comment && (
-                      <div className="mt-2 rounded-lg bg-slate-50 p-2 text-xs text-slate-700 dark:bg-zinc-800 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700">
+                      <div className="mt-2 rounded-lg bg-slate-50 p-2 text-xs text-slate-700 dark:bg-zinc-800 dark:text-zinc-300 border border-white/10">
                         <strong>Reviewer Comment:</strong> {sig.comment}
                       </div>
                     )}
@@ -699,14 +699,14 @@ export default function FrameworkEvolutionPage() {
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                       Target Role Taxonomy
                     </span>
-                    <p className="text-sm font-bold text-slate-900 dark:text-zinc-100">
+                    <p className="text-sm font-bold text-[#F3F4F6]">
                       {role.name}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <label htmlFor="evolution-role-select" className="text-xs font-semibold text-slate-500 dark:text-zinc-400">
+                  <label htmlFor="evolution-role-select" className="text-xs font-semibold text-[#9CA3AF]">
                     Market role
                   </label>
                   <select
@@ -735,7 +735,7 @@ export default function FrameworkEvolutionPage() {
       {showSubmitModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
           <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-zinc-800 dark:bg-zinc-900 my-6">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-zinc-100">Submit Evidence Signal</h3>
+            <h3 className="text-lg font-bold text-[#F3F4F6]">Submit Evidence Signal</h3>
             <p className="text-xs text-slate-500 mt-0.5">Ingest verifiable market signal to trigger skill evolution review.</p>
 
             <form onSubmit={handleAddSignal} className="mt-4 space-y-3">
@@ -878,9 +878,9 @@ export default function FrameworkEvolutionPage() {
       {reviewSignal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-zinc-100">Expert Review Verdict</h3>
+            <h3 className="text-lg font-bold text-[#F3F4F6]">Expert Review Verdict</h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Decide on evidence signal <strong className="text-slate-800 dark:text-zinc-200">{reviewSignal.id}</strong>.
+              Decide on evidence signal <strong className="text-[#F3F4F6]">{reviewSignal.id}</strong>.
             </p>
 
             <form onSubmit={handleDecision} className="mt-4 space-y-3">

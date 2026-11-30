@@ -36,7 +36,7 @@ export default function EmployeePreviewPage() {
     return (
       <div className="mx-auto max-w-6xl py-12 px-4 text-center">
         <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-indigo-600 border-r-transparent"></div>
-        <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">Loading secure employee preview...</p>
+        <p className="mt-3 text-sm text-[#9CA3AF]">Loading secure employee preview...</p>
       </div>
     );
   }
@@ -120,7 +120,7 @@ export default function EmployeePreviewPage() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl font-bold text-slate-900 dark:text-white">{employee?.full_name}</h1>
+                <h1 className="text-xl font-bold text-[#F3F4F6]">{employee?.full_name}</h1>
                 <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                   {employee?.id}
                 </span>
@@ -130,10 +130,10 @@ export default function EmployeePreviewPage() {
                   </span>
                 )}
               </div>
-              <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+              <p className="mt-0.5 text-xs text-[#9CA3AF]">
                 {employee?.role_title} &bull; {employee?.department_name} &bull; {employee?.company_name} ({employee?.company_id})
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#9CA3AF]">
                 Email: {employee?.email} {employee?.manager_id && `• Reports to: ${employee.manager_id}`}
               </p>
             </div>
@@ -155,7 +155,7 @@ export default function EmployeePreviewPage() {
 
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="text-xs font-medium text-slate-500">Mandatory Skills Met</div>
-          <div className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
+          <div className="mt-2 text-2xl font-bold text-[#F3F4F6]">
             {career_readiness?.mandatory_coverage_percent ?? 0}%
           </div>
           <div className="mt-1 text-[11px] text-slate-500">
@@ -165,7 +165,7 @@ export default function EmployeePreviewPage() {
 
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="text-xs font-medium text-slate-500">Overall Role Coverage</div>
-          <div className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
+          <div className="mt-2 text-2xl font-bold text-[#F3F4F6]">
             {career_readiness?.overall_coverage_percent ?? 0}%
           </div>
           <div className="mt-1 text-[11px] text-slate-500">Across all role-skill mappings</div>
@@ -173,7 +173,7 @@ export default function EmployeePreviewPage() {
 
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="text-xs font-medium text-slate-500">Assessment Coverage</div>
-          <div className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
+          <div className="mt-2 text-2xl font-bold text-[#F3F4F6]">
             {career_readiness?.assessment_coverage_percent ?? 0}%
           </div>
           <div className="mt-1 text-[11px] text-slate-500">
@@ -193,7 +193,7 @@ export default function EmployeePreviewPage() {
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
           <div className="flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-indigo-600" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-[#F3F4F6]">
               Assigned Learning Roadmap & Tasks
             </h2>
           </div>
@@ -207,8 +207,8 @@ export default function EmployeePreviewPage() {
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/40">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">{learning_plan.title}</h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">
+                  <h3 className="text-sm font-bold text-[#F3F4F6]">{learning_plan.title}</h3>
+                  <p className="text-xs text-[#9CA3AF]">
                     Target: {learning_plan.target_role_title} &bull; Type: {learning_plan.plan_type} &bull; Daily Target: {learning_plan.daily_commitment_minutes} mins
                   </p>
                 </div>
@@ -242,7 +242,7 @@ export default function EmployeePreviewPage() {
                     <div key={task.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-3 gap-2">
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-2">
-                          <span className="font-semibold text-xs text-slate-900 dark:text-white">{task.title}</span>
+                          <span className="font-semibold text-xs text-[#F3F4F6]">{task.title}</span>
                           <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                             {task.task_type}
                           </span>
@@ -295,7 +295,7 @@ export default function EmployeePreviewPage() {
         <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
           <div className="flex items-center gap-2">
             <TrendingUp className="h-5 w-5 text-indigo-600" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-[#F3F4F6]">
               Skill Profile & Gap Analysis
             </h2>
           </div>
@@ -320,7 +320,7 @@ export default function EmployeePreviewPage() {
               {gaps?.items?.map((item) => (
                 <tr key={item.skill_id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
                   <td className="py-2.5 px-3">
-                    <div className="font-semibold text-slate-900 dark:text-white">{item.skill_name}</div>
+                    <div className="font-semibold text-[#F3F4F6]">{item.skill_name}</div>
                     <div className="font-mono text-[10px] text-slate-400">{item.skill_id} &bull; {item.category}</div>
                   </td>
                   <td className="py-2.5 px-3">
@@ -334,7 +334,7 @@ export default function EmployeePreviewPage() {
                       {item.importance}
                     </span>
                   </td>
-                  <td className="py-2.5 px-3 font-semibold text-slate-700 dark:text-slate-300">
+                  <td className="py-2.5 px-3 font-semibold text-[#9CA3AF]">
                     L{item.required_level}
                   </td>
                   <td className="py-2.5 px-3 font-semibold">
@@ -353,7 +353,7 @@ export default function EmployeePreviewPage() {
                       {item.status.replace("_", " ")}
                     </span>
                   </td>
-                  <td className="py-2.5 px-3 text-slate-600 dark:text-slate-400">
+                  <td className="py-2.5 px-3 text-[#9CA3AF]">
                     {item.official_provenance || item.unverified_provenance || "Unassessed"}
                   </td>
                 </tr>
@@ -368,7 +368,7 @@ export default function EmployeePreviewPage() {
         <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
           <div className="flex items-center gap-2">
             <Award className="h-5 w-5 text-indigo-600" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-[#F3F4F6]">
               Assessment & Validation Records ({recent_assessments?.length ?? 0})
             </h2>
           </div>
@@ -389,14 +389,14 @@ export default function EmployeePreviewPage() {
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {recent_assessments.map((a) => (
                   <tr key={a.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
-                    <td className="py-2 px-3 font-semibold text-slate-900 dark:text-white">{a.skill_id}{a.retired_for_current_role&&<span className="ml-2 text-slate-500">Retired for current role</span>}</td>
+                    <td className="py-2 px-3 font-semibold text-[#F3F4F6]">{a.skill_id}{a.retired_for_current_role&&<span className="ml-2 text-slate-500">Retired for current role</span>}</td>
                     <td className="py-2 px-3 font-bold text-indigo-600 dark:text-indigo-400">L{a.assessed_level}</td>
                     <td className="py-2 px-3">
                       <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                         {a.provenance}
                       </span>
                     </td>
-                    <td className="py-2 px-3 text-slate-600 dark:text-slate-400">{a.assessor_name || "System"}</td>
+                    <td className="py-2 px-3 text-[#9CA3AF]">{a.assessor_name || "System"}</td>
                     <td className="py-2 px-3 text-slate-500">{a.assessed_on}</td>
                   </tr>
                 ))}

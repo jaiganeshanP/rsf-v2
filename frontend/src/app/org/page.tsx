@@ -320,14 +320,14 @@ export default function OrganizationPortalPage() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
             <Building2 className="h-7 w-7" />
           </div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Organization Portal</h1>
-          <p className="mt-2 text-sm text-slate-600 dark:text-zinc-400">
+          <h1 className="text-xl font-bold tracking-tight text-[#F3F4F6]">Organization Portal</h1>
+          <p className="mt-2 text-sm text-[#9CA3AF]">
             Sign in with an authorized enterprise account to access organization-scoped role architectures, competency matrices, and talent directories.
           </p>
           <div className="mt-6 flex justify-center gap-3">
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-5 py-2.5 text-sm font-bold text-[#302925] shadow-md shadow-[#E6BE8A]/25 transition"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#6366F1] hover:bg-[#4F46E5] px-5 py-2.5 text-sm font-bold text-[#ffffff] shadow-md shadow-[#6366F1]/25 transition"
             >
               Sign In to Organization
             </Link>
@@ -343,24 +343,24 @@ export default function OrganizationPortalPage() {
       <PersonalizedGreeting activePersona="org_admin" showJourneyToggle={false} />
 
       {/* CLASSY EXECUTIVE HERO BANNER */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#332C2A] via-[#3d3431] to-[#26211e] p-5 sm:p-6 text-[#EAE1D9] shadow-xl ring-1 ring-[#D8C9BE]/30">
-        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#E6BE8A]/10 blur-3xl" />
-        <div className="absolute right-32 -bottom-16 h-48 w-48 rounded-full bg-[#C99587]/10 blur-2xl" />
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#F3F4F6] via-[#191D26] to-[#12151C] p-5 sm:p-6 text-[#191D26] shadow-xl ring-1 ring-[rgba(255,255,255,0.08)]/30">
+        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#6366F1]/10 blur-3xl" />
+        <div className="absolute right-32 -bottom-16 h-48 w-48 rounded-full bg-[#A5B4FC]/10 blur-2xl" />
 
         <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E6BE8A]/30 bg-[#E6BE8A]/10 px-3 py-1 text-xs font-medium text-[#E6BE8A] backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-[#E6BE8A]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#6366F1]/30 bg-[#6366F1]/10 px-3 py-1 text-xs font-medium text-[#6366F1] backdrop-blur-md">
+              <Sparkles className="h-3.5 w-3.5 text-[#6366F1]" />
               <span>
                 Enterprise Talent Architecture · Scope:{" "}
                 {companiesQuery.data?.find((c) => c.id === user.company_id)?.name ||
                   (user.company_id ? user.company_id : "All Enterprises (Platform Scope)")}
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#EAE1D9]">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#191D26]">
               Workforce Architecture &amp; Capability Directory
             </h1>
-            <p className="text-sm leading-relaxed text-[#D8C9BE]">
+            <p className="text-sm leading-relaxed text-[rgba(255,255,255,0.08)]">
               Centralized enterprise command center for role frameworks, competency proficiencies, career pathways, and active workforce governance.
             </p>
           </div>
@@ -374,7 +374,7 @@ export default function OrganizationPortalPage() {
                   setNewOrgError(null);
                   setNewOrgSuccess(null);
                 }}
-                className="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-slate-100 dark:bg-zinc-800 dark:hover:bg-zinc-700 px-4 py-2.5 text-xs font-bold text-slate-900 dark:text-white shadow-md transition active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-[#191D26] dark:hover:bg-zinc-700 px-4 py-2.5 text-xs font-bold text-[#F3F4F6] shadow-md transition active:scale-[0.98]"
               >
                 <Plus className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                 <span>+ New Organisation</span>
@@ -388,9 +388,9 @@ export default function OrganizationPortalPage() {
                   setShowOnboardModal(true);
                   setOnboardError(null);
                 }}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-4 py-2.5 text-xs font-bold text-[#302925] shadow-lg shadow-[#E6BE8A]/25 transition active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#6366F1] hover:bg-[#4F46E5] px-4 py-2.5 text-xs font-bold text-[#ffffff] shadow-lg shadow-[#6366F1]/25 transition active:scale-[0.98]"
               >
-                <UserPlus className="h-4 w-4 text-[#302925]" />
+                <UserPlus className="h-4 w-4 text-[#ffffff]" />
                 <span>Onboard Member</span>
               </button>
             )}
@@ -426,47 +426,47 @@ export default function OrganizationPortalPage() {
         {/* Metric 1 */}
         <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:border-indigo-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
               Framework Roles
             </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E6BE8A]/25 text-[#302925] border border-[#D4A76C]/30">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6366F1]/25 text-[#ffffff] border border-[#4F46E5]/30">
               <Briefcase className="h-4 w-4" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <span className="text-2xl font-bold tracking-tight text-[#F3F4F6]">
               {totalRoles}
             </span>
             <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400 flex items-center">
               <TrendingUp className="mr-0.5 h-3 w-3" /> Verified
             </span>
           </div>
-          <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">Standardized role taxonomy</p>
+          <p className="mt-1 text-xs text-[#9CA3AF]">Standardized role taxonomy</p>
         </div>
 
         {/* Metric 2 */}
-        <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:border-[#D4A76C] hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:border-[#4F46E5] hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
               Active Skills Mapped
             </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C99587]/25 text-[#302925] border border-[#C99587]/30">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#A5B4FC]/25 text-[#ffffff] border border-[#A5B4FC]/30">
               <Award className="h-4 w-4" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <span className="text-2xl font-bold tracking-tight text-[#F3F4F6]">
               {totalSkillsMapped}
             </span>
-            <span className="text-xs font-bold text-[#8C5E35] dark:text-[#E6BE8A]">Capabilities</span>
+            <span className="text-xs font-bold text-[#4338CA] dark:text-[#6366F1]">Capabilities</span>
           </div>
-          <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">Linked to operational roles</p>
+          <p className="mt-1 text-xs text-[#9CA3AF]">Linked to operational roles</p>
         </div>
 
         {/* Metric 3 */}
         <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:border-indigo-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
               Workforce Monitored
             </span>
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
@@ -475,7 +475,7 @@ export default function OrganizationPortalPage() {
           </div>
           <div className="mt-3 flex items-center justify-between">
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+              <span className="text-2xl font-bold tracking-tight text-[#F3F4F6]">
                 {activeEmployees}
               </span>
               <span className="text-xs text-slate-400">/ {totalEmployees} total</span>
@@ -493,7 +493,7 @@ export default function OrganizationPortalPage() {
               ))}
             </div>
           </div>
-          <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">Active personnel tracked</p>
+          <p className="mt-1 text-xs text-[#9CA3AF]">Active personnel tracked</p>
         </div>
 
         {/* Metric 4 - Data-driven Framework Completeness & Audit Readiness */}
@@ -518,7 +518,7 @@ export default function OrganizationPortalPage() {
           return (
             <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:border-indigo-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
                   Framework Completeness
                 </span>
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-50 text-purple-600 dark:bg-purple-950/60 dark:text-purple-400">
@@ -526,14 +526,14 @@ export default function OrganizationPortalPage() {
                 </div>
               </div>
               <div className="mt-3 flex items-baseline gap-2">
-                <span className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                <span className="text-2xl font-bold tracking-tight text-[#F3F4F6]">
                   {completenessPct}%
                 </span>
                 <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${statusColor}`}>
                   {statusLabel}
                 </span>
               </div>
-              <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+              <p className="mt-1 text-xs text-[#9CA3AF]">
                 {hasRoles ? "Active framework completeness" : "Awaiting framework publication"}
               </p>
             </div>
@@ -555,8 +555,8 @@ export default function OrganizationPortalPage() {
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                 <div className="rounded-xl border border-amber-200 bg-white/80 p-3 text-xs dark:border-amber-900/40 dark:bg-zinc-900">
-                  <span className="font-bold text-slate-900 dark:text-white">1. Verify Departments</span>
-                  <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-1">
+                  <span className="font-bold text-[#F3F4F6]">1. Verify Departments</span>
+                  <p className="text-[11px] text-[#9CA3AF] mt-1">
                     Ensure business units are configured in the Departments tab.
                   </p>
                 </div>
@@ -564,11 +564,11 @@ export default function OrganizationPortalPage() {
                   href="/org/manage"
                   className="rounded-xl border border-amber-300 bg-white p-3 text-xs hover:border-amber-500 transition group dark:border-amber-800 dark:bg-zinc-900"
                 >
-                  <span className="font-bold text-slate-900 dark:text-white flex items-center justify-between">
+                  <span className="font-bold text-[#F3F4F6] flex items-center justify-between">
                     2. Publish Frameworks
                     <ArrowRight className="h-3.5 w-3.5 text-amber-600 group-hover:translate-x-0.5 transition-transform" />
                   </span>
-                  <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-1">
+                  <p className="text-[11px] text-[#9CA3AF] mt-1">
                     Create Pixel-ID role profiles with L1-L5 proficiencies.
                   </p>
                 </Link>
@@ -577,11 +577,11 @@ export default function OrganizationPortalPage() {
                   onClick={() => setShowOnboardModal(true)}
                   className="rounded-xl border border-amber-300 bg-white p-3 text-xs text-left hover:border-amber-500 transition group dark:border-amber-800 dark:bg-zinc-900 cursor-pointer"
                 >
-                  <span className="font-bold text-slate-900 dark:text-white flex items-center justify-between">
+                  <span className="font-bold text-[#F3F4F6] flex items-center justify-between">
                     3. Onboard Members
                     <UserPlus className="h-3.5 w-3.5 text-amber-600" />
                   </span>
-                  <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-1">
+                  <p className="text-[11px] text-[#9CA3AF] mt-1">
                     Assign employees and managers to departments.
                   </p>
                 </button>
@@ -679,7 +679,7 @@ export default function OrganizationPortalPage() {
                   setNewOrgError(null);
                   setNewOrgSuccess(null);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-3.5 py-2 text-xs font-bold text-[#302925] shadow-xs transition"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#6366F1] hover:bg-[#4F46E5] px-3.5 py-2 text-xs font-bold text-[#ffffff] shadow-xs transition"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>New Organisation</span>
@@ -704,14 +704,14 @@ export default function OrganizationPortalPage() {
           ) : filteredCompanies.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-200 p-8 text-center dark:border-zinc-800">
               <Building2 className="mx-auto h-8 w-8 text-slate-400" />
-              <h3 className="mt-2 text-sm font-semibold text-slate-800 dark:text-zinc-200">No organisations found</h3>
+              <h3 className="mt-2 text-sm font-semibold text-[#F3F4F6]">No organisations found</h3>
               <p className="mt-1 text-xs text-slate-500">
                 {orgSearch || orgIndustryFilter ? "Try adjusting your search criteria" : "Get started by provisioning your first client organisation."}
               </p>
               <button
                 type="button"
                 onClick={() => setShowNewOrgModal(true)}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#E6BE8A] px-3.5 py-2 text-xs font-bold text-[#302925]"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#6366F1] px-3.5 py-2 text-xs font-bold text-[#ffffff]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add Organisation</span>
@@ -734,7 +734,7 @@ export default function OrganizationPortalPage() {
                       </span>
                     </div>
 
-                    <h3 className="mt-3 text-base font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                    <h3 className="mt-3 text-base font-bold text-[#F3F4F6] group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                       {c.name}
                     </h3>
 
@@ -754,7 +754,7 @@ export default function OrganizationPortalPage() {
                     <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3 text-xs dark:border-zinc-800">
                       <div>
                         <span className="text-slate-400 block text-[10px] uppercase font-semibold">Departments</span>
-                        <span className="font-bold text-slate-800 dark:text-zinc-200">
+                        <span className="font-bold text-[#F3F4F6]">
                           {c.departments?.length || 0}
                         </span>
                       </div>
@@ -795,7 +795,7 @@ export default function OrganizationPortalPage() {
         <div className="space-y-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-lg font-bold text-[#F3F4F6] flex items-center gap-2">
                 <Building2 className="text-indigo-600" /> Organizational Departments
               </h2>
               <p className="text-xs text-slate-500">
@@ -832,7 +832,7 @@ export default function OrganizationPortalPage() {
                     Parent: {d.parent}
                   </span>
                 </div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">{d.name}</h3>
+                <h3 className="text-base font-bold text-[#F3F4F6]">{d.name}</h3>
                 <p className="text-xs text-slate-600 dark:text-zinc-300">{d.description}</p>
               </div>
             ))}
@@ -844,7 +844,7 @@ export default function OrganizationPortalPage() {
         <div className="space-y-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-lg font-bold text-[#F3F4F6] flex items-center gap-2">
                 <Briefcase className="text-indigo-600" /> Job Families &amp; Career Levels
               </h2>
               <p className="text-xs text-slate-500">
@@ -870,7 +870,7 @@ export default function OrganizationPortalPage() {
                   className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 space-y-1.5"
                 >
                   <span className="font-mono text-xs font-bold text-slate-400">{jf.id}</span>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">{jf.name}</h4>
+                  <h4 className="text-sm font-bold text-[#F3F4F6]">{jf.name}</h4>
                   <p className="text-xs text-slate-600 dark:text-zinc-300">{jf.description}</p>
                 </div>
               ))}
@@ -880,10 +880,10 @@ export default function OrganizationPortalPage() {
           {/* Career Levels Standard Table */}
           <div className="rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-zinc-800 dark:bg-zinc-900 overflow-hidden">
             <div className="border-b border-slate-200 p-4 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900/50">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Enterprise Career Levels Ladder</h3>
+              <h3 className="text-sm font-bold text-[#F3F4F6]">Enterprise Career Levels Ladder</h3>
             </div>
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-500 dark:bg-zinc-800 dark:text-zinc-400 font-semibold border-b border-slate-200 dark:border-zinc-700">
+              <thead className="bg-slate-50 text-slate-500 dark:bg-zinc-800 dark:text-zinc-400 font-semibold border-b border-white/10">
                 <tr>
                   <th className="px-4 py-3">Level Code</th>
                   <th className="px-4 py-3">Level Name</th>
@@ -938,7 +938,7 @@ export default function OrganizationPortalPage() {
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div className="relative">
-            <label htmlFor="org-role-q" className="block text-xs font-medium text-slate-600 dark:text-zinc-400">
+            <label htmlFor="org-role-q" className="block text-xs font-medium text-[#9CA3AF]">
               Search Role Title, ID, or Family
             </label>
             <div className="relative mt-1">
@@ -956,7 +956,7 @@ export default function OrganizationPortalPage() {
           </div>
 
           <div>
-            <label htmlFor="org-dept" className="block text-xs font-medium text-slate-600 dark:text-zinc-400">
+            <label htmlFor="org-dept" className="block text-xs font-medium text-[#9CA3AF]">
               Department Scope
             </label>
             <select
@@ -976,7 +976,7 @@ export default function OrganizationPortalPage() {
           </div>
 
           <div>
-            <label htmlFor="org-trend" className="block text-xs font-medium text-slate-600 dark:text-zinc-400">
+            <label htmlFor="org-trend" className="block text-xs font-medium text-[#9CA3AF]">
               Skill Market Trend Filter
             </label>
             <select
@@ -1006,11 +1006,11 @@ export default function OrganizationPortalPage() {
       {rolesQuery.data && (
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
               <Briefcase className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
               <span>Standardized Role Frameworks ({rolesQuery.data.length})</span>
             </h2>
-            <span className="text-xs text-slate-500 dark:text-zinc-400">Click any role to view detailed architecture</span>
+            <span className="text-xs text-[#9CA3AF]">Click any role to view detailed architecture</span>
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -1033,7 +1033,7 @@ export default function OrganizationPortalPage() {
                   <h3 className="mt-3 text-base font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400 transition-colors">
                     {r.job_title}
                   </h3>
-                  <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400">
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-[#9CA3AF]">
                     <Building2 className="h-3 w-3 shrink-0" />
                     <span>{r.company_name} · {r.department_name}</span>
                   </p>
@@ -1056,7 +1056,7 @@ export default function OrganizationPortalPage() {
           </div>
 
           {rolesQuery.data.length > rolesPerPage && (
-            <div className="flex items-center justify-between border-t border-slate-200/80 pt-4 dark:border-zinc-800 text-xs text-slate-500 dark:text-zinc-400">
+            <div className="flex items-center justify-between border-t border-slate-200/80 pt-4 dark:border-zinc-800 text-xs text-[#9CA3AF]">
               <span>
                 Showing {Math.min((rolePage - 1) * rolesPerPage + 1, rolesQuery.data.length)} to{" "}
                 {Math.min(rolePage * rolesPerPage, rolesQuery.data.length)} of {rolesQuery.data.length} roles
@@ -1089,14 +1089,14 @@ export default function OrganizationPortalPage() {
       <section className="space-y-4">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-lg font-bold text-[#F3F4F6] flex items-center gap-2">
               <Users className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
               <span>Workforce Capability &amp; Personnel Directory</span>
               <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-zinc-800 dark:text-zinc-300">
                 {filteredEmployees.length}
               </span>
             </h2>
-            <p className="text-xs text-slate-500 dark:text-zinc-400">
+            <p className="text-xs text-[#9CA3AF]">
               Verified skill credentials, career development roadmaps, and lifecycle management.
             </p>
           </div>
@@ -1120,9 +1120,9 @@ export default function OrganizationPortalPage() {
                   setShowOnboardModal(true);
                   setOnboardError(null);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-3.5 py-2 text-xs font-bold text-[#302925] shadow-sm transition"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#6366F1] hover:bg-[#4F46E5] px-3.5 py-2 text-xs font-bold text-[#ffffff] shadow-sm transition"
               >
-                <UserPlus className="h-3.5 w-3.5 text-[#302925]" />
+                <UserPlus className="h-3.5 w-3.5 text-[#ffffff]" />
                 <span>Onboard</span>
               </button>
             )}
@@ -1149,8 +1149,8 @@ export default function OrganizationPortalPage() {
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-zinc-800">
               <Users className="h-6 w-6" />
             </div>
-            <p className="mt-3 text-sm font-semibold text-slate-800 dark:text-zinc-200">No personnel found</p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+            <p className="mt-3 text-sm font-semibold text-[#F3F4F6]">No personnel found</p>
+            <p className="mt-1 text-xs text-[#9CA3AF]">
               {employeeSearch
                 ? `No results matching "${employeeSearch}". Try clearing your search.`
                 : "No employees found in this organization scope. Click \"Onboard Member\" to add your first member."}
@@ -1160,7 +1160,7 @@ export default function OrganizationPortalPage() {
           <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-slate-200 dark:divide-zinc-800 text-left text-xs">
-                <thead className="bg-slate-50/80 dark:bg-zinc-800/50 font-semibold text-slate-600 dark:text-zinc-400">
+                <thead className="bg-slate-50/80 dark:bg-zinc-800/50 font-semibold text-[#9CA3AF]">
                   <tr>
                     <th className="px-5 py-3.5">Employee</th>
                     <th className="px-5 py-3.5">Department</th>
@@ -1188,10 +1188,10 @@ export default function OrganizationPortalPage() {
                               status={isActive ? "online" : "offline"}
                             />
                             <div className="min-w-0">
-                              <p className="font-semibold text-slate-900 dark:text-white truncate">
+                              <p className="font-semibold text-[#F3F4F6] truncate">
                                 {emp.full_name}
                               </p>
-                              <p className="font-mono text-[11px] text-slate-400 dark:text-zinc-500 truncate">
+                              <p className="font-mono text-[11px] text-[#9CA3AF] truncate">
                                 {emp.employee_id} · {emp.email}
                               </p>
                             </div>
@@ -1209,10 +1209,10 @@ export default function OrganizationPortalPage() {
                         {/* Assigned Role */}
                         <td className="px-5 py-3.5">
                           <div>
-                            <p className="font-semibold text-slate-800 dark:text-zinc-200">
+                            <p className="font-semibold text-[#F3F4F6]">
                               {emp.role_title}
                             </p>
-                            <p className="font-mono text-[10px] text-slate-400 dark:text-zinc-500">
+                            <p className="font-mono text-[10px] text-[#9CA3AF]">
                               {emp.role_id}
                             </p>
                           </div>
@@ -1260,7 +1260,7 @@ export default function OrganizationPortalPage() {
                             <Link
                               href={`/org/gaps/${emp.employee_id}/${emp.role_id}`}
                               aria-label="View Gap Analysis"
-                              className="rounded-lg bg-[#E6BE8A] hover:bg-[#D4A76C] px-3 py-1 text-xs font-bold text-[#302925] shadow-2xs transition active:scale-95"
+                              className="rounded-lg bg-[#6366F1] hover:bg-[#4F46E5] px-3 py-1 text-xs font-bold text-[#ffffff] shadow-2xs transition active:scale-95"
                             >
                               Gaps &amp; Roadmap
                             </Link>
@@ -1298,7 +1298,7 @@ export default function OrganizationPortalPage() {
             </div>
 
             {/* Pagination Controls for Personnel */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/50 px-5 py-3 dark:border-zinc-800 dark:bg-zinc-900/60 text-xs text-slate-500 dark:text-zinc-400">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/50 px-5 py-3 dark:border-zinc-800 dark:bg-zinc-900/60 text-xs text-[#9CA3AF]">
               <div className="flex items-center gap-3">
                 <span>
                   Showing {filteredEmployees.length === 0 ? 0 : (empPage - 1) * empPerPage + 1} to{" "}
@@ -1351,7 +1351,7 @@ export default function OrganizationPortalPage() {
       {showAddDeptModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">Add New Department</h3>
+            <h3 className="text-base font-bold text-[#F3F4F6]">Add New Department</h3>
             <p className="text-xs text-slate-500 mt-0.5">Create a departmental unit within the organizational hierarchy.</p>
 
             <form
@@ -1440,7 +1440,7 @@ export default function OrganizationPortalPage() {
       {showAddFamilyModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">Add Job Family</h3>
+            <h3 className="text-base font-bold text-[#F3F4F6]">Add Job Family</h3>
             <p className="text-xs text-slate-500 mt-0.5">Group related roles sharing common competencies and career paths.</p>
 
             <form
@@ -1509,7 +1509,7 @@ export default function OrganizationPortalPage() {
       {showUploadDeptModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">Batch Upload Departments</h3>
+            <h3 className="text-base font-bold text-[#F3F4F6]">Batch Upload Departments</h3>
             <p className="text-xs text-slate-500 mt-0.5">Paste CSV or tab-separated department records (Name, Parent, Description).</p>
 
             <div className="mt-4 space-y-3">
@@ -1551,7 +1551,7 @@ export default function OrganizationPortalPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 overflow-y-auto">
           <div className="relative w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-zinc-800">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h3 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
                 <UserPlus className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
                 <span>Onboard New Team Member</span>
               </h3>
@@ -1653,7 +1653,7 @@ export default function OrganizationPortalPage() {
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2 dark:border-zinc-800 dark:bg-zinc-800/50">
-                <label className="flex items-center gap-2 font-semibold text-slate-800 dark:text-zinc-200 cursor-pointer">
+                <label className="flex items-center gap-2 font-semibold text-[#F3F4F6] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={createAccount}
@@ -1666,7 +1666,7 @@ export default function OrganizationPortalPage() {
                 {createAccount && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                     <div>
-                      <label className="block text-[11px] font-medium text-slate-600 dark:text-zinc-400 mb-1">
+                      <label className="block text-[11px] font-medium text-[#9CA3AF] mb-1">
                         Account Role
                       </label>
                       <select
@@ -1681,7 +1681,7 @@ export default function OrganizationPortalPage() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-medium text-slate-600 dark:text-zinc-400 mb-1">
+                      <label className="block text-[11px] font-medium text-[#9CA3AF] mb-1">
                         Initial Password
                       </label>
                       <input
@@ -1706,7 +1706,7 @@ export default function OrganizationPortalPage() {
                 <button
                   type="submit"
                   disabled={onboardMutation.isPending}
-                  className="rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-4 py-2 text-xs font-bold text-[#302925] shadow-sm disabled:opacity-50"
+                  className="rounded-xl bg-[#6366F1] hover:bg-[#4F46E5] px-4 py-2 text-xs font-bold text-[#ffffff] shadow-sm disabled:opacity-50"
                 >
                   {onboardMutation.isPending ? "Onboarding…" : "Complete Onboarding"}
                 </button>
@@ -1722,10 +1722,10 @@ export default function OrganizationPortalPage() {
           <div className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900">
             <div className="flex items-center gap-3 text-rose-600 dark:text-rose-400">
               <ShieldAlert className="h-6 w-6" />
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">Deactivate Employee Record</h3>
+              <h3 className="text-base font-bold text-[#F3F4F6]">Deactivate Employee Record</h3>
             </div>
-            <p className="mt-2 text-xs text-slate-600 dark:text-zinc-400">
-              Deactivating employee <strong className="font-mono text-slate-800 dark:text-zinc-200">{deactivatingEmployeeId}</strong> will archive active assignments, revoke system access, and retain historical assessment evidence.
+            <p className="mt-2 text-xs text-[#9CA3AF]">
+              Deactivating employee <strong className="font-mono text-[#F3F4F6]">{deactivatingEmployeeId}</strong> will archive active assignments, revoke system access, and retain historical assessment evidence.
             </p>
 
             {deactivateError && (
@@ -1778,12 +1778,12 @@ export default function OrganizationPortalPage() {
           <div className="relative w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-zinc-800">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6BE8A]/20 text-[#8C5E35] dark:text-[#E6BE8A]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#6366F1]/20 text-[#4338CA] dark:text-[#6366F1]">
                   <Building2 className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-slate-900 dark:text-white">Provision New Organisation</h2>
-                  <p className="text-xs text-slate-500 dark:text-zinc-400">Add an enterprise client tenant with isolated departments and admin access.</p>
+                  <h2 className="text-base font-bold text-[#F3F4F6]">Provision New Organisation</h2>
+                  <p className="text-xs text-[#9CA3AF]">Add an enterprise client tenant with isolated departments and admin access.</p>
                 </div>
               </div>
               <button
@@ -1869,12 +1869,12 @@ export default function OrganizationPortalPage() {
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-3 dark:border-zinc-800 dark:bg-zinc-800/50">
-                <h4 className="text-xs font-bold text-slate-800 dark:text-zinc-200">Initial HR Administrator (Optional)</h4>
+                <h4 className="text-xs font-bold text-[#F3F4F6]">Initial HR Administrator (Optional)</h4>
                 <p className="text-[11px] text-slate-500">Optionally provision an initial HR Admin account for this organisation.</p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-medium text-slate-600 dark:text-zinc-400 mb-1">
+                    <label className="block text-[11px] font-medium text-[#9CA3AF] mb-1">
                       Admin Full Name
                     </label>
                     <input
@@ -1887,7 +1887,7 @@ export default function OrganizationPortalPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-medium text-slate-600 dark:text-zinc-400 mb-1">
+                    <label className="block text-[11px] font-medium text-[#9CA3AF] mb-1">
                       Admin Email
                     </label>
                     <input
@@ -1902,7 +1902,7 @@ export default function OrganizationPortalPage() {
 
                 {newOrgAdminEmail && (
                   <div>
-                    <label className="block text-[11px] font-medium text-slate-600 dark:text-zinc-400 mb-1">
+                    <label className="block text-[11px] font-medium text-[#9CA3AF] mb-1">
                       Initial Password
                     </label>
                     <input
@@ -1926,7 +1926,7 @@ export default function OrganizationPortalPage() {
                 <button
                   type="submit"
                   disabled={createOrgMutation.isPending}
-                  className="rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-4 py-2 text-xs font-bold text-[#302925] shadow-sm disabled:opacity-50"
+                  className="rounded-xl bg-[#6366F1] hover:bg-[#4F46E5] px-4 py-2 text-xs font-bold text-[#ffffff] shadow-sm disabled:opacity-50"
                 >
                   {createOrgMutation.isPending ? "Creating Organisation…" : "Create Organisation"}
                 </button>

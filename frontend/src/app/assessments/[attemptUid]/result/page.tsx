@@ -43,7 +43,7 @@ export default function AssessmentResultPage() {
       <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-8 text-center text-xs dark:border-rose-900/50 dark:bg-rose-950/30">
         <ShieldAlert className="mx-auto h-8 w-8 text-rose-600" />
         <h2 className="mt-2 text-base font-bold text-rose-950 dark:text-rose-200">Attempt Details Not Found</h2>
-        <p className="mt-1 text-slate-600 dark:text-slate-400">
+        <p className="mt-1 text-[#9CA3AF]">
           We could not load the evaluation transcript for attempt {attemptUid}.
         </p>
         <Link
@@ -67,7 +67,7 @@ export default function AssessmentResultPage() {
           ← Assessment Portal
         </Link>
         <span className="text-slate-400">/</span>
-        <span className="font-semibold text-slate-700 dark:text-slate-300">Official Evaluation Transcript</span>
+        <span className="font-semibold text-[#9CA3AF]">Official Evaluation Transcript</span>
       </div>
 
       {/* Outcome Status Banner */}
@@ -117,14 +117,14 @@ export default function AssessmentResultPage() {
                   {attempt.status}
                 </span>
               </div>
-              <h1 className="mt-1 text-2xl font-black text-slate-900 dark:text-white">
+              <h1 className="mt-1 text-2xl font-black text-[#F3F4F6]">
                 {isPassed
                   ? "Assessment Passed!"
                   : isUnderReview
                   ? "Submitted for Manager Rubric Evaluation"
                   : "Assessment Not Passed"}
               </h1>
-              <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+              <p className="mt-0.5 text-xs text-[#9CA3AF]">
                 {isPassed
                   ? "Congratulations! You have satisfied the proficiency criteria for this competency."
                   : isUnderReview
@@ -136,7 +136,7 @@ export default function AssessmentResultPage() {
 
           <div className="text-right">
             <span className="text-[11px] font-medium text-slate-500">Achieved Score</span>
-            <p className="font-mono text-3xl font-black text-slate-900 dark:text-white">
+            <p className="font-mono text-3xl font-black text-[#F3F4F6]">
               {attempt.score_percent !== null && attempt.score_percent !== undefined
                 ? `${attempt.score_percent.toFixed(1)}%`
                 : "Pending"}
@@ -173,7 +173,7 @@ export default function AssessmentResultPage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
           <span className="text-[11px] font-medium text-slate-500">Evaluation Mode</span>
-          <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
+          <p className="mt-1 text-sm font-bold text-[#F3F4F6]">
             {isUnderReview ? "Manual Rubric Scoring" : "Automated Engine Grading"}
           </p>
           <p className="mt-1 text-[10px] text-slate-400 font-mono">Anti-Degradation Active</p>
@@ -181,7 +181,7 @@ export default function AssessmentResultPage() {
 
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
           <span className="text-[11px] font-medium text-slate-500">Submitted Timestamp</span>
-          <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
+          <p className="mt-1 text-sm font-bold text-[#F3F4F6]">
             {attempt.submitted_at ? new Date(attempt.submitted_at).toLocaleTimeString() : "In Progress"}
           </p>
           <p className="mt-1 text-[10px] text-slate-400">

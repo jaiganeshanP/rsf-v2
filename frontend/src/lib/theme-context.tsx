@@ -181,7 +181,7 @@ function applyThemeToDom(config: ThemeConfig): ResolvedTheme {
   };
 
   const normalizedSurface =
-    (config.surface as string) === "navy" ? "sand" : config.surface;
+    (config.surface as string) === "navy" ? "sand" : (config.surface ?? "sand");
   const basePalette = (surfaceMap[normalizedSurface] ?? surfaceMap.sand)[resolved];
 
   // Adaptively tint surfaces with the chosen accent color (crisp & clean, zero muddiness)
@@ -203,19 +203,49 @@ function applyThemeToDom(config: ThemeConfig): ResolvedTheme {
           border: mixHex(basePalette.border, accentHex, 0.04),
         };
 
+  const isDark = resolved === "dark";
+
   root.style.setProperty("--rsf-bg", palette.bg);
   root.style.setProperty("--rsf-card", palette.card);
+  root.style.setProperty("--rsf-surface-elevated", isDark ? "#302a26" : "#EDE4DB");
+  root.style.setProperty("--rsf-surface-overlay", isDark ? "#3a332e" : "#F5EEE8");
   root.style.setProperty("--rsf-muted", palette.muted);
   root.style.setProperty("--rsf-border", palette.border);
+  root.style.setProperty("--rsf-border-subtle", isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(216, 201, 190, 0.6)");
+  root.style.setProperty("--rsf-border-control", isDark ? "rgba(255, 255, 255, 0.16)" : "#D8C9BE");
+  root.style.setProperty("--rsf-border-focus", isDark ? "#E6BE8A" : "#D4A76C");
   root.style.setProperty("--rsf-accent", accentHex);
   root.style.setProperty("--rsf-accent-hover", accentHover);
+  root.style.setProperty("--rsf-accent-active", "#C77D57");
   root.style.setProperty("--rsf-accent-fg", accentFg);
+  root.style.setProperty("--rsf-accent-foreground", isDark ? "#E6BE8A" : "#8C5E35");
   root.style.setProperty("--rsf-accent-soft", accentSoft);
   root.style.setProperty("--rsf-accent-border", accentBorder);
   root.style.setProperty("--rsf-accent-text", accentText);
+  root.style.setProperty("--rsf-secondary", "#C99587");
+  root.style.setProperty("--rsf-secondary-hover", "#B88273");
+  root.style.setProperty("--rsf-secondary-soft", "rgba(201, 149, 135, 0.18)");
+  root.style.setProperty("--rsf-text-primary", isDark ? "#F8F3EE" : "#302925");
+  root.style.setProperty("--rsf-text-secondary", isDark ? "#C4B5AA" : "#665851");
+  root.style.setProperty("--rsf-text-muted", isDark ? "#A89A91" : "#8C7E75");
+  root.style.setProperty("--rsf-sidebar", isDark ? "#171312" : "#332C2A");
+  root.style.setProperty("--rsf-sidebar-fg", "#EAE1D9");
+  root.style.setProperty("--rsf-sidebar-muted", "#A89A91");
+  root.style.setProperty("--rsf-success", "#10B981");
+  root.style.setProperty("--rsf-success-surface", isDark ? "rgba(16, 185, 129, 0.18)" : "rgba(16, 185, 129, 0.12)");
+  root.style.setProperty("--rsf-success-text", isDark ? "#34D399" : "#059669");
+  root.style.setProperty("--rsf-warning", "#F59E0B");
+  root.style.setProperty("--rsf-warning-surface", isDark ? "rgba(245, 158, 11, 0.18)" : "rgba(245, 158, 11, 0.12)");
+  root.style.setProperty("--rsf-warning-text", isDark ? "#FBBF24" : "#D97706");
+  root.style.setProperty("--rsf-danger", "#EF4444");
+  root.style.setProperty("--rsf-danger-surface", isDark ? "rgba(239, 68, 68, 0.18)" : "rgba(239, 68, 68, 0.12)");
+  root.style.setProperty("--rsf-danger-text", isDark ? "#F87171" : "#DC2626");
+  root.style.setProperty("--rsf-info", "#0EA5E9");
+  root.style.setProperty("--rsf-info-surface", isDark ? "rgba(14, 165, 233, 0.18)" : "rgba(14, 165, 233, 0.12)");
+  root.style.setProperty("--rsf-info-text", isDark ? "#38BDF8" : "#0284C7");
   root.style.setProperty(
     "--rsf-radius-card",
-    config.corners === "crisp" ? "0.25rem" : "0.75rem",
+    config.corners === "crisp" ? "0.25rem" : "0.875rem",
   );
   root.style.setProperty(
     "--rsf-radius-control",

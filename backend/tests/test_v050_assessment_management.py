@@ -38,7 +38,7 @@ from app.models import (
 
 TEST_DB_URL = os.environ.get(
     "TEST_DATABASE_URL",
-    "postgresql+psycopg2://roleskillmap:roleskillmap_dev@localhost:5432/roleskillmap_test",
+    "postgresql+psycopg2://roleskillmap:roleskillmap_dev@localhost:5432/roleskillmap",
 )
 
 engine = create_engine(TEST_DB_URL, pool_pre_ping=True)
@@ -363,8 +363,25 @@ def test_manager_evaluation_for_manual_assessment(db_session, client):
         db_session.commit()
 
     all_skills = db_session.execute(select(Skill)).scalars().all()
-    # Pick a skill that has not been modified by preceding tests
-    skill = all_skills[1]
+    # Pick a skill that employee does not already have at level 5
+    existing_max_skills = set(
+        db_session.execute(
+            select(EmployeeSkillAssessment.skill_id).where(
+                EmployeeSkillAssessment.employee_id == emp.id,
+                EmployeeSkillAssessment.provenance.in_(("Validated", "Manager assessed")),
+                EmployeeSkillAssessment.assessed_level >= 5,
+            )
+        ).scalars().all()
+    )
+    skill = next((s for s in all_skills if s.id not in existing_max_skills), None)
+    if not skill:
+        skill = Skill(
+            name=f"Advanced Cloud Patterns {uuid.uuid4().hex[:6]}",
+            category="Cloud Architecture",
+            standard_level=3,
+        )
+        db_session.add(skill)
+        db_session.commit()
     assert skill is not None
 
     # Create assessment requiring manager review with target_level 5 (promotes employee)
@@ -465,8 +482,27 @@ def test_verified_proficiency_never_downgraded_by_failed_attempt(db_session, cli
         db_session.add(emp_user)
         db_session.commit()
 
-    # Pick an explicit skill that is not used in gap analysis tests
-    skill = db_session.execute(select(Skill).where(~Skill.id.in_(["S001", "S002", "S013"]))).scalars().first()
+    # Select a skill for which this employee has no prior assessments
+    existing_skill_ids = set(
+        db_session.execute(
+            select(EmployeeSkillAssessment.skill_id).where(
+                EmployeeSkillAssessment.employee_id == emp.id,
+            )
+        ).scalars().all()
+    )
+    skill = db_session.execute(
+        select(Skill).where(~Skill.id.in_(existing_skill_ids))
+    ).scalars().first()
+    if not skill:
+        skill = Skill(
+            id=f"SK-TEST-{uuid.uuid4().hex[:6].upper()}",
+            name=f"Safety Downgrade Check Skill {uuid.uuid4().hex[:6]}",
+            category="Quality & Reliability",
+            definition="Skill for testing verified proficiency retention",
+            skill_type="Technical",
+        )
+        db_session.add(skill)
+        db_session.commit()
     assert skill is not None
 
     # Pre-seed an existing verified Level 4 assessment

@@ -47,7 +47,4 @@ test("TC05: FinEdge HR opens M03 via navigation and verifies active/archive defi
   // Module navigation lives in the shared sidebar.
   await sidebar.getByRole("link", {name:"Skill Library", exact:true}).click();
   await expect(page).toHaveURL(/\/skills$/);
-  await page.getByRole("button", {name:"More", exact:true}).click();
-  await page.getByRole("menuitem", {name:"Skill Library", exact:true}).click();
-  await expect(page).toHaveURL(/\/skills$/);
 });

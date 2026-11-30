@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { getAuthToken, API_BASE, api } from "@/lib/api";
+import { EducationalReelsCard } from "@/components/learning/EducationalReelsCard";
 
 interface Aspiration {
   id?: string;
@@ -219,15 +220,15 @@ export default function MyCareerAspirationsPage() {
     <div className="mx-auto max-w-5xl space-y-6 p-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight text-[#F3F4F6] flex items-center gap-2">
             <Compass className="text-indigo-600 dark:text-indigo-400" /> My Career Aspirations &amp; Mobility
           </h1>
           <p className="text-sm text-slate-500">
             Explore future roles, inspect skill gaps privately without manager involvement, and share aspirations only when you are ready.
           </p>
           {currentRole && (
-            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-              Current Assigned Role: <strong className="text-slate-800 dark:text-slate-200">{currentRole.title}</strong>
+            <p className="mt-1 text-xs text-[#9CA3AF]">
+              Current Assigned Role: <strong className="text-[#F3F4F6]">{currentRole.title}</strong>
             </p>
           )}
         </div>
@@ -274,7 +275,7 @@ export default function MyCareerAspirationsPage() {
       {!loading && aspirations.length === 0 && (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-800 dark:bg-slate-900">
           <Target className="mx-auto h-12 w-12 text-slate-300 dark:text-slate-600" />
-          <h3 className="mt-3 text-base font-bold text-slate-900 dark:text-slate-100">
+          <h3 className="mt-3 text-base font-bold text-[#F3F4F6]">
             No Career Aspiration Selected
           </h3>
           <p className="mt-1 text-xs text-slate-500 max-w-sm mx-auto">
@@ -321,7 +322,7 @@ export default function MyCareerAspirationsPage() {
                     )}
                   </div>
 
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                  <h3 className="text-lg font-bold text-[#F3F4F6]">
                     {asp.target_role_title}
                   </h3>
 
@@ -365,17 +366,22 @@ export default function MyCareerAspirationsPage() {
         </div>
       )}
 
+      {/* Educational Career Reels from Pixel Courses API */}
+      <div className="mt-8">
+        <EducationalReelsCard initialCategory="Career tips" title="Career Advancement & Interview Video Tips" compact={true} limit={6} />
+      </div>
+
       {/* Add Aspiration Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Add Career Aspiration</h3>
+            <h3 className="text-lg font-bold text-[#F3F4F6]">Add Career Aspiration</h3>
             <p className="mt-1 text-xs text-slate-500">
               Select a target role to track your readiness and personalized skill milestones.
             </p>
 
             <div className="mt-4 space-y-3">
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="block text-xs font-semibold text-[#9CA3AF]">
                 Target Role
               </label>
               {availableRoles.length === 0 ? (

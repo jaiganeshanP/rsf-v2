@@ -115,3 +115,7 @@
 - **Reference Function:** Organizational capability insights and trends.
 - **RSF Implementation:** `/intelligence` and `/planning` providing capability heatmaps, pipeline health, and $n < 5$ privacy suppression.
 - **Status:** **VERIFIED**
+
+## Local module acceptance follow-up, 30 November 2026
+
+Framework Generator passed a real Ollama generation and PostgreSQL reuse through the browser application's API proxy. Output remained in Needs Review. Pixel Courses authenticated external read access passed. Enterprise acceptance remains open for remaining browser and backend failures, live cloud fallback, and migration parity.

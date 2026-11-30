@@ -36,6 +36,7 @@ import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/components/lib/utils";
 import { PersonalizedGreeting } from "@/components/PersonalizedGreeting";
 import { ProficiencyMasteryBar, WeeklyActivityVelocity, NextActionRecommendations } from "@/components/engagement";
+import { EducationalReelsCard } from "@/components/learning/EducationalReelsCard";
 
 export default function EmployeeDashboardPage() {
   const { user, logout, isLoading: authLoading } = useAuth();
@@ -883,142 +884,142 @@ export default function EmployeeDashboardPage() {
       {/* Agreed Clean KPI Metrics Cards (No streak presentation, ordinary learning tracking preserved) */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* Promotion & Role Requirements Met */}
-        <div className="rounded-2xl border border-[#D8C9BE] bg-white p-5 shadow-sm dark:border-[#423a35] dark:bg-[#26211e]">
-          <div className="flex items-center justify-between text-[#332C2A]/60 dark:text-[#F8F3EE]/60">
+        <div className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-5 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]">
+          <div className="flex items-center justify-between text-[#F3F4F6]/60 dark:text-[#12151C]/60">
             <span className="text-xs font-bold uppercase tracking-wider">Role Requirements Met</span>
             <ShieldCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold tracking-tight text-[#332C2A] dark:text-[#F8F3EE]">
+            <span className="text-3xl font-extrabold tracking-tight text-[#F3F4F6] dark:text-[#12151C]">
               {skillsMetCount} / {totalSkillsCount}
             </span>
             <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Skills Met</span>
           </div>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#EAE1D9]/70 dark:bg-[#302a26]">
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#191D26]/70 dark:bg-[#191D26]">
             <div
               className="h-full rounded-full bg-emerald-600 transition-all duration-500"
               style={{ width: `${totalSkillsCount > 0 ? (skillsMetCount / totalSkillsCount) * 100 : 100}%` }}
             />
           </div>
-          <p className="mt-2 text-[11px] text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+          <p className="mt-2 text-[11px] text-[#F3F4F6]/70 dark:text-[#12151C]/70">
             {skillsMetCount === totalSkillsCount ? "All published role skills satisfied" : `${totalSkillsCount - skillsMetCount} skill(s) currently below target level`}
           </p>
         </div>
 
         {/* Explainable Role Readiness Score */}
-        <div className="rounded-2xl border border-[#D8C9BE] bg-white p-5 shadow-sm dark:border-[#423a35] dark:bg-[#26211e]">
-          <div className="flex items-center justify-between text-[#332C2A]/60 dark:text-[#F8F3EE]/60">
+        <div className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-5 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]">
+          <div className="flex items-center justify-between text-[#F3F4F6]/60 dark:text-[#12151C]/60">
             <span className="text-xs font-bold uppercase tracking-wider">Target Role Readiness</span>
-            <Award className="h-5 w-5 text-[#C77D57] dark:text-[#E6BE8A]" />
+            <Award className="h-5 w-5 text-[#6366F1] dark:text-[#A5B4FC]" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold tracking-tight text-[#C77D57] dark:text-[#E6BE8A]">
+            <span className="text-3xl font-extrabold tracking-tight text-[#6366F1] dark:text-[#A5B4FC]">
               {readinessPercent}%
             </span>
-            <span className="inline-flex items-center rounded-full bg-[#E6BE8A]/30 px-2 py-0.5 text-[10px] font-bold text-[#332C2A] dark:text-[#E6BE8A]">
+            <span className="inline-flex items-center rounded-full bg-[#A5B4FC]/30 px-2 py-0.5 text-[10px] font-bold text-[#F3F4F6] dark:text-[#A5B4FC]">
               {readinessBand}
             </span>
           </div>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#EAE1D9]/70 dark:bg-[#302a26]">
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#191D26]/70 dark:bg-[#191D26]">
             <div
-              className="h-full rounded-full bg-[#C77D57] transition-all duration-500"
+              className="h-full rounded-full bg-[#6366F1] transition-all duration-500"
               style={{ width: `${Math.min(100, readinessPercent)}%` }}
             />
           </div>
-          <p className="mt-2 text-[11px] text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+          <p className="mt-2 text-[11px] text-[#F3F4F6]/70 dark:text-[#12151C]/70">
             Target: <span className="font-semibold">{primaryAspiration}</span>
           </p>
         </div>
 
         {/* Skills Requiring Improvement */}
-        <div className="rounded-2xl border border-[#D8C9BE] bg-white p-5 shadow-sm dark:border-[#423a35] dark:bg-[#26211e]">
-          <div className="flex items-center justify-between text-[#332C2A]/60 dark:text-[#F8F3EE]/60">
+        <div className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-5 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]">
+          <div className="flex items-center justify-between text-[#F3F4F6]/60 dark:text-[#12151C]/60">
             <span className="text-xs font-bold uppercase tracking-wider">Skills Needing Improvement</span>
-            <AlertTriangle className={cn("h-5 w-5", skillsRequiringImprovementCount > 0 ? "text-amber-500" : "text-[#332C2A]/40")} />
+            <AlertTriangle className={cn("h-5 w-5", skillsRequiringImprovementCount > 0 ? "text-amber-500" : "text-[#F3F4F6]/40")} />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className={cn("text-3xl font-extrabold tracking-tight", skillsRequiringImprovementCount > 0 ? "text-amber-600 dark:text-amber-400" : "text-[#332C2A] dark:text-[#F8F3EE]")}>
+            <span className={cn("text-3xl font-extrabold tracking-tight", skillsRequiringImprovementCount > 0 ? "text-amber-600 dark:text-amber-400" : "text-[#F3F4F6] dark:text-[#12151C]")}>
               {skillsRequiringImprovementCount}
             </span>
-            <span className="text-xs text-[#332C2A]/60 dark:text-[#F8F3EE]/60">Skills with Gaps</span>
+            <span className="text-xs text-[#F3F4F6]/60 dark:text-[#12151C]/60">Skills with Gaps</span>
           </div>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#EAE1D9]/70 dark:bg-[#302a26]">
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#191D26]/70 dark:bg-[#191D26]">
             <div
               className="h-full rounded-full bg-amber-500 transition-all duration-500"
               style={{ width: `${totalSkillsCount > 0 ? (skillsRequiringImprovementCount / totalSkillsCount) * 100 : 0}%` }}
             />
           </div>
-          <p className="mt-2 text-[11px] text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+          <p className="mt-2 text-[11px] text-[#F3F4F6]/70 dark:text-[#12151C]/70">
             {gapPoints} total gap points to close for promotion readiness
           </p>
         </div>
 
         {/* Learning Roadmap Progress (Strictly No Streak UI) */}
-        <div className="rounded-2xl border border-[#D8C9BE] bg-white p-5 shadow-sm dark:border-[#423a35] dark:bg-[#26211e]">
-          <div className="flex items-center justify-between text-[#332C2A]/60 dark:text-[#F8F3EE]/60">
+        <div className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-5 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]">
+          <div className="flex items-center justify-between text-[#F3F4F6]/60 dark:text-[#12151C]/60">
             <span className="text-xs font-bold uppercase tracking-wider">Learning Roadmap Progress</span>
-            <GraduationCap className="h-5 w-5 text-[#C77D57]" />
+            <GraduationCap className="h-5 w-5 text-[#6366F1]" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold tracking-tight text-[#332C2A] dark:text-[#F8F3EE]">
+            <span className="text-3xl font-extrabold tracking-tight text-[#F3F4F6] dark:text-[#12151C]">
               {career_progression?.learning_hours_total || 24} hrs
             </span>
             <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Verified Study</span>
           </div>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#EAE1D9]/70 dark:bg-[#302a26]">
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#191D26]/70 dark:bg-[#191D26]">
             <div
-              className="h-full rounded-full bg-[#C77D57] transition-all duration-500"
+              className="h-full rounded-full bg-[#6366F1] transition-all duration-500"
               style={{ width: "75%" }}
             />
           </div>
-          <p className="mt-2 text-[11px] text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+          <p className="mt-2 text-[11px] text-[#F3F4F6]/70 dark:text-[#12151C]/70">
             {learningTasks.filter((t: any) => t.status === "completed").length || 18} exercises completed · 0 overdue
           </p>
         </div>
       </div>
 
       {/* Explainable Role Readiness & Career Trajectory */}
-      <section className="rounded-2xl border border-[#D8C9BE] bg-[#F8F3EE]/70 p-6 shadow-sm dark:border-[#423a35] dark:bg-[#26211e]/70 space-y-4">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-[#D8C9BE]/60 pb-4 dark:border-[#423a35]">
+      <section className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#12151C]/70 p-6 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]/70 space-y-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-[rgba(255,255,255,0.08)]/60 pb-4 dark:border-[rgba(255,255,255,0.1)]">
           <div>
             <div className="flex items-center gap-2">
-              <span className="rounded-full bg-[#C77D57] px-2.5 py-0.5 text-[10px] font-bold text-white">
+              <span className="rounded-full bg-[#6366F1] px-2.5 py-0.5 text-[10px] font-bold text-white">
                 Career Intelligence
               </span>
-              <h2 className="text-base font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+              <h2 className="text-base font-bold text-[#F3F4F6] dark:text-[#12151C]">
                 Role Readiness with Explainable Scoring
               </h2>
             </div>
-            <p className="mt-1 text-xs text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+            <p className="mt-1 text-xs text-[#F3F4F6]/70 dark:text-[#12151C]/70">
               Deterministic, explainable formula: <span className="font-mono font-semibold">Readiness = (Sum of Validated Proficiency Points / Sum of Target Required Points) × 100</span>
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <div className="rounded-xl border border-[#D8C9BE] bg-white px-3 py-1.5 text-xs text-right shadow-2xs dark:border-[#423a35] dark:bg-[#26211e]">
+            <div className="rounded-xl border border-[rgba(255,255,255,0.08)] bg-white px-3 py-1.5 text-xs text-right shadow-2xs dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]">
               <span className="text-[10px] text-slate-500 block">Readiness Status</span>
-              <span className="font-bold text-[#C77D57] dark:text-[#E6BE8A]">{readinessBand} ({readinessPercent}%)</span>
+              <span className="font-bold text-[#6366F1] dark:text-[#A5B4FC]">{readinessBand} ({readinessPercent}%)</span>
             </div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div className="rounded-xl border border-[#D8C9BE] bg-white p-4 space-y-1.5 dark:border-[#423a35] dark:bg-[#26211e]">
-            <span className="font-bold text-[#332C2A] dark:text-[#F8F3EE] flex items-center gap-1.5">
-              <Compass className="h-4 w-4 text-[#C77D57]" /> Current Role vs Target
+          <div className="rounded-xl border border-[rgba(255,255,255,0.08)] bg-white p-4 space-y-1.5 dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]">
+            <span className="font-bold text-[#F3F4F6] dark:text-[#12151C] flex items-center gap-1.5">
+              <Compass className="h-4 w-4 text-[#6366F1]" /> Current Role vs Target
             </span>
-            <p className="text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
-              Current: <strong className="text-[#332C2A] dark:text-[#F8F3EE]">{currentRole}</strong>
+            <p className="text-[#F3F4F6]/70 dark:text-[#12151C]/70">
+              Current: <strong className="text-[#F3F4F6] dark:text-[#12151C]">{currentRole}</strong>
             </p>
-            <p className="text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
-              Target: <strong className="text-[#C77D57] dark:text-[#E6BE8A]">{primaryAspiration}</strong>
+            <p className="text-[#F3F4F6]/70 dark:text-[#12151C]/70">
+              Target: <strong className="text-[#6366F1] dark:text-[#A5B4FC]">{primaryAspiration}</strong>
             </p>
             <p className="text-[11px] text-slate-500 pt-1">
               Secondary: {secondaryAspiration}
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#D8C9BE] bg-white p-4 space-y-1.5 dark:border-[#423a35] dark:bg-[#26211e]">
-            <span className="font-bold text-[#332C2A] dark:text-[#F8F3EE] flex items-center gap-1.5">
+          <div className="rounded-xl border border-[rgba(255,255,255,0.08)] bg-white p-4 space-y-1.5 dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]">
+            <span className="font-bold text-[#F3F4F6] dark:text-[#12151C] flex items-center gap-1.5">
               <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Scoring Breakdown
             </span>
             <div className="space-y-1 text-[11px]">
@@ -1032,23 +1033,23 @@ export default function EmployeeDashboardPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Validated Proficiency Avg:</span>
-                <span className="font-bold text-[#332C2A] dark:text-[#F8F3EE]">{summary?.overall_validated_proficiency ?? 3.2}</span>
+                <span className="font-bold text-[#F3F4F6] dark:text-[#12151C]">{summary?.overall_validated_proficiency ?? 3.2}</span>
               </div>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#D8C9BE] bg-white p-4 space-y-1.5 dark:border-[#423a35] dark:bg-[#26211e]">
-            <span className="font-bold text-[#332C2A] dark:text-[#F8F3EE] flex items-center gap-1.5">
-              <TrendingUp className="h-4 w-4 text-[#C77D57]" /> Mobility Trajectory
+          <div className="rounded-xl border border-[rgba(255,255,255,0.08)] bg-white p-4 space-y-1.5 dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]">
+            <span className="font-bold text-[#F3F4F6] dark:text-[#12151C] flex items-center gap-1.5">
+              <TrendingUp className="h-4 w-4 text-[#6366F1]" /> Mobility Trajectory
             </span>
-            <p className="text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
-              Vertical Track: <strong className="text-[#332C2A] dark:text-[#F8F3EE]">Promotion Path Active</strong>
+            <p className="text-[#F3F4F6]/70 dark:text-[#12151C]/70">
+              Vertical Track: <strong className="text-[#F3F4F6] dark:text-[#12151C]">Promotion Path Active</strong>
             </p>
-            <p className="text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
-              Lateral Opportunities: <strong className="text-[#332C2A] dark:text-[#F8F3EE]">3 Adjacent Roles</strong>
+            <p className="text-[#F3F4F6]/70 dark:text-[#12151C]/70">
+              Lateral Opportunities: <strong className="text-[#F3F4F6] dark:text-[#12151C]">3 Adjacent Roles</strong>
             </p>
             <div className="pt-1">
-              <Link href="/mobility" className="font-semibold text-[#C77D57] hover:underline flex items-center gap-1">
+              <Link href="/mobility" className="font-semibold text-[#6366F1] hover:underline flex items-center gap-1">
                 Explore Mobility Matrix <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
@@ -1057,27 +1058,27 @@ export default function EmployeeDashboardPage() {
       </section>
 
       {/* Personal Skill DNA Visualizer */}
-      <section className="rounded-2xl border border-[#D8C9BE] bg-white p-6 shadow-sm dark:border-[#423a35] dark:bg-[#26211e] space-y-4">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-[#D8C9BE]/60 pb-4 dark:border-[#423a35]">
+      <section className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-6 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] space-y-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-[rgba(255,255,255,0.08)]/60 pb-4 dark:border-[rgba(255,255,255,0.1)]">
           <div>
             <div className="flex items-center gap-2">
-              <span className="rounded-full bg-[#E6BE8A]/30 px-2.5 py-0.5 text-[10px] font-bold text-[#332C2A] dark:text-[#E6BE8A] border border-[#E6BE8A]/50">
+              <span className="rounded-full bg-[#A5B4FC]/30 px-2.5 py-0.5 text-[10px] font-bold text-[#F3F4F6] dark:text-[#A5B4FC] border border-[#A5B4FC]/50">
                 Competency Profile
               </span>
-              <h2 className="text-base font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+              <h2 className="text-base font-bold text-[#F3F4F6] dark:text-[#12151C]">
                 Personal Skill DNA &amp; Proficiency Level Distribution (L1–L4)
               </h2>
             </div>
-            <p className="mt-1 text-xs text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+            <p className="mt-1 text-xs text-[#F3F4F6]/70 dark:text-[#12151C]/70">
               Current proficiency (Base Level + 10-point scale progression) compared to required target standards
             </p>
           </div>
           <div className="flex items-center gap-3 text-xs">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-full bg-[#C77D57]" /> Current Proficiency
+              <span className="h-3 w-3 rounded-full bg-[#6366F1]" /> Current Proficiency
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-full bg-[#EAE1D9]" /> Target Required
+              <span className="h-3 w-3 rounded-full bg-[#191D26]" /> Target Required
             </span>
           </div>
         </div>
@@ -1086,23 +1087,23 @@ export default function EmployeeDashboardPage() {
           {skillDNA.map((dna) => (
             <div
               key={dna.category}
-              className="rounded-xl border border-[#D8C9BE]/60 bg-[#F8F3EE]/40 p-4 space-y-2 dark:border-[#423a35] dark:bg-[#26211e]/40"
+              className="rounded-xl border border-[rgba(255,255,255,0.08)]/60 bg-[#12151C]/40 p-4 space-y-2 dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]/40"
             >
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-[#332C2A] dark:text-[#F8F3EE] truncate max-w-[180px]">
+                <span className="font-bold text-[#F3F4F6] dark:text-[#12151C] truncate max-w-[180px]">
                   {dna.category}
                 </span>
-                <span className="font-mono text-[11px] font-bold text-[#C77D57] dark:text-[#E6BE8A]">
+                <span className="font-mono text-[11px] font-bold text-[#6366F1] dark:text-[#A5B4FC]">
                   L{dna.avgCurrent.toFixed(1)} / L{dna.avgRequired.toFixed(1)}
                 </span>
               </div>
-              <div className="h-2.5 w-full rounded-full bg-[#EAE1D9] dark:bg-[#302a26] overflow-hidden">
+              <div className="h-2.5 w-full rounded-full bg-[#191D26] dark:bg-[#191D26] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#C77D57] to-[#E6BE8A] transition-all duration-500"
+                  className="h-full rounded-full bg-gradient-to-r from-[#6366F1] to-[#A5B4FC] transition-all duration-500"
                   style={{ width: `${dna.percentage}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between text-[11px] text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+              <div className="flex items-center justify-between text-[11px] text-[#F3F4F6]/70 dark:text-[#12151C]/70">
                 <span>{dna.met} of {dna.total} Skills Met</span>
                 <span className="font-semibold">{dna.percentage}% Standard Met</span>
               </div>
@@ -1112,17 +1113,17 @@ export default function EmployeeDashboardPage() {
       </section>
 
       {/* Related Role Recommendations (Vertical & Lateral Moves) */}
-      <section className="rounded-2xl border border-[#D8C9BE] bg-white p-6 shadow-sm dark:border-[#423a35] dark:bg-[#26211e] space-y-4">
-        <div className="flex items-center justify-between border-b border-[#D8C9BE]/60 pb-4 dark:border-[#423a35]">
+      <section className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-6 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] space-y-4">
+        <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.08)]/60 pb-4 dark:border-[rgba(255,255,255,0.1)]">
           <div>
-            <h2 className="text-base font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+            <h2 className="text-base font-bold text-[#F3F4F6] dark:text-[#12151C]">
               Related Role Recommendations (Vertical &amp; Lateral Mobility)
             </h2>
-            <p className="text-xs text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+            <p className="text-xs text-[#F3F4F6]/70 dark:text-[#12151C]/70">
               Personalized career moves based on transferable skills and role readiness
             </p>
           </div>
-          <Link href="/mobility" className="text-xs font-semibold text-[#C77D57] hover:underline flex items-center gap-1">
+          <Link href="/mobility" className="text-xs font-semibold text-[#6366F1] hover:underline flex items-center gap-1">
             Career Mobility Hub <ArrowRight className="h-3 w-3" />
           </Link>
         </div>
@@ -1131,7 +1132,7 @@ export default function EmployeeDashboardPage() {
           {relatedRoles.map((role) => (
             <div
               key={role.role_id}
-              className="rounded-xl border border-[#D8C9BE]/70 bg-[#F8F3EE]/30 p-4 flex flex-col justify-between hover:border-[#E6BE8A] transition dark:border-[#423a35] dark:bg-[#26211e]"
+              className="rounded-xl border border-[rgba(255,255,255,0.08)]/70 bg-[#12151C]/30 p-4 flex flex-col justify-between hover:border-[#A5B4FC] transition dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -1141,11 +1142,11 @@ export default function EmployeeDashboardPage() {
                   )}>
                     {role.path_type}
                   </span>
-                  <span className="text-xs font-extrabold text-[#C77D57] dark:text-[#E6BE8A]">
+                  <span className="text-xs font-extrabold text-[#6366F1] dark:text-[#A5B4FC]">
                     {role.match_pct}% Match
                   </span>
                 </div>
-                <h3 className="mt-2 text-sm font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+                <h3 className="mt-2 text-sm font-bold text-[#F3F4F6] dark:text-[#12151C]">
                   {role.title}
                 </h3>
                 <p className="mt-1 text-[11px] text-slate-500">
@@ -1157,10 +1158,10 @@ export default function EmployeeDashboardPage() {
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-[#D8C9BE]/30 flex justify-end">
+              <div className="mt-4 pt-3 border-t border-[rgba(255,255,255,0.08)]/30 flex justify-end">
                 <Link
                   href="/mobility"
-                  className="rounded-lg bg-[#332C2A] px-3 py-1.5 text-xs font-semibold text-[#F8F3EE] hover:bg-black transition"
+                  className="rounded-lg bg-[#F3F4F6] px-3 py-1.5 text-xs font-semibold text-[#12151C] hover:bg-black transition"
                 >
                   View Move Details
                 </Link>
@@ -1174,10 +1175,10 @@ export default function EmployeeDashboardPage() {
       <div className="space-y-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-lg font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+            <h2 className="text-lg font-bold text-[#F3F4F6] dark:text-[#12151C]">
               Role Skills &amp; Proficiency Level Breakdown (L1–L4)
             </h2>
-            <p className="text-xs text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+            <p className="text-xs text-[#F3F4F6]/70 dark:text-[#12151C]/70">
               Formula: <span className="font-mono font-semibold">progress = points / 10</span>, <span className="font-mono font-semibold">displayed = level + progress</span>. Skills are independent; completing training in one skill never impacts unrelated skills.
             </p>
           </div>
@@ -1190,14 +1191,14 @@ export default function EmployeeDashboardPage() {
                 placeholder="Search skills..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-9 rounded-xl border border-[#D8C9BE] bg-white pl-9 pr-3 text-xs text-[#332C2A] focus:border-[#C77D57] focus:outline-none dark:border-[#423a35] dark:bg-[#26211e] dark:text-[#F8F3EE]"
+                className="h-9 rounded-xl border border-[rgba(255,255,255,0.08)] bg-white pl-9 pr-3 text-xs text-[#F3F4F6] focus:border-[#6366F1] focus:outline-none dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] dark:text-[#12151C]"
               />
             </div>
 
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="h-9 rounded-xl border border-[#D8C9BE] bg-white px-2.5 text-xs text-[#332C2A] focus:border-[#C77D57] focus:outline-none dark:border-[#423a35] dark:bg-[#26211e] dark:text-[#F8F3EE]"
+              className="h-9 rounded-xl border border-[rgba(255,255,255,0.08)] bg-white px-2.5 text-xs text-[#F3F4F6] focus:border-[#6366F1] focus:outline-none dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] dark:text-[#12151C]"
             >
               <option value="all">All Categories</option>
               {categories.map((c: string) => (
@@ -1208,7 +1209,7 @@ export default function EmployeeDashboardPage() {
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="h-9 rounded-xl border border-[#D8C9BE] bg-white px-2.5 text-xs text-[#332C2A] focus:border-[#C77D57] focus:outline-none dark:border-[#423a35] dark:bg-[#26211e] dark:text-[#F8F3EE]"
+              className="h-9 rounded-xl border border-[rgba(255,255,255,0.08)] bg-white px-2.5 text-xs text-[#F3F4F6] focus:border-[#6366F1] focus:outline-none dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] dark:text-[#12151C]"
             >
               <option value="all">All Statuses ({totalSkillsCount})</option>
               <option value="met">Skills Already Achieved ({skillsMetCount})</option>
@@ -1227,8 +1228,8 @@ export default function EmployeeDashboardPage() {
             className={cn(
               "rounded-lg px-3 py-1 font-semibold transition shrink-0",
               filterStatus === "all"
-                ? "bg-[#332C2A] text-white dark:bg-[#F8F3EE] dark:text-[#332C2A]"
-                : "border border-[#D8C9BE] bg-white text-[#332C2A]/70 hover:bg-[#F8F3EE] dark:border-[#423a35] dark:bg-[#26211e] dark:text-[#F8F3EE]/70"
+                ? "bg-[#F3F4F6] text-white dark:bg-[#12151C] dark:text-[#F3F4F6]"
+                : "border border-[rgba(255,255,255,0.08)] bg-white text-[#F3F4F6]/70 hover:bg-[#12151C] dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] dark:text-[#12151C]/70"
             )}
           >
             All Skills ({totalSkillsCount})
@@ -1263,8 +1264,8 @@ export default function EmployeeDashboardPage() {
             className={cn(
               "rounded-lg px-3 py-1 font-semibold transition shrink-0",
               filterStatus === "in_progress"
-                ? "bg-[#C77D57] text-white"
-                : "border border-[#D8C9BE] bg-white text-[#332C2A]/70 hover:bg-[#F8F3EE] dark:border-[#423a35] dark:bg-[#26211e] dark:text-[#F8F3EE]/70"
+                ? "bg-[#6366F1] text-white"
+                : "border border-[rgba(255,255,255,0.08)] bg-white text-[#F3F4F6]/70 hover:bg-[#12151C] dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] dark:text-[#12151C]/70"
             )}
           >
             ● In Progress ({skillsInProgressCount})
@@ -1421,24 +1422,24 @@ export default function EmployeeDashboardPage() {
       </div>
 
       {/* Assessments & Verified Achievements Log */}
-      <section className="rounded-2xl border border-[#D8C9BE] bg-white p-6 shadow-sm dark:border-[#423a35] dark:bg-[#26211e] space-y-4">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-[#D8C9BE]/60 pb-4 dark:border-[#423a35]">
+      <section className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-6 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C] space-y-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-[rgba(255,255,255,0.08)]/60 pb-4 dark:border-[rgba(255,255,255,0.1)]">
           <div>
             <div className="flex items-center gap-2">
               <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
                 Verified Credentials
               </span>
-              <h2 className="text-base font-bold text-[#332C2A] dark:text-[#F8F3EE]">
+              <h2 className="text-base font-bold text-[#F3F4F6] dark:text-[#12151C]">
                 Assessments &amp; Verified Achievements
               </h2>
             </div>
-            <p className="mt-1 text-xs text-[#332C2A]/70 dark:text-[#F8F3EE]/70">
+            <p className="mt-1 text-xs text-[#F3F4F6]/70 dark:text-[#12151C]/70">
               Audit trail of formal managerial validations, diagnostic assessments, and demonstrated credentials
             </p>
           </div>
           <Link
             href="/assessments"
-            className="text-xs font-semibold text-[#C77D57] hover:underline flex items-center gap-1"
+            className="text-xs font-semibold text-[#6366F1] hover:underline flex items-center gap-1"
           >
             Take Assessment <ArrowRight className="h-3 w-3" />
           </Link>
@@ -1735,6 +1736,11 @@ export default function EmployeeDashboardPage() {
           </div>
         </div>
       )}
+
+      {/* Synchronized Educational Reels from Pixel Courses API */}
+      <div className="mt-8">
+        <EducationalReelsCard compact={true} limit={6} title="Recommended Educational Reels" />
+      </div>
 
       {/* Modal for Submitting Demonstrated Project Evidence (Request Rating) */}
       {ratingModalOpen && (

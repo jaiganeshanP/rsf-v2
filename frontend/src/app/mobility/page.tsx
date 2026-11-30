@@ -4,7 +4,9 @@ import React, { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
-import { getAuthToken, API_BASE } from "@/lib/api";
+import { api, getAuthToken, API_BASE } from "@/lib/api";
+import { useQuery } from "@tanstack/react-query";
+import { InternalJobApplications } from "@/components/mobility/InternalJobApplications";
 import dynamic from "next/dynamic";
 import {
   Compass,
@@ -217,11 +219,13 @@ function CareerMobilityContent() {
   const [decisions, setDecisions] = useState<MoveDecision[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [notification, setNotification] = useState<string | null>(null);
+  const [moveActionError, setMoveActionError] = useState<string | null>(null);
+  const [moveActionPending, setMoveActionPending] = useState(false);
   const [aspirationsLoaded, setAspirationsLoaded] = useState<boolean>(false);
 
   // Comparator states
-  const [sourceRoleId, setSourceRoleId] = useState<string>("R001");
-  const [targetRoleId, setTargetRoleId] = useState<string>("R002");
+  const [sourceRoleId, setSourceRoleId] = useState("");
+  const [targetRoleId, setTargetRoleId] = useState("");
   const [comparison, setComparison] = useState<RoleComparison | null>(null);
   const [comparing, setComparing] = useState<boolean>(false);
 
@@ -235,10 +239,16 @@ function CareerMobilityContent() {
   // Propose Move modal
   const [showMoveModal, setShowMoveModal] = useState<boolean>(false);
   const [moveEmployeeId, setMoveEmployeeId] = useState<string>("");
-  const [moveToRoleId, setMoveToRoleId] = useState<string>("R002");
+  const [moveToRoleId, setMoveToRoleId] = useState("");
   const [moveNotes, setMoveNotes] = useState<string>("");
 
   const apiBase = API_BASE;
+  const currentProfile = useQuery({
+    queryKey: ["mobility-current-profile", user?.id],
+    queryFn: () => api.me.getSummary(),
+    enabled: Boolean(user?.employee_id && activeTab === "options"),
+    retry: false,
+  });
 
   const getAuthHeaders = (): Record<string, string> => {
     const token = getAuthToken();
@@ -474,6 +484,8 @@ function CareerMobilityContent() {
   };
 
   const handleDecisionAction = async (decisionId: string, action: "RECOMMEND" | "APPROVE" | "REJECT") => {
+    setMoveActionError(null);
+    setMoveActionPending(true);
     try {
       const res = await fetch(`${apiBase}/api/v1/mobility/decisions/${decisionId}/action`, {
         method: "POST",
@@ -490,9 +502,14 @@ function CareerMobilityContent() {
         setNotification(`Decision updated: ${action} recorded successfully.`);
         setTimeout(() => setNotification(null), 4000);
         loadInitialData();
+      } else {
+        const problem = await res.json().catch(() => ({}));
+        setMoveActionError(typeof problem.detail === "string" ? problem.detail : "Could not record the decision. Try again.");
       }
     } catch (err) {
-      console.error("Decision action error:", err);
+      setMoveActionError(err instanceof Error ? err.message : "Could not record the decision. Try again.");
+    } finally {
+      setMoveActionPending(false);
     }
   };
 
@@ -674,6 +691,10 @@ function CareerMobilityContent() {
             onSelectEmployee={handleSelectEmployee}
           />
         )}
+        {activeTab === "matching" && user && !employeeIdParam &&
+          ["hr_admin", "org_admin", "platform_admin", "super_admin"].includes(user.role) && (
+            <InternalJobApplications userId={user.id} />
+          )}
 
         {/* TAB 1: MY CAREER OPTIONS */}
         {activeTab === "options" && (
@@ -682,7 +703,9 @@ function CareerMobilityContent() {
             <div className="p-6 rounded-2xl bg-white border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-indigo-700">Current Role Profile</span>
-                <h2 className="text-xl font-bold text-slate-900 mt-1">Financial Data Analyst (Mid-Level)</h2>
+                <h2 className="text-xl font-bold text-slate-900 mt-1">
+                  {currentProfile.data?.employee?.role_title ?? (currentProfile.isFetching ? "Loading role…" : "No role assignment available")}
+                </h2>
                 <p className="text-sm text-slate-600 mt-0.5">Assigned Employee: {user?.full_name || user?.email || "Select an employee"}</p>
               </div>
               <div className="grid w-full grid-cols-3 md:w-auto divide-x divide-[var(--rsf-border)] bg-slate-50 p-3 rounded-xl border border-slate-200">
@@ -1194,8 +1217,10 @@ function CareerMobilityContent() {
                 </div>
               ) : (
                 <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+                  {moveActionError && <p role="alert" className="p-3 text-sm text-rose-700">{moveActionError}</p>}
+                  {moveActionPending && <p role="status" className="p-3 text-sm motion-safe:animate-pulse">Saving decision…</p>}
                   {decisions.map((dec) => (
-                    <div key={dec.id} className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div key={dec.id} data-testid={`move-decision-${dec.id}`} className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div>
                         <div className="flex items-center gap-2 mb-1">
                           <span className="text-xs font-bold text-indigo-700 font-mono">{dec.id}</span>
@@ -1220,22 +1245,25 @@ function CareerMobilityContent() {
                         {dec.decision_status === "PROPOSED" && (
                           <button
                             onClick={() => handleDecisionAction(dec.id, "RECOMMEND")}
+                            disabled={moveActionPending}
                             className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-500 text-white cursor-pointer"
                           >
                             Recommend
                           </button>
                         )}
-                        {dec.decision_status !== "APPROVED" && (
+                        {isHROrAdmin && !["APPROVED", "REJECTED"].includes(dec.decision_status) && (
                           <button
                             onClick={() => handleDecisionAction(dec.id, "APPROVE")}
+                            disabled={moveActionPending}
                             className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer"
                           >
                             Approve Move
                           </button>
                         )}
-                        {dec.decision_status !== "REJECTED" && (
+                        {!["APPROVED", "REJECTED"].includes(dec.decision_status) && (
                           <button
                             onClick={() => handleDecisionAction(dec.id, "REJECT")}
+                            disabled={moveActionPending}
                             className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-50 dark:hover:bg-rose-900/30 cursor-pointer"
                           >
                             Reject

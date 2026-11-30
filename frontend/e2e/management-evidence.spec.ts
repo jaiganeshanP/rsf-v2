@@ -107,7 +107,8 @@ test("TC11: draft withdrawal leaves the published framework unchanged", async ({
     await login(foreign, "hr.finedge@rsf.local");
     const response = await foreign.request.get("/api/v1/org/mapping-drafts", { headers: await headers(foreign) });
     expect(response.ok()).toBeTruthy();
-    expect(await response.json()).toEqual([]);
+    const foreignDrafts = await response.json();
+    expect(foreignDrafts.some((d: { pixel_id: string }) => d.pixel_id === "PX-R020-S001")).toBeFalsy();
   } finally {
     await foreign.close();
   }

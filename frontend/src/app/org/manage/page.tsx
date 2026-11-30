@@ -224,8 +224,8 @@ export default function OrganisationManagement() {
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
           <ShieldAlert className="h-7 w-7" />
         </div>
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">Access Restricted</h2>
-        <p className="text-sm text-slate-600 dark:text-zinc-400">
+        <h2 className="text-xl font-bold text-[#F3F4F6]">Access Restricted</h2>
+        <p className="text-sm text-[#9CA3AF]">
           You don&apos;t have access to Organisation Management. Mappings and governance reviews require manager or administrative permissions.
         </p>
         <div className="pt-2">
@@ -252,7 +252,7 @@ export default function OrganisationManagement() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 p-6 text-white shadow-lg">
         <div>
           <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-200">
-            <Building2 className="h-3.5 w-3.5 text-[#E6BE8A]" />
+            <Building2 className="h-3.5 w-3.5 text-[#6366F1]" />
             <span>Company: {effectiveCompanyId ? `${activeCompanyName} (${effectiveCompanyId})` : "Platform administration"}</span>
           </div>
           <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
@@ -271,7 +271,7 @@ export default function OrganisationManagement() {
                 setShowNewOrgModal(true);
                 setNewOrgError(null);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-4 py-2.5 text-xs font-bold text-[#302925] shadow-md transition"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#6366F1] hover:bg-[#4F46E5] px-4 py-2.5 text-xs font-bold text-[#ffffff] shadow-md transition"
             >
               <Plus className="h-4 w-4" />
               <span>+ Add Organisation</span>
@@ -304,7 +304,7 @@ export default function OrganisationManagement() {
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-3 dark:border-zinc-800">
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-lg font-bold text-[#F3F4F6] flex items-center gap-2">
                 <Building2 className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
                 <span>Enterprise Organisation Setup</span>
               </h2>
@@ -316,7 +316,7 @@ export default function OrganisationManagement() {
             {/* If Platform Admin, provide company selector */}
             {isPlatformAdmin && companiesQuery.data && (
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-slate-600 dark:text-zinc-400">Target Organisation:</span>
+                <span className="text-xs font-semibold text-[#9CA3AF]">Target Organisation:</span>
                 <select
                   value={effectiveCompanyId}
                   onChange={(e) => setSelectedCompanyId(e.target.value)}
@@ -336,7 +336,7 @@ export default function OrganisationManagement() {
             {/* Departments */}
             <section className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
               <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <h2 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
                   <Layers className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                   <span>Departments ({depts.data?.length ?? 0})</span>
                 </h2>
@@ -351,7 +351,7 @@ export default function OrganisationManagement() {
                 ) : (
                   depts.data?.map((d) => (
                     <li key={d.id} className="flex items-center justify-between py-1.5 px-2">
-                      <span className="font-medium text-slate-800 dark:text-zinc-200">{d.name}</span>
+                      <span className="font-medium text-[#F3F4F6]">{d.name}</span>
                       <span className="text-[11px] text-slate-400">
                         {d.parent_department_id
                           ? ` · Parent: ${depts.data?.find((p) => p.id === d.parent_department_id)?.name || d.parent_department_id}`
@@ -401,7 +401,7 @@ export default function OrganisationManagement() {
             {/* Create Organisation Account */}
             <section className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
               <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <h2 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
                   <Users className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                   <span>Create organisation account</span>
                 </h2>
@@ -499,7 +499,7 @@ export default function OrganisationManagement() {
 
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-4 py-2 text-xs font-bold text-[#302925] shadow-xs transition"
+                  className="rounded-xl bg-[#6366F1] hover:bg-[#4F46E5] px-4 py-2 text-xs font-bold text-[#ffffff] shadow-xs transition"
                 >
                   Create account
                 </button>
@@ -517,7 +517,7 @@ export default function OrganisationManagement() {
               <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-400">
                 Governance &amp; Approvals
               </span>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">Role-Skill Framework Proposals &amp; Lifecycle</h2>
+              <h2 className="text-lg font-bold text-[#F3F4F6]">Role-Skill Framework Proposals &amp; Lifecycle</h2>
             </div>
             <p className="mt-1 text-xs text-slate-500">
               Published requirements stay in effect until an authorised reviewer approves. Propose scope changes or manage drafts below.
@@ -534,7 +534,7 @@ export default function OrganisationManagement() {
 
         {canPropose && (
           <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-800/40 space-y-3">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">Propose mapping change</h3>
+            <h3 className="text-sm font-bold text-[#F3F4F6]">Propose mapping change</h3>
             <p className="text-xs text-slate-500">
               Published requirements stay in effect until an authorised reviewer approves. Managers can propose changes for assigned team roles.
             </p>
@@ -603,7 +603,7 @@ export default function OrganisationManagement() {
 
         {canPropose && (
           <section className="space-y-3 rounded-xl border border-slate-100 bg-slate-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-800/40" aria-labelledby="mapping-drafts-heading">
-            <h2 id="mapping-drafts-heading" className="text-sm font-bold text-slate-900 dark:text-white">
+            <h2 id="mapping-drafts-heading" className="text-sm font-bold text-[#F3F4F6]">
               Mapping drafts
             </h2>
             <p className="text-xs text-slate-500">Drafts stay out of the published framework. Withdraw a draft to close it and retain its history.</p>
@@ -670,7 +670,7 @@ export default function OrganisationManagement() {
             {drafts.data?.length === 0 && <p className="text-xs text-slate-400">No mapping drafts yet.</p>}
             {drafts.data?.map((draft) => (
               <article className="space-y-2 rounded-xl border border-slate-200 bg-white p-3 dark:border-zinc-700 dark:bg-zinc-800" key={draft.id}>
-                <h3 className="font-semibold text-xs text-slate-900 dark:text-white">
+                <h3 className="font-semibold text-xs text-[#F3F4F6]">
                   {draft.pixel_id} · {draft.status}
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-zinc-300">
@@ -690,7 +690,7 @@ export default function OrganisationManagement() {
 
         {hasPermission("archive:write") && (
           <section className="space-y-3 rounded-xl border border-slate-100 bg-slate-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-800/40">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white">Mapping lifecycle</h2>
+            <h2 className="text-sm font-bold text-[#F3F4F6]">Mapping lifecycle</h2>
             <form
               className="mt-3 grid gap-3 sm:grid-cols-2"
               onSubmit={(e) => {
@@ -751,7 +751,7 @@ export default function OrganisationManagement() {
         )}
 
         <section id="mapping-review" className="scroll-mt-24 space-y-4 rounded-xl border border-slate-100 bg-slate-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-800/40">
-          <h2 className="text-sm font-bold text-slate-900 dark:text-white">Mapping review queue</h2>
+          <h2 className="text-sm font-bold text-[#F3F4F6]">Mapping review queue</h2>
           {importBatch && (
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
               <p>Import {importBatch} · <button type="button" className="underline" onClick={() => setImportBatch("")}>Show all proposals</button></p>
@@ -763,7 +763,7 @@ export default function OrganisationManagement() {
           {proposals.data?.length === 0 && <p className="text-xs text-slate-400">No mapping proposals.</p>}
           {proposals.data?.map((p) => (
             <article className="rounded-xl border border-slate-200 bg-white p-3 dark:border-zinc-700 dark:bg-zinc-800 space-y-2" key={p.id}>
-              <h3 className="font-semibold text-xs text-slate-900 dark:text-white">
+              <h3 className="font-semibold text-xs text-[#F3F4F6]">
                 {p.batch_uid ? `Company framework ${p.batch_uid}` : p.pixel_id} · {p.status}
               </h3>
               <p className="text-xs text-slate-600 dark:text-zinc-300">
@@ -824,12 +824,12 @@ export default function OrganisationManagement() {
           <div className="relative w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-zinc-800">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6BE8A]/20 text-[#8C5E35] dark:text-[#E6BE8A]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#6366F1]/20 text-[#4338CA] dark:text-[#6366F1]">
                   <Building2 className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-slate-900 dark:text-white">Provision New Organisation</h2>
-                  <p className="text-xs text-slate-500 dark:text-zinc-400">Add an enterprise client tenant with isolated departments and admin access.</p>
+                  <h2 className="text-base font-bold text-[#F3F4F6]">Provision New Organisation</h2>
+                  <p className="text-xs text-[#9CA3AF]">Add an enterprise client tenant with isolated departments and admin access.</p>
                 </div>
               </div>
               <button
@@ -915,12 +915,12 @@ export default function OrganisationManagement() {
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-3 dark:border-zinc-800 dark:bg-zinc-800/50">
-                <h4 className="text-xs font-bold text-slate-800 dark:text-zinc-200">Initial HR Administrator (Optional)</h4>
+                <h4 className="text-xs font-bold text-[#F3F4F6]">Initial HR Administrator (Optional)</h4>
                 <p className="text-[11px] text-slate-500">Optionally provision an initial HR Admin account for this organisation.</p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-medium text-slate-600 dark:text-zinc-400 mb-1">
+                    <label className="block text-[11px] font-medium text-[#9CA3AF] mb-1">
                       Admin Full Name
                     </label>
                     <input
@@ -933,7 +933,7 @@ export default function OrganisationManagement() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-medium text-slate-600 dark:text-zinc-400 mb-1">
+                    <label className="block text-[11px] font-medium text-[#9CA3AF] mb-1">
                       Admin Email
                     </label>
                     <input
@@ -948,7 +948,7 @@ export default function OrganisationManagement() {
 
                 {newOrgAdminEmail && (
                   <div>
-                    <label className="block text-[11px] font-medium text-slate-600 dark:text-zinc-400 mb-1">
+                    <label className="block text-[11px] font-medium text-[#9CA3AF] mb-1">
                       Initial Password
                     </label>
                     <input
@@ -972,7 +972,7 @@ export default function OrganisationManagement() {
                 <button
                   type="submit"
                   disabled={createCompanyMutation.isPending}
-                  className="rounded-xl bg-[#E6BE8A] hover:bg-[#D4A76C] px-4 py-2 text-xs font-bold text-[#302925] shadow-sm disabled:opacity-50"
+                  className="rounded-xl bg-[#6366F1] hover:bg-[#4F46E5] px-4 py-2 text-xs font-bold text-[#ffffff] shadow-sm disabled:opacity-50"
                 >
                   {createCompanyMutation.isPending ? "Creating Organisation…" : "Create Organisation"}
                 </button>
