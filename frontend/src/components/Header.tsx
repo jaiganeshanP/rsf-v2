@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Bell, Check, Compass, ExternalLink, LogOut, Moon, MoreHorizontal, Palette, Search, Sparkles, Sun, User as UserIcon } from "lucide-react";
+import { Bell, Check, Compass, ExternalLink, LogOut, Moon, Palette, Search, Sun } from "lucide-react";
 import { api } from "@/lib/api";
 import { cn } from "@/components/lib/utils";
 import { buildAuthRedirectUrl, isSafeAuthRedirect, useAuth } from "@/lib/auth-context";
@@ -20,12 +20,11 @@ interface HeaderProps {
 }
 
 export function Header({ title = "Role Skill Framework", onToggleSidebar, sidebarExpanded }: HeaderProps) {
-  const { user, isLoading, logout, hasPermission } = useAuth();
+  const { user, isLoading, logout } = useAuth();
   const { theme, config, toggleTheme, updateConfig, resetTheme } = useTheme();
   const { startTour } = useTour();
   const queryClient = useQueryClient();
   const [customizerOpen, setCustomizerOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
   const [notifsOpen, setNotifsOpen] = useState(false);
   const controlsRef = useRef<HTMLDivElement>(null);
 
@@ -53,14 +52,12 @@ export function Header({ title = "Role Skill Framework", onToggleSidebar, sideba
     const close = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setCustomizerOpen(false);
-        setMoreOpen(false);
         setNotifsOpen(false);
       }
     };
     const outside = (event: PointerEvent) => {
       if (controlsRef.current && !controlsRef.current.contains(event.target as Node)) {
         setCustomizerOpen(false);
-        setMoreOpen(false);
         setNotifsOpen(false);
       }
     };
@@ -130,87 +127,6 @@ export function Header({ title = "Role Skill Framework", onToggleSidebar, sideba
           </div>
         </div>
         <div ref={controlsRef} id="tour-theme-controls" className="relative flex shrink-0 items-center gap-1 sm:gap-1.5 text-xs whitespace-nowrap">
-          {/* Unified More / Overflow Menu */}
-          <div className="relative">
-            <button
-              type="button"
-              aria-label="More"
-              aria-haspopup="menu"
-              aria-expanded={moreOpen}
-              onClick={() => setMoreOpen(!moreOpen)}
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-slate-700 hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 transition cursor-pointer"
-            >
-              <MoreHorizontal size={15} />
-              <span className="hidden sm:inline text-xs">More</span>
-            </button>
-            {moreOpen && (
-              <div
-                role="menu"
-                aria-label="More navigation"
-                className="absolute right-0 top-full z-50 mt-1.5 w-52 rounded-xl border border-slate-200 bg-white p-2 shadow-xl dark:border-zinc-700 dark:bg-zinc-900 text-xs animate-in fade-in zoom-in-95 duration-100"
-              >
-                {user && (
-                  <>
-                    <Link
-                      role="menuitem"
-                      href="/welcome"
-                      onClick={() => setMoreOpen(false)}
-                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-slate-700 hover:bg-slate-100 dark:text-zinc-200 dark:hover:bg-zinc-800 text-left font-bold cursor-pointer"
-                    >
-                      <Sparkles className="h-3.5 w-3.5 text-[#C77D57] dark:text-[#E6BE8A]" />
-                      <span>Welcome Hub</span>
-                    </Link>
-                    <div className="my-1 border-t border-slate-100 dark:border-zinc-800" />
-                  </>
-                )}
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    setMoreOpen(false);
-                    startTour(0);
-                  }}
-                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-slate-700 hover:bg-slate-100 dark:text-zinc-200 dark:hover:bg-zinc-800 text-left cursor-pointer"
-                >
-                  <Compass className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span>Start Tutorial Tour</span>
-                </button>
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    setMoreOpen(false);
-                    setCustomizerOpen(true);
-                  }}
-                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-slate-700 hover:bg-slate-100 dark:text-zinc-200 dark:hover:bg-zinc-800 text-left cursor-pointer"
-                >
-                  <Palette className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
-                  <span>Theme &amp; Accent</span>
-                </button>
-                {hasPermission("data_mgmt:read") && (
-                  <>
-                    <div className="my-1 border-t border-slate-100 dark:border-zinc-800" />
-                    <Link
-                      role="menuitem"
-                      href="/skills"
-                      onClick={() => setMoreOpen(false)}
-                      className="block rounded-lg px-2.5 py-1.5 text-slate-700 hover:bg-slate-100 dark:text-zinc-200 dark:hover:bg-zinc-800"
-                    >
-                      Skill Library
-                    </Link>
-                    <Link
-                      role="menuitem"
-                      href="/data-management"
-                      onClick={() => setMoreOpen(false)}
-                      className="block rounded-lg px-2.5 py-1.5 text-slate-700 hover:bg-slate-100 dark:text-zinc-200 dark:hover:bg-zinc-800"
-                    >
-                      Data Management
-                    </Link>
-                  </>
-                )}
-              </div>
-            )}
-          </div>
           {/* Command Palette Shortcut */}
           <button
             type="button"
