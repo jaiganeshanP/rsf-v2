@@ -1,5 +1,6 @@
 "use client";
 
+import { GapPathLink } from "@/components/GapPathLink";
 import React, { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -16,7 +17,6 @@ import {
   Clock,
   Sparkles,
   GitFork,
-  BookOpen,
   Share2,
   UserCheck,
   ShieldAlert,
@@ -244,7 +244,8 @@ function CareerMobilityContent() {
 
   const apiBase = API_BASE;
   const currentProfile = useQuery({
-    queryKey: ["mobility-current-profile", user?.id],
+    queryKey: ["me-skills-summary", user?.id],
+    staleTime: 0,
     queryFn: () => api.me.getSummary(),
     enabled: Boolean(user?.employee_id && activeTab === "options"),
     retry: false,
@@ -437,22 +438,6 @@ function CareerMobilityContent() {
       }
     } catch (err) {
       console.error("Failed to toggle share:", err);
-    }
-  };
-
-  const handleCreateLearningPlan = async (aspirationId: string) => {
-    try {
-      const res = await fetch(`${apiBase}/api/v1/mobility/aspirations/${aspirationId}/create-learning-plan`, {
-        method: "POST",
-        headers: getAuthHeaders(),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setNotification(`Learning roadmap generated! Plan ID: ${data.plan_uid} (${data.total_estimated_hours}h estimated).`);
-        setTimeout(() => setNotification(null), 6000);
-      }
-    } catch (err) {
-      console.error("Failed to create learning plan:", err);
     }
   };
 
@@ -709,23 +694,23 @@ function CareerMobilityContent() {
                 <p className="text-sm text-slate-600 mt-0.5">Assigned Employee: {user?.full_name || user?.email || "Select an employee"}</p>
               </div>
               <div className="grid w-full grid-cols-3 md:w-auto divide-x divide-[var(--rsf-border)] bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <div className="text-center px-1 sm:px-3">
-                  <div className="text-lg font-bold text-slate-900">12</div>
-                  <div className="text-xs text-slate-600">Active Skills</div>
-                </div>
-                <div className="text-center px-1 sm:px-3">
-                  <div className="text-lg font-bold text-emerald-800">6</div>
-                  <div className="text-xs text-slate-600">Assessed</div>
-                </div>
-                <div className="text-center px-1 sm:px-3">
+                <Link href="/me#skill-matrix" className="text-center px-1 sm:px-3 hover:underline">
+                  <div className="text-lg font-bold text-slate-900">{currentProfile.data?.skills_count?.total_required ?? "—"}</div>
+                  <div className="text-xs text-slate-600">Required Skills</div>
+                </Link>
+                <Link href="/me#skill-matrix" className="text-center px-1 sm:px-3 hover:underline">
+                  <div className="text-lg font-bold text-emerald-800">{currentProfile.data?.skills_count?.total_validated ?? "—"}</div>
+                  <div className="text-xs text-slate-600">Validated</div>
+                </Link>
+                <Link href="#target-aspirations" className="text-center px-1 sm:px-3 hover:underline">
                   <div className="text-lg font-bold text-indigo-700">{aspirations.length}</div>
                   <div className="text-xs text-slate-600">Target Aspirations</div>
-                </div>
+                </Link>
               </div>
             </div>
 
             {/* Aspirations Cards Grid */}
-            <div className="space-y-6">
+            <div id="target-aspirations" className="scroll-mt-24 space-y-6">
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
                   <Target className="w-5 h-5 text-indigo-700" />
@@ -890,6 +875,9 @@ function CareerMobilityContent() {
                                           Met
                                         </span>
                                       )}
+                                      {!sk.is_met && (
+                                        <GapPathLink employeeId={asp.employee_id} roleId={asp.target_role_id} skillId={sk.skill_id} />
+                                      )}
                                     </div>
                                   </div>
                                 ))}
@@ -900,13 +888,9 @@ function CareerMobilityContent() {
 
                         {/* Hand-off to Development Planning (CM-15) */}
                         <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
-                          <button
-                            onClick={() => handleCreateLearningPlan(asp.id)}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition-all cursor-pointer"
-                          >
-                            <BookOpen className="w-4 h-4" />
-                            Create 3-Stage Development Plan from Gaps
-                          </button>
+                          {r && r.skills.some(skill => !skill.is_met) && (
+                            <GapPathLink employeeId={asp.employee_id} roleId={asp.target_role_id} />
+                          )}
                         </div>
                       </div>
                     );

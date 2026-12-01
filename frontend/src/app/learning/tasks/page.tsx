@@ -7,11 +7,15 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, type LearningTaskOut } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { EducationalReelsCard } from "@/components/learning/EducationalReelsCard";
+import { Card, FlexibleCardGrid } from "@/components/ui/Card";
 import {
   CheckCircle2,
+  ChevronDown,
   Clock,
   Calendar,
   Flame,
+  LayoutGrid,
+  LayoutList,
   Play,
   Pause,
   RotateCcw,
@@ -36,6 +40,12 @@ function DailyLearningTaskQueueContent() {
   const [completionNotes, setCompletionNotes] = useState<string>("");
   const [skipReason, setSkipReason] = useState<string>("");
   const [actionMsg, setActionMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [cardLayout, setCardLayout] = useState<"list" | "grid">("grid");
+  const [expandedTaskIds, setExpandedTaskIds] = useState<Record<number, boolean>>({});
+
+  const toggleTaskDetails = (taskId: number) => {
+    setExpandedTaskIds((prev) => ({ ...prev, [taskId]: !prev[taskId] }));
+  };
 
   // Active Timer state for the current working task
   const [timerTaskId, setTimerTaskId] = useState<number | null>(null);
@@ -290,27 +300,51 @@ function DailyLearningTaskQueueContent() {
         </div>
       )}
 
-      {/* Metrics Summary Strip */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-[11px] font-medium text-[#9CA3AF]">Scheduled Today</span>
-          <p className="mt-1 text-2xl font-bold text-[#F3F4F6]">{summary.todayCount}</p>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-[11px] font-medium text-[#9CA3AF]">Pending Execution</span>
+      {/* Interactive Metrics Summary Strip */}
+      <FlexibleCardGrid minCardWidth="xs">
+        <button
+          type="button"
+          onClick={() => setActiveTab(activeTab === "today" ? "all" : "today")}
+          className={`rsf-card-lift text-left rounded-2xl border p-4 shadow-2xs transition cursor-pointer ${
+            activeTab === "today"
+              ? "border-[var(--rsf-accent-border)] bg-[var(--rsf-accent-soft)]/50"
+              : "border-[var(--rsf-border)] bg-[var(--rsf-card)]"
+          }`}
+        >
+          <span className="text-[11px] font-semibold text-[var(--rsf-text-secondary)]">Scheduled Today</span>
+          <p className="mt-1 text-2xl font-bold text-[var(--rsf-text-primary)]">{summary.todayCount}</p>
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab(activeTab === "pending" ? "all" : "pending")}
+          className={`rsf-card-lift text-left rounded-2xl border p-4 shadow-2xs transition cursor-pointer ${
+            activeTab === "pending"
+              ? "border-amber-400 bg-amber-50/60 dark:bg-amber-950/30"
+              : "border-[var(--rsf-border)] bg-[var(--rsf-card)]"
+          }`}
+        >
+          <span className="text-[11px] font-semibold text-[var(--rsf-text-secondary)]">Pending Execution</span>
           <p className="mt-1 text-2xl font-bold text-amber-600 dark:text-amber-400">{summary.pendingCount}</p>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-[11px] font-medium text-[#9CA3AF]">Completed Tasks</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab(activeTab === "completed" ? "all" : "completed")}
+          className={`rsf-card-lift text-left rounded-2xl border p-4 shadow-2xs transition cursor-pointer ${
+            activeTab === "completed"
+              ? "border-emerald-400 bg-emerald-50/60 dark:bg-emerald-950/30"
+              : "border-[var(--rsf-border)] bg-[var(--rsf-card)]"
+          }`}
+        >
+          <span className="text-[11px] font-semibold text-[var(--rsf-text-secondary)]">Completed Tasks</span>
           <p className="mt-1 text-2xl font-bold text-emerald-600 dark:text-emerald-400">{summary.completedCount}</p>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-[11px] font-medium text-[#9CA3AF]">Study Time (Est / Done)</span>
+        </button>
+        <Card density="compact" className="flex flex-col justify-center">
+          <span className="text-[11px] font-semibold text-[var(--rsf-text-secondary)]">Study Time (Est / Done)</span>
           <p className="mt-1 text-2xl font-bold text-indigo-600 dark:text-indigo-400">
-            {summary.totalActual}m <span className="text-sm font-normal text-slate-400">/ {summary.totalEst}m</span>
+            {summary.totalActual}m <span className="text-sm font-normal text-[var(--rsf-text-muted)]">/ {summary.totalEst}m</span>
           </p>
-        </div>
-      </div>
+        </Card>
+      </FlexibleCardGrid>
 
       {/* Active Timer Box if timer is running or paused */}
       {timerTaskId !== null && (
@@ -366,36 +400,64 @@ function DailyLearningTaskQueueContent() {
         </div>
       )}
 
-      {/* Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-2 dark:border-slate-800">
-        <div className="flex gap-1">
+      {/* Filter Tabs & Card Layout Toggle */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--rsf-border)] pb-2.5">
+        <div className="flex flex-wrap gap-1">
           {(["all", "today", "pending", "completed", "skipped"] as const).map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition ${
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition cursor-pointer ${
                 activeTab === tab
                   ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+                  : "text-[var(--rsf-text-secondary)] hover:bg-[var(--rsf-surface-elevated)] hover:text-[var(--rsf-text-primary)]"
               }`}
             >
               {tab}
             </button>
           ))}
         </div>
-        <span className="text-xs text-[#9CA3AF]">
-          Showing {filteredTasks.length} of {tasks.length} task(s)
-        </span>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="text-xs text-[var(--rsf-text-secondary)]">
+            Showing {filteredTasks.length} of {tasks.length} task(s)
+          </span>
+          <div className="inline-flex items-center gap-1 rounded-lg border border-[var(--rsf-border)] bg-[var(--rsf-card)] p-0.5">
+            <button
+              type="button"
+              onClick={() => setCardLayout("grid")}
+              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                cardLayout === "grid"
+                  ? "bg-[var(--rsf-accent)] text-[var(--rsf-accent-fg)]"
+                  : "text-[var(--rsf-text-secondary)] hover:bg-[var(--rsf-accent-soft)]"
+              }`}
+            >
+              <LayoutGrid className="h-3 w-3" />
+              <span>Grid</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setCardLayout("list")}
+              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                cardLayout === "list"
+                  ? "bg-[var(--rsf-accent)] text-[var(--rsf-accent-fg)]"
+                  : "text-[var(--rsf-text-secondary)] hover:bg-[var(--rsf-accent-soft)]"
+              }`}
+            >
+              <LayoutList className="h-3 w-3" />
+              <span>List</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Task Queue Content */}
       {tasksQuery.isLoading ? (
         <p className="text-xs text-slate-500 py-8 text-center">Loading learning tasks…</p>
       ) : filteredTasks.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center text-xs dark:border-slate-800 dark:bg-slate-900">
-          <p className="font-semibold text-[#9CA3AF]">No tasks found for this view.</p>
-          <p className="mt-1 text-slate-500">
+        <Card className="border-dashed p-12 text-center text-xs">
+          <p className="font-semibold text-[var(--rsf-text-primary)]">No tasks found for this view.</p>
+          <p className="mt-1 text-[var(--rsf-text-secondary)]">
             Generate or activate a learning roadmap in the Organization Gap Analysis view to populate daily tasks.
           </p>
           <Link
@@ -404,9 +466,15 @@ function DailyLearningTaskQueueContent() {
           >
             Go to Organization Portal
           </Link>
-        </div>
+        </Card>
       ) : (
-        <div className="space-y-3">
+        <div
+          className={
+            cardLayout === "grid"
+              ? "grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,21rem),1fr))]"
+              : "space-y-3"
+          }
+        >
           {filteredTasks.map((task) => {
             const isCompleted = task.status === "completed";
             const isSkipped = task.status === "skipped";
@@ -414,81 +482,107 @@ function DailyLearningTaskQueueContent() {
             const isToday = task.scheduled_date === todayStr;
             const isOverdue = isPending && task.scheduled_date < todayStr;
             const isTimerActiveOnThis = timerTaskId === task.id;
+            const isExpanded = Boolean(expandedTaskIds[task.id]);
 
             return (
-              <div
+              <Card
                 key={task.id}
-                className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border p-4 transition shadow-2xs ${
+                interactive
+                density="compact"
+                className={`flex flex-col justify-between gap-3 ${
                   isCompleted
-                    ? "border-emerald-200 bg-emerald-50/30 dark:border-emerald-950/50 dark:bg-emerald-950/20"
+                    ? "border-emerald-300/80 dark:border-emerald-900/60"
                     : isOverdue
-                    ? "border-amber-300 bg-amber-50/40 dark:border-amber-900/40 dark:bg-amber-950/20"
+                    ? "border-amber-300 dark:border-amber-900/50"
                     : isToday
-                    ? "border-indigo-200 bg-indigo-50/30 dark:border-indigo-950/50 dark:bg-indigo-950/20"
-                    : "border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
+                    ? "border-indigo-300/80 dark:border-indigo-900/60"
+                    : ""
                 }`}
               >
-                {/* Left: Info & Badges */}
-                <div className="space-y-1.5 max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                      {getTaskTypeIcon(task.task_type)}
-                      <span className="capitalize">{task.task_type}</span>
-                    </span>
-
-                    <span className="font-mono text-[10px] text-slate-500">#{task.task_uid}</span>
-
-                    {isCompleted && (
-                      <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
-                        ✓ Completed ({task.actual_minutes_spent}m)
+                {/* Top: Badges, Title & Collapse Toggle */}
+                <div className="space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="flex items-center gap-1 rounded-md border border-[var(--rsf-border)] bg-[var(--rsf-surface-elevated)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--rsf-text-primary)]">
+                        {getTaskTypeIcon(task.task_type)}
+                        <span className="capitalize">{task.task_type}</span>
                       </span>
-                    )}
 
-                    {isSkipped && (
-                      <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-400">
-                        Skipped
-                      </span>
-                    )}
+                      <span className="font-mono text-[10px] text-[var(--rsf-text-muted)]">#{task.task_uid}</span>
 
-                    {isOverdue && (
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/80 dark:text-amber-300">
-                        Overdue ({task.scheduled_date})
-                      </span>
-                    )}
+                      {isCompleted && (
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+                          ✓ Completed ({task.actual_minutes_spent}m)
+                        </span>
+                      )}
 
-                    {isToday && isPending && (
-                      <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-800 dark:bg-indigo-950/80 dark:text-indigo-300">
-                        Due Today
-                      </span>
+                      {isSkipped && (
+                        <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                          Skipped
+                        </span>
+                      )}
+
+                      {isOverdue && (
+                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/80 dark:text-amber-300">
+                          Overdue ({task.scheduled_date})
+                        </span>
+                      )}
+
+                      {isToday && isPending && (
+                        <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-800 dark:bg-indigo-950/80 dark:text-indigo-300">
+                          Due Today
+                        </span>
+                      )}
+                    </div>
+
+                    {task.description && (
+                      <button
+                        type="button"
+                        onClick={() => toggleTaskDetails(task.id)}
+                        aria-expanded={isExpanded}
+                        aria-label={isExpanded ? `Hide details for ${task.title}` : `Show details for ${task.title}`}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--rsf-border)] px-2 py-0.5 text-[10px] font-semibold text-[var(--rsf-text-secondary)] hover:border-[var(--rsf-accent-border)] cursor-pointer shrink-0"
+                      >
+                        <span>{isExpanded ? "Hide" : "Notes"}</span>
+                        <ChevronDown className={`h-3 w-3 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
+                      </button>
                     )}
                   </div>
 
-                  <h3 className="font-semibold text-slate-900 text-sm dark:text-white">{task.title}</h3>
+                  <h3 className="font-semibold text-[var(--rsf-text-primary)] text-sm leading-snug">{task.title}</h3>
 
                   {task.description && (
-                    <p className="text-xs text-[#9CA3AF] line-clamp-2">{task.description}</p>
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
+                        isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="text-xs text-[var(--rsf-text-secondary)] leading-relaxed pt-1">{task.description}</p>
+                      </div>
+                    </div>
                   )}
 
-                  <div className="flex flex-wrap items-center gap-4 pt-1 text-[11px] text-[#9CA3AF]">
+                  <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] text-[var(--rsf-text-secondary)]">
                     <span className="flex items-center gap-1 font-mono">
                       <Clock className="h-3 w-3" /> Est: {task.estimated_minutes} mins
                     </span>
                     <span className="flex items-center gap-1">
-                      <Calendar className="h-3 w-3" /> Scheduled: {task.scheduled_date}
+                      <Calendar className="h-3 w-3" /> {task.scheduled_date}
                     </span>
-                    <span className="font-mono">Skill ID: {task.skill_id}</span>
+                    <span className="font-mono">{task.skill_id}</span>
                   </div>
                 </div>
 
-                {/* Right: Actions */}
-                <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 shrink-0">
+                {/* Footer Actions */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--rsf-border)]/60 pt-2.5">
                   {isPending && (
                     <div className="flex items-center gap-1.5 flex-wrap">
                       {!isTimerActiveOnThis ? (
                         <button
                           type="button"
                           onClick={() => handleStartTimer(task)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--rsf-border)] bg-[var(--rsf-card)] px-2.5 py-1 text-xs font-semibold text-[var(--rsf-text-primary)] hover:border-[var(--rsf-accent-border)] cursor-pointer"
                         >
                           <Play className="h-3 w-3 text-indigo-600" />
                           <span>Start Timer</span>
@@ -497,7 +591,7 @@ function DailyLearningTaskQueueContent() {
                         <button
                           type="button"
                           onClick={() => handleCompleteWithTimer(task)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-indigo-700"
+                          className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-indigo-700 cursor-pointer"
                         >
                           <span>Log {Math.max(1, Math.round(timerSeconds / 60))}m</span>
                         </button>
@@ -509,7 +603,7 @@ function DailyLearningTaskQueueContent() {
                           setActualMinutes(task.estimated_minutes);
                           setCompleteModalTask(task);
                         }}
-                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700"
+                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer"
                       >
                         <CheckCircle2 className="h-3 w-3" />
                         <span>Complete</span>
@@ -518,7 +612,7 @@ function DailyLearningTaskQueueContent() {
                       <button
                         type="button"
                         onClick={() => setSkipModalTask(task)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--rsf-border)] px-2 py-1 text-xs font-medium text-[var(--rsf-text-secondary)] hover:bg-[var(--rsf-surface-elevated)] cursor-pointer"
                       >
                         <SkipForward className="h-3 w-3" />
                         <span>Skip</span>
@@ -533,12 +627,12 @@ function DailyLearningTaskQueueContent() {
                   )}
 
                   {isSkipped && (
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-[var(--rsf-text-muted)]">
                       Skipped
                     </span>
                   )}
                 </div>
-              </div>
+              </Card>
             );
           })}
         </div>

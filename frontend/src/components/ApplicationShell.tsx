@@ -5,12 +5,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Award, BarChart3, BookOpen, Briefcase, Building2, CheckSquare, ChevronRight,
-  ClipboardCheck, Compass, Database, GitBranch, Globe, Layers,
+  ClipboardCheck, Compass, Database, FileText, GitBranch, Globe, Layers,
   LineChart, PanelLeftClose, Search, Settings2, ShieldCheck, Sparkles,
   Users, X, type LucideIcon,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { Header } from "@/components/Header";
+import { CinematicAtmosphere } from "@/components/CinematicAtmosphere";
 import { BrandLogo } from "@/components/BrandLogo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CommandPalette } from "@/components/CommandPalette";
@@ -47,6 +48,7 @@ export function ApplicationShell({ children }: { children: ReactNode }) {
     if (isLoading || !hydrated) return;
     const isPublic =
       pathname === "/" ||
+      pathname === "/demo" ||
       pathname === "/login" ||
       pathname === "/signup" ||
       pathname === "/forgot-password" ||
@@ -76,6 +78,8 @@ export function ApplicationShell({ children }: { children: ReactNode }) {
       { label: "Development Plan", href: "/learning/tasks", icon: CheckSquare, group: "My Growth", visible: true },
       { label: "Skill Assessments", href: "/assessments", icon: ClipboardCheck, group: "My Growth", visible: true },
       { label: "Career Navigator", href: "/mobility", icon: Compass, group: "My Growth", visible: true },
+      { label: "Career Intelligence", href: "/career-intelligence", icon: Sparkles, group: "My Growth", visible: true },
+      { label: "Resume Studio", href: "/resume-studio", icon: FileText, group: "My Growth", visible: true },
       { label: "My Aspirations & Moves", href: "/me/career", icon: Sparkles, group: "My Growth", visible: true },
       { label: "Validation Requests", href: "/learning/validation", icon: ShieldCheck, group: "My Growth", visible: true },
     ];
@@ -130,7 +134,11 @@ export function ApplicationShell({ children }: { children: ReactNode }) {
       { label: "Career Paths", href: "/mobility", icon: Compass, group: "Team Management", visible: true },
       { label: "Published Roles", href: "/roles", icon: Briefcase, group: "Team Management", visible: true },
       { label: "Approvals & Proposals", href: "/org/manage", icon: ShieldCheck, group: "Governance", visible: true },
-      ...(hasEmployee ? [{ label: "My Growth Dashboard", href: "/me", icon: Sparkles, group: "Personal", visible: true }] : []),
+      ...(hasEmployee ? [
+        { label: "My Growth Dashboard", href: "/me", icon: Sparkles, group: "Personal", visible: true },
+        { label: "Career Intelligence", href: "/career-intelligence", icon: Sparkles, group: "Personal", visible: true },
+        { label: "Resume Studio", href: "/resume-studio", icon: FileText, group: "Personal", visible: true },
+      ] : []),
     ];
   } else if (isValidator) {
     items = [
@@ -159,9 +167,11 @@ export function ApplicationShell({ children }: { children: ReactNode }) {
       ...(hasSupportAccess
         ? [{ label: "Role Frameworks (Read-Only)", href: "/", icon: Layers, group: "Workspace", visible: true }]
         : []),
-      { label: "Explore Roles", href: "/roles", icon: Briefcase, group: "Career Start", visible: true },
+      { label: "Trending Roles", href: "/roles", icon: Briefcase, group: "Career Start", visible: true },
       { label: "Skill Library", href: "/skills", icon: BookOpen, group: "Career Start", visible: true },
       { label: "Career Navigator", href: "/mobility", icon: Compass, group: "Career Start", visible: true },
+      { label: "Career Intelligence", href: "/career-intelligence", icon: Sparkles, group: "Career Start", visible: true },
+      { label: "Resume Studio", href: "/resume-studio", icon: FileText, group: "Career Start", visible: true },
       { label: "My Growth", href: "/me", icon: Sparkles, group: "Personal", visible: hasEmployee },
     ];
   }
@@ -221,11 +231,14 @@ export function ApplicationShell({ children }: { children: ReactNode }) {
     else setMobileOpen(previous => !previous);
   };
 
-  return <div className="flex min-h-dvh">
+  if (pathname === "/demo") return children;
+
+  return <div className="rsf-cinematic-shell flex min-h-dvh">
+    <CinematicAtmosphere viewport />
     {showSidebar && <>
       {mobileOpen && <button type="button" tabIndex={-1} aria-label="Close sidebar overlay" className="fixed inset-0 z-40 bg-black/45 backdrop-blur-sm md:hidden" onClick={() => setMobileOpen(false)} />}
       <aside ref={sidebarRef} id="application-sidebar" aria-label="Application sidebar" role={mobileOpen ? "dialog" : undefined} aria-modal={mobileOpen || undefined}
-        className={cn("fixed inset-y-0 left-0 z-50 flex w-72 shrink-0 flex-col border-r border-[#D8C9BE]/30 bg-[#332C2A] text-[#EAE1D9] md:sticky md:top-0 md:z-40 md:h-dvh md:translate-x-0 motion-safe:transition-[width,transform] motion-safe:duration-200 shadow-md", mobileOpen ? "flex translate-x-0" : "hidden -translate-x-full md:flex", collapsed ? "md:w-[76px]" : "md:w-[268px]")}>
+        className={cn("fixed inset-y-0 left-0 z-50 flex w-72 shrink-0 flex-col border-r border-[#D8C9BE]/30 bg-[var(--rsf-sidebar)] text-[var(--rsf-sidebar-fg)] md:sticky md:top-0 md:z-40 md:h-dvh md:translate-x-0 motion-safe:transition-[width,transform] motion-safe:duration-200 shadow-md", mobileOpen ? "flex translate-x-0" : "hidden -translate-x-full md:flex", collapsed ? "md:w-[76px]" : "md:w-[268px]")}>
         <div className="flex h-16 shrink-0 items-center justify-between gap-1 px-4">
           <Link id="tour-brand" href={user?.role === "employee" ? "/assessments" : "/"} aria-label="Role Skill Framework" className={cn("flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6BE8A]", collapsed && "md:hidden")}>
             <BrandLogo variant="mark" size="sm" alt="" priority />

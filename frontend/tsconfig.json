@@ -44,12 +44,13 @@
     ".next-rsf-sql/types/**/*.ts",
     ".next-skill-form-u2/types/**/*.ts",
     ".next-skill-form/types/**/*.ts",
+    ".next-stakeholder-closure/types/**/*.ts",
     ".next/types/**/*.ts",
     "e2e/**/*.ts",
     "next-env.d.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
-    ".next-stakeholder-closure/types/**/*.ts"
+    ".next-gap-audit/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

@@ -4,6 +4,7 @@ import type { NextRequest } from "next/server";
 const PUBLIC_PATHS = [
   "/",
   "/welcome",
+  "/demo",
   "/login",
   "/signup",
   "/forgot-password",
@@ -51,7 +52,7 @@ export function middleware(request: NextRequest) {
     // However, since rsf stores token in localStorage by default, we check if this request has a cookie.
     // If no cookie is present, redirect to /login
     const loginUrl = new URL("/login", request.url);
-    loginUrl.searchParams.set("from", pathname);
+    loginUrl.searchParams.set("from", pathname + request.nextUrl.search);
     return NextResponse.redirect(loginUrl);
   }
 

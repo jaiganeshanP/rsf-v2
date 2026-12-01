@@ -24,7 +24,7 @@ export function StatusBadge({ status, label, className, ...props }: StatusBadgeP
 
   let variant: BadgeProps["variant"] = "secondary";
   let icon = <Clock className="h-3 w-3" />;
-  let displayLabel = label || status;
+  const displayLabel = label || status;
 
   switch (norm) {
     case "approved":

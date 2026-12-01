@@ -112,7 +112,7 @@ export default function AssessmentsPage() {
         </div>
 
         <div className="flex items-center gap-2">
-          {isManagerOrAdmin && (
+          {(isManagerOrAdmin || user.role === "expert") && (
             <Link
               href="/manager"
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"

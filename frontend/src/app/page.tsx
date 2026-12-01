@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { ArrowRight, Search, Zap, SlidersHorizontal, ChevronDown, Sparkles } from "lucide-react";
-import { api, getAuthToken, type ClarificationOut } from "@/lib/api";
+import { api, getAuthToken, type ClarificationOut, type MarketDatasetSummaryOut } from "@/lib/api";
+import { normalizeQuery, normalizeRoleTitle } from "@/lib/search-synonyms";
 import { BrandLogo } from "@/components/BrandLogo";
 import { buildAuthRedirectUrl, useAuth } from "@/lib/auth-context";
 import { SkillSphereCanvas } from "@/components/landing/SkillSphereCanvas";
@@ -174,17 +175,34 @@ export default function WelcomeRoleSearchPage() {
     queryFn: api.getMarketSummary,
   });
   const taxonomyDomains = taxonomyQuery.data?.domains ?? [];
-  const technologyRoles = new Map(taxonomyDomains.flatMap((entry) =>
-    entry.roles.filter((role) => role.stacks.length > 0).map((role) => [role.name.toLowerCase(), entry.name] as const),
+  const technologyRoles = taxonomyDomains.flatMap((entry) =>
+    entry.roles.filter((role) => role.stacks.length > 0).map((role) => ({
+      roleName: role.name,
+      taxonomyDomain: entry.name,
+      exactTitle: normalizeQuery(role.name),
+      normalizedTitle: normalizeRoleTitle(role.name),
+    })),
+  );
+  const exactTechnologyRoles = new Map(technologyRoles.map((role) =>
+    [role.exactTitle, role] as const,
   ));
-  const marketRoles = [];
+  const marketRoles: {
+    segment: NonNullable<MarketDatasetSummaryOut["segments"]>[number];
+    roleName: string;
+    taxonomyDomain: string;
+  }[] = [];
   const seenMarketRoles = new Set<string>();
   for (const segment of marketSummary.data?.segments ?? []) {
-    const title = segment.canonical_role.toLowerCase();
-    const taxonomyDomain = technologyRoles.get(title);
-    if (!taxonomyDomain || !segment.unique_postings || seenMarketRoles.has(title)) continue;
-    marketRoles.push({ segment, taxonomyDomain });
-    seenMarketRoles.add(title);
+    if (!segment.unique_postings) continue;
+    let role = exactTechnologyRoles.get(normalizeQuery(segment.canonical_role));
+    if (!role) {
+      const normalizedTitle = normalizeRoleTitle(segment.canonical_role);
+      const matches = technologyRoles.filter((entry) => entry.normalizedTitle === normalizedTitle);
+      if (matches.length === 1) role = matches[0];
+    }
+    if (!role || seenMarketRoles.has(role.exactTitle)) continue;
+    marketRoles.push({ segment, roleName: role.roleName, taxonomyDomain: role.taxonomyDomain });
+    seenMarketRoles.add(role.exactTitle);
     if (marketRoles.length === 6) break;
   }
 
@@ -382,6 +400,7 @@ export default function WelcomeRoleSearchPage() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-3.5">
+            <Link href="/demo" className="inline-flex min-h-11 items-center rounded-full bg-white px-6 font-semibold text-slate-900 hover:bg-slate-100">Explore the interactive demo</Link>
             <Magnetic>
               <Link
                 href="/signup"
@@ -422,7 +441,7 @@ export default function WelcomeRoleSearchPage() {
         </div>
       </section>
 
-      <section aria-label="Trending Roles" className="space-y-3 rounded-xl border border-slate-200 p-4 dark:border-zinc-800">
+      <section aria-label="Trending Roles" className="min-w-0 space-y-3 rounded-xl border border-slate-200 p-4 dark:border-zinc-800">
         <h2 className="font-semibold">Trending Roles</h2>
         {marketSummary.isPending ? (
           <p role="status">Loading market evidence…</p>
@@ -434,31 +453,47 @@ export default function WelcomeRoleSearchPage() {
             {marketRoles.length === 0 ? (
               <p className="text-sm">No recorded market segments match roles with technology stacks.</p>
             ) : (
-              <ul className="flex flex-wrap gap-2">
-                {marketRoles.map(({ segment, taxonomyDomain }) => (
-                  <li key={segment.canonical_role}>
-                    <button type="button"
-                      aria-pressed={jobRole.toLowerCase() === segment.canonical_role.toLowerCase()}
-                      className="rounded-lg border px-3 py-2 text-sm aria-pressed:border-indigo-600 aria-pressed:bg-indigo-50 dark:aria-pressed:bg-indigo-950"
-                      onClick={() => handleSelectRoleAndAutoLoad(segment.canonical_role, null, taxonomyDomain, segment.industry)}>
-                      {segment.canonical_role} · {segment.unique_postings.toLocaleString()} postings in {segment.geography}
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              <div className="trending-role-rows space-y-2">
+                {[0, 1].map((row) => {
+                  const roles = marketRoles.filter((_, index) => index % 2 === row);
+                  const rowRoles = roles.length ? roles : marketRoles;
+                  return (
+                    <div key={row} className="trending-role-row overflow-hidden">
+                      <div className={`animate-marquee trending-role-track${row === 1 ? " trending-role-track-reverse" : ""}`}>
+                        {[false, true].map((copy) => (
+                          <ul key={String(copy)} aria-hidden={copy || !roles.length || undefined}
+                            className={`trending-role-group${copy ? " trending-role-copy" : ""}`}>
+                            {rowRoles.map(({ segment, roleName, taxonomyDomain }) => (
+                              <li key={roleName}>
+                                <button type="button"
+                                  tabIndex={copy || !roles.length ? -1 : undefined}
+                                  aria-pressed={normalizeQuery(jobRole) === normalizeQuery(roleName)}
+                                  className="rounded-lg border px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 aria-pressed:border-indigo-600 aria-pressed:bg-indigo-50 dark:aria-pressed:bg-indigo-950"
+                                  onClick={() => handleSelectRoleAndAutoLoad(roleName, null, taxonomyDomain, segment.industry)}>
+                                  {roleName} · {segment.unique_postings.toLocaleString()} postings in {segment.geography}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             )}
           </>
         )}
       </section>
 
-      {/* 4. Pathways Section */}
+      {/* 4. Career Path Section */}
       <section id="paths" className="space-y-4 sm:space-y-6">
         <div>
           <div className="text-xs font-mono font-bold uppercase tracking-widest text-[#9CA3AF]">
-            PATHWAYS
+            CAREER PATH
           </div>
           <h2 className="mt-1 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#F3F4F6]">
-            Two pathways. One truth.
+            Two career paths. One truth.
           </h2>
         </div>
 

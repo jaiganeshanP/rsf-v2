@@ -54,7 +54,7 @@ const DEFAULT_CONFIG: ThemeConfig = {
   mode: "light",
   accentPreset: "champagne",
   customHex: "#E6BE8A",
-  surface: "sand",
+  surface: "mist",
   corners: "soft",
 };
 
@@ -171,8 +171,8 @@ function applyThemeToDom(config: ThemeConfig): ResolvedTheme {
       dark: { bg: "#0a0a0c", card: "#141418", muted: "#1f1f25", border: "#2e2e38" },
     },
     mist: {
-      light: { bg: "#f8fafc", card: "#ffffff", muted: "#edf2f7", border: "#e2e8f0" },
-      dark: { bg: "#0a0e17", card: "#111827", muted: "#1e293b", border: "#334155" },
+      light: { bg: "#f3f6f7", card: "#ffffff", muted: "#eaf0f3", border: "#cbd6df" },
+      dark: { bg: "#070b12", card: "#0e1520", muted: "#121c2b", border: "#283548" },
     },
     sand: {
       light: { bg: "#EAE1D9", card: "#F8F3EE", muted: "#E2D7CE", border: "#D8C9BE" },
@@ -204,11 +204,12 @@ function applyThemeToDom(config: ThemeConfig): ResolvedTheme {
         };
 
   const isDark = resolved === "dark";
+  const isMist = normalizedSurface === "mist";
 
   root.style.setProperty("--rsf-bg", palette.bg);
   root.style.setProperty("--rsf-card", palette.card);
-  root.style.setProperty("--rsf-surface-elevated", isDark ? "#302a26" : "#EDE4DB");
-  root.style.setProperty("--rsf-surface-overlay", isDark ? "#3a332e" : "#F5EEE8");
+  root.style.setProperty("--rsf-surface-elevated", isMist ? palette.muted : isDark ? "#302a26" : "#EDE4DB");
+  root.style.setProperty("--rsf-surface-overlay", isMist ? palette.card : isDark ? "#3a332e" : "#F5EEE8");
   root.style.setProperty("--rsf-muted", palette.muted);
   root.style.setProperty("--rsf-border", palette.border);
   root.style.setProperty("--rsf-border-subtle", isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(216, 201, 190, 0.6)");
@@ -225,10 +226,10 @@ function applyThemeToDom(config: ThemeConfig): ResolvedTheme {
   root.style.setProperty("--rsf-secondary", "#C99587");
   root.style.setProperty("--rsf-secondary-hover", "#B88273");
   root.style.setProperty("--rsf-secondary-soft", "rgba(201, 149, 135, 0.18)");
-  root.style.setProperty("--rsf-text-primary", isDark ? "#F8F3EE" : "#302925");
-  root.style.setProperty("--rsf-text-secondary", isDark ? "#C4B5AA" : "#665851");
-  root.style.setProperty("--rsf-text-muted", isDark ? "#A89A91" : "#8C7E75");
-  root.style.setProperty("--rsf-sidebar", isDark ? "#171312" : "#332C2A");
+  root.style.setProperty("--rsf-text-primary", isMist ? (isDark ? "#E8EDF4" : "#101C2C") : (isDark ? "#F8F3EE" : "#302925"));
+  root.style.setProperty("--rsf-text-secondary", isMist ? (isDark ? "#C3CEDC" : "#35465B") : (isDark ? "#C4B5AA" : "#665851"));
+  root.style.setProperty("--rsf-text-muted", isMist ? (isDark ? "#98A6B8" : "#506174") : (isDark ? "#A89A91" : "#8C7E75"));
+  root.style.setProperty("--rsf-sidebar", isMist ? "#121C2B" : (isDark ? "#171312" : "#332C2A"));
   root.style.setProperty("--rsf-sidebar-fg", "#EAE1D9");
   root.style.setProperty("--rsf-sidebar-muted", "#A89A91");
   root.style.setProperty("--rsf-success", "#10B981");

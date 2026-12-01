@@ -476,6 +476,34 @@ export interface EmployeePreviewOut {
   recent_assessments: {id:number; skill_id:string; retired_for_current_role?:boolean; assessed_level:number; provenance:string; assessor_name:string|null; assessed_on:string}[];
 }
 
+export interface GapLearningPath {
+  employee_id: string;
+  company_id: string;
+  current_role_id: string | null;
+  target_role_id: string;
+  target_role_title: string;
+  plan_id: number | null;
+  role_progress: { verified: number; required: number };
+  items: {
+    skill_id: string;
+    pixel_id: string;
+    skill_name: string;
+    current_level: number;
+    required_level: number;
+    stage: number;
+    importance: string;
+    item_id: number | null;
+    alternative_group: string | null;
+    alternative_recommended: boolean;
+    learning_complete: boolean;
+    assessment: { attempt_uid: string; status: string } | null;
+    milestones: { level: number; learning_outcomes: string[] }[];
+    resources: { title: string; url: string | null }[];
+    reel?: PixelEducationalReelOut | null;
+    prerequisites: string[];
+  }[];
+}
+
 export interface LearningPlanStageItem {
   id: number;
   skill_id: string;
@@ -656,6 +684,7 @@ export interface AssessmentAttemptOut {
 }
 
 export interface AssessmentAttemptDetailOut extends AssessmentAttemptOut {
+  learning_path?: { role_id: string; skill_id: string } | null;
   questions: AssessmentQuestionStudentOut[];
   answers?: Record<string, string | number | string[] | boolean>;
   question_scores?: Record<string, number>;
@@ -1218,10 +1247,11 @@ export interface ExplainableRecommendationOut {
   review_status: string;
 }
 
-export const API_BASE =
-  typeof window !== "undefined"
-    ? ""
-    : (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000");
+const DEFAULT_REMOTE_API_BASE = "https://rsf-api.agentsofhr.com";
+
+export const API_BASE = (
+  process.env.NEXT_PUBLIC_API_BASE_URL || DEFAULT_REMOTE_API_BASE
+).replace(/\/+$/, "");
 
 const TOKEN_KEY = "rsf_access_token";
 
@@ -1315,20 +1345,37 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
     headers,
   });
   if (!res.ok) {
-    let detail = `Request failed (${res.status})`;
+    let detail = res.statusText ? `${res.statusText} (${res.status})` : `Request failed (${res.status})`;
     let parsedBody: Record<string, unknown> | undefined = undefined;
     try {
-      parsedBody = await res.json();
-      if (parsedBody?.detail) {
-        detail =
-          typeof parsedBody.detail === "string"
-            ? parsedBody.detail
-            : Array.isArray(parsedBody.detail)
-              ? (parsedBody.detail as Array<{ msg?: string }>).map((d) => d.msg ?? JSON.stringify(d)).join("; ")
-              : JSON.stringify(parsedBody.detail);
+      const rawText = await res.text();
+      if (rawText) {
+        try {
+          parsedBody = JSON.parse(rawText) as Record<string, unknown>;
+          if (parsedBody?.detail) {
+            detail =
+              typeof parsedBody.detail === "string"
+                ? parsedBody.detail
+                : Array.isArray(parsedBody.detail)
+                  ? (parsedBody.detail as Array<{ msg?: string }>).map((d) => d.msg ?? JSON.stringify(d)).join("; ")
+                  : JSON.stringify(parsedBody.detail);
+          } else if (typeof parsedBody?.message === "string") {
+            detail = parsedBody.message;
+          } else if (typeof parsedBody?.title === "string") {
+            detail = `${parsedBody.title} (${res.status})`;
+          }
+          if (res.status >= 500 && typeof parsedBody?.trace_id === "string") {
+            detail = `${detail} [trace: ${parsedBody.trace_id}]`;
+          }
+        } catch {
+          const trimmed = rawText.trim();
+          if (trimmed && !trimmed.startsWith("<")) {
+            detail = `${trimmed.slice(0, 200)} (${res.status})`;
+          }
+        }
       }
     } catch {
-      // ignore non-json error body
+      // ignore unreadable error body
     }
     const code = (parsedBody?.code as string | undefined) || (res.status === 409 ? "CONCURRENCY_CONFLICT" : undefined);
     throw new ApiError(detail, res.status, code, parsedBody);
@@ -1723,6 +1770,16 @@ export const api = {
   },
 
   learning: {
+    gapPath: (employeeId: string, roleId: string, create = false) =>
+      apiFetch<GapLearningPath>(
+        `/api/v1/learning/gap-path/${encodeURIComponent(employeeId)}/${encodeURIComponent(roleId)}`,
+        { method: create ? "POST" : "GET" }
+      ),
+    gapAssessment: (employeeId: string, roleId: string, pixelId: string) =>
+      apiFetch<{ attempt_uid: string; status: string }>(
+        `/api/v1/learning/gap-path/${encodeURIComponent(employeeId)}/${encodeURIComponent(roleId)}/${encodeURIComponent(pixelId)}/assessment`,
+        { method: "POST" }
+      ),
     generateRoadmap: (payload: {
       target_role_id: string;
       employee_id?: string;

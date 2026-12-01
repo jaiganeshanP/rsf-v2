@@ -41,10 +41,15 @@ const nextConfig = (phase: string): NextConfig => ({
     ];
   },
   async rewrites() {
+    const proxyTarget = (
+      process.env.API_PROXY_TARGET ||
+      process.env.NEXT_PUBLIC_API_BASE_URL ||
+      "https://rsf-api.agentsofhr.com"
+    ).replace(/\/+$/, "");
     return [
       {
         source: "/api/:path*",
-        destination: `${process.env.API_PROXY_TARGET || "http://127.0.0.1:8000"}/api/:path*`,
+        destination: `${proxyTarget}/api/:path*`,
       },
     ];
   },

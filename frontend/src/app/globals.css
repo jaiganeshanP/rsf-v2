@@ -3,15 +3,15 @@
 @tailwind utilities;
 
 :root {
-  --rsf-bg: #EAE1D9;
-  --rsf-card: #F8F3EE;
-  --rsf-surface-elevated: #EDE4DB;
-  --rsf-surface-overlay: #F5EEE8;
-  --rsf-sidebar: #332C2A;
+  --rsf-bg: #f3f6f7;
+  --rsf-card: #fff;
+  --rsf-surface-elevated: #eaf0f3;
+  --rsf-surface-overlay: #fff;
+  --rsf-sidebar: #121c2b;
   --rsf-sidebar-fg: #EAE1D9;
   --rsf-sidebar-muted: #A89A91;
-  --rsf-muted: #E2D7CE;
-  --rsf-border: #D8C9BE;
+  --rsf-muted: #eaf0f3;
+  --rsf-border: #cbd6df;
   --rsf-border-subtle: rgba(216, 201, 190, 0.6);
   --rsf-border-control: #D8C9BE;
   --rsf-border-focus: #D4A76C;
@@ -26,9 +26,9 @@
   --rsf-secondary: #C99587;
   --rsf-secondary-hover: #B88273;
   --rsf-secondary-soft: rgba(201, 149, 135, 0.18);
-  --rsf-text-primary: #302925;
-  --rsf-text-secondary: #665851;
-  --rsf-text-muted: #8C7E75;
+  --rsf-text-primary: #101c2c;
+  --rsf-text-secondary: #35465b;
+  --rsf-text-muted: #506174;
 
   /* Semantic status tokens */
   --rsf-success: #10B981;
@@ -588,6 +588,59 @@ html.dark .rsf-card-lift:focus-visible {
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+.trending-role-track {
+  min-width: 200%;
+}
+
+.trending-role-track-reverse {
+  animation-direction: reverse;
+}
+
+.trending-role-group {
+  display: flex;
+  flex: 1 0 auto;
+  justify-content: space-around;
+  gap: 0.75rem;
+  padding-inline: 0.375rem;
+  white-space: nowrap;
+}
+
+.trending-role-rows:has(:focus-visible) .trending-role-track {
+  animation: none;
+  min-width: 0;
+  width: 100%;
+}
+
+.trending-role-rows:has(:focus-visible) .trending-role-group {
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  white-space: normal;
+}
+
+.trending-role-rows:has(:focus-visible) .trending-role-copy {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trending-role-track {
+    animation: none;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .trending-role-group {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    white-space: normal;
+  }
+
+  .trending-role-copy {
+    display: none;
+  }
 }
 
 @keyframes btn-shimmer {

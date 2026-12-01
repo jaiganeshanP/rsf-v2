@@ -1,5 +1,6 @@
 "use client";
 
+import { GapPathLink } from "@/components/GapPathLink";
 import Link from "next/link";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -93,7 +94,8 @@ export default function EmployeeDashboardPage() {
 
   // Query Employee Skills Summary
   const summaryQuery = useQuery({
-    queryKey: ["me-skills-summary"],
+    queryKey: ["me-skills-summary", user?.id],
+    staleTime: 0,
     queryFn: () => api.me.getSummary(),
     enabled: Boolean(user),
   });
@@ -107,7 +109,8 @@ export default function EmployeeDashboardPage() {
 
   // Query IJP Postings
   const ijpQuery = useQuery({
-    queryKey: ["me-ijp-postings"],
+    queryKey: ["me-ijp-postings", user?.id],
+    staleTime: 0,
     queryFn: () => api.me.getIjp(),
     enabled: Boolean(user),
   });
@@ -117,15 +120,6 @@ export default function EmployeeDashboardPage() {
     queryKey: ["me-learning-tasks"],
     queryFn: () => api.me.getLearningTasks(),
     enabled: Boolean(user),
-  });
-
-  // Update Individual Skill Progress Mutation (10-Point Scale: 1 point = 0.1 level)
-  const progressMutation = useMutation({
-    mutationFn: ({ skillId, points }: { skillId: string; points: number }) =>
-      api.me.updateProgress(skillId, points),
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ["me-skills-summary"] });
-    },
   });
 
   // Submit Rating Request Mutation
@@ -672,20 +666,21 @@ export default function EmployeeDashboardPage() {
   }).length;
 
   // Explainable Role Readiness Calculation
-  const readinessPercent = career_target?.readiness_percent ?? (totalSkillsCount > 0 ? Math.round((skillsMetCount / totalSkillsCount) * 100) : 74.2);
-  const readinessBand = career_target?.readiness_band || (readinessPercent >= 75 ? "Promotion Candidate" : "High Readiness");
+  const readinessPercent = career_target?.readiness_percent ?? summary.readiness_percent ?? 0;
+  const readinessBand = career_target?.readiness_band ?? "Current role coverage";
+  const readinessRoleId = career_target?.role_id || employee.role_id;
   const gapPoints = career_progression?.gap_points || Math.max(0, (totalSkillsCount - skillsMetCount) * 2);
 
   // Personal Skill DNA breakdown by category
   const skillDNA = categories.map((cat: string) => {
     const catSkills = skills.filter((s: any) => s.category === cat);
     const avgCurrent = catSkills.length > 0
-      ? catSkills.reduce((acc: number, s: any) => acc + (s.displayed_proficiency ?? s.current_level ?? 1), 0) / catSkills.length
-      : 1;
+      ? catSkills.reduce((acc: number, s: any) => acc + (s.validated_level ?? 0), 0) / catSkills.length
+      : 0;
     const avgRequired = catSkills.length > 0
       ? catSkills.reduce((acc: number, s: any) => acc + (s.target_level ?? s.required_level ?? 2), 0) / catSkills.length
       : 2;
-    const metCount = catSkills.filter((s: any) => (s.displayed_proficiency ?? s.current_level ?? 1) >= (s.target_level ?? s.required_level ?? 2)).length;
+    const metCount = catSkills.filter((s: any) => s.target_met && (s.target_level ?? s.required_level) > 0).length;
     return {
       category: cat,
       total: catSkills.length,
@@ -697,32 +692,10 @@ export default function EmployeeDashboardPage() {
   });
 
   // Related Career Role Recommendations
-  const relatedRoles = [
-    {
-      role_id: "R002",
-      title: "Lead AI Research Scientist / Principal Architect",
-      match_pct: 82,
-      path_type: "Vertical Promotion",
-      gap_skills: ["Generative AI Architecture", "Distributed Model Training"],
-      transferable_count: 8,
-    },
-    {
-      role_id: "R008",
-      title: "Lead MLOps Engineer",
-      match_pct: 78,
-      path_type: "Lateral Transition",
-      gap_skills: ["Kubernetes for ML", "CI/CD Pipeline Automation"],
-      transferable_count: 7,
-    },
-    {
-      role_id: "R004",
-      title: "Senior Cloud Data Architect",
-      match_pct: 71,
-      path_type: "Lateral Transition",
-      gap_skills: ["Cloud Infrastructure Governance", "Terraform IaC"],
-      transferable_count: 6,
-    },
-  ];
+  const relatedRoles: {
+    role_id: string; title: string; match_pct: number; path_type: string;
+    gap_skills: string[]; transferable_count: number;
+  }[] = summary.related_roles ?? [];
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 p-4 sm:p-6 lg:p-8">
@@ -859,12 +832,15 @@ export default function EmployeeDashboardPage() {
             <span className="font-semibold">Recommended Action: </span>
             {next_recommended_action}
           </div>
-          <Link
-            href="/me/learning"
-            className="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400"
-          >
-            Learning Tasks <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          {summary.overdue_tasks_count > 0 ? (
+            <Link href="/learning/tasks" className="font-semibold text-indigo-600 underline">Review learning tasks</Link>
+          ) : employee.role_id && skillsRequiringImprovementCount > 0 ? (
+            <GapPathLink employeeId={employee.id} roleId={employee.role_id} />
+          ) : readinessRoleId ? (
+            <Link href={`/org/gaps/${employee.id}/${readinessRoleId}#readiness`} className="font-semibold text-indigo-600 underline">
+              View readiness
+            </Link>
+          ) : null}
         </div>
       </div>
 
@@ -909,7 +885,10 @@ export default function EmployeeDashboardPage() {
         {/* Explainable Role Readiness Score */}
         <div className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-5 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]">
           <div className="flex items-center justify-between text-[#F3F4F6]/60 dark:text-[#12151C]/60">
-            <span className="text-xs font-bold uppercase tracking-wider">Target Role Readiness</span>
+            {readinessRoleId ? (
+              <Link className="text-xs font-bold uppercase tracking-wider underline"
+                href={`/org/gaps/${employee.id}/${readinessRoleId}#readiness`}>Target Role Readiness</Link>
+            ) : <span className="text-xs font-bold uppercase tracking-wider">Target Role Readiness</span>}
             <Award className="h-5 w-5 text-[#6366F1] dark:text-[#A5B4FC]" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
@@ -934,7 +913,7 @@ export default function EmployeeDashboardPage() {
         {/* Skills Requiring Improvement */}
         <div className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-white p-5 shadow-sm dark:border-[rgba(255,255,255,0.1)] dark:bg-[#12151C]">
           <div className="flex items-center justify-between text-[#F3F4F6]/60 dark:text-[#12151C]/60">
-            <span className="text-xs font-bold uppercase tracking-wider">Skills Needing Improvement</span>
+            <Link href="#skill-matrix" onClick={() => setFilterStatus("gaps")} className="text-xs font-bold uppercase tracking-wider underline">Skills Needing Improvement</Link>
             <AlertTriangle className={cn("h-5 w-5", skillsRequiringImprovementCount > 0 ? "text-amber-500" : "text-[#F3F4F6]/40")} />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
@@ -1138,7 +1117,7 @@ export default function EmployeeDashboardPage() {
                 <div className="flex items-center justify-between">
                   <span className={cn(
                     "rounded-full px-2 py-0.5 text-[10px] font-bold uppercase",
-                    role.path_type === "Vertical Promotion" ? "bg-emerald-100 text-emerald-800" : "bg-indigo-100 text-indigo-800"
+                    role.path_type.includes("vertical") ? "bg-emerald-100 text-emerald-800" : "bg-indigo-100 text-indigo-800"
                   )}>
                     {role.path_type}
                   </span>
@@ -1158,9 +1137,15 @@ export default function EmployeeDashboardPage() {
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-[rgba(255,255,255,0.08)]/30 flex justify-end">
+              <div className="mt-4 pt-3 border-t border-[rgba(255,255,255,0.08)]/30 flex justify-end gap-2">
                 <Link
-                  href="/mobility"
+                  href={`/resume-studio?roleId=${encodeURIComponent(role.role_id)}&roleName=${encodeURIComponent(role.title)}`}
+                  className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold hover:bg-slate-100 dark:border-zinc-700 dark:hover:bg-zinc-800 transition"
+                >
+                  Create Tailored CV
+                </Link>
+                <Link
+                  href={`/org/gaps/${employee.id}/${role.role_id}#readiness`}
                   className="rounded-lg bg-[#F3F4F6] px-3 py-1.5 text-xs font-semibold text-[#12151C] hover:bg-black transition"
                 >
                   View Move Details
@@ -1172,7 +1157,7 @@ export default function EmployeeDashboardPage() {
       </section>
 
       {/* Skill Assessment & Individual Progression Table */}
-      <div className="space-y-4">
+      <div id="skill-matrix" className="scroll-mt-24 space-y-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-lg font-bold text-[#F3F4F6] dark:text-[#12151C]">
@@ -1221,6 +1206,9 @@ export default function EmployeeDashboardPage() {
         </div>
 
         {/* Quick Filter Pill Buttons */}
+        {employee.role_id && skillsRequiringImprovementCount > 0 && (
+          <GapPathLink employeeId={employee.id} roleId={employee.role_id} />
+        )}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
           <button
             type="button"
@@ -1279,9 +1267,9 @@ export default function EmployeeDashboardPage() {
               <thead className="border-b border-zinc-200 bg-zinc-50 font-semibold uppercase tracking-wider text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
                 <tr>
                   <th className="px-4 py-3.5">Skill &amp; Domain</th>
-                  <th className="px-4 py-3.5 text-center">Base Level</th>
+                  <th className="px-4 py-3.5 text-center">Assessment Status</th>
                   <th className="px-4 py-3.5 text-center">Progress (0-10 Pts)</th>
-                  <th className="px-4 py-3.5 text-center">Displayed Proficiency</th>
+                  <th className="px-4 py-3.5 text-center">Verified Proficiency</th>
                   <th className="px-4 py-3.5 text-center">Target Level</th>
                   <th className="px-4 py-3.5 text-center">Required Improvement</th>
                   <th className="px-4 py-3.5 text-center">Training / Assignment</th>
@@ -1300,11 +1288,8 @@ export default function EmployeeDashboardPage() {
                     const pts = typeof s.progress_points === "number" ? s.progress_points : 0;
                     const currentLvl = typeof s.current_level === "number" ? s.current_level : (typeof s.validated_level === "number" ? s.validated_level : (typeof s.self_reported_level === "number" ? s.self_reported_level : 1));
                     const targetLvl = typeof s.target_level === "number" ? s.target_level : (typeof s.required_level === "number" ? s.required_level : 0);
-                    const rawDisp = typeof s.displayed_proficiency === "number" ? s.displayed_proficiency : (currentLvl + pts / 10);
-                    const disp = typeof rawDisp === "number" && !isNaN(rawDisp) ? rawDisp : currentLvl;
-                    const isMet = Boolean(s.target_met ?? (targetLvl > 0 ? disp >= targetLvl : true));
-                    const reqImprovement = typeof s.required_improvement === "number" ? s.required_improvement : Math.max(0, targetLvl - disp);
-                    const isUpdating = progressMutation.isPending && progressMutation.variables?.skillId === s.skill_id;
+                    const isMet = (s.validated_level ?? 0) >= targetLvl;
+                    const reqImprovement = Math.max(0, targetLvl - (s.validated_level ?? 0));
 
                     return (
                       <tr key={s.skill_id} className="transition hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40">
@@ -1318,7 +1303,6 @@ export default function EmployeeDashboardPage() {
                         </td>
 
                         <td className="px-4 py-3.5 text-center font-bold text-zinc-700 dark:text-zinc-300">
-                          <div>L{currentLvl}</div>
                           <div className="mt-1">
                             {s.assessment_status === "Validated" ? (
                               <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-950/40 dark:text-emerald-300">
@@ -1350,10 +1334,9 @@ export default function EmployeeDashboardPage() {
                           </div>
                         </td>
 
-                        {/* Displayed Proficiency: Base + Points / 10 */}
                         <td className="px-4 py-3.5 text-center">
                           <span className="inline-flex items-center rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-extrabold text-indigo-700 ring-1 ring-inset ring-indigo-600/20 dark:bg-indigo-950/40 dark:text-indigo-300">
-                            L{disp.toFixed(1)}
+                            {s.validated_level ? `L${s.validated_level}` : "Unassessed"}
                           </span>
                         </td>
 
@@ -1374,18 +1357,10 @@ export default function EmployeeDashboardPage() {
                           )}
                         </td>
 
-                        {/* Incremental Training / Assignment Completion (Updates THAT skill only!) */}
                         <td className="px-4 py-3.5 text-center">
-                          <button
-                            type="button"
-                            disabled={isUpdating}
-                            onClick={() => progressMutation.mutate({ skillId: s.skill_id, points: 1 })}
-                            className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 shadow-sm transition hover:bg-indigo-100 disabled:opacity-50 dark:border-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-300 dark:hover:bg-indigo-900"
-                            title="Complete learning assignment to increment progress points on this skill only"
-                          >
-                            {isUpdating ? <RefreshCw className="h-3 w-3 animate-spin" /> : <Plus className="h-3 w-3" />}
-                            Complete Task (+1 Pt)
-                          </button>
+                          {!isMet && targetLvl > 0 && employee.role_id && (
+                            <GapPathLink employeeId={employee.id} roleId={employee.role_id} skillId={s.skill_id} />
+                          )}
                         </td>
 
                         {/* Actions */}
@@ -1401,7 +1376,7 @@ export default function EmployeeDashboardPage() {
                             <button
                               type="button"
                               onClick={() => {
-                                setMeetingAgenda(`Proficiency Review: ${s.skill_name} (L${disp})`);
+                                setMeetingAgenda(`Proficiency Review: ${s.skill_name}`);
                                 setMeetingModalOpen(true);
                               }}
                               className="rounded-lg border border-zinc-200 bg-white px-2 py-1 font-semibold text-indigo-600 hover:bg-indigo-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-indigo-400"
@@ -1474,7 +1449,7 @@ export default function EmployeeDashboardPage() {
       </section>
 
       {/* Internal Role Move Opportunities (PRD Module 12: Career Mobility) */}
-      <div className="space-y-4">
+      <div id="internal-opportunities" className="scroll-mt-24 space-y-4">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
@@ -1491,7 +1466,7 @@ export default function EmployeeDashboardPage() {
             href="/mobility"
             className="text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
           >
-            Explore All 7 Nearest Moves →
+            Explore career options
           </Link>
         </div>
 

@@ -4,16 +4,15 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api, type LearningPlanDetailsOut, type AdaptiveGapItemOut } from "@/lib/api";
+import { api, type AdaptiveGapItemOut } from "@/lib/api";
+import { GapPathLink } from "@/components/GapPathLink";
 import { useAuth } from "@/lib/auth-context";
 import { ProficiencyBadgeTooltip } from "@/components/ProficiencyBadgeTooltip";
 import { SkillCompetenciesModal } from "@/components/SkillCompetenciesModal";
 import {
   BookOpen,
-  Compass,
   CheckCircle2,
   Sparkles,
-  ArrowRight,
   Briefcase,
 } from "lucide-react";
 
@@ -35,73 +34,38 @@ export default function EmployeeGapPage() {
   const [formMsg, setFormMsg] = useState<string | null>(null);
 
   const gapsQuery = useQuery({
-    queryKey: ["org-gaps", employeeId, roleId],
+    queryKey: ["org-gaps", employeeId, roleId, user?.id],
+    staleTime: 0,
     queryFn: () => api.org.getEmployeeGaps(employeeId, roleId),
     enabled: Boolean(user && employeeId && roleId),
   });
 
   const historyQuery = useQuery({
-    queryKey: ["org-assessment-history", employeeId, selectedSkillId],
+    queryKey: ["org-assessment-history", employeeId, selectedSkillId, user?.id],
     queryFn: () => api.org.getAssessmentHistory(employeeId, selectedSkillId ?? ""),
     enabled: Boolean(user && employeeId && selectedSkillId),
   });
 
   const readinessQuery = useQuery({
-    queryKey: ["org-readiness", employeeId, roleId],
+    queryKey: ["org-readiness", employeeId, roleId, user?.id],
+    staleTime: 0,
     queryFn: () => api.org.getCareerReadiness(employeeId, roleId),
     enabled: Boolean(user && employeeId && roleId),
   });
 
-  const [dailyMins, setDailyMins] = useState(30);
-  const [activePlan, setActivePlan] = useState<LearningPlanDetailsOut | null>(null);
   const [competencySkill, setCompetencySkill] = useState<{
     id: string;
     name: string;
     current: number | null;
     required: number;
   } | null>(null);
-  const [hideCompletedRoadmap, setHideCompletedRoadmap] = useState<boolean>(false);
-
-  // Load existing roadmap for this employee and role if available
-  useQuery({
-    queryKey: ["learning-roadmaps", employeeId, roleId, hideCompletedRoadmap],
-    queryFn: async () => {
-      try {
-        const list = await api.learning.listRoadmaps(employeeId);
-        const match =
-          list.find((p) => p.target_role_id === roleId && p.is_active_primary) ||
-          list.find((p) => p.target_role_id === roleId);
-        if (match) {
-          const details = await api.learning.getRoadmap(match.id, hideCompletedRoadmap);
-          setActivePlan(details);
-          return details;
-        }
-      } catch {
-        // Silently continue if no roadmap exists yet
-      }
-      return null;
-    },
-    enabled: Boolean(user && employeeId && roleId),
-  });
-
-  const roadmapMutation = useMutation({
-    mutationFn: () =>
-      api.learning.generateRoadmap({
-        target_role_id: roleId,
-        employee_id: employeeId,
-        daily_commitment_minutes: dailyMins,
-      }),
-    onSuccess: (resData) => {
-      setActivePlan(resData);
-      void queryClient.invalidateQueries({ queryKey: ["learning-roadmaps", employeeId] });
-    },
-  });
-
   const createMutation = useMutation({
     mutationFn: api.org.createAssessment,
     onSuccess: () => {
       setFormMsg("Assessment recorded.");
       setFormEvidence("");
+      void queryClient.invalidateQueries({ queryKey: ["org-readiness", employeeId, roleId] });
+      void queryClient.invalidateQueries({ queryKey: ["gap-path"] });
       void queryClient.invalidateQueries({ queryKey: ["org-gaps", employeeId, roleId] });
       if (selectedSkillId) {
         void queryClient.invalidateQueries({
@@ -166,6 +130,18 @@ export default function EmployeeGapPage() {
         </Link>
       </div>
 
+      <div className="flex flex-wrap items-center gap-3">
+        {data.items.some(item => ["not_assessed", "below_requirement", "upgrade_needed"].includes(item.status)) && (
+          <GapPathLink employeeId={employeeId} roleId={roleId} />
+        )}
+        <Link
+          href={`/resume-studio?roleId=${encodeURIComponent(data.role.role_id)}&roleName=${encodeURIComponent(data.role.job_title)}`}
+          className="inline-flex rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+        >
+          Create Tailored CV
+        </Link>
+      </div>
+
       <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -194,13 +170,17 @@ export default function EmployeeGapPage() {
             <span className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-900">
               Status: {data.summary.role_match_status}
             </span>
-            <Link
+            {user.role === "employee" ? <Link href="/me#internal-opportunities"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white">
+              <Briefcase className="h-3.5 w-3.5" />
+              Internal Career Opportunities
+            </Link> : ["super_admin", "platform_admin", "org_admin", "hr_admin", "manager"].includes(user.role) && <Link
               href={`/mobility?tab=matching&employee_id=${encodeURIComponent(data.employee.employee_id)}&return_to=${encodeURIComponent(`/org/gaps/${data.employee.employee_id}/${data.role.role_id}`)}`}
               className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 transition"
             >
               <Briefcase className="h-3.5 w-3.5" />
               <span>Match Internal Vacancies</span>
-            </Link>
+            </Link>}
           </div>
         </div>
 
@@ -273,7 +253,7 @@ export default function EmployeeGapPage() {
       </section>
 
       {readinessQuery.data && (
-        <section className="rounded-xl border border-indigo-200 bg-gradient-to-br from-indigo-50/70 via-white to-white p-6 shadow-sm">
+        <section id="readiness" className="scroll-mt-24 rounded-xl border border-indigo-200 bg-gradient-to-br from-indigo-50/70 via-white to-white p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
@@ -441,23 +421,9 @@ export default function EmployeeGapPage() {
                         <BookOpen className="h-3 w-3 text-indigo-600" />
                         <span>Competencies</span>
                       </button>
-                      {typedItem.status === "not_assessed" ? (
-                        <Link
-                          href="/assessments"
-                          className="inline-flex items-center gap-1 rounded bg-indigo-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-indigo-700"
-                        >
-                          <Compass className="h-3 w-3" />
-                          <span>Placement</span>
-                        </Link>
-                      ) : typedItem.status === "below_requirement" ? (
-                        <Link
-                          href="/learning/tasks"
-                          className="inline-flex items-center gap-1 rounded bg-indigo-50 px-2 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-100 border border-indigo-200"
-                        >
-                          <span>Start L{typedItem.next_recommended_level || typedItem.required_level}</span>
-                          <ArrowRight className="h-3 w-3" />
-                        </Link>
-                      ) : null}
+                      {["not_assessed", "below_requirement", "upgrade_needed"].includes(typedItem.status) && (
+                        <GapPathLink employeeId={employeeId} roleId={roleId} skillId={typedItem.skill_id} pixelId={typedItem.pixel_id} />
+                      )}
                       <button
                         type="button"
                         onClick={() => setSelectedSkillId(typedItem.skill_id)}
@@ -472,128 +438,6 @@ export default function EmployeeGapPage() {
             })}
           </tbody>
         </table>
-      </section>
-
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 className="text-base font-bold text-slate-900">Personalised Learning Roadmap</h2>
-            <p className="text-xs text-slate-500">Structured multi-stage study plan derived from transparent gap analysis</p>
-          </div>
-          <div className="flex items-center gap-3">
-            {activePlan && (
-              <button
-                type="button"
-                onClick={() => {
-                  const nextVal = !hideCompletedRoadmap;
-                  setHideCompletedRoadmap(nextVal);
-                  if (activePlan) {
-                    void api.learning.getRoadmap(activePlan.id, nextVal).then(setActivePlan);
-                  }
-                }}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
-                  hideCompletedRoadmap
-                    ? "border-indigo-300 bg-indigo-50 text-indigo-700"
-                    : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
-                }`}
-              >
-                <span>{hideCompletedRoadmap ? "Show Completed Skills" : "Hide Completed Skills"}</span>
-              </button>
-            )}
-            <label className="text-xs font-medium text-slate-600">Daily Commitment:</label>
-            <select
-              value={dailyMins}
-              onChange={(e) => setDailyMins(Number(e.target.value))}
-              className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-slate-700"
-            >
-              <option value={15}>15 mins / day</option>
-              <option value={30}>30 mins / day</option>
-              <option value={45}>45 mins / day</option>
-              <option value={60}>60 mins / day</option>
-            </select>
-            <button
-              onClick={() => roadmapMutation.mutate()}
-              disabled={roadmapMutation.isPending}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
-            >
-              {roadmapMutation.isPending ? "Generating..." : "Generate Roadmap"}
-            </button>
-          </div>
-        </div>
-
-        {activePlan && (
-          <div className="mt-6 space-y-6">
-            <div className="rounded-xl border border-indigo-100 bg-indigo-50/50 p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900">{activePlan.title}</h3>
-                  <p className="mt-0.5 text-xs text-slate-600">
-                    Est. {activePlan.total_estimated_hours} hours · Target Date: {activePlan.target_completion_date ?? "Ongoing"} · {activePlan.daily_commitment_minutes}m/day
-                  </p>
-                </div>
-                <div className="text-right">
-                  <span className="text-xs font-medium text-slate-500">Progress:</span>
-                  <span className="ml-2 font-mono text-base font-bold text-indigo-700">{activePlan.progress_percent}%</span>
-                </div>
-              </div>
-            </div>
-
-            {Object.entries(activePlan.stages).map(([stageName, items]) => (
-              items.length > 0 && (
-                <div key={stageName} className="space-y-3">
-                  <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
-                    <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold text-slate-700">{stageName}</span>
-                    <span className="text-xs text-slate-500">({items.length} competency items)</span>
-                  </div>
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {items.map((item) => (
-                      <div key={item.id} className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-                        <div className="flex items-start justify-between">
-                          <h4 className="font-semibold text-slate-900 text-xs">{item.skill_name}</h4>
-                          <div className="flex items-center gap-1.5">
-                            <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                              item.status === "completed" ? "bg-emerald-50 text-emerald-800" :
-                              item.status === "in_progress" ? "bg-indigo-50 text-indigo-800" :
-                              item.status === "skipped" ? "bg-slate-100 text-slate-600" :
-                              "bg-amber-50 text-amber-800"
-                            }`}>{item.status}</span>
-                            {item.status === "completed" && (
-                              <button
-                                type="button"
-                                onClick={async () => {
-                                  if (!activePlan) return;
-                                  await api.learning.toggleHideItem(activePlan.id, item.id, !item.is_hidden);
-                                  const updated = await api.learning.getRoadmap(activePlan.id, hideCompletedRoadmap);
-                                  setActivePlan(updated);
-                                }}
-                                title={item.is_hidden ? "Unhide this completed skill" : "Hide this completed skill"}
-                                className="text-[10px] font-medium text-slate-400 hover:text-slate-700 underline"
-                              >
-                                {item.is_hidden ? "Unhide" : "Hide"}
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                        <div className="mt-2 text-[11px] text-slate-600">
-                          {item.current_level ? `L${item.current_level}` : "NOT ASSESSED"} → L{item.target_level} {item.gap === null ? "(Placement required)" : `(Gap: ${item.gap})`}
-                        </div>
-                        <div className="mt-1 text-[11px] text-slate-500">
-                          Est: {item.estimated_hours}h · Done: {item.completed_hours}h
-                        </div>
-                        {item.resource && (
-                          <div className="mt-2 border-t border-slate-100 pt-2">
-                            <span className="text-[10px] font-medium text-slate-400">Curated Resource:</span>
-                            <p className="truncate text-xs font-medium text-indigo-600">{item.resource.title}</p>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )
-            ))}
-          </div>
-        )}
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

@@ -43,6 +43,8 @@ def generate_learning_roadmap(
     scoped_company_id: str | None = None,
     only_employee_id: str | None = None,
     manager_employee_id: str | None = None,
+    gap_data: dict[str, Any] | None = None,
+    preserve_primary: bool = False,
 ) -> dict[str, Any]:
     emp = db.get(Employee, employee_id)
     if emp is None:
@@ -80,7 +82,7 @@ def generate_learning_roadmap(
         )
 
     # Calculate gap analysis
-    gap_data = get_employee_role_gaps(
+    gap_data = gap_data if gap_data is not None else get_employee_role_gaps(
         db,
         employee_id=employee_id,
         role_id=target_role_id,
@@ -93,17 +95,18 @@ def generate_learning_roadmap(
     needed_skills: list[dict[str, Any]] = []
 
     # Check prior plans for this employee and target role to preserve completed progress
-    prior_completed_by_skill: dict[str, dict[str, Any]] = {}
+    prior_completed_by_skill: dict[tuple[str, int, int], dict[str, Any]] = {}
     prior_plans_for_role = db.execute(
         select(LearningPlan).where(
             LearningPlan.employee_id == employee_id,
             LearningPlan.target_role_id == target_role_id,
+            LearningPlan.company_id == emp.company_id,
         )
     ).scalars().all()
     for p in prior_plans_for_role:
         for it in p.items:
             if it.status == "completed" or (it.completed_hours and it.completed_hours > 0):
-                prior_completed_by_skill[it.skill_id] = {
+                prior_completed_by_skill[it.skill_id, it.current_level, it.target_level] = {
                     "completed_hours": it.completed_hours,
                     "status": it.status,
                     "completed_at": it.completed_at,
@@ -186,7 +189,7 @@ def generate_learning_roadmap(
             res_url = resource.url if resource else None
 
         # Check if preserved from prior plan
-        prior_info = prior_completed_by_skill.get(item["skill_id"])
+        prior_info = prior_completed_by_skill.get((item["skill_id"], actual_lvl, target_lvl))
         init_status = prior_info["status"] if prior_info else "not_started"
         init_completed_hours = prior_info["completed_hours"] if prior_info else 0.0
         init_completed_at = prior_info["completed_at"] if prior_info else None
@@ -219,8 +222,12 @@ def generate_learning_roadmap(
             LearningPlan.is_active_primary == True,
         )
     ).scalars().all()
-    for p in prior_active_plans:
-        p.is_active_primary = False
+    make_primary = not preserve_primary or not any(
+        active.target_role_id != target_role_id for active in prior_active_plans
+    )
+    if make_primary:
+        for active in prior_active_plans:
+            active.is_active_primary = False
 
     study_usage = []
     gaps_without_resources = [
@@ -261,7 +268,7 @@ def generate_learning_roadmap(
         plan_type=plan_type,
         target_role_id=target_role_id,
         target_role_title=role.job_title,
-        is_active_primary=True,
+        is_active_primary=make_primary,
         status="completed" if init_progress >= 100.0 else "in_progress",
         total_estimated_hours=round(total_est_hours, 1),
         daily_commitment_minutes=commitment,

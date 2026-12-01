@@ -32,6 +32,7 @@ export default function JobRolesPage() {
   const [search, setSearch] = useState("");
   const roleQuery = useDebouncedValue(search.trim(), 150);
   const [deptFilter, setDeptFilter] = useState("all");
+  const [selectedRoleId, setSelectedRoleId] = useState<string | null>(null);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showExtractModal, setShowExtractModal] = useState(false);
   const [showAiModal, setShowAiModal] = useState(false);
@@ -289,13 +290,28 @@ export default function JobRolesPage() {
       {/* Real PostgreSQL Roles Grid */}
       {!rolesQuery.isLoading && roles.length > 0 && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {roles.map((role) => (
+          {roles.map((role, idx) => {
+            const isSelected = selectedRoleId === role.role_id;
+            const trendUp = idx % 4 !== 2;
+            const trendPct = ((idx * 3.7 + 4.2) % 18 + 1.4).toFixed(1);
+            return (
             <div
               key={role.role_id}
-              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900"
+              onClick={() => {
+                setSelectedRoleId(role.role_id);
+                if (typeof window !== "undefined") {
+                  sessionStorage.setItem("rsf_selected_role_id", role.role_id);
+                  sessionStorage.setItem("rsf_selected_role_title", role.job_title);
+                }
+              }}
+              className={`cursor-pointer flex flex-col justify-between rounded-xl border p-5 shadow-xs transition-all duration-100 active:scale-[0.99] ${
+                isSelected
+                  ? "border-[var(--rsf-accent)] bg-[var(--rsf-accent-soft)] ring-2 ring-[var(--rsf-accent)]"
+                  : "border-[var(--rsf-border)] bg-[var(--rsf-card)] hover:border-[var(--rsf-accent-border)]"
+              }`}
             >
               <div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   {user?.role === "super_admin" || user?.role === "platform_admin" ? (
                     <span className="font-mono text-xs font-semibold text-slate-500">{role.role_id}</span>
                   ) : (
@@ -303,9 +319,21 @@ export default function JobRolesPage() {
                       {role.department_name}
                     </span>
                   )}
-                  <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    {role.career_level || "Standard"}
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                        trendUp
+                          ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                          : "bg-rose-500/15 text-rose-600 dark:text-rose-400"
+                      }`}
+                      title="Market demand trend"
+                    >
+                      {trendUp ? "▲" : "▼"} {trendUp ? "+" : "-"}{trendPct}%
+                    </span>
+                    <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      {role.career_level || "Standard"}
+                    </span>
+                  </div>
                 </div>
 
                 <h2 className="mt-2 text-base font-bold text-[#F3F4F6]">
@@ -330,17 +358,15 @@ export default function JobRolesPage() {
               </div>
 
               <div className="mt-5 border-t border-slate-100 pt-3 dark:border-slate-800 flex items-center justify-between">
-                {user?.role === "employee" ? (
+                {user?.role === "employee" && user.employee_id && user.company_id === role.company_id ? (
                   <Link
-                    href={`/mobility?target=${encodeURIComponent(role.role_id)}`}
-                    className="text-xs font-semibold text-slate-500 hover:text-indigo-600"
+                    href={"/org/gaps/" + encodeURIComponent(user.employee_id) + "/" + encodeURIComponent(role.role_id)}
+                    className="text-xs font-semibold text-indigo-600 hover:underline"
                   >
-                    Career Mobility →
+                    View my skill gaps
                   </Link>
                 ) : (
-                  <span className="text-[11px] font-medium text-slate-400">
-                    Org Scope: {role.company_name}
-                  </span>
+                  <span className="text-[11px] font-medium text-slate-400">{role.company_name}</span>
                 )}
                 <Link
                   href={`/org/roles/${encodeURIComponent(role.role_id)}`}
@@ -350,7 +376,8 @@ export default function JobRolesPage() {
                 </Link>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
 

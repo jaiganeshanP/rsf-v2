@@ -14,6 +14,7 @@ from typing import Any
 import uuid
 
 from fastapi import HTTPException, status
+from math import isfinite
 from sqlalchemy import func, select, desc
 from sqlalchemy.orm import Session
 
@@ -34,6 +35,7 @@ from app.models import (
     User,
 )
 from app.services.streak_engine import record_learning_activity
+from app.services.proficiency_records import latest_verified_by_skill
 
 
 OFFICIAL_ROLES = frozenset({"manager", "admin", "org_admin", "hr_admin", "super_admin", "platform_admin"})
@@ -192,7 +194,9 @@ def list_assessments(
     limit: int = 50,
     offset: int = 0,
 ) -> list[dict[str, Any]]:
-    query = select(Assessment).order_by(desc(Assessment.created_at))
+    query = select(Assessment).where(
+        ~Assessment.assessment_uid.startswith("GAP-ASSESSMENT-")
+    ).order_by(desc(Assessment.created_at))
     if current_user.role not in ("super_admin", "platform_admin"):
         query = query.where(Assessment.company_id == current_user.company_id)
     if status_filter != "all":
@@ -609,6 +613,10 @@ def start_assessment_attempt(
     employee = db.get(Employee, emp_id)
     if not employee or employee.company_id != asm.company_id:
         raise HTTPException(status_code=403, detail="Employee is not assigned to the assessment organisation")
+    if asm.assessment_uid.startswith("GAP-ASSESSMENT-"):
+        if assignment_id is None:
+            raise HTTPException(403, "A learning-path assessment assignment is required")
+        db.execute(select(Employee.id).where(Employee.id == emp_id).with_for_update())
     if assignment_id:
         assignment = db.get(AssessmentAssignment, assignment_id)
         if not assignment or assignment.assessment_id != asm.id or assignment.employee_id != emp_id:
@@ -619,13 +627,16 @@ def start_assessment_attempt(
         select(AssessmentAttempt).where(
             AssessmentAttempt.assessment_id == asm.id,
             AssessmentAttempt.employee_id == emp_id,
-            AssessmentAttempt.status == "IN_PROGRESS",
+            AssessmentAttempt.status.in_(
+                ("IN_PROGRESS", "UNDER_REVIEW") if asm.assessment_uid.startswith("GAP-ASSESSMENT-")
+                else ("IN_PROGRESS",)
+            ),
         )
     ).scalar_one_or_none()
     if active:
         # Check if expired
         now_dt = datetime.now(timezone.utc)
-        if active.expires_at and now_dt > _as_utc(active.expires_at):
+        if active.status == "IN_PROGRESS" and active.expires_at and now_dt > _as_utc(active.expires_at):
             active.status = "EXPIRED"
             active.passed = False
             db.commit()
@@ -732,6 +743,12 @@ def get_attempt_detail(
             detail=f"Assessment attempt {attempt_uid!r} not found.",
         )
     _check_company_access(current_user, att.company_id)
+    if (
+        att.assessment.assessment_uid.startswith("GAP-ASSESSMENT-")
+        and current_user.employee_id != att.employee_id
+        and not (_can_manage_assessments(current_user) or current_user.role == "expert")
+    ):
+        raise HTTPException(403, "Access denied to this skill-gap assessment")
     if current_user.role == "manager":
         employee = db.get(Employee, att.employee_id)
         if not current_user.employee_id or not employee or (employee.id != current_user.employee_id and employee.manager_id != current_user.employee_id):
@@ -812,6 +829,10 @@ def get_attempt_detail(
         "created_at": att.created_at,
         "answers": att.answers_json or {},
         "questions": questions_out,
+        "learning_path": {
+            "role_id": asm.target_role_id,
+            "skill_id": asm.skills[0].skill_id,
+        } if asm.assessment_uid.startswith("GAP-ASSESSMENT-") and asm.target_role_id and asm.skills else None,
     }
 
 
@@ -994,14 +1015,14 @@ def evaluate_assessment_attempt(
     payload: Any,
     current_user: User,
 ) -> AssessmentAttempt:
-    if not _can_manage_assessments(current_user):
+    if not _can_manage_assessments(current_user) and current_user.role != "expert":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Access denied: Only managers and administrators can evaluate assessments.",
         )
 
     att = db.execute(
-        select(AssessmentAttempt).where(AssessmentAttempt.attempt_uid == attempt_uid)
+        select(AssessmentAttempt).where(AssessmentAttempt.attempt_uid == attempt_uid).with_for_update()
     ).scalar_one_or_none()
     if att is None:
         raise HTTPException(
@@ -1015,6 +1036,18 @@ def evaluate_assessment_attempt(
             raise HTTPException(status_code=403, detail="Managers may access assigned team assessment attempts only")
 
     asm = att.assessment
+    gap_assessment = asm.assessment_uid.startswith("GAP-ASSESSMENT-")
+    if current_user.role == "expert" and not gap_assessment:
+        raise HTTPException(403, "Skill Champions may review skill-gap assessments")
+    if gap_assessment:
+        if current_user.employee_id == att.employee_id:
+            raise HTTPException(403, "An independent reviewer is required")
+        if att.status != "UNDER_REVIEW":
+            raise HTTPException(409, "This assessment is not awaiting review")
+        for question in asm.questions:
+            score = payload.question_scores.get(str(question.id), 0)
+            if not isfinite(score) or not 0 <= score <= float(question.points):
+                raise HTTPException(422, "Score must be within the question points")
     answers = att.answers_json or {}
 
     # Apply manual scores
@@ -1042,10 +1075,13 @@ def evaluate_assessment_attempt(
         att.score_percent = 0.0
 
     is_pass = (float(att.score_percent) >= float(asm.passing_score_percent))
-    att.passed = is_pass
-    att.status = "PASSED" if is_pass else "FAILED"
+    validation_declined = gap_assessment and not payload.mark_verified
+    att.passed = is_pass and not validation_declined
+    att.status = "PASSED" if att.passed else "FAILED"
     att.evaluator_user_id = current_user.id
     att.evaluator_feedback = payload.feedback.strip() if payload.feedback else None
+    if validation_declined:
+        att.evaluator_feedback = f"Validation declined. {att.evaluator_feedback or ''}".rstrip()
     att.evaluated_at = datetime.now(timezone.utc)
 
     # If passed and marked verified, record verified EmployeeSkillAssessment
@@ -1059,7 +1095,7 @@ def evaluate_assessment_attempt(
 
     if att.assignment_id:
         assign = db.get(AssessmentAssignment, att.assignment_id)
-        if assign and is_pass:
+        if assign and att.status == "PASSED":
             assign.status = "completed"
 
     log_assessment_audit(
@@ -1073,7 +1109,8 @@ def evaluate_assessment_attempt(
             "evaluator_id": current_user.id,
             "score": float(att.score_percent),
             "status": att.status,
-            "passed": is_pass,
+            "passed": att.passed,
+            "validation_declined": validation_declined,
         },
     )
 
@@ -1105,13 +1142,15 @@ def _apply_verified_proficiency(
         target_lvl = sk_link.target_level
 
         # Inspect current verified level
-        current_verified = db.execute(
+        records = db.scalars(
             select(EmployeeSkillAssessment).where(
                 EmployeeSkillAssessment.employee_id == emp.id,
                 EmployeeSkillAssessment.skill_id == skill_id,
+                EmployeeSkillAssessment.company_id == emp.company_id,
                 EmployeeSkillAssessment.provenance.in_(("Validated", "Manager assessed")),
-            ).order_by(desc(EmployeeSkillAssessment.assessed_level), desc(EmployeeSkillAssessment.assessed_on))
-        ).scalars().first()
+            )
+        )
+        current_verified = latest_verified_by_skill(records, company_id=emp.company_id).get(skill_id)
 
         # If current verified level is already >= target_lvl, DO NOT overwrite!
         if current_verified and current_verified.assessed_level >= target_lvl:
@@ -1169,9 +1208,11 @@ def list_pending_evaluations(
     current_user: User,
 ) -> list[dict[str, Any]]:
     """Returns assessment attempts in 'UNDER_REVIEW' for the manager's direct reports or company."""
-    if not _can_manage_assessments(current_user):
+    if not _can_manage_assessments(current_user) and current_user.role != "expert":
         raise HTTPException(status_code=403, detail="Assessment management permission required")
     query = select(AssessmentAttempt).where(AssessmentAttempt.status == "UNDER_REVIEW")
+    if current_user.role == "expert":
+        query = query.join(Assessment).where(Assessment.assessment_uid.startswith("GAP-ASSESSMENT-"))
 
     if current_user.role not in ("super_admin", "platform_admin"):
         query = query.where(AssessmentAttempt.company_id == current_user.company_id)

@@ -32,19 +32,19 @@ export interface PasswordStrengthIndicatorProps {
 }
 
 const DEFAULT_COLORS: Record<StrengthLevel, string> = {
-  empty: "bg-slate-200 dark:bg-slate-700",
-  weak: "bg-red-500",
-  fair: "bg-amber-500",
-  good: "bg-sky-500",
-  strong: "bg-teal-600",
+  empty: "bg-[var(--rsf-border)]",
+  weak: "bg-[var(--rsf-danger)]",
+  fair: "bg-[var(--rsf-warning)]",
+  good: "bg-[var(--rsf-info)]",
+  strong: "bg-[var(--rsf-success)]",
 };
 
 const DEFAULT_TEXT_COLORS: Record<StrengthLevel, string> = {
-  empty: "text-slate-500",
-  weak: "text-red-700 dark:text-red-400",
-  fair: "text-amber-700 dark:text-amber-300",
-  good: "text-sky-700 dark:text-sky-300",
-  strong: "text-teal-700 dark:text-teal-300",
+  empty: "text-[var(--rsf-text-muted)]",
+  weak: "text-[var(--rsf-danger-text)]",
+  fair: "text-[var(--rsf-warning-text)]",
+  good: "text-[var(--rsf-info-text)]",
+  strong: "text-[var(--rsf-success-text)]",
 };
 
 const DEFAULT_LABELS: Record<StrengthLevel, string> = {
@@ -139,13 +139,13 @@ export function PasswordStrengthIndicator({
       {label !== undefined && label !== null && (
         <label
           htmlFor={inputId}
-          className="block text-xs font-medium text-slate-700 dark:text-slate-200"
+          className="block text-xs font-semibold text-[var(--rsf-text-primary)]"
         >
           {label}
         </label>
       )}
 
-      <div className="relative">
+      <div className="relative flex items-center">
         <input
           {...inputProps}
           id={inputId}
@@ -157,7 +157,7 @@ export function PasswordStrengthIndicator({
             inputProps?.onChange?.(e);
           }}
           className={cn(
-            "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20",
+            "h-10 w-full rounded-[10px] border border-[var(--rsf-border)] bg-white/80 dark:bg-[var(--rsf-muted)] px-3.5 text-sm text-[var(--rsf-text-primary)] placeholder:text-[var(--rsf-text-muted)]/75 shadow-[inset_0_1px_2px_rgba(48,41,37,0.03)] transition-all duration-200 hover:border-[var(--rsf-accent-border)] focus:bg-white/95 dark:focus:bg-[var(--rsf-surface-elevated)] focus:border-[var(--rsf-accent-hover)] focus:outline-none focus:ring-[3px] focus:ring-[var(--rsf-accent-soft)] disabled:cursor-not-allowed disabled:opacity-50",
             showVisibilityToggle ? "pr-10" : "",
             inputProps?.className
           )}
@@ -168,7 +168,7 @@ export function PasswordStrengthIndicator({
             onClick={() => setVisible((v) => !v)}
             title={visible ? "Hide password" : "Show password"}
             aria-label={visible ? "Hide field text" : "Toggle field visibility"}
-            className="absolute inset-y-0 right-2 flex items-center px-1 text-slate-500 hover:text-slate-800 dark:text-slate-300 dark:hover:text-white"
+            className="absolute right-2 flex h-7 w-7 items-center justify-center rounded-lg text-[var(--rsf-text-muted)] hover:bg-[var(--rsf-muted)]/70 hover:text-[var(--rsf-text-primary)] transition-colors cursor-pointer"
           >
             {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
@@ -176,13 +176,13 @@ export function PasswordStrengthIndicator({
       </div>
 
       {showScore && (
-        <div className="space-y-1.5 pt-0.5">
+        <div className="space-y-1.5 pt-1">
           <div className="flex items-center gap-1.5" aria-hidden="true">
             {[1, 2, 3, 4].map((seg) => (
               <div
                 key={seg}
                 className={cn(
-                  "h-1.5 flex-1 rounded-full transition-colors",
+                  "h-1.5 flex-1 rounded-full transition-all duration-300",
                   seg <= activeSegments ? colors[strength] : colors.empty
                 )}
               />
@@ -200,10 +200,10 @@ export function PasswordStrengthIndicator({
                 <span
                   key={chk.label}
                   className={cn(
-                    "inline-flex items-center gap-0.5",
+                    "inline-flex items-center gap-0.5 transition-colors",
                     chk.met
-                      ? "text-teal-700 dark:text-teal-300"
-                      : "text-slate-500 dark:text-slate-400"
+                      ? "text-[var(--rsf-success-text)]"
+                      : "text-[var(--rsf-text-muted)]"
                   )}
                 >
                   {chk.met ? <Check className="h-3 w-3" /> : <X className="h-3 w-3" />}

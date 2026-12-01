@@ -50,6 +50,13 @@ ARCHIVE_REASON_CATEGORIES = frozenset(
 )
 
 
+def role_alternative_group(requirement_type: str) -> str | None:
+    kind, _, group = (requirement_type or "").partition(":")
+    if kind.strip().casefold() != "alternative":
+        return None
+    return group.strip().casefold() or None
+
+
 @dataclass(frozen=True)
 class AssessmentRecord:
     assessment_uid: str
@@ -92,10 +99,6 @@ def compute_gap_analysis(
     level_names: dict[int, str],
 ) -> dict[str, Any]:
     items: list[dict[str, Any]] = []
-    met_count = 0
-    exceeded_count = 0
-    below_count = 0
-    not_assessed_count = 0
 
     for req in active_requirements:
         skill_id = req["skill_id"]
@@ -121,16 +124,6 @@ def compute_gap_analysis(
             else None
         )
         gap_levels = adaptive_eval.gap_levels
-
-        if gap_status == "not_assessed":
-            not_assessed_count += 1
-        elif gap_status == "meets_requirement":
-            met_count += 1
-        elif gap_status == "exceeds_requirement":
-            met_count += 1
-            exceeded_count += 1
-        else:
-            below_count += 1
 
         items.append(
             {
@@ -178,7 +171,32 @@ def compute_gap_analysis(
             }
         )
 
-    total_required = len(active_requirements)
+    # A published Alternative:<group> requirement is satisfied by any one
+    # member at that member's required proficiency.
+    alternatives = defaultdict(list)
+    for item in items:
+        group = role_alternative_group(item["requirement_type"])
+        if group:
+            alternatives[group].append(item)
+    satisfied = {"meets_requirement", "exceeds_requirement"}
+    excluded_pixels = set()
+    for group, options in alternatives.items():
+        primary = min(options, key=lambda item: (
+            max(0, item["required_level"] - (item["actual_level"] or 0)),
+            item["skill_id"],
+        ))
+        for option in options:
+            option["alternative_group"] = group
+            option["alternative_recommended"] = option is primary
+            if option is not primary and primary["status"] in satisfied:
+                excluded_pixels.add(option["pixel_id"])
+    items = [item for item in items if item["pixel_id"] not in excluded_pixels]
+    counted = [item for item in items if item.get("alternative_recommended", True)]
+    total_required = len(counted)
+    met_count = sum(item["status"] in satisfied for item in counted)
+    exceeded_count = sum(item["status"] == "exceeds_requirement" for item in counted)
+    not_assessed_count = sum(item["status"] == "not_assessed" for item in counted)
+    below_count = total_required - met_count - not_assessed_count
     assessed_count = met_count + below_count
 
     if total_required == 0:
@@ -965,6 +983,7 @@ def get_employee_role_gaps(
             db.execute(
                 select(EmployeeSkillAssessment).where(
                     EmployeeSkillAssessment.employee_id == emp.id,
+                    EmployeeSkillAssessment.company_id == emp.company_id,
                     EmployeeSkillAssessment.skill_id.in_(skill_ids),
                 )
             )
@@ -1371,7 +1390,7 @@ def get_employee_career_readiness(
 
     emp_info = gap_data["employee"]
     role_info = gap_data["role"]
-    items = gap_data["items"]
+    items = [item for item in gap_data["items"] if item.get("alternative_recommended", True)]
 
     mandatory_items = [i for i in items if i.get("importance", "").strip().lower() in ("mandatory", "high")]
     mandatory_met = [i for i in mandatory_items if i.get("status") in ("meets_requirement", "exceeds_requirement")]

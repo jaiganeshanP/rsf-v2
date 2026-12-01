@@ -13,6 +13,7 @@ import {
 } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { ProficiencyBadgeTooltip } from "@/components/ProficiencyBadgeTooltip";
+import { CollapsibleCard, FlexibleCardGrid } from "@/components/ui/Card";
 import {
   ShieldCheck,
   FileText,
@@ -250,35 +251,35 @@ function EmployeeValidationPage() {
         </div>
 
         {/* Core Architectural Invariants Callout */}
-        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white/80 p-3 text-xs dark:border-slate-800 dark:bg-slate-800/60">
+        <FlexibleCardGrid minCardWidth="sm" className="mt-5">
+          <div className="rsf-card-lift flex items-start gap-2.5 rounded-xl border border-[var(--rsf-border)] bg-[var(--rsf-card)]/90 p-3.5 text-xs">
             <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
             <div>
-              <strong className="text-[#F3F4F6]">Strict Anti-Degradation:</strong>
-              <p className="text-[#9CA3AF] mt-0.5">
+              <strong className="text-[var(--rsf-text-primary)]">Strict Anti-Degradation:</strong>
+              <p className="text-[var(--rsf-text-secondary)] mt-0.5">
                 Existing verified skills are permanent and never downgraded or erased by failed diagnostics.
               </p>
             </div>
           </div>
-          <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white/80 p-3 text-xs dark:border-slate-800 dark:bg-slate-800/60">
+          <div className="rsf-card-lift flex items-start gap-2.5 rounded-xl border border-[var(--rsf-border)] bg-[var(--rsf-card)]/90 p-3.5 text-xs">
             <Briefcase className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400 mt-0.5" />
             <div>
-              <strong className="text-[#F3F4F6]">Tenure vs Skill Rule:</strong>
-              <p className="text-[#9CA3AF] mt-0.5">
+              <strong className="text-[var(--rsf-text-primary)]">Tenure vs Skill Rule:</strong>
+              <p className="text-[var(--rsf-text-secondary)] mt-0.5">
                 HR validates employment tenure only. Employment duration alone does NOT certify technical skills.
               </p>
             </div>
           </div>
-          <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white/80 p-3 text-xs dark:border-slate-800 dark:bg-slate-800/60">
+          <div className="rsf-card-lift flex items-start gap-2.5 rounded-xl border border-[var(--rsf-border)] bg-[var(--rsf-card)]/90 p-3.5 text-xs">
             <Sliders className="h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400 mt-0.5" />
             <div>
-              <strong className="text-[#F3F4F6]">80% Threshold & Coverage:</strong>
-              <p className="text-[#9CA3AF] mt-0.5">
+              <strong className="text-[var(--rsf-text-primary)]">80% Threshold & Coverage:</strong>
+              <p className="text-[var(--rsf-text-secondary)] mt-0.5">
                 Passing (80%) satisfies prerequisite competencies and skips redundant foundation modules.
               </p>
             </div>
           </div>
-        </div>
+        </FlexibleCardGrid>
       </div>
 
       {/* Alert Banner */}
@@ -377,15 +378,13 @@ function EmployeeValidationPage() {
           TAB 1: EVIDENCE SUBMISSION
           ========================================================================= */}
       {activeTab === "evidence" && (
-        <div className="space-y-6">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="text-base font-bold text-[#F3F4F6] flex items-center gap-2">
-              <FileText className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
-              <span>Empirical Evidence Submission</span>
-            </h2>
-            <p className="mt-1 text-xs text-[#9CA3AF]">
-              Provide your CV/resume text, public portfolio, GitHub profile, and past employment history. Our parser will extract skills, match them to the canonical skill catalog, and record claims with provenance tracking.
-            </p>
+        <div className="space-y-5">
+          <CollapsibleCard
+            title="Empirical Evidence Submission"
+            subtitle="Provide your CV/resume text, public portfolio, GitHub profile, and past employment history. Our parser will extract skills, match them to the canonical skill catalog, and record claims with provenance tracking."
+            icon={<FileText className="h-4 w-4" />}
+            defaultExpanded={true}
+          >
 
             <div className="grid gap-3 sm:grid-cols-2 my-4">
               <label className="text-sm">Current role<select value={currentRoleId} onChange={event => setCurrentRoleId(event.target.value)} className="block w-full rounded border p-2 dark:bg-slate-900"><option value="">Select current role</option>{rolesQuery.data?.map(role => <option key={role.id} value={role.id}>{role.name} · {role.seniority}</option>)}</select></label>
@@ -470,35 +469,38 @@ function EmployeeValidationPage() {
                 </div>
               </label>
             </div>
-          </div>
+          </CollapsibleCard>
 
           {/* Employment History Builder */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-bold text-[#F3F4F6] flex items-center gap-2">
-                  <Briefcase className="h-4 w-4 text-blue-600" />
-                  <span>Employment History Records</span>
-                </h3>
-                <p className="text-xs text-[#9CA3AF]">
-                  Record past technical roles. Note: HR verification verifies tenure only; skill level validation requires diagnostic assessment.
-                </p>
-              </div>
+          <CollapsibleCard
+            title="Employment History Records"
+            subtitle="Record past technical roles. Note: HR verification verifies tenure only; skill level validation requires diagnostic assessment."
+            icon={<Briefcase className="h-4 w-4" />}
+            defaultExpanded={true}
+            badge={
+              employmentHistory.length > 0 ? (
+                <span className="rounded-full bg-[var(--rsf-muted)] px-2 py-0.5 text-[11px] font-semibold text-[var(--rsf-text-secondary)]">
+                  {employmentHistory.length} added
+                </span>
+              ) : undefined
+            }
+            headerExtra={
               <button
                 type="button"
                 onClick={handleAddEmployment}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add Record</span>
               </button>
-            </div>
+            }
+          >
 
-            <div className="mt-4 space-y-3">
+            <div className="space-y-3">
               {employmentHistory.map((rec, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-slate-200 p-4 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-800/30 space-y-3"
+                  className="rsf-card-lift rounded-xl border border-slate-200 p-4 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-800/30 space-y-3"
                 >
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
                     <div>
@@ -568,35 +570,38 @@ function EmployeeValidationPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </CollapsibleCard>
 
           {/* Self-Declared Skills Picker */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-bold text-[#F3F4F6] flex items-center gap-2">
-                  <Award className="h-4 w-4 text-emerald-600" />
-                  <span>Self-Declared Skills & Claimed Proficiency (L1–L5)</span>
-                </h3>
-                <p className="text-xs text-[#9CA3AF]">
-                  Declare skills you actively practice. These will enter the system as unvalidated claims awaiting diagnostic validation.
-                </p>
-              </div>
+          <CollapsibleCard
+            title="Self-Declared Skills & Claimed Proficiency (L1–L5)"
+            subtitle="Declare skills you actively practice. These will enter the system as unvalidated claims awaiting diagnostic validation."
+            icon={<Award className="h-4 w-4" />}
+            defaultExpanded={true}
+            badge={
+              declaredSkills.length > 0 ? (
+                <span className="rounded-full bg-[var(--rsf-accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--rsf-accent-text)]">
+                  {declaredSkills.length} declared
+                </span>
+              ) : undefined
+            }
+            headerExtra={
               <button
                 type="button"
                 onClick={handleAddSkillClaim}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add Skill</span>
               </button>
-            </div>
+            }
+          >
 
-            <div className="mt-4 space-y-3">
+            <div className="space-y-3">
               {declaredSkills.map((sk, idx) => (
                 <div
                   key={idx}
-                  className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 p-3 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-800/30"
+                  className="rsf-card-lift flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 p-3 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-800/30"
                 >
                   <div className="w-36">
                     <label className="text-[10px] font-semibold text-[#9CA3AF]">Skill ID</label>
@@ -664,13 +669,13 @@ function EmployeeValidationPage() {
                 type="button"
                 onClick={handleSubmitEvidence}
                 disabled={submitEvidenceMutation.isPending}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-indigo-700 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-indigo-700 disabled:opacity-50 cursor-pointer"
               >
                 <Sparkles className={`h-4 w-4 ${submitEvidenceMutation.isPending ? "animate-spin" : ""}`} />
                 <span>{submitEvidenceMutation.isPending ? "Extracting & Normalizing..." : "Submit & Extract Skills"}</span>
               </button>
             </div>
-          </div>
+          </CollapsibleCard>
         </div>
       )}
 
@@ -1051,51 +1056,58 @@ function EmployeeValidationPage() {
             ) : gapsQuery.data ? (
               <div className="mt-5 space-y-5">
                 {/* Metrics Summary */}
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-4 text-xs">
-                  <div className="rounded-xl border border-slate-200 p-4 bg-slate-50 dark:border-slate-800 dark:bg-slate-800/50">
-                    <span className="text-slate-500">Verified Experience:</span>
-                    <div className="text-xl font-bold font-mono text-[#F3F4F6] mt-1">
+                <FlexibleCardGrid minCardWidth="xs" className="text-xs">
+                  <div className="rsf-card-lift rounded-xl border border-[var(--rsf-border)] p-4 bg-[var(--rsf-surface-elevated)]/60">
+                    <span className="text-[var(--rsf-text-secondary)]">Verified Experience:</span>
+                    <div className="text-xl font-bold font-mono text-[var(--rsf-text-primary)] mt-1">
                       {gapsQuery.data.experience_profile?.total_experience_years ?? 0} years
                     </div>
-                    <span className="text-[10px] text-slate-500">
+                    <span className="text-[10px] text-[var(--rsf-text-muted)]">
                       {gapsQuery.data.experience_profile?.employment_records_count ?? 0} employment record(s)
                     </span>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200 p-4 bg-slate-50 dark:border-slate-800 dark:bg-slate-800/50">
-                    <span className="text-slate-500">Seniority Classification:</span>
+                  <div className="rsf-card-lift rounded-xl border border-[var(--rsf-border)] p-4 bg-[var(--rsf-surface-elevated)]/60">
+                    <span className="text-[var(--rsf-text-secondary)]">Seniority Classification:</span>
                     <div className="text-base font-bold text-indigo-600 dark:text-indigo-400 mt-1 capitalize">
                       {gapsQuery.data.experience_profile?.seniority_tier ?? "Entry"}
                     </div>
-                    <span className="text-[10px] text-slate-500">Calibrated to role expectations</span>
+                    <span className="text-[10px] text-[var(--rsf-text-muted)]">Calibrated to role expectations</span>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200 p-4 bg-slate-50 dark:border-slate-800 dark:bg-slate-800/50">
-                    <span className="text-slate-500">Demonstrated Skills:</span>
+                  <div className="rsf-card-lift rounded-xl border border-[var(--rsf-border)] p-4 bg-[var(--rsf-surface-elevated)]/60">
+                    <span className="text-[var(--rsf-text-secondary)]">Demonstrated Skills:</span>
                     <div className="text-xl font-bold font-mono text-emerald-600 mt-1">
                       {gapsQuery.data.skills_already_demonstrated?.length ?? 0}
                     </div>
-                    <span className="text-[10px] text-slate-500">Skipped in personalized roadmap</span>
+                    <span className="text-[10px] text-[var(--rsf-text-muted)]">Skipped in personalized roadmap</span>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200 p-4 bg-slate-50 dark:border-slate-800 dark:bg-slate-800/50">
-                    <span className="text-slate-500">Readiness Score:</span>
+                  <div className="rsf-card-lift rounded-xl border border-[var(--rsf-border)] p-4 bg-[var(--rsf-surface-elevated)]/60">
+                    <span className="text-[var(--rsf-text-secondary)]">Readiness Score:</span>
                     <div className="text-xl font-bold font-mono text-indigo-600 dark:text-indigo-400 mt-1">
                       {gapsQuery.data.readiness_indicator?.readiness_percent ?? 0}%
                     </div>
-                    <span className="text-[10px] text-slate-500">Transparent gap indicator</span>
+                    <span className="text-[10px] text-[var(--rsf-text-muted)]">Transparent gap indicator</span>
                   </div>
-                </div>
+                </FlexibleCardGrid>
 
                 {/* 3 Categories Breakdown */}
-                <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+                <FlexibleCardGrid minCardWidth="md">
                   {/* Category 1: Demonstrated Competencies */}
-                  <div className="rounded-xl border border-emerald-200 bg-white p-4 shadow-xs dark:border-emerald-900/50 dark:bg-slate-900">
-                    <h3 className="text-xs font-bold text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5 border-b pb-2 dark:border-emerald-900/40">
-                      <CheckCircle2 className="h-4 w-4" />
-                      <span>Demonstrated (Skipped in Roadmap)</span>
-                    </h3>
-                    <div className="mt-3 space-y-2">
+                  <CollapsibleCard
+                    title="Demonstrated (Skipped in Roadmap)"
+                    icon={<CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />}
+                    density="compact"
+                    defaultExpanded={true}
+                    className="border-emerald-200 dark:border-emerald-900/50"
+                    badge={
+                      <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                        {gapsQuery.data.skills_already_demonstrated?.length ?? 0}
+                      </span>
+                    }
+                  >
+                    <div className="space-y-2">
                       {(!gapsQuery.data.skills_already_demonstrated || gapsQuery.data.skills_already_demonstrated.length === 0) ? (
                         <p className="text-[11px] text-slate-400 italic">No demonstrated competencies yet.</p>
                       ) : (
@@ -1117,15 +1129,22 @@ function EmployeeValidationPage() {
                         ))
                       )}
                     </div>
-                  </div>
+                  </CollapsibleCard>
 
                   {/* Category 2: Needing Diagnostic Validation */}
-                  <div className="rounded-xl border border-sky-200 bg-white p-4 shadow-xs dark:border-sky-900/50 dark:bg-slate-900">
-                    <h3 className="text-xs font-bold text-sky-800 dark:text-sky-400 flex items-center gap-1.5 border-b pb-2 dark:border-sky-900/40">
-                      <Sliders className="h-4 w-4" />
-                      <span>Claimed (Needs Diagnostic)</span>
-                    </h3>
-                    <div className="mt-3 space-y-2">
+                  <CollapsibleCard
+                    title="Claimed (Needs Diagnostic)"
+                    icon={<Sliders className="h-4 w-4 text-sky-600 dark:text-sky-400" />}
+                    density="compact"
+                    defaultExpanded={true}
+                    className="border-sky-200 dark:border-sky-900/50"
+                    badge={
+                      <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-800 dark:bg-sky-950/60 dark:text-sky-300">
+                        {gapsQuery.data.skills_needing_validation?.length ?? 0}
+                      </span>
+                    }
+                  >
+                    <div className="space-y-2">
                       {(!gapsQuery.data.skills_needing_validation || gapsQuery.data.skills_needing_validation.length === 0) ? (
                         <p className="text-[11px] text-slate-400 italic">No pending claims.</p>
                       ) : (
@@ -1147,15 +1166,22 @@ function EmployeeValidationPage() {
                         ))
                       )}
                     </div>
-                  </div>
+                  </CollapsibleCard>
 
                   {/* Category 3: Missing Foundation Competencies */}
-                  <div className="rounded-xl border border-amber-200 bg-white p-4 shadow-xs dark:border-amber-900/50 dark:bg-slate-900">
-                    <h3 className="text-xs font-bold text-amber-800 dark:text-amber-400 flex items-center gap-1.5 border-b pb-2 dark:border-amber-900/40">
-                      <AlertTriangle className="h-4 w-4" />
-                      <span>Missing Foundation (Targeted Study)</span>
-                    </h3>
-                    <div className="mt-3 space-y-2">
+                  <CollapsibleCard
+                    title="Missing Foundation (Targeted Study)"
+                    icon={<AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />}
+                    density="compact"
+                    defaultExpanded={true}
+                    className="border-amber-200 dark:border-amber-900/50"
+                    badge={
+                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                        {gapsQuery.data.missing_foundation_competencies?.length ?? 0}
+                      </span>
+                    }
+                  >
+                    <div className="space-y-2">
                       {(!gapsQuery.data.missing_foundation_competencies || gapsQuery.data.missing_foundation_competencies.length === 0) ? (
                         <p className="text-[11px] text-slate-400 italic">No missing foundations!</p>
                       ) : (
@@ -1174,8 +1200,8 @@ function EmployeeValidationPage() {
                         ))
                       )}
                     </div>
-                  </div>
-                </div>
+                  </CollapsibleCard>
+                </FlexibleCardGrid>
               </div>
             ) : null}
           </div>

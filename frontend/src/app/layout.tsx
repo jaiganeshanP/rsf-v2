@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import "./cinematic.css";
 import { ApplicationShell } from "@/components/ApplicationShell";
 import { Providers } from "./providers";
 

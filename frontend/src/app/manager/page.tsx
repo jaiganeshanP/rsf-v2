@@ -29,7 +29,9 @@ import { PersonalizedGreeting } from "@/components/PersonalizedGreeting";
 export default function ManagerDashboardPage() {
   const queryClient = useQueryClient();
   const { user } = useAuth();
-  const [activeTab, setActiveTab] = useState<"team" | "proficiency" | "tasks" | "assessments">("team");
+  const [selectedTab, setActiveTab] = useState<"team" | "proficiency" | "tasks" | "assessments">("team");
+  const isSkillChampion = user?.role === "expert";
+  const activeTab = isSkillChampion ? "assessments" : selectedTab;
   const [teamSearch, setTeamSearch] = useState("");
   const [teamPage, setTeamPage] = useState(1);
   const teamPerPage = 6;
@@ -64,9 +66,9 @@ export default function ManagerDashboardPage() {
 
   // 2. Pending subjective assessments
   const pendingEvaluationsQuery = useQuery({
-    queryKey: ["manager-pending-evaluations"],
+    queryKey: ["manager-pending-evaluations", user?.id],
     queryFn: () => api.assessments.pendingEvaluations(),
-    enabled: Boolean(isAuthorizedManager),
+    enabled: Boolean(isAuthorizedManager || isSkillChampion),
   });
 
   // 3. Team learning tasks (progress & overdue)
@@ -187,7 +189,7 @@ export default function ManagerDashboardPage() {
     );
   }
 
-  if (!isAuthorizedManager) {
+  if (!isAuthorizedManager && !isSkillChampion) {
     return (
       <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-8 text-center text-xs dark:border-amber-900/50 dark:bg-amber-950/30">
         <ShieldCheck className="mx-auto h-8 w-8 text-amber-600 dark:text-amber-400" />
@@ -222,7 +224,7 @@ export default function ManagerDashboardPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-[#F3F4F6] flex items-center gap-2">
-            <span>Team Management Workspace</span>
+            <span>{isSkillChampion ? "Skill Champion Review" : "Team Management Workspace"}</span>
             <Users className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
           </h1>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
@@ -296,6 +298,7 @@ export default function ManagerDashboardPage() {
         </div>
       </div>
 
+      {isAuthorizedManager && <>
       {/* Tabs */}
       <div className="flex items-center gap-2 border-b border-slate-200 pb-2 dark:border-zinc-800 overflow-x-auto no-scrollbar tab-bar-responsive">
         <button
@@ -359,6 +362,7 @@ export default function ManagerDashboardPage() {
         </button>
       </div>
 
+      </>}
       {actionError && !selectedProficiencyRequest && !evaluatingAttemptUid && (
         <div role="alert" className="rounded-lg bg-rose-50 p-3 text-xs text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">
           {actionError}
@@ -703,6 +707,7 @@ export default function ManagerDashboardPage() {
             <p className="mt-1 text-xs text-slate-500 max-w-sm mx-auto">
               All candidate subjective attempts have been scored against standard evaluation rubrics.
             </p>
+            {isAuthorizedManager && (
             <button
               type="button"
               onClick={() => setActiveTab("team")}
@@ -710,6 +715,7 @@ export default function ManagerDashboardPage() {
             >
               Return to Team Matrix
             </button>
+            )}
           </div>
         ) : (
           <section className="space-y-3 rounded-2xl border border-amber-200 bg-amber-50/50 p-5 dark:border-amber-900/60 dark:bg-amber-950/20">
@@ -751,6 +757,7 @@ export default function ManagerDashboardPage() {
                         setEvaluatingAttemptUid(att.attempt_uid);
                         setRubricScores({});
                         setEvalFeedback("");
+                        setMarkVerifiedProficiency(true);
                       }}
                       className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
                     >
@@ -866,12 +873,14 @@ export default function ManagerDashboardPage() {
                           {typeof ans === "object" ? JSON.stringify(ans) : String(ans || "(No text answer provided)")}
                         </p>
                         <div className="mt-2 flex items-center gap-2">
-                          <span className="font-medium text-slate-600 dark:text-slate-300">Rubric Score (1-5):</span>
+                          <span className="font-medium text-slate-600 dark:text-slate-300">Rubric score out of {q.points}</span>
                           <input
                             type="number"
-                            min={1}
-                            max={5}
-                            value={rubricScores[qId] || 3}
+                            aria-label={`Score for question ${q.sequence_order}`}
+                            min={0}
+                            max={q.points}
+                            step="any"
+                            value={rubricScores[qId] ?? ""}
                             onChange={(e) =>
                               setRubricScores({
                                 ...rubricScores,

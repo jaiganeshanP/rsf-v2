@@ -53,6 +53,7 @@ from app.services.career_mobility_engine import (
     compare_roles,
     create_learning_plan_from_readiness_gaps,
     get_or_create_mobility_settings,
+    get_related_roles,
 )
 from app.services.proficiency_records import latest_verified_by_skill
 
@@ -120,6 +121,7 @@ def get_my_skills_summary(
     for a in assessments:
         if a.skill_id not in latest_assessments:
             latest_assessments[a.skill_id] = a
+    verified_assessments = latest_verified_by_skill(assessments, company_id=emp.company_id)
 
     # 3. Fetch active skill claims (self-reported or under validation)
     claims = db.execute(
@@ -193,7 +195,8 @@ def get_my_skills_summary(
         claim = latest_claims.get(s_id)
 
         # Assessment dimension
-        validated_level = asmt.assessed_level if (asmt and asmt.provenance in ("Validated", "Manager assessed")) else None
+        verified = verified_assessments.get(s_id)
+        validated_level = verified.assessed_level if verified else None
         self_reported_level = claim.claimed_level if claim else (asmt.assessed_level if (asmt and asmt.provenance == "Self-assessed") else None)
 
         if validated_level is not None:
@@ -247,8 +250,8 @@ def get_my_skills_summary(
         curr_lvl = validated_level if validated_level is not None else (self_reported_level if self_reported_level is not None else 1)
         target_lvl = req_level
         disp_prof = round(curr_lvl + (pts / 10.0), 1)
-        is_met = (disp_prof >= target_lvl) if target_lvl > 0 else True
-        req_improvement = max(0.0, round(target_lvl - disp_prof, 1)) if target_lvl > 0 and not is_met else 0.0
+        is_met = gap == 0
+        req_improvement = gap
 
         skills_list.append({
             "skill_id": s_id,
@@ -267,8 +270,8 @@ def get_my_skills_summary(
             "assessment_status": assessment_status,
             "learning_status": learning_status,
             "framework_change_status": framework_change_status,
-            "last_validated_on": asmt.assessed_on.isoformat() if asmt else None,
-            "provenance": asmt.provenance if asmt else None,
+            "last_validated_on": verified.assessed_on.isoformat() if verified else None,
+            "provenance": verified.provenance if verified else (asmt.provenance if asmt else None),
             "evidence_summary": asmt.evidence if asmt else (claim.evidence_summary if claim else None),
         })
 
@@ -291,6 +294,19 @@ def get_my_skills_summary(
                 "readiness_percent": readiness_data.share_met_percent,
                 "readiness_band": readiness_data.readiness_band,
             }
+
+    related_roles = []
+    if role:
+        for candidate in get_related_roles(db, role.id, company_id=emp.company_id, limit=3):
+            readiness = calculate_employee_readiness(db, emp.id, candidate["target_role_id"])
+            related_roles.append({
+                "role_id": readiness.target_role_id,
+                "title": candidate["target_role_title"],
+                "match_pct": readiness.share_met_percent,
+                "path_type": candidate["movement_type"].replace("_", " "),
+                "gap_skills": [skill.skill_name for skill in readiness.skills if not skill.is_met][:3],
+                "transferable_count": readiness.skills_met_count,
+            })
 
     # 10. Next recommended action
     next_action = "Review your current skills and start a learning activity."
@@ -327,6 +343,7 @@ def get_my_skills_summary(
         "overdue_tasks_count": overdue_count,
         "pending_approvals_count": pending_approvals,
         "career_target_readiness": career_target,
+        "related_roles": related_roles,
         "next_recommended_action": next_action,
         "skills": skills_list,
     }

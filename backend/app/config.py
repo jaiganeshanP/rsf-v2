@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 480
     cors_origins: str = (
+        "https://rsf.agentsofhr.com,"
         "http://localhost:3000,http://127.0.0.1:3000,"
         "http://localhost:3001,http://127.0.0.1:3001,"
         "http://localhost:3002,http://127.0.0.1:3002,"
@@ -29,6 +30,7 @@ class Settings(BaseSettings):
     default_geography: str = "Global"
     min_market_sample_size: int = 30
     demo_mode: bool = True
+    gap_assessment_passing_score: float = Field(default=80, gt=0, le=100)
 
     # AI & LLM Provider Configuration
     llm_provider: str = "stub"

@@ -10,7 +10,7 @@ def build_milestones(*, required_level: int, verified_level: int | None,
         required_level=required_level, verified_level=verified_level)
     by_level = {descriptor.level: descriptor for descriptor in descriptors}
     milestones = []
-    levels = evaluation.recommended_levels if evaluation.status == "below_requirement" else []
+    levels = range((verified_level or 0) + 1, required_level + 1)
     for level in levels:
         descriptor = by_level.get(level)
         milestones.append({

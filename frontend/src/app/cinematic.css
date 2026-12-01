@@ -1,0 +1,73 @@
+.rsf-cinematic-shell {
+  isolation: isolate;
+}
+
+.rsf-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  --aurora-teal: rgba(17, 147, 137, .17);
+  --aurora-amber: rgba(242, 180, 80, .22);
+}
+
+.dark .rsf-atmosphere {
+  --aurora-teal: rgba(60, 200, 190, .14);
+  --aurora-amber: rgba(242, 180, 80, .15);
+}
+
+.rsf-atmosphere-viewport {
+  position: fixed;
+  background-color: var(--rsf-bg);
+}
+
+.rsf-aurora {
+  position: absolute;
+  top: -12%;
+  width: 70%;
+  height: 110%;
+  filter: blur(24px);
+  animation: rsf-aurora-drift 18s ease-in-out infinite alternate;
+}
+
+.rsf-aurora-teal {
+  right: -15%;
+  background: radial-gradient(ellipse, var(--aurora-teal), transparent 68%);
+}
+
+.rsf-aurora-amber {
+  left: -20%;
+  background: radial-gradient(ellipse, var(--aurora-amber), transparent 66%);
+  animation-duration: 22s;
+  animation-direction: alternate-reverse;
+}
+
+.rsf-spotlight {
+  --spot-size: 420px;
+  --spot-radius: calc(var(--spot-size) / 2);
+  position: absolute;
+  width: var(--spot-size);
+  height: var(--spot-size);
+  background: radial-gradient(circle, #cb841c52, #d6932c30 34%, transparent 72%);
+  transform: translate(calc(var(--spot-x, 0px - var(--spot-size)) - var(--spot-radius)), calc(var(--spot-y, 0px) - var(--spot-radius)));
+  transition: transform .35s ease-out;
+}
+
+.rsf-film-grain {
+  position: absolute;
+  inset: 0;
+  opacity: .07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+
+@keyframes rsf-aurora-drift {
+  to { transform: translate(12%, 8%) scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rsf-aurora { animation: none; }
+  .rsf-spotlight { display: none; }
+}
+

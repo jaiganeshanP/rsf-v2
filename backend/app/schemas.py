@@ -1068,6 +1068,7 @@ class AssessmentAttemptOut(BaseModel):
 class AssessmentAttemptDetailOut(AssessmentAttemptOut):
     questions: list[AssessmentQuestionStudentOut] = []
     answers: dict[str, Any] | None = None
+    learning_path: dict[str, str] | None = None
 
 
 class AssessmentEvaluationRequest(BaseModel):

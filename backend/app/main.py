@@ -99,6 +99,8 @@ from app.routers.framework_governance import router as framework_governance_rout
 from app.routers.integrations import router as integrations_router
 from app.routers.internal_jobs import router as internal_jobs_router
 from app.routers.pixel_courses import router as pixel_courses_router
+from app.routers.career_studio import router as career_studio_router
+import app.models_career_studio  # noqa: F401
 from app.services.admin_portal import (
     cleanup_test_data,
     decide_framework_approval,
@@ -387,6 +389,7 @@ app.include_router(framework_governance_router)
 app.include_router(integrations_router)
 app.include_router(internal_jobs_router)
 app.include_router(pixel_courses_router)
+app.include_router(career_studio_router)
 
 
 def _user_to_out(user: User) -> UserOut:

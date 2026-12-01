@@ -53,12 +53,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             disabled={disabled}
             aria-invalid={Boolean(error)}
             className={cn(
-              "h-10 w-full rounded-control border bg-[var(--rsf-muted)] px-3.5 text-sm text-[var(--rsf-text-primary)] placeholder:text-[var(--rsf-text-secondary)]/60 transition-colors focus:outline-none focus:border-[var(--rsf-accent-hover)] focus:ring-2 focus:ring-[var(--rsf-accent-soft)] disabled:cursor-not-allowed disabled:opacity-50",
+              "h-10 w-full rounded-[10px] border bg-white/80 dark:bg-[var(--rsf-muted)] px-3.5 text-sm text-[var(--rsf-text-primary)] placeholder:text-[var(--rsf-text-muted)]/75 shadow-[inset_0_1px_2px_rgba(48,41,37,0.03)] transition-all duration-200 focus:bg-white/95 dark:focus:bg-[var(--rsf-surface-elevated)] focus:outline-none focus:border-[var(--rsf-accent-hover)] focus:ring-[3px] focus:ring-[var(--rsf-accent-soft)] disabled:cursor-not-allowed disabled:opacity-50",
               error
                 ? "border-[var(--rsf-danger)] focus:border-[var(--rsf-danger)] focus:ring-[var(--rsf-danger)]/20"
                 : "border-[var(--rsf-border)] hover:border-[var(--rsf-accent-border)]",
               leftIcon ? "pl-9" : "",
-              rightIcon ? "pr-9" : "",
+              rightIcon ? "pr-10" : "",
               className
             )}
             {...props}

@@ -171,7 +171,7 @@ function ForgotPasswordContent() {
       {infoMessage && (
         <div
           role="status"
-          className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-[#34D399] font-medium"
+          className="rounded-xl border border-[var(--rsf-success)]/35 bg-[var(--rsf-success-surface)] px-3.5 py-2.5 text-xs text-[var(--rsf-success-text)] font-medium"
         >
           {infoMessage}
         </div>
@@ -179,7 +179,7 @@ function ForgotPasswordContent() {
       {errorMessage && (
         <div
           role="alert"
-          className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-[#F87171] font-medium"
+          className="rounded-xl border border-[var(--rsf-danger)]/35 bg-[var(--rsf-danger-surface)] px-3.5 py-2.5 text-xs text-[var(--rsf-danger-text)] font-medium"
         >
           {errorMessage}
         </div>
@@ -188,7 +188,7 @@ function ForgotPasswordContent() {
       {/* Phase: done */}
       {phase === "done" && (
         <div className="space-y-4 text-xs">
-          <p className="text-[#9CA3AF] leading-relaxed">
+          <p className="text-[var(--rsf-text-secondary)] leading-relaxed">
             Your password has been updated. You can now sign in with your new credentials.
           </p>
           <Button
@@ -196,7 +196,7 @@ function ForgotPasswordContent() {
             variant="primary"
             size="md"
             onClick={() => router.push("/login")}
-            className="w-full text-center"
+            className="w-full h-10 text-center"
           >
             Return to Sign in
           </Button>
@@ -206,8 +206,8 @@ function ForgotPasswordContent() {
       {/* Phase: request */}
       {phase === "request" && (
         <form onSubmit={handleRequestReset} className="space-y-4">
-          <div>
-            <label htmlFor="reset-email" className="block text-xs font-semibold text-[#F3F4F6] mb-1">
+          <div className="space-y-1.5">
+            <label htmlFor="reset-email" className="block text-xs font-semibold text-[var(--rsf-text-primary)]">
               Email address
             </label>
             <input
@@ -218,7 +218,7 @@ function ForgotPasswordContent() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
               autoComplete="email"
-              className="w-full rounded-lg border border-white/15 bg-[#191D26] px-3.5 py-2 text-sm text-[#F3F4F6] placeholder:text-[#6B7280] focus:border-[#6366F1] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 transition-colors"
+              className="h-10 w-full rounded-[10px] border border-[var(--rsf-border)] bg-white/80 dark:bg-[var(--rsf-muted)] px-3.5 text-sm text-[var(--rsf-text-primary)] placeholder:text-[var(--rsf-text-muted)]/75 shadow-[inset_0_1px_2px_rgba(48,41,37,0.03)] transition-all duration-200 hover:border-[var(--rsf-accent-border)] focus:bg-white/95 dark:focus:bg-[var(--rsf-surface-elevated)] focus:border-[var(--rsf-accent-hover)] focus:outline-none focus:ring-[3px] focus:ring-[var(--rsf-accent-soft)]"
             />
           </div>
           <Button
@@ -226,12 +226,12 @@ function ForgotPasswordContent() {
             variant="primary"
             size="md"
             isLoading={submitting}
-            className="w-full"
+            className="w-full h-10"
           >
             {submitting ? "Sending…" : "Send reset instructions"}
           </Button>
-          <div className="text-center pt-2">
-            <Link href="/login" className="text-xs text-[#9CA3AF] hover:text-[#F3F4F6] transition-colors">
+          <div className="text-center pt-1">
+            <Link href="/login" className="text-xs font-medium text-[var(--rsf-text-secondary)] hover:text-[var(--rsf-text-primary)] transition-colors">
               &larr; Back to Sign in
             </Link>
           </div>
@@ -241,10 +241,10 @@ function ForgotPasswordContent() {
       {/* Phase: check-inbox */}
       {phase === "check-inbox" && (
         <div className="space-y-4 text-xs">
-          <p className="text-[#9CA3AF] leading-relaxed">
-            <strong>If an account exists for this email, you will receive password reset instructions.</strong> Please check your inbox and spam folder.
+          <p className="text-[var(--rsf-text-secondary)] leading-relaxed">
+            <strong className="text-[var(--rsf-text-primary)]">If an account exists for this email, you will receive password reset instructions.</strong> Please check your inbox and spam folder.
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Button
               type="button"
               variant="secondary"
@@ -261,13 +261,13 @@ function ForgotPasswordContent() {
                 setErrorMessage(null);
                 setInfoMessage(null);
               }}
-              className="text-xs text-[#A5B4FC] hover:underline cursor-pointer"
+              className="text-xs font-medium text-[var(--rsf-accent-text)] hover:text-[var(--rsf-text-primary)] hover:underline cursor-pointer transition-colors"
             >
               Change email
             </button>
           </div>
-          <div className="border-t border-white/[0.08] pt-3 text-center">
-            <Link href="/login" className="text-xs text-[#9CA3AF] hover:text-[#F3F4F6]">
+          <div className="border-t border-[var(--rsf-border)]/70 pt-3 text-center">
+            <Link href="/login" className="text-xs font-medium text-[var(--rsf-text-secondary)] hover:text-[var(--rsf-text-primary)] transition-colors">
               &larr; Back to Sign in
             </Link>
           </div>
@@ -278,8 +278,8 @@ function ForgotPasswordContent() {
       {phase === "reset" && (
         <form onSubmit={handleResetPassword} className="space-y-3.5">
           {!urlToken && (
-            <div>
-              <label htmlFor="token" className="block text-xs font-semibold text-[#F3F4F6] mb-1">
+            <div className="space-y-1.5">
+              <label htmlFor="token" className="block text-xs font-semibold text-[var(--rsf-text-primary)]">
                 Reset Token
               </label>
               <input
@@ -289,7 +289,7 @@ function ForgotPasswordContent() {
                 value={token}
                 onChange={(e) => setToken(e.target.value)}
                 placeholder="Paste token from email"
-                className="w-full rounded-lg border border-white/15 bg-[#191D26] px-3.5 py-2 text-sm text-[#F3F4F6] font-mono focus:border-[#6366F1] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20"
+                className="h-10 w-full rounded-[10px] border border-[var(--rsf-border)] bg-white/80 dark:bg-[var(--rsf-muted)] px-3.5 text-sm font-mono text-[var(--rsf-text-primary)] placeholder:text-[var(--rsf-text-muted)]/75 shadow-[inset_0_1px_2px_rgba(48,41,37,0.03)] transition-all duration-200 hover:border-[var(--rsf-accent-border)] focus:bg-white/95 dark:focus:bg-[var(--rsf-surface-elevated)] focus:border-[var(--rsf-accent-hover)] focus:outline-none focus:ring-[3px] focus:ring-[var(--rsf-accent-soft)]"
               />
             </div>
           )}
@@ -311,8 +311,8 @@ function ForgotPasswordContent() {
             />
           </div>
 
-          <div>
-            <label htmlFor="confirm-new-password" className="block text-xs font-semibold text-[#F3F4F6] mb-1">
+          <div className="space-y-1.5">
+            <label htmlFor="confirm-new-password" className="block text-xs font-semibold text-[var(--rsf-text-primary)]">
               Confirm new password
             </label>
             <input
@@ -323,7 +323,7 @@ function ForgotPasswordContent() {
               autoComplete="new-password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full rounded-lg border border-white/15 bg-[#191D26] px-3.5 py-2 text-sm text-[#F3F4F6] focus:border-[#6366F1] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 transition-colors"
+              className="h-10 w-full rounded-[10px] border border-[var(--rsf-border)] bg-white/80 dark:bg-[var(--rsf-muted)] px-3.5 text-sm text-[var(--rsf-text-primary)] placeholder:text-[var(--rsf-text-muted)]/75 shadow-[inset_0_1px_2px_rgba(48,41,37,0.03)] transition-all duration-200 hover:border-[var(--rsf-accent-border)] focus:bg-white/95 dark:focus:bg-[var(--rsf-surface-elevated)] focus:border-[var(--rsf-accent-hover)] focus:outline-none focus:ring-[3px] focus:ring-[var(--rsf-accent-soft)]"
             />
           </div>
 
@@ -332,13 +332,13 @@ function ForgotPasswordContent() {
             variant="primary"
             size="md"
             isLoading={submitting}
-            className="w-full mt-2"
+            className="w-full h-10 mt-2"
           >
             {submitting ? "Updating password…" : "Update password"}
           </Button>
 
-          <div className="text-center pt-2">
-            <Link href="/login" className="text-xs text-[#9CA3AF] hover:text-[#F3F4F6]">
+          <div className="text-center pt-1">
+            <Link href="/login" className="text-xs font-medium text-[var(--rsf-text-secondary)] hover:text-[var(--rsf-text-primary)] transition-colors">
               Cancel and return to Sign in
             </Link>
           </div>

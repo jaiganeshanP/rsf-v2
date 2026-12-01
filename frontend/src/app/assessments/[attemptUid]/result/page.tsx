@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { gapPathKey } from "@/components/GapPathLink";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import {
@@ -19,15 +21,28 @@ import {
 export default function AssessmentResultPage() {
   const params = useParams<{ attemptUid: string }>();
   const { user } = useAuth();
+  const queryClient = useQueryClient();
   const attemptUid = params?.attemptUid || "";
 
   const attemptQuery = useQuery({
-    queryKey: ["assessment-attempt-result", attemptUid],
+    queryKey: ["assessment-attempt-result", user?.id, attemptUid],
     queryFn: () => api.assessments.getAttempt(attemptUid),
     enabled: Boolean(attemptUid && user),
+    staleTime: 0,
+    refetchInterval: query => query.state.data?.status === "UNDER_REVIEW" ? 10_000 : false,
   });
 
   const attempt = attemptQuery.data;
+  useEffect(() => {
+    if (!attempt?.learning_path || !["PASSED", "FAILED"].includes(attempt.status)) return;
+    void queryClient.invalidateQueries({
+      queryKey: gapPathKey(user?.id, attempt.employee_id, attempt.learning_path.role_id),
+    });
+    if (attempt.status === "PASSED" && user?.employee_id === attempt.employee_id) {
+      void queryClient.invalidateQueries({ queryKey: ["me-skills-summary", user.id] });
+      void queryClient.invalidateQueries({ queryKey: ["me-ijp-postings", user.id] });
+    }
+  }, [attempt, queryClient, user?.employee_id, user?.id]);
 
   if (attemptQuery.isLoading) {
     return (
@@ -58,11 +73,14 @@ export default function AssessmentResultPage() {
 
   const isPassed = attempt.status === "PASSED";
   const isUnderReview = attempt.status === "UNDER_REVIEW";
+  const path = attempt.learning_path;
+  const learningHref = path && `/learning/path/${encodeURIComponent(attempt.employee_id)}/${encodeURIComponent(path.role_id)}?skill=${encodeURIComponent(path.skill_id)}`;
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       {/* Top Breadcrumb */}
       <div className="flex items-center gap-2 text-xs">
+        {learningHref && <Link href={learningHref} className="font-medium text-indigo-600 underline">Return to this learning path</Link>}
         <Link href="/assessments" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
           ← Assessment Portal
         </Link>
@@ -144,13 +162,29 @@ export default function AssessmentResultPage() {
           </div>
         </div>
 
-        {/* Verified Proficiency Banner */}
+        {/* Verified Proficiency Banner + Offer to Refresh Resume & Recommendations */}
         {attempt.verified_assessment_id && (
-          <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-emerald-300 bg-white/80 p-3 text-xs text-emerald-950 dark:border-emerald-800 dark:bg-slate-900/80 dark:text-emerald-300">
-            <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600" />
-            <div>
-              <strong>Verified Skill Record Recorded!</strong> Official proficiency benchmark ID #
-              {attempt.verified_assessment_id} has been applied to your employee profile with Validated provenance.
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-white/80 p-3 text-xs text-emerald-950 dark:border-emerald-800 dark:bg-slate-900/80 dark:text-emerald-300">
+            <div className="flex items-center gap-2.5">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600" />
+              <div>
+                <strong>Verified Skill Record Recorded!</strong> Official proficiency benchmark ID #
+                {attempt.verified_assessment_id} has been applied to your employee profile with Validated provenance.
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <Link
+                href={`/resume-studio?refreshFromProfile=1${path?.role_id ? `&roleId=${encodeURIComponent(path.role_id)}` : ""}`}
+                className="rounded-lg bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-700"
+              >
+                Refresh Resume
+              </Link>
+              <Link
+                href="/career-intelligence"
+                className="rounded-lg border border-emerald-400 px-3 py-1.5 font-semibold text-emerald-800 hover:bg-emerald-100 dark:text-emerald-200"
+              >
+                Refresh Recommendations
+              </Link>
             </div>
           </div>
         )}

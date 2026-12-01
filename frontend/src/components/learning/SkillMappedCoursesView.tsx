@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { BookOpen, ExternalLink, Star, Layers, Clock, AlertCircle } from "lucide-react";
-import { api, type PixelCourseMappingOut } from "@/lib/api";
+import { BookOpen, ExternalLink, Star, AlertCircle, ChevronDown } from "lucide-react";
+import { api } from "@/lib/api";
 
 interface SkillMappedCoursesViewProps {
   skillId: string;
@@ -10,11 +11,11 @@ interface SkillMappedCoursesViewProps {
 }
 
 export function SkillMappedCoursesView({ skillId, skillName }: SkillMappedCoursesViewProps) {
+  const [expandedIds, setExpandedIds] = useState<Record<string | number, boolean>>({});
   const {
     data: courses,
     isLoading,
     isError,
-    error,
     refetch,
   } = useQuery({
     queryKey: ["pixel-courses-by-skill", skillId],
@@ -73,52 +74,65 @@ export function SkillMappedCoursesView({ skillId, skillName }: SkillMappedCourse
       )}
 
       {!isLoading && !isError && courses && courses.length > 0 && (
-        <div className="grid grid-cols-1 gap-2.5">
-          {courses.map((c) => (
-            <div
-              key={c.id}
-              className="p-3.5 rounded-xl border border-slate-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900/80 hover:border-emerald-500/50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
-            >
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                    {c.course_source}
-                  </span>
-                  {c.difficulty_level && (
-                    <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400">
-                      {c.difficulty_level}
+        <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))]">
+          {courses.map((c) => {
+            const isExpanded = Boolean(expandedIds[c.id]);
+            return (
+              <div
+                key={c.id}
+                className="rsf-card-lift p-3.5 rounded-xl border border-slate-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900/80 hover:border-emerald-500/50 transition-all flex flex-col justify-between gap-3 shadow-xs"
+              >
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                      {c.course_source}
                     </span>
-                  )}
-                  {c.average_rating && (
-                    <span className="flex items-center gap-1 text-[11px] font-semibold text-amber-500">
-                      <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                      {c.average_rating.toFixed(1)}
-                    </span>
+                    {c.difficulty_level && (
+                      <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400">
+                        {c.difficulty_level}
+                      </span>
+                    )}
+                    {c.average_rating && (
+                      <span className="flex items-center gap-1 text-[11px] font-semibold text-amber-500">
+                        <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                        {c.average_rating.toFixed(1)}
+                      </span>
+                    )}
+                  </div>
+
+                  <h5 className="text-xs font-bold text-slate-900 dark:text-zinc-100 line-clamp-2">
+                    {c.course_title}
+                  </h5>
+
+                  {c.course_description && (
+                    <div className="mt-1">
+                      <p className={`text-[11px] text-slate-500 dark:text-zinc-400 ${isExpanded ? "" : "line-clamp-2"}`}>
+                        {c.course_description}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setExpandedIds((prev) => ({ ...prev, [c.id]: !prev[c.id] }))}
+                        className="mt-1 inline-flex items-center gap-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+                      >
+                        <span>{isExpanded ? "Show less" : "Read more"}</span>
+                        <ChevronDown className={`h-3 w-3 transition-transform ${isExpanded ? "rotate-180" : ""}`} />
+                      </button>
+                    </div>
                   )}
                 </div>
 
-                <h5 className="text-xs font-bold text-slate-900 dark:text-zinc-100 line-clamp-1">
-                  {c.course_title}
-                </h5>
-
-                {c.course_description && (
-                  <p className="text-[11px] text-slate-500 dark:text-zinc-400 line-clamp-1 mt-0.5">
-                    {c.course_description}
-                  </p>
-                )}
+                <a
+                  href={c.course_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors shrink-0"
+                >
+                  <span>View Course</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
               </div>
-
-              <a
-                href={c.course_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors shrink-0"
-              >
-                <span>View Course</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

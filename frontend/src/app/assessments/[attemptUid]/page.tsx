@@ -369,7 +369,7 @@ export default function AssessmentRunnerPage() {
                   </div>
                 )}
 
-                {(currentQuestion.question_type === "open_ended" || currentQuestion.question_type === "code_challenge") && (
+                {["open_ended", "code_challenge", "short_answer"].includes(currentQuestion.question_type) && (
                   <div className="space-y-2">
                     <label className="text-xs text-[#9CA3AF]">
                       Write your comprehensive response below. Manager rubric evaluation applies:

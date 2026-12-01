@@ -116,6 +116,34 @@ export function normalizeQuery(query: string): string {
   return query.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
+const ROLE_TITLE_ABBREVIATIONS: Record<string, string> = {
+  ai: "artificial intelligence",
+  app: "application",
+  dev: "developer",
+  eng: "engineer",
+  it: "information technology",
+  jr: "junior",
+  mgr: "manager",
+  ml: "machine learning",
+  qa: "quality assurance",
+  seo: "search engine optimization",
+  sr: "senior",
+  sre: "site reliability engineer",
+};
+
+export function normalizeRoleTitle(title: string): string {
+  return normalizeQuery(title)
+    .replace(/\b(front|back)[ -]end\b/g, "$1end")
+    .replace(/\bfull[- ]?stack\b/g, "full stack")
+    .replace(/\s*[\/&]\s*|\band\b/g, " ")
+    .replace(/\b[a-z]+\b\.?/g, (word) => {
+      const expansion = ROLE_TITLE_ABBREVIATIONS[word.replace(/\.$/, "")];
+      return typeof expansion === "string" ? expansion : word;
+    })
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function tokenizeWithPhrases(norm: string): string[] {
   const tokens: string[] = [];
   let remaining = norm;

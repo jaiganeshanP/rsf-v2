@@ -1638,11 +1638,11 @@ export function useWelcomeMetrics(personaKey: PersonaKey, user: UserOut | null) 
         },
         {
           id: "act_fresher_roles",
-          title: "Explore Entry-Level Roles",
+          title: "Trending Entry-Level Roles",
           description: "Browse standardized frameworks, requirements, and job families tailored to fresh graduates.",
           href: "/roles",
           icon: Compass,
-          ctaText: "Explore Roles",
+          ctaText: "Trending Roles",
         },
         {
           id: "act_fresher_skills",

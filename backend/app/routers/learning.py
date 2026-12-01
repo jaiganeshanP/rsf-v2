@@ -3,13 +3,16 @@ from __future__ import annotations
 from datetime import date
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from pydantic import BaseModel, Field
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.auth import get_current_user, get_scoped_company_id
+from app.auth import get_current_user, get_permissions_for_role, get_scoped_company_id
 from app.database import get_db
-from app.models import User
+from app.models import Employee, LearningPlan, LearningPlanItem, User
+from app.services.assessment_engine import start_assessment_attempt
+from app.services.gap_closure import gap_path, prepare_gap_assessment
 from app.services.learning_engine import (
     adaptive_reschedule_tasks,
     complete_learning_task,
@@ -133,6 +136,73 @@ def api_generate_roadmap(
     )
 
 
+def _gap_scope(user: User) -> dict[str, str | None]:
+    if user.role == "employee" and not user.employee_id:
+        raise HTTPException(403, "An assigned employee record is required")
+    return {
+        "scoped_company_id": get_scoped_company_id(user),
+        "only_employee_id": user.employee_id if user.role == "employee" else None,
+        "manager_employee_id": user.employee_id if user.role == "manager" else None,
+    }
+
+
+@router.get("/gap-path/{employee_id}/{role_id}")
+@router.post("/gap-path/{employee_id}/{role_id}")
+def api_gap_path(
+    request: Request, employee_id: str, role_id: str,
+    current_user: User = Depends(get_current_user), db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    permissions = get_permissions_for_role(current_user.role)
+    if current_user.employee_id != employee_id:
+        permission = "learning:manage" if request.method == "POST" else "learning:read"
+        if permission not in permissions:
+            raise HTTPException(403, "Access denied to this learning path")
+    return gap_path(db, employee_id, role_id, create=request.method == "POST", **_gap_scope(current_user))
+
+
+@router.post("/gap-path/{employee_id}/{role_id}/{pixel_id}/assessment")
+def api_gap_assessment(
+    employee_id: str, role_id: str, pixel_id: str,
+    current_user: User = Depends(get_current_user), db: Session = Depends(get_db),
+) -> dict[str, str]:
+    if current_user.employee_id != employee_id:
+        raise HTTPException(403, "Only the learner can start this assessment")
+    employee = db.scalar(select(Employee).where(Employee.id == employee_id).with_for_update())
+    path = gap_path(db, employee_id, role_id, **_gap_scope(current_user))
+    gap = next((entry for entry in path["items"] if entry["pixel_id"] == pixel_id), None)
+    if not gap or not gap["item_id"]:
+        raise HTTPException(404, "This requirement has no active learning item")
+    if gap["prerequisites"]:
+        raise HTTPException(409, "Validate the listed prerequisite skills before starting this assessment")
+    item = db.get(LearningPlanItem, gap["item_id"])
+    assessment, assignment, latest = prepare_gap_assessment(db, item, employee, actor=current_user)
+    if latest and latest.status == "UNDER_REVIEW":
+        return {"attempt_uid": latest.attempt_uid, "status": latest.status}
+    attempt = start_assessment_attempt(db, assessment.id, current_user, assignment_id=assignment.id)
+    return {"attempt_uid": attempt.attempt_uid, "status": attempt.status}
+
+
+def _authorize_plan(db: Session, plan_id: int, user: User, *, write: bool = False) -> None:
+    scope = _gap_scope(user)
+    plan = db.get(LearningPlan, plan_id)
+    if plan is None:
+        raise HTTPException(404, "Learning path not found")
+    employee = db.get(Employee, plan.employee_id)
+    company = scope["scoped_company_id"]
+    learner = scope["only_employee_id"]
+    manager = scope["manager_employee_id"]
+    if (
+        not employee or employee.company_id != plan.company_id
+        or (company and company != plan.company_id)
+        or (learner and learner != employee.id)
+        or (manager and manager not in (employee.id, employee.manager_id))
+    ):
+        raise HTTPException(403, "Access denied")
+    permission = "learning:manage" if write else "learning:read"
+    if employee.id != user.employee_id and permission not in get_permissions_for_role(user.role):
+        raise HTTPException(403, "Access denied to this learning path")
+
+
 @router.get("/roadmaps")
 def api_list_roadmaps(
     employee_id: str | None = Query(default=None, description="Employee ID"),
@@ -164,6 +234,7 @@ def api_get_roadmap(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
+    _authorize_plan(db, plan_id, current_user)
     plan_data = get_learning_plan_details(db, plan_id, hide_completed=hide_completed)
     scoped_company_id = get_scoped_company_id(current_user)
     if scoped_company_id is not None and plan_data["company_id"] != scoped_company_id:
@@ -181,6 +252,7 @@ def api_toggle_hide_roadmap_item(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
+    _authorize_plan(db, plan_id, current_user, write=True)
     scoped_company_id = get_scoped_company_id(current_user)
     only_emp = current_user.employee_id if current_user.role == "employee" else None
     return toggle_hide_plan_item(
@@ -199,6 +271,7 @@ def api_activate_roadmap(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
+    _authorize_plan(db, plan_id, current_user, write=True)
     scoped_company_id = get_scoped_company_id(current_user)
     only_emp = current_user.employee_id if current_user.role == "employee" else None
     return set_active_primary_plan(
@@ -217,6 +290,7 @@ def api_update_roadmap_item(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
+    _authorize_plan(db, plan_id, current_user, write=True)
     scoped_company_id = get_scoped_company_id(current_user)
     only_emp = current_user.employee_id if current_user.role == "employee" else None
     return update_plan_item_status(

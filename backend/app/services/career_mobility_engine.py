@@ -12,6 +12,7 @@ Implements:
 from __future__ import annotations
 
 from app.services.proficiency_records import latest_verified_by_skill
+from app.services.org_portal import role_alternative_group
 
 import logging
 from datetime import date, datetime, timezone
@@ -332,7 +333,10 @@ def calculate_employee_readiness(
         RoleSkillMapping.approval_status == "Published",
     )
     if settings.mandatory_skills_only:
-        target_mappings_q = target_mappings_q.where(RoleSkillMapping.requirement_type == "Mandatory")
+        target_mappings_q = target_mappings_q.where(or_(
+            RoleSkillMapping.requirement_type == "Mandatory",
+            RoleSkillMapping.requirement_type.ilike("alternative:%"),
+        ))
 
     target_maps = {m.skill_id: (m, s) for m, s in db.execute(target_mappings_q).all()}
 
@@ -344,9 +348,6 @@ def calculate_employee_readiness(
 
     best_assessed = latest_verified_by_skill(all_assessments, company_id=employee.company_id)
 
-    target_skills_count = len(target_maps)
-    skills_met_count = 0
-    gap_points = 0
     readiness_items: list[EmployeeReadinessSkillItem] = []
 
     for skill_id, (t_map, skill) in sorted(target_maps.items(), key=lambda x: x[1][1].name):
@@ -389,10 +390,6 @@ def calculate_employee_readiness(
         else:
             tier = "unassessed"
 
-        if is_met:
-            skills_met_count += 1
-        gap_points += gap or 0
-
         readiness_items.append(
             EmployeeReadinessSkillItem(
                 skill_id=skill_id,
@@ -407,6 +404,28 @@ def calculate_employee_readiness(
                 assessment_tier=tier,
             )
         )
+
+    representative_by_group = {}
+    for item in readiness_items:
+        group = role_alternative_group(target_maps[item.skill_id][0].requirement_type)
+        if not group:
+            continue
+        previous = representative_by_group.get(group)
+        if not previous or (
+            item.required_level - (item.employee_level or 0), item.skill_id
+        ) < (
+            previous.required_level - (previous.employee_level or 0), previous.skill_id
+        ):
+            representative_by_group[group] = item
+    counted = [
+        item for item in readiness_items
+        if not role_alternative_group(target_maps[item.skill_id][0].requirement_type)
+    ] + list(representative_by_group.values())
+    counted.sort(key=lambda item: item.skill_name)
+    readiness_items = counted
+    target_skills_count = len(counted)
+    skills_met_count = sum(item.is_met for item in counted)
+    gap_points = sum(item.gap or 0 for item in counted)
 
     # Share met % = skills met divided by skills in target role
     share_met = round((skills_met_count / target_skills_count * 100.0), 1) if target_skills_count > 0 else 0.0

@@ -87,21 +87,21 @@ export default function SignupPage() {
   return (
     <AuthLayout
       title="Create account"
-      subtitle="Join Role Skill Framework to model and master enterprise skills"
+      subtitle="Join Role Skill Framework to model and govern enterprise skills."
     >
       {redirectTo && (
         <div
           role="status"
-          className="rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-2.5 text-xs text-[#A5B4FC]"
+          className="rounded-xl border border-[var(--rsf-accent-border)]/70 bg-[var(--rsf-accent-soft)] px-3.5 py-2.5 text-xs text-[var(--rsf-text-primary)]"
         >
           <p className="font-semibold">
             {pendingRole
               ? `Your framework for “${pendingRole}” is ready.`
               : "Your Role Skill Framework result is ready."}
           </p>
-          <p className="mt-0.5 text-[11px] opacity-90">
+          <p className="mt-0.5 text-[11px] text-[var(--rsf-text-secondary)]">
             Sign up or{" "}
-            <Link href={loginHref} className="font-semibold underline">
+            <Link href={loginHref} className="font-semibold text-[var(--rsf-accent-text)] underline underline-offset-2">
               sign in
             </Link>{" "}
             to view the full result screen immediately.
@@ -112,28 +112,29 @@ export default function SignupPage() {
       {error && (
         <div
           role="alert"
-          className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-[#F87171] font-medium"
+          className="rounded-xl border border-[var(--rsf-danger)]/35 bg-[var(--rsf-danger-surface)] px-3.5 py-2.5 text-xs text-[var(--rsf-danger-text)] font-medium"
         >
           {error}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-3.5">
-        <label className="flex items-center gap-2 text-xs font-semibold text-[#F3F4F6] cursor-pointer select-none">
+        <label className="flex items-center gap-2.5 rounded-xl border border-[var(--rsf-border)]/80 bg-[var(--rsf-surface-overlay)]/70 px-3 py-2 text-xs font-semibold text-[var(--rsf-text-primary)] cursor-pointer select-none transition-colors hover:border-[var(--rsf-accent-border)]">
           <input
             aria-label="Register a new organisation"
             type="checkbox"
             checked={registerOrganisation}
             onChange={(e) => setRegisterOrganisation(e.target.checked)}
-            className="rounded border-white/20 bg-[#191D26] text-[#6366F1] focus:ring-[#6366F1]"
+            className="h-4 w-4 rounded border-[var(--rsf-border)] accent-[var(--rsf-accent-hover)]"
           />
+          <Building2 className="h-3.5 w-3.5 text-[var(--rsf-accent-text)] shrink-0" />
           <span>Register a new organisation</span>
-          <span className="font-normal text-[#9CA3AF]">(as Administrator)</span>
+          <span className="font-normal text-[var(--rsf-text-muted)]">(as Administrator)</span>
         </label>
 
         {registerOrganisation && (
-          <div className="space-y-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-xs">
-            <p className="text-[11px] text-[#9CA3AF]">
+          <div className="space-y-3 rounded-xl border border-[var(--rsf-border)]/80 bg-[var(--rsf-surface-overlay)]/60 p-3.5 text-xs">
+            <p className="text-[11px] text-[var(--rsf-text-secondary)]">
               Create your organisation and its initial administrator account.
             </p>
             {[
@@ -141,14 +142,16 @@ export default function SignupPage() {
               { label: "Industry", value: industry, set: setIndustry },
               { label: "Industry domain", value: industryDomain, set: setIndustryDomain },
             ].map((f) => (
-              <label key={f.label} className="block text-xs font-medium text-[#F3F4F6]">
-                {f.label} <span className="text-[#EF4444]">*</span>
+              <label key={f.label} className="block text-xs font-semibold text-[var(--rsf-text-primary)] space-y-1">
+                <span>
+                  {f.label} <span className="text-[var(--rsf-danger)]">*</span>
+                </span>
                 <input
                   aria-label={f.label}
                   required
                   minLength={2}
                   maxLength={255}
-                  className="mt-1 block w-full rounded-lg border border-white/15 bg-[#191D26] p-2 text-sm text-[#F3F4F6] placeholder:text-[#6B7280] focus:border-[#6366F1] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20"
+                  className="h-10 w-full rounded-[10px] border border-[var(--rsf-border)] bg-white/80 dark:bg-[var(--rsf-muted)] px-3.5 text-sm font-normal text-[var(--rsf-text-primary)] placeholder:text-[var(--rsf-text-muted)]/75 shadow-[inset_0_1px_2px_rgba(48,41,37,0.03)] transition-all duration-200 hover:border-[var(--rsf-accent-border)] focus:bg-white/95 dark:focus:bg-[var(--rsf-surface-elevated)] focus:border-[var(--rsf-accent-hover)] focus:outline-none focus:ring-[3px] focus:ring-[var(--rsf-accent-soft)]"
                   value={f.value}
                   onChange={(e) => f.set(e.target.value)}
                 />
@@ -158,42 +161,42 @@ export default function SignupPage() {
         )}
 
         {!registerOrganisation && (
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 space-y-2">
-            <span className="block text-xs font-semibold text-[#F3F4F6]">
+          <div className="space-y-2">
+            <span className="block text-xs font-semibold text-[var(--rsf-text-primary)]">
               How will you use Role Skill Framework?
             </span>
-            <div className="grid grid-cols-2 gap-2 text-xs">
+            <div className="grid grid-cols-2 gap-2.5 text-xs">
               <button
                 type="button"
                 onClick={() => setAccountPurpose("fresher")}
-                className={`rounded-lg border p-2 text-left transition font-medium cursor-pointer ${
+                className={`rounded-xl border p-2.5 text-left transition-all duration-200 cursor-pointer ${
                   accountPurpose === "fresher"
-                    ? "border-[#6366F1] bg-[#6366F1]/15 text-[#F3F4F6] ring-1 ring-[#6366F1]"
-                    : "border-white/10 bg-[#191D26] text-[#9CA3AF] hover:text-[#F3F4F6]"
+                    ? "border-[var(--rsf-accent-border)] bg-[var(--rsf-accent-soft)] text-[var(--rsf-text-primary)] shadow-[0_2px_8px_-2px_rgba(140,94,53,0.16)]"
+                    : "border-[var(--rsf-border)]/80 bg-white/60 dark:bg-[var(--rsf-surface-elevated)]/60 text-[var(--rsf-text-secondary)] hover:border-[var(--rsf-accent-border)] hover:bg-white dark:hover:bg-[var(--rsf-surface-elevated)]"
                 }`}
               >
-                <div className="flex items-center gap-1.5 font-bold text-[#F3F4F6]">
-                  <GraduationCap className="h-3.5 w-3.5 text-[#A5B4FC]" />
+                <div className="flex items-center gap-1.5 font-semibold text-[var(--rsf-text-primary)]">
+                  <GraduationCap className="h-3.5 w-3.5 text-[var(--rsf-accent-text)]" />
                   <span>Job Seeker</span>
                 </div>
-                <p className="mt-0.5 text-[10px] text-[#9CA3AF] leading-tight">
+                <p className="mt-0.5 text-[10.5px] text-[var(--rsf-text-muted)] leading-tight">
                   Entry roles &amp; roadmaps.
                 </p>
               </button>
               <button
                 type="button"
                 onClick={() => setAccountPurpose("employee")}
-                className={`rounded-lg border p-2 text-left transition font-medium cursor-pointer ${
+                className={`rounded-xl border p-2.5 text-left transition-all duration-200 cursor-pointer ${
                   accountPurpose === "employee"
-                    ? "border-[#6366F1] bg-[#6366F1]/15 text-[#F3F4F6] ring-1 ring-[#6366F1]"
-                    : "border-white/10 bg-[#191D26] text-[#9CA3AF] hover:text-[#F3F4F6]"
+                    ? "border-[var(--rsf-accent-border)] bg-[var(--rsf-accent-soft)] text-[var(--rsf-text-primary)] shadow-[0_2px_8px_-2px_rgba(140,94,53,0.16)]"
+                    : "border-[var(--rsf-border)]/80 bg-white/60 dark:bg-[var(--rsf-surface-elevated)]/60 text-[var(--rsf-text-secondary)] hover:border-[var(--rsf-accent-border)] hover:bg-white dark:hover:bg-[var(--rsf-surface-elevated)]"
                 }`}
               >
-                <div className="flex items-center gap-1.5 font-bold text-[#F3F4F6]">
-                  <Briefcase className="h-3.5 w-3.5 text-[#A5B4FC]" />
+                <div className="flex items-center gap-1.5 font-semibold text-[var(--rsf-text-primary)]">
+                  <Briefcase className="h-3.5 w-3.5 text-[var(--rsf-accent-text)]" />
                   <span>Professional</span>
                 </div>
-                <p className="mt-0.5 text-[10px] text-[#9CA3AF] leading-tight">
+                <p className="mt-0.5 text-[10.5px] text-[var(--rsf-text-muted)] leading-tight">
                   Corporate competencies.
                 </p>
               </button>
@@ -201,8 +204,8 @@ export default function SignupPage() {
           </div>
         )}
 
-        <div>
-          <label htmlFor="full-name" className="block text-xs font-semibold text-[#F3F4F6] mb-1">
+        <div className="space-y-1.5">
+          <label htmlFor="full-name" className="block text-xs font-semibold text-[var(--rsf-text-primary)]">
             Full name
           </label>
           <input
@@ -214,12 +217,12 @@ export default function SignupPage() {
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Alex Doe"
-            className="w-full rounded-lg border border-white/15 bg-[#191D26] px-3.5 py-2 text-sm text-[#F3F4F6] placeholder:text-[#6B7280] focus:border-[#6366F1] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 transition-colors"
+            className="h-10 w-full rounded-[10px] border border-[var(--rsf-border)] bg-white/80 dark:bg-[var(--rsf-muted)] px-3.5 text-sm text-[var(--rsf-text-primary)] placeholder:text-[var(--rsf-text-muted)]/75 shadow-[inset_0_1px_2px_rgba(48,41,37,0.03)] transition-all duration-200 hover:border-[var(--rsf-accent-border)] focus:bg-white/95 dark:focus:bg-[var(--rsf-surface-elevated)] focus:border-[var(--rsf-accent-hover)] focus:outline-none focus:ring-[3px] focus:ring-[var(--rsf-accent-soft)]"
           />
         </div>
 
-        <div>
-          <label htmlFor="signup-email" className="block text-xs font-semibold text-[#F3F4F6] mb-1">
+        <div className="space-y-1.5">
+          <label htmlFor="signup-email" className="block text-xs font-semibold text-[var(--rsf-text-primary)]">
             Email address
           </label>
           <input
@@ -230,7 +233,7 @@ export default function SignupPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="alex@example.com"
-            className="w-full rounded-lg border border-white/15 bg-[#191D26] px-3.5 py-2 text-sm text-[#F3F4F6] placeholder:text-[#6B7280] focus:border-[#6366F1] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 transition-colors"
+            className="h-10 w-full rounded-[10px] border border-[var(--rsf-border)] bg-white/80 dark:bg-[var(--rsf-muted)] px-3.5 text-sm text-[var(--rsf-text-primary)] placeholder:text-[var(--rsf-text-muted)]/75 shadow-[inset_0_1px_2px_rgba(48,41,37,0.03)] transition-all duration-200 hover:border-[var(--rsf-accent-border)] focus:bg-white/95 dark:focus:bg-[var(--rsf-surface-elevated)] focus:border-[var(--rsf-accent-hover)] focus:outline-none focus:ring-[3px] focus:ring-[var(--rsf-accent-soft)]"
           />
         </div>
 
@@ -255,8 +258,8 @@ export default function SignupPage() {
           Password strength: {passwordStrength}
         </span>
 
-        <div>
-          <label htmlFor="confirm-password" className="block text-xs font-semibold text-[#F3F4F6] mb-1">
+        <div className="space-y-1.5">
+          <label htmlFor="confirm-password" className="block text-xs font-semibold text-[var(--rsf-text-primary)]">
             Confirm password
           </label>
           <input
@@ -267,7 +270,7 @@ export default function SignupPage() {
             autoComplete="new-password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            className="w-full rounded-lg border border-white/15 bg-[#191D26] px-3.5 py-2 text-sm text-[#F3F4F6] placeholder:text-[#6B7280] focus:border-[#6366F1] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 transition-colors"
+            className="h-10 w-full rounded-[10px] border border-[var(--rsf-border)] bg-white/80 dark:bg-[var(--rsf-muted)] px-3.5 text-sm text-[var(--rsf-text-primary)] placeholder:text-[var(--rsf-text-muted)]/75 shadow-[inset_0_1px_2px_rgba(48,41,37,0.03)] transition-all duration-200 hover:border-[var(--rsf-accent-border)] focus:bg-white/95 dark:focus:bg-[var(--rsf-surface-elevated)] focus:border-[var(--rsf-accent-hover)] focus:outline-none focus:ring-[3px] focus:ring-[var(--rsf-accent-soft)]"
           />
         </div>
 
@@ -276,15 +279,18 @@ export default function SignupPage() {
           variant="primary"
           size="md"
           isLoading={submitting}
-          className="w-full mt-3"
+          className="w-full h-10 mt-2"
         >
           {submitting ? "Creating account…" : "Create account"}
         </Button>
       </form>
 
-      <p className="text-center text-xs text-[#9CA3AF] pt-2">
+      <p className="text-center text-xs text-[var(--rsf-text-secondary)] pt-1">
         Already have an account?{" "}
-        <Link href={loginHref} className="font-semibold text-[#A5B4FC] hover:text-white underline underline-offset-2">
+        <Link
+          href={loginHref}
+          className="font-semibold text-[var(--rsf-accent-text)] hover:text-[var(--rsf-text-primary)] underline decoration-[var(--rsf-accent-border)] underline-offset-4 transition-colors"
+        >
           Sign in
         </Link>
       </p>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { ArrowRight, KeyRound } from "lucide-react";
 import { PasswordStrengthIndicator } from "@/components/lightswind-pro/password-strength";
 import { buildAuthRedirectUrl, isSafeAuthRedirect, useAuth } from "@/lib/auth-context";
 import { apiFetch } from "@/lib/api";
@@ -35,6 +36,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [activeDemoEmail, setActiveDemoEmail] = useState<string | null>(null);
   const [demoAccounts, setDemoAccounts] = useState<DemoAccount[]>([]);
   const [redirectTo, setRedirectTo] = useState<string | null>(null);
   const [pendingRole, setPendingRole] = useState<string | null>(null);
@@ -102,11 +104,13 @@ export default function LoginPage() {
       setError(err instanceof Error ? err.message : "Sign in failed");
     } finally {
       setSubmitting(false);
+      setActiveDemoEmail(null);
     }
   };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setActiveDemoEmail(null);
     await performLogin(email, password);
   };
 
@@ -120,6 +124,7 @@ export default function LoginPage() {
         localStorage.removeItem("rsf_fresher_journey");
       }
     }
+    setActiveDemoEmail(acct.email);
     setEmail(acct.email);
     setPassword("demo1234");
     await performLogin(acct.email, "demo1234");
@@ -128,12 +133,12 @@ export default function LoginPage() {
   return (
     <AuthLayout
       title="Sign in to RSF"
-      subtitle="Access verified workforce frameworks, skill matrices and talent mobility"
+      subtitle="Access verified workforce frameworks, skill matrices and talent mobility."
     >
       {redirectTo && (
         <div
           role="status"
-          className="rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-2.5 text-xs text-[#A5B4FC]"
+          className="rounded-xl border border-[var(--rsf-accent-border)]/70 bg-[var(--rsf-accent-soft)] px-3.5 py-2.5 text-xs text-[var(--rsf-text-primary)]"
         >
           <p className="font-semibold">
             {pendingRole
@@ -146,15 +151,18 @@ export default function LoginPage() {
       {error && (
         <div
           role="alert"
-          className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-[#F87171] font-medium"
+          className="rounded-xl border border-[var(--rsf-danger)]/35 bg-[var(--rsf-danger-surface)] px-3.5 py-2.5 text-xs text-[var(--rsf-danger-text)] font-medium"
         >
           {error}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label htmlFor="email" className="block text-xs font-semibold text-[#F3F4F6] mb-1.5">
+        <div className="space-y-1.5">
+          <label
+            htmlFor="email"
+            className="block text-xs font-semibold text-[var(--rsf-text-primary)]"
+          >
             Email address
           </label>
           <input
@@ -166,18 +174,21 @@ export default function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="alex@example.com"
-            className="w-full rounded-lg border border-white/15 bg-[#191D26] px-3.5 py-2 text-sm text-[#F3F4F6] placeholder:text-[#6B7280] focus:border-[#6366F1] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 transition-colors"
+            className="h-10 w-full rounded-[10px] border border-[var(--rsf-border)] bg-white/80 dark:bg-[var(--rsf-muted)] px-3.5 text-sm text-[var(--rsf-text-primary)] placeholder:text-[var(--rsf-text-muted)]/75 shadow-[inset_0_1px_2px_rgba(48,41,37,0.03)] transition-all duration-200 hover:border-[var(--rsf-accent-border)] focus:bg-white/95 dark:focus:bg-[var(--rsf-surface-elevated)] focus:border-[var(--rsf-accent-hover)] focus:outline-none focus:ring-[3px] focus:ring-[var(--rsf-accent-soft)] disabled:cursor-not-allowed disabled:opacity-50"
           />
         </div>
 
-        <div>
-          <div className="flex items-center justify-between mb-1.5">
-            <label htmlFor="login-password" className="block text-xs font-semibold text-[#F3F4F6]">
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between">
+            <label
+              htmlFor="login-password"
+              className="block text-xs font-semibold text-[var(--rsf-text-primary)]"
+            >
               Password
             </label>
             <Link
               href="/forgot-password"
-              className="text-xs font-medium text-[#A5B4FC] hover:underline"
+              className="text-xs font-medium text-[var(--rsf-accent-text)] hover:text-[var(--rsf-text-primary)] transition-colors"
             >
               Forgot password?
             </Link>
@@ -202,15 +213,15 @@ export default function LoginPage() {
           type="submit"
           variant="primary"
           size="md"
-          isLoading={submitting}
+          isLoading={submitting && !activeDemoEmail}
           aria-label="Sign in"
-          className="w-full mt-2"
+          className="w-full h-10 mt-1"
         >
-          {submitting ? "Signing in…" : "Sign in"}
+          {submitting && !activeDemoEmail ? "Signing in…" : "Sign in"}
         </Button>
       </form>
 
-      <p className="text-center text-xs text-[#9CA3AF] pt-1">
+      <p className="text-center text-xs text-[var(--rsf-text-secondary)] pt-1">
         New to Role Skill Framework?{" "}
         <Link
           href={
@@ -218,40 +229,54 @@ export default function LoginPage() {
               ? buildAuthRedirectUrl("/signup", redirectTo, pendingRole)
               : "/signup"
           }
-          className="font-semibold text-[#A5B4FC] hover:text-white underline underline-offset-2"
+          className="font-semibold text-[var(--rsf-accent-text)] hover:text-[var(--rsf-text-primary)] underline decoration-[var(--rsf-accent-border)] underline-offset-4 transition-colors"
         >
           Create an account
         </Link>
       </p>
 
       {demoAccounts.length > 0 && (
-        <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-xs">
+        <div className="mt-5 pt-4 border-t border-[var(--rsf-border)]/70 text-xs">
           <div className="flex items-center justify-between mb-2">
-            <span className="font-semibold text-[#F3F4F6]">
-              Seeded Demo Personas
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--rsf-text-primary)]">
+              <KeyRound className="h-3.5 w-3.5 text-[var(--rsf-accent-text)]" />
+              <span>Seeded Demo Personas</span>
             </span>
-            <span className="text-[10px] font-bold text-[#A5B4FC] bg-[#6366F1]/15 border border-[#6366F1]/30 px-2 py-0.5 rounded-full">
-              1-Click Auth
-            </span>
+            <code className="rounded-md border border-[var(--rsf-border)] bg-[var(--rsf-surface-elevated)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--rsf-text-secondary)]">
+              demo1234
+            </code>
           </div>
-          <p className="text-[11px] text-[#9CA3AF] mb-2.5">
-            Click any persona to log in instantly (password: <code className="font-mono text-[#F3F4F6] font-semibold">demo1234</code>):
+          <p className="text-[11px] text-[var(--rsf-text-muted)] mb-2.5">
+            Select any persona below to sign in immediately.
           </p>
-          <div className="max-h-48 overflow-y-auto grid grid-cols-2 gap-1.5 pr-0.5 no-scrollbar">
-            {demoAccounts.map((acct) => (
-              <button
-                key={acct.email}
-                type="button"
-                disabled={submitting}
-                onClick={() => handleDemoClick(acct)}
-                className="group rounded-lg border border-white/10 bg-[#191D26] p-2 text-left hover:border-[#6366F1]/50 hover:bg-[#212631] transition-all cursor-pointer disabled:opacity-50"
-              >
-                <div className="font-semibold text-[#F3F4F6] group-hover:text-[#A5B4FC] truncate text-[11px]">
-                  {acct.organisation ? `${acct.organisation} ${acct.role_label}` : acct.role_label}
-                </div>
-                <div className="font-mono text-[9px] text-[#9CA3AF] truncate">{acct.email}</div>
-              </button>
-            ))}
+          <div className="max-h-[290px] overflow-y-auto grid grid-cols-2 gap-2 pr-0.5 no-scrollbar">
+            {demoAccounts.map((acct) => {
+              const displayLabel = acct.organisation
+                ? `${acct.organisation} ${acct.role_label}`
+                : acct.role_label;
+              const isActive = submitting && activeDemoEmail === acct.email;
+              return (
+                <button
+                  key={acct.email}
+                  type="button"
+                  disabled={submitting}
+                  title={`${displayLabel} (${acct.email})`}
+                  aria-label={`${displayLabel} ${acct.email} Demo access →`}
+                  onClick={() => handleDemoClick(acct)}
+                  className="group relative flex flex-col justify-between rounded-xl border border-[var(--rsf-border)]/80 bg-white/60 dark:bg-[var(--rsf-surface-elevated)]/70 px-3 py-2 text-left transition-all duration-200 hover:-translate-y-[1px] hover:border-[var(--rsf-accent-border)] hover:bg-white dark:hover:bg-[var(--rsf-surface-elevated)] hover:shadow-[0_6px_14px_-6px_rgba(48,41,37,0.12)] active:scale-[0.99] cursor-pointer disabled:opacity-50"
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-semibold text-[var(--rsf-text-primary)] group-hover:text-[var(--rsf-accent-text)] truncate text-[11px] leading-tight transition-colors">
+                      {displayLabel}
+                    </span>
+                    <ArrowRight className="h-3 w-3 shrink-0 text-[var(--rsf-accent-text)] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150" />
+                  </div>
+                  <div className="mt-0.5 font-mono text-[9.5px] text-[var(--rsf-text-muted)] truncate">
+                    {isActive ? "Signing in…" : acct.email}
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
       )}

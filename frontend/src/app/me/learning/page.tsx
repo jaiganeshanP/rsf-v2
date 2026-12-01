@@ -5,22 +5,20 @@ import Link from "next/link";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   AlertTriangle,
-  ArrowRight,
   Calendar,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   Clock,
-  ExternalLink,
-  Info,
-  ListTodo,
+  LayoutGrid,
+  LayoutList,
   Play,
   Send,
-  ShieldAlert,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
+import { Card, CollapsibleCard } from "@/components/ui/Card";
 import { EducationalReelsCard } from "@/components/learning/EducationalReelsCard";
 
 interface TaskItem {
@@ -51,6 +49,12 @@ export default function MyLearningPage() {
   const [evidenceNotes, setEvidenceNotes] = useState("");
   const [minutesSpent, setMinutesSpent] = useState<number>(30);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [cardLayout, setCardLayout] = useState<"grid" | "list">("grid");
+  const [expandedTaskIds, setExpandedTaskIds] = useState<Record<number, boolean>>({});
+
+  const toggleTaskDetails = (taskId: number) => {
+    setExpandedTaskIds((prev) => ({ ...prev, [taskId]: !prev[taskId] }));
+  };
 
   const { data: tasksData, isLoading: tasksLoading } = useQuery({
     queryKey: ["me-learning-tasks"],
@@ -115,66 +119,91 @@ export default function MyLearningPage() {
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
       {/* Header & Breadcrumb */}
-      <div className="mb-6">
-        <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-          <Link href="/me" className="hover:text-indigo-600">My Dashboard</Link>
+      <div>
+        <div className="flex items-center gap-2 text-xs font-medium text-[var(--rsf-text-secondary)]">
+          <Link href="/me" className="hover:text-[var(--rsf-accent-text)] transition-colors">My Dashboard</Link>
           <ChevronRight className="h-3 w-3" />
-          <span className="text-[#F3F4F6]">My Learning</span>
+          <span className="text-[var(--rsf-text-primary)] font-semibold">My Learning</span>
         </div>
-        <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#F3F4F6]">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--rsf-text-primary)]">
               My Learning Workspace
             </h1>
-            <p className="text-sm text-[#9CA3AF]">
+            <p className="text-sm text-[var(--rsf-text-secondary)]">
               Manage your assigned development tasks, active study modules, and submit completion deliverables.
             </p>
           </div>
-        </div>
-      </div>
-
-      {/* Mandatory Governance Invariant Alert */}
-      <div className="mb-6 rounded-xl border border-indigo-200 bg-gradient-to-r from-indigo-50 to-blue-50 p-4 dark:border-indigo-900/60 dark:from-indigo-950/30 dark:to-blue-950/20">
-        <div className="flex items-start gap-3">
-          <ShieldCheck className="h-5 w-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
-          <div>
-            <h2 className="text-sm font-semibold text-indigo-950 dark:text-indigo-100">
-              Proficiency Integrity Rule: Learning Tasks vs Validated Capability
-            </h2>
-            <p className="mt-0.5 text-xs text-indigo-800 dark:text-indigo-300">
-              Completing learning tasks demonstrates active development, but does <strong>not</strong> automatically grant validated proficiency or change gap calculations. To advance your validated level, submit a <em>Project Proficiency Increase Request</em> backed by production deliverables for manager approval.
-            </p>
+          <div className="inline-flex items-center gap-1 self-start rounded-xl border border-[var(--rsf-border)] bg-[var(--rsf-card)] p-1 shadow-2xs">
+            <button
+              type="button"
+              onClick={() => setCardLayout("grid")}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
+                cardLayout === "grid"
+                  ? "bg-[var(--rsf-accent)] text-[var(--rsf-accent-fg)]"
+                  : "text-[var(--rsf-text-secondary)] hover:bg-[var(--rsf-accent-soft)]"
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+              <span>Flex Grid</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setCardLayout("list")}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
+                cardLayout === "list"
+                  ? "bg-[var(--rsf-accent)] text-[var(--rsf-accent-fg)]"
+                  : "text-[var(--rsf-text-secondary)] hover:bg-[var(--rsf-accent-soft)]"
+              }`}
+            >
+              <LayoutList className="h-3.5 w-3.5" />
+              <span>List</span>
+            </button>
           </div>
         </div>
       </div>
 
+      {/* Collapsible Mandatory Governance Invariant Alert */}
+      <CollapsibleCard
+        title="Proficiency Integrity Rule: Learning Tasks vs Validated Capability"
+        subtitle="Click to expand or collapse governance policy details"
+        icon={<ShieldCheck className="h-4 w-4" />}
+        density="compact"
+        defaultExpanded={false}
+        className="border-indigo-200/80 dark:border-indigo-900/60"
+      >
+        <p className="text-xs leading-relaxed text-[var(--rsf-text-secondary)]">
+          Completing learning tasks demonstrates active development, but does <strong>not</strong> automatically grant validated proficiency or change gap calculations. To advance your validated level, submit a <em>Project Proficiency Increase Request</em> backed by production deliverables for manager approval.
+        </p>
+      </CollapsibleCard>
+
       {/* Tab Selectors */}
-      <div className="mb-6 flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3 dark:border-zinc-800">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--rsf-border)] pb-3">
         <button
           onClick={() => setTab("all")}
-          className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+          className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
             tab === "all"
               ? "bg-indigo-600 text-white shadow-sm"
-              : "text-slate-600 hover:bg-slate-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+              : "text-[var(--rsf-text-secondary)] hover:bg-[var(--rsf-surface-elevated)]"
           }`}
         >
           All Tasks ({allTasks.length})
         </button>
         <button
           onClick={() => setTab("today")}
-          className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+          className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
             tab === "today"
               ? "bg-indigo-600 text-white shadow-sm"
-              : "text-slate-600 hover:bg-slate-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+              : "text-[var(--rsf-text-secondary)] hover:bg-[var(--rsf-surface-elevated)]"
           }`}
         >
           Due Today
         </button>
         <button
           onClick={() => setTab("overdue")}
-          className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+          className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
             tab === "overdue"
               ? "bg-rose-600 text-white shadow-sm"
               : "text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40"
@@ -185,20 +214,20 @@ export default function MyLearningPage() {
         </button>
         <button
           onClick={() => setTab("submitted")}
-          className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+          className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
             tab === "submitted"
               ? "bg-indigo-600 text-white shadow-sm"
-              : "text-slate-600 hover:bg-slate-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+              : "text-[var(--rsf-text-secondary)] hover:bg-[var(--rsf-surface-elevated)]"
           }`}
         >
           Awaiting Review
         </button>
         <button
           onClick={() => setTab("completed")}
-          className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+          className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
             tab === "completed"
               ? "bg-indigo-600 text-white shadow-sm"
-              : "text-slate-600 hover:bg-slate-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+              : "text-[var(--rsf-text-secondary)] hover:bg-[var(--rsf-surface-elevated)]"
           }`}
         >
           Completed
@@ -206,77 +235,142 @@ export default function MyLearningPage() {
       </div>
 
       {errorMsg && (
-        <div className="mb-4 rounded-lg bg-rose-50 p-3 text-xs text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">
+        <div className="rounded-lg bg-rose-50 p-3 text-xs text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">
           {errorMsg}
         </div>
       )}
 
-      {/* Task List */}
-      <div className="space-y-4">
-        {filteredTasks.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-200 bg-white p-12 text-center dark:border-zinc-800 dark:bg-zinc-900">
-            <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-500" />
-            <p className="mt-2 text-sm font-semibold text-[#F3F4F6]">No tasks in this category</p>
-            <p className="text-xs text-slate-500">You are all caught up! Browse your complete learning catalog or request new assignments.</p>
-          </div>
-        ) : (
-          filteredTasks.map((task) => {
+      {/* Flexible Task Cards */}
+      {filteredTasks.length === 0 ? (
+        <Card className="border-dashed p-12 text-center">
+          <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-500" />
+          <p className="mt-2 text-sm font-semibold text-[var(--rsf-text-primary)]">No tasks in this category</p>
+          <p className="text-xs text-[var(--rsf-text-secondary)]">
+            You are all caught up! Browse your complete learning catalog or request new assignments.
+          </p>
+        </Card>
+      ) : (
+        <div
+          className={
+            cardLayout === "grid"
+              ? "grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,22rem),1fr))]"
+              : "space-y-4"
+          }
+        >
+          {filteredTasks.map((task) => {
             const isSubmittingThis = submittingTaskId === task.id;
+            const isExpanded = Boolean(expandedTaskIds[task.id]) || isSubmittingThis;
 
             return (
-              <div
+              <Card
                 key={task.id}
-                className={`rounded-xl border bg-white p-5 shadow-sm transition dark:bg-zinc-900 ${
+                interactive={!isSubmittingThis}
+                className={`flex flex-col justify-between ${
                   task.is_overdue
-                    ? "border-rose-300 bg-rose-50/20 dark:border-rose-900/50"
-                    : "border-white/10"
+                    ? "border-rose-300 dark:border-rose-900/60"
+                    : ""
                 }`}
               >
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">
-                        {task.skill_id}
-                      </span>
-                      <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-zinc-800 dark:text-zinc-300">
-                        {task.skill_name}
-                      </span>
-                      <span
-                        className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-                          task.priority === "critical"
-                            ? "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
-                            : task.priority === "high"
-                            ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
-                            : "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300"
-                        }`}
-                      >
-                        {task.priority || "Normal"}
-                      </span>
-                      {task.is_overdue && (
-                        <span className="inline-flex items-center gap-1 rounded bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white">
-                          <AlertTriangle className="h-3 w-3" />
-                          {task.days_overdue ? `${task.days_overdue}d Overdue` : "Overdue"}
-                          {task.escalation_tier && ` (${task.escalation_tier})`}
+                <div>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="font-mono text-xs font-bold text-[var(--rsf-accent-text)]">
+                          {task.skill_id}
                         </span>
-                      )}
+                        <span className="rounded-full bg-[var(--rsf-surface-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--rsf-text-secondary)]">
+                          {task.skill_name}
+                        </span>
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                            task.priority === "critical"
+                              ? "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
+                              : task.priority === "high"
+                              ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+                              : "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300"
+                          }`}
+                        >
+                          {task.priority || "Normal"}
+                        </span>
+                        {task.is_overdue && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                            <AlertTriangle className="h-3 w-3" />
+                            {task.days_overdue ? `${task.days_overdue}d Overdue` : "Overdue"}
+                            {task.escalation_tier && ` (${task.escalation_tier})`}
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="text-base font-bold text-[var(--rsf-text-primary)] leading-snug">
+                        {task.title}
+                      </h3>
                     </div>
-                    <h3 className="text-base font-bold text-[#F3F4F6]">
-                      {task.title}
-                    </h3>
-                    {task.description && (
-                      <p className="text-xs text-[#9CA3AF] max-w-2xl">
-                        {task.description}
-                      </p>
-                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => toggleTaskDetails(task.id)}
+                      aria-expanded={isExpanded}
+                      aria-label={isExpanded ? `Collapse ${task.title}` : `Expand ${task.title}`}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--rsf-border)] px-2 py-1 text-[11px] font-semibold text-[var(--rsf-text-secondary)] hover:border-[var(--rsf-accent-border)] hover:text-[var(--rsf-text-primary)] transition cursor-pointer shrink-0"
+                    >
+                      <span>{isExpanded ? "Less" : "Details"}</span>
+                      <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
+                    </button>
                   </div>
 
-                  {/* Actions */}
-                  <div className="flex items-center gap-2 shrink-0">
+                  {/* Interactive Progress Bar */}
+                  <div className="mt-3 flex items-center gap-2">
+                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--rsf-surface-elevated)]">
+                      <div
+                        className="h-full rounded-full bg-[var(--rsf-accent)] transition-all duration-300"
+                        style={{ width: `${Math.min(100, Math.max(0, task.progress_percent || (task.status === "completed" ? 100 : 0)))}%` }}
+                      />
+                    </div>
+                    <span className="font-mono text-[10px] font-semibold text-[var(--rsf-text-secondary)]">
+                      {task.progress_percent || (task.status === "completed" ? 100 : 0)}%
+                    </span>
+                  </div>
+
+                  {/* Collapsible Details */}
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
+                      isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="pt-3 space-y-2 text-xs text-[var(--rsf-text-secondary)]">
+                        {task.description && <p className="leading-relaxed">{task.description}</p>}
+                        <div className="flex flex-wrap items-center gap-3 text-[11px]">
+                          <span className="inline-flex items-center gap-1">
+                            <Calendar className="h-3.5 w-3.5" />
+                            Due: {task.due_date ? new Date(task.due_date).toLocaleDateString() : "Flexible"}
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <Clock className="h-3.5 w-3.5" />
+                            Est: {task.estimated_minutes || 60}m
+                          </span>
+                          <span>
+                            Assigned by: <strong className="text-[var(--rsf-text-primary)]">{task.assigned_by || "Assigned Manager"}</strong>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Footer Actions */}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--rsf-border)]/60 pt-3">
+                  <span className="inline-flex items-center gap-1 text-[11px] text-[var(--rsf-text-secondary)]">
+                    <Clock className="h-3.5 w-3.5" />
+                    {task.due_date ? new Date(task.due_date).toLocaleDateString() : "Flexible"} · {task.estimated_minutes || 60}m
+                  </span>
+
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
                     {task.status === "assigned" && (
                       <button
                         onClick={() => startMutation.mutate(task.id)}
                         disabled={startMutation.isPending}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50 cursor-pointer"
                       >
                         <Play className="h-3.5 w-3.5" />
                         Start Task
@@ -289,7 +383,7 @@ export default function MyLearningPage() {
                           setSubmittingTaskId(task.id);
                           setEvidenceNotes("");
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 cursor-pointer"
                       >
                         <Send className="h-3.5 w-3.5" />
                         Submit Deliverable
@@ -312,30 +406,13 @@ export default function MyLearningPage() {
                   </div>
                 </div>
 
-                {/* Due Date & Assignee Footer */}
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-zinc-800 dark:text-zinc-400">
-                  <div className="flex items-center gap-4">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="h-3.5 w-3.5 text-slate-400" />
-                      Due: {task.due_date ? new Date(task.due_date).toLocaleDateString() : "Flexible"}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Clock className="h-3.5 w-3.5 text-slate-400" />
-                      Est. Time: {task.estimated_minutes || 60}m
-                    </span>
-                  </div>
-                  <div>
-                    Assigned by: <span className="font-medium text-slate-700 dark:text-zinc-300">{task.assigned_by || "Assigned Manager"}</span>
-                  </div>
-                </div>
-
                 {/* Inline Submission Drawer */}
                 {isSubmittingThis && (
-                  <div className="mt-4 rounded-lg border border-indigo-200 bg-indigo-50/50 p-4 dark:border-indigo-900/60 dark:bg-zinc-800/80">
+                  <div className="mt-4 rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 dark:border-indigo-900/60 dark:bg-zinc-800/80">
                     <h4 className="text-xs font-bold text-indigo-900 dark:text-indigo-200">
                       Submit Evidence & Learning Notes
                     </h4>
-                    <p className="mt-0.5 text-[11px] text-slate-500">
+                    <p className="mt-0.5 text-[11px] text-slate-500 dark:text-zinc-400">
                       Provide a brief summary of what you implemented, links to your PR or exercise notes, and actual time spent.
                     </p>
                     <div className="mt-3 space-y-3">
@@ -349,7 +426,7 @@ export default function MyLearningPage() {
                           className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-2 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
                         />
                       </div>
-                      <div className="flex items-center gap-4">
+                      <div className="flex flex-wrap items-center gap-4">
                         <div>
                           <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">Actual Minutes Spent</label>
                           <input
@@ -369,13 +446,13 @@ export default function MyLearningPage() {
                               })
                             }
                             disabled={!evidenceNotes.trim() || submitMutation.isPending}
-                            className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
+                            className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50 cursor-pointer"
                           >
                             Confirm Submission
                           </button>
                           <button
                             onClick={() => setSubmittingTaskId(null)}
-                            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -384,14 +461,14 @@ export default function MyLearningPage() {
                     </div>
                   </div>
                 )}
-              </div>
+              </Card>
             );
-          })
-        )}
-      </div>
+          })}
+        </div>
+      )}
 
       {/* Synchronized Educational Reels from Pixel Courses API */}
-      <div className="mt-10">
+      <div className="mt-6">
         <EducationalReelsCard title="Educational Micro-Learning Reels" />
       </div>
     </div>
